@@ -196,12 +196,16 @@ final class ExercisePdfReader {
 		if ( ! $out ) {
 			throw ApiException::invalid( 'ai_error', __( 'In deze pdf zijn geen oefeningen gevonden.', 'online-basketball-coach' ) );
 		}
-		return $out;
+		return 'nl' === ExerciseTranslator::language() ? Terms::apply_all( $out ) : $out;
 	}
 
 	private static function prompt( array $skills, array $ages ): string {
 		$list = implode( "\n", array_map( static fn( $t ) => '- ' . $t, array_values( $skills ) ) );
 		$ages = implode( ', ', $ages );
+		// A Dutch site: everything in Dutch, as Dutch coaches talk; an English site in English; another: the language of the pdf.
+		$lang = 'nl' === ExerciseTranslator::language()
+			? '- Write everything in Dutch, the way a Dutch basketball coach talks to coaches: short and concrete, not a word-for-word translation. Keep the English basketball terms Dutch coaches use (wing, corner, top, helpside, weakside, close-out, drive, kick-out pass, cut, screen, pick-and-roll, box-out, fastbreak, outlet pass, rebound, lay-up). Use: schot, schutter, aanval, verdediging, bucket (not paint), achterlijn (not baseline), balverlies (not turnover), schotklok, transitie (also as a verb: "in transitie gaan"), man-meer-situatie / man-minder-situatie (not overtal / ondertal), halve veld / hele veld, verdedigende rebound, aanvallende rebound, vrije worp, voordeel, elleboog, vrijeworplijn, vrije man, contact maken, "een drive maken". Use Dish-pass (not dump-off pass) and finishen / de finish (not afwerken / afwerking). Write numbers of players as 1-tegen-1, 3-tegen-2, 5-tegen-5. If the pdf is already Dutch, keep its wording.'
+			: ( 'en' === ExerciseTranslator::language() ? '- Write everything in English, short and concrete, the way basketball coaches talk to coaches. If the pdf is already English, keep its wording.' : '- Keep the language of the pdf; do not translate.' );
 		return <<<TXT
 This pdf contains one or more basketball exercises (drills) for a coach. Find every separate exercise and answer with JSON only, no other text:
 
@@ -209,12 +213,12 @@ This pdf contains one or more basketball exercises (drills) for a coach. Find ev
 
 Rules:
 - One entry per exercise, in the order of the pdf. Skip covers, tables of contents, introductions, legends, ads and pages without an exercise.
-- Sheets of onlinebasketballcoach.nl: every drill has exactly one "Organisatie" / "Organization" section (the setup). The "Uitvoering" / "Execution" sections after it, also on the next pages, are the next steps of that same drill, never new drills. Start a new exercise only at a new title with its own Organisatie. Put the steps in description as "## Organisatie", then "## Uitvoering 1", "## Uitvoering 2", and so on.
+- Sheets of onlinebasketballcoach.nl: every drill has exactly one "Organisatie" / "Organization" section (the setup). The "Uitvoering" / "Execution" sections after it, also on the next pages, are the next steps of that same drill, never new drills. Start a new exercise only at a new title with its own Organisatie. Organisatie is the set-up: put it in description under "## Opstelling". Each Uitvoering is a step of how it goes: put it under "## Zo gaat het" (with several: "## Zo gaat het 1", "## Zo gaat het 2", and so on).
 - An exercise is a drill, game or practice form the players carry out (often called "Drill:", a numbered drill, a named shell drill, etc.). Clinic notes and newsletters also contain theory, rules, philosophy, scouting and team plays: those are not exercises. Do not merge several drills into one; drills can sit in the middle of running text, in columns, or next to their diagrams.
-- Write everything in Dutch, the way a Dutch basketball coach talks to coaches: short and concrete, not a word-for-word translation. Keep the English basketball terms Dutch coaches use (wing, corner, top, helpside, weakside, close-out, drive, kick-out pass, cut, screen, pick-and-roll, box-out, fastbreak, outlet pass, rebound, lay-up). Use: schot, schutter, aanval, verdediging, bucket (not paint), achterlijn (not baseline), balverlies (not turnover), schotklok, transitie (also as a verb: "in transitie gaan"), man-meer-situatie / man-minder-situatie (not overtal / ondertal), halve veld / hele veld, verdedigende rebound, aanvallende rebound, vrije worp, voordeel, elleboog, vrijeworplijn, vrije man, contact maken, "een drive maken". Write numbers of players as 1-tegen-1, 3-tegen-2, 5-tegen-5. If the pdf is already Dutch, keep its wording.
+{$lang}
 - title: the name of the exercise (keep a recognisable original name, without quotes or the word "Drill:").
 - goal: one or two sentences: what the exercise trains.
-- description: organisation and execution. Plain text: blank line between paragraphs, "## " before a heading (e.g. "## Organisatie", "## Uitvoering"), "• " before each list item. Keep all steps.
+- description: the set-up and how it goes. Plain text: blank line between paragraphs, "## " before a heading: "## Opstelling" for the organisation or set-up, "## Zo gaat het" for the execution (numbered when there are several steps), "• " before each list item. Keep all steps.
 - variation: variations and progressions, same format.
 - coaching_points: points of attention / coaching points, as "• " items.
 - question: a question the coach can ask the players, only if the pdf has one; else "".
@@ -224,8 +228,9 @@ Rules:
 - skills: up to 3 titles copied exactly from this list of skills that the exercise trains most, or [] if none fits:
 {$list}
 - ages: age category codes from this list if the pdf says for which age it is, else []: {$ages}
-- tags: up to 4 short Dutch keywords. If the sheet has its own "Tags" field, copy those tags exactly instead.
+- tags: up to 4 short keywords (in Dutch on a Dutch site). If the sheet has its own "Tags" field, copy those tags exactly instead.
 - If the sheet lists "Vaardigheid" / "Vaardigheden" (linked skills) or "Minimaal aantal spelers", use those values for skills and min_players; such fields can be empty, then decide yourself.
+- Leave out page footers: copyright notices (such as "onlinebasketballcoach.nl © 2020 INCITE"), website names in footers and page numbers (such as "1 / 2").
 - Do not invent content that is not in the pdf (except the Dutch wording). Do not describe drawings in words if the text already explains the exercise.
 TXT;
 	}

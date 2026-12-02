@@ -360,7 +360,23 @@ final class CentralBank {
 			if ( $rel ) {
 				$lib->update( $id, [ 'related' => implode( ',', $rel ) ] );
 			}
+
 			$lib->update( $id, [ 'central_hash' => SkillLibrary::content_hash( $lib->get( $id ) ) ] );
+		}
+		// A part of a technique (a skill of onlinebasketballcoach.nl under a Masterplan technique) hangs under it, as in the
+		// bank, once both are in the library; also when the technique comes later. A part set by the coach stays.
+		if ( $made ) {
+			foreach ( $bank as $b ) {
+				$par = (int) ( $b['parent_id'] ?? 0 );
+				$me  = $have[ $titles[ (int) $b['id'] ] ] ?? 0;
+				$to  = $par && isset( $titles[ $par ] ) ? ( $have[ $titles[ $par ] ] ?? 0 ) : 0;
+				if ( $me && $to && $me !== $to ) {
+					$row = $lib->get( (int) $me );
+					if ( $row && empty( $row['parent_id'] ) && ! $lib->first( [ 'parent_id' => (int) $me ] ) ) {
+						$lib->update( (int) $me, [ 'parent_id' => (int) $to ] );
+					}
+				}
+			}
 		}
 		return count( $made );
 	}

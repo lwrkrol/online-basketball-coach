@@ -173,6 +173,7 @@ final class Router {
 		self::route( "$c/exercises/tags", 'POST', static fn( $r, $x ) => $ex( $x )->tags_update( $b( $r ) ) );
 		self::route( "$c/exercises/import-obc", 'GET', static fn( $r, $x ) => ( new \OBC\Domain\Plans\ExerciseImport( $x ) )->preview() );
 		self::route( "$c/exercises/import-obc", 'POST', static fn( $r, $x ) => ( new \OBC\Domain\Plans\ExerciseImport( $x ) )->import( $b( $r ) ) );
+		self::route( "$c/exercises/translate", 'POST', static fn( $r, $x ) => ( new \OBC\Domain\Plans\ExerciseTranslator( $x ) )->translate( $r->get_json_params() ?: $r->get_params() ) );
 		self::route( "$c/exercises/recognize", 'POST', static fn( $r, $x ) => ( new \OBC\Domain\Plans\DiagramVision( $x ) )->recognize( $b( $r ) ) );
 		self::route( "$c/exercises/read-pdf", 'POST', static fn( $r, $x ) => ( new \OBC\Domain\Plans\ExercisePdfReader( $x ) )->read( $r->get_file_params()['file'] ?? null, $r->get_params() ) );
 		self::route( "$c/exercises/$i/media", 'POST', static fn( $r, $x ) => $ex( $x )->add_media( (int) $r['id'], $r->get_file_params()['file'] ?? null ) );
@@ -201,6 +202,7 @@ final class Router {
 		self::route( "$c/trainings/$i/copy", 'POST', static fn( $r, $x ) => self::created( $tr( $x )->copy( (int) $r['id'], $b( $r ) ) ) );
 		self::route( "$c/trainings/$i/exercises", 'POST', static fn( $r, $x ) => $tr( $x )->add_exercise( (int) $r['id'], $b( $r ) ) );
 		self::route( "$c/trainings/$i/given", 'POST', static fn( $r, $x ) => $tr( $x )->given( (int) $r['id'], $b( $r ) ) );
+		self::route( "$c/leerlijn/suggest", 'POST', static fn( $r, $x ) => \OBC\Domain\Leerlijn\LeerlijnService::suggest( $x, $b( $r ) ) );
 	}
 
 	/* ---------- permission callbacks ---------- */

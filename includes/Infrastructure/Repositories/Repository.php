@@ -109,8 +109,8 @@ final class Repository {
 			'ts'       => [ 'created_at', 'updated_at' ],
 		],
 		'skill_library'        => [
-			'writable' => [ 'type_id', 'title', 'tags', 'description', 'points', 'media', 'related', 'image_path', 'image_mime', 'video_url', 'created_by', 'shared', 'origin_plan_id', 'origin_hash', 'source', 'central_id', 'central_hash' ],
-			'filters'  => [ 'type_id', 'origin_plan_id', 'central_id' ],
+			'writable' => [ 'type_id', 'title', 'tags', 'description', 'points', 'media', 'related', 'parent_id', 'image_path', 'image_mime', 'video_url', 'created_by', 'shared', 'origin_plan_id', 'origin_hash', 'source', 'central_id', 'central_hash' ],
+			'filters'  => [ 'type_id', 'parent_id', 'origin_plan_id', 'central_id' ],
 			'sort'     => [ 'title', 'id' ],
 			'ts'       => [ 'created_at', 'updated_at' ],
 		],

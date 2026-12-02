@@ -9,6 +9,25 @@ defined( 'ABSPATH' ) || exit;
 /** The published leerlijn for the app: themes, goals with their phase per age, the skills behind them, coach language. */
 final class LeerlijnService {
 
+	/**
+	 * POST leerlijn/suggest {skill_ids, category_ids}: the automatic proposal for an exercise with these skills and ages,
+	 * as the editor shows it while you choose (the same rule as on save). {skills: [codes], ages: {age: phase}}.
+	 */
+	public static function suggest( Context $ctx, array $in ): array {
+		if ( ! Leerlijn::current() ) {
+			throw ApiException::not_found();
+		}
+		$ids  = static fn( $v ) => implode( ',', array_filter( array_map( 'intval', is_array( $v ) ? $v : [] ) ) );
+		$mine = static fn( string $table, string $csv ) => implode( ',', array_filter( explode( ',', $csv ), static fn( $id ) => '' !== $id && $ctx->repo( $table )->find( (int) $id ) ) );
+		[ $codes, $ages ] = Classifier::suggest(
+			[
+				'skill_ids'    => $mine( 'skill_library', $ids( $in['skill_ids'] ?? [] ) ),
+				'category_ids' => $mine( 'categories', $ids( $in['category_ids'] ?? [] ) ),
+			]
+		);
+		return [ 'skills' => array_values( $codes ), 'ages' => (object) $ages ];
+	}
+
 	public static function data( Context $ctx ): array {
 		$cur = Leerlijn::current();
 		if ( ! $cur || ! \OBC\Domain\Plans\ContentI18n::nbb() ) {

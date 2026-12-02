@@ -259,13 +259,21 @@ final class Exchange {
 			$have[ self::norm( (string) $r['title'] ) ] ??= (int) $r['id'];
 		}
 		$unknown = [];
-		$skill   = static function ( array $titles ) use ( $skills, &$unknown ): array {
+		// A name this library does not have can still find its Masterplan twin or the technique it is part of.
+		$fallback = SkillLibrary::fallbacks( $this->ctx );
+		$skill   = static function ( array $titles ) use ( $skills, $fallback, &$unknown ): array {
 			$ids = [];
 			foreach ( $titles as $t ) {
 				if ( ! is_string( $t ) || '' === trim( $t ) ) {
 					continue;
 				}
 				$id = $skills[ mb_strtolower( trim( $t ) ) ] ?? $skills[ self::skill_key( $t ) ] ?? 0;
+				foreach ( $id ? [] : ( $fallback[ mb_strtolower( trim( $t ) ) ] ?? [] ) as $alt ) {
+					if ( isset( $skills[ $alt ] ) ) {
+						$id = $skills[ $alt ];
+						break;
+					}
+				}
 				if ( $id ) {
 					$ids[] = $id;
 				} else {
@@ -280,6 +288,8 @@ final class Exchange {
 		$existed = 0;
 		$errors  = [];
 		foreach ( $doc['exercises'] as $e ) {
+			// The preferred terms of the woordenboek (Dish-pass, finishen), also in names of skills; not in links and files.
+			$e     = array_merge( $e, Terms::apply_all( array_diff_key( (array) $e, [ 'media' => 1, 'ref' => 1 ] ) ) );
 			$title = trim( (string) ( $e['title'] ?? '' ) );
 			$key   = self::norm( $title );
 			if ( '' === $title ) {

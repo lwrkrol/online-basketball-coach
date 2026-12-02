@@ -268,12 +268,14 @@ final class SkillLibrary {
 		}
 		if ( 'central' === sanitize_key( (string) ( $in['group'] ?? '' ) ) ) {
 			$n = \OBC\Domain\Core\CentralBank::copy_to( $this->ctx, array_column( $rows, 'title' ) );
+			self::link_parents( $this->ctx );
 			/* translators: %d: number of skills */
 			return $this->list( [ 'notice' => sprintf( __( '%d vaardigheden uit de centrale bank toegevoegd. Wijzigt de sitebeheerder ze in de bank, dan volgen ze zolang je ze zelf niet aanpast.', 'online-basketball-coach' ), $n ), 'image_jobs' => [], 'added' => $n ] );
 		}
 		$draft = current( $this->drafts() ) ?: null;
 		$r     = $this->import( [ 'rows' => array_map( static fn( $row, $n ) => $row + [ '_line' => $n + 1 ], $rows, array_keys( $rows ) ), 'dry_run' => false, 'update_existing' => false, 'place_existing' => true, 'plan_id' => $draft, 'source' => 'template' ] );
 		$this->link_related_by_title( $rows );
+		self::link_parents( $this->ctx );
 		$new  = (int) $r['summary']['create'];
 		$old  = (int) $r['summary']['skip'] + (int) $r['summary']['unchanged'] + (int) $r['summary']['update'];
 		/* translators: 1: added, 2: where, 3: already there */
@@ -341,13 +343,92 @@ final class SkillLibrary {
 			$ids            = array_values( array_intersect( self::ids( $in['related'] ), array_map( 'intval', array_column( self::visible_rows( $this->ctx ), 'id' ) ) ) );
 			$out['related'] = $ids ? implode( ',', array_slice( $ids, 0, 30 ) ) : null;
 		}
+		if ( array_key_exists( 'parent_id', $in ) ) {
+			$out['parent_id'] = Input::int( $in, 'parent_id' ) ?: null;
+		}
 		return $out;
+	}
+
+	/**
+	 * A skill can be part of one other skill (a skill of onlinebasketballcoach.nl under a Masterplan technique). One level
+	 * only: the parent is a visible skill without a parent of its own, and a skill with parts of its own has no parent.
+	 */
+	private function assert_parent( ?int $lid, ?int $parent ): void {
+		if ( ! $parent ) {
+			return;
+		}
+		$rows = array_column( self::visible_rows( $this->ctx ), null, 'id' );
+		$p    = $rows[ $parent ] ?? null;
+		if ( ! $p || $parent === $lid ) {
+			throw ApiException::invalid( 'invalid_parent', __( 'Kies een vaardigheid uit de bibliotheek.', 'online-basketball-coach' ), [ 'field' => 'parent_id' ] );
+		}
+		if ( ! empty( $p['parent_id'] ) ) {
+			throw ApiException::invalid( 'invalid_parent', __( 'Deze vaardigheid is zelf al een onderdeel. Kies de vaardigheid waar ze onder valt.', 'online-basketball-coach' ), [ 'field' => 'parent_id' ] );
+		}
+		if ( $lid && $this->ctx->repo( 'skill_library' )->first( [ 'parent_id' => $lid ] ) ) {
+			throw ApiException::invalid( 'invalid_parent', __( 'Deze vaardigheid heeft zelf onderdelen en kan daarom geen onderdeel zijn.', 'online-basketball-coach' ), [ 'field' => 'parent_id' ] );
+		}
+	}
+
+	/** Template rows (lower-case title) → lower-case titles to try instead: the Masterplan twin, then the parent. */
+	public static function fallbacks( Context $ctx ): array {
+		$tpls = PlanService::templates( $ctx );
+		$tpl  = $tpls['nbb-masterplan-2026'] ?? reset( $tpls ) ?: [];
+		$out  = [];
+		foreach ( (array) ( $tpl['skills'] ?? [] ) as $r ) {
+			$k = mb_strtolower( trim( (string) ( $r['title'] ?? '' ) ) );
+			foreach ( [ 'masterplan', 'parent' ] as $f ) {
+				if ( ! empty( $r[ $f ] ) ) {
+					$out[ $k ][] = mb_strtolower( trim( (string) $r[ $f ] ) );
+				}
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * The parents of the template in this library: a skill whose template row names a parent gets it, when both are in
+	 * the library and the skill has no parent yet (a parent set by hand is left alone). Returns the number linked.
+	 */
+	public static function link_parents( Context $ctx ): int {
+		$tpls = PlanService::templates( $ctx );
+		$tpl  = $tpls['nbb-masterplan-2026'] ?? reset( $tpls ) ?: [];
+		$repo = $ctx->repo( 'skill_library' );
+		$lib  = [];
+		foreach ( $repo->all() as $r ) {
+			$lib[ mb_strtolower( trim( (string) $r['title'] ) ) ] = $r;
+		}
+		$n = 0;
+		foreach ( (array) ( $tpl['skills'] ?? [] ) as $t ) {
+			if ( empty( $t['parent'] ) ) {
+				continue;
+			}
+			$me  = $lib[ mb_strtolower( trim( (string) $t['title'] ) ) ] ?? null;
+			$par = $lib[ mb_strtolower( trim( (string) $t['parent'] ) ) ] ?? null;
+			if ( $me && $par && empty( $me['parent_id'] ) && empty( $par['parent_id'] ) && (int) $me['id'] !== (int) $par['id'] ) {
+				$repo->update( (int) $me['id'], [ 'parent_id' => (int) $par['id'] ] );
+				++$n;
+			}
+		}
+		return $n;
 	}
 
 	/** Library ids from a stored "3,8" list or an array. */
 	public static function ids( $raw ): array {
 		$list = is_array( $raw ) ? $raw : preg_split( '/[\s,;]+/', (string) $raw );
 		return array_values( array_unique( array_filter( array_map( 'intval', $list ) ) ) );
+	}
+
+	/** Parent id → ids of its parts, by title. */
+	public static function children( array $rows ): array {
+		usort( $rows, static fn( $a, $b ) => strcasecmp( (string) $a['title'], (string) $b['title'] ) );
+		$out = [];
+		foreach ( $rows as $r ) {
+			if ( ! empty( $r['parent_id'] ) ) {
+				$out[ (int) $r['parent_id'] ][] = (int) $r['id'];
+			}
+		}
+		return $out;
 	}
 
 	/** Related skills both ways: A lists B or B lists A. Library id → [library id => true]. */
@@ -382,6 +463,7 @@ final class SkillLibrary {
 		$this->need_create();
 		$data = $this->fields( $in, true );
 		$this->assert_unique( $data['title'], null );
+		$this->assert_parent( null, $data['parent_id'] ?? null );
 		$id = $this->ctx->repo( 'skill_library' )->insert( $data + [ 'created_by' => $this->ctx->user ?: null, 'shared' => $shared ? 1 : 0, 'source' => 'own' ] );
 		AuditLogger::log( $this->ctx->club, 'skill.created', 'skill', $id );
 		return $id;
@@ -397,6 +479,9 @@ final class SkillLibrary {
 		$this->row_for_edit( $lid );
 		if ( isset( $data['title'] ) ) {
 			$this->assert_unique( $data['title'], $lid );
+		}
+		if ( array_key_exists( 'parent_id', $data ) ) {
+			$this->assert_parent( $lid, $data['parent_id'] );
 		}
 		$keep = null;
 		if ( array_key_exists( 'related', $data ) ) {
@@ -458,7 +543,7 @@ final class SkillLibrary {
 		$r     = $this->ctx->repo( 'skill_library' )->get( $lid );
 		$tmap  = array_column( PlanService::types_for( $this->ctx ), null, 'id' );
 		$all   = $this->ctx->repo( 'skill_library' )->all();
-		$item  = $this->present( $r, $tmap, self::relations( $all ), array_map( 'strval', array_column( $all, 'title', 'id' ) ) );
+		$item  = $this->present( $r, $tmap, self::relations( $all ), array_map( 'strval', array_column( $all, 'title', 'id' ) ), self::children( $all ) );
 		$item['media'] = SkillMedia::present( SkillMedia::decode( $r['media'] ), $route );
 		return $item;
 	}
@@ -471,7 +556,7 @@ final class SkillLibrary {
 
 	/* ---------- library screen ---------- */
 
-	private function present( array $r, array $tmap, array $rel = [], array $titles = [] ): array {
+	private function present( array $r, array $tmap, array $rel = [], array $titles = [], array $kids = [] ): array {
 		$type    = $r['type_id'] ? ( $tmap[ (int) $r['type_id'] ] ?? null ) : null;
 		$related = [];
 		foreach ( array_keys( $rel[ (int) $r['id'] ] ?? [] ) as $x ) {
@@ -489,6 +574,8 @@ final class SkillLibrary {
 			'points'      => SkillMedia::points_out( $r['points'] ),
 			'media'       => SkillMedia::present( SkillMedia::decode( $r['media'] ), "obc/v1/clubs/{$this->ctx->club}/skills/" . (int) $r['id'] ),
 			'related'     => $related,
+			'parent'      => ! empty( $r['parent_id'] ) && isset( $titles[ (int) $r['parent_id'] ] ) ? [ 'id' => (int) $r['parent_id'], 'title' => $titles[ (int) $r['parent_id'] ] ] : null,
+			'children'    => array_map( static fn( $x ) => [ 'id' => $x, 'title' => $titles[ $x ] ?? '' ], $kids[ (int) $r['id'] ] ?? [] ),
 			'shared'      => self::shared( $r ),
 			'source'      => in_array( $r['source'] ?? '', \OBC\Domain\Core\CentralBank::SOURCES, true ) ? $r['source'] : 'own',
 			'central'     => ! empty( $r['central_id'] ),
@@ -550,8 +637,9 @@ final class SkillLibrary {
 		$all   = self::visible_rows( $this->ctx, [ 'orderby' => 'title' ] );
 		$rel   = self::relations( $all );
 		$names = array_map( 'strval', array_column( $all, 'title', 'id' ) );
+		$kids  = self::children( $all );
 		return [
-			'items'      => array_map( fn( $r ) => $this->present( $r, $tmap, $rel, $names ) + [ 'draft' => $wd[ (int) $r['id'] ] ?? null, 'current' => $wc[ (int) $r['id'] ] ?? null ], $all ),
+			'items'      => array_map( fn( $r ) => $this->present( $r, $tmap, $rel, $names, $kids ) + [ 'draft' => $wd[ (int) $r['id'] ] ?? null, 'current' => $wc[ (int) $r['id'] ] ?? null ], $all ),
 			'types'      => array_map( static fn( $t ) => [ 'id' => (int) $t['id'], 'name' => $t['name'], 'color' => $t['color'] ], $types ),
 			'categories' => array_map( static fn( $id, $name ) => [ 'id' => (int) $id, 'name' => $name ], array_keys( $cats ), $cats ),
 			'draft'      => $draft ? [ 'id' => (int) $draft['id'], 'title' => $draft['title'] ] : null,
@@ -610,6 +698,10 @@ final class SkillLibrary {
 		}
 		$this->ctx->repo( 'season_skills' )->delete_where( [ 'skill_id' => $lid ] );
 		ExerciseService::forget_skill( $this->ctx, $lid );
+		// Its parts stay, as skills of their own.
+		foreach ( $this->ctx->repo( 'skill_library' )->all( [ 'parent_id' => $lid ] ) as $x ) {
+			$this->ctx->repo( 'skill_library' )->update( (int) $x['id'], [ 'parent_id' => null ] );
+		}
 		$this->ctx->repo( 'skill_library' )->delete( $lid );
 		AuditLogger::log( $this->ctx->club, 'skill.deleted', 'skill', $lid, [ 'title' => $row['title'] ] );
 		return $this->list();

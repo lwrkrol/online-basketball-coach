@@ -9405,3 +9405,264 @@ msgstr "Min. players"
 #, php-format
 msgid "Vaardigheid niet gevonden in de vaardighedenbank: %s"
 msgstr "Skill not found in the skill library: %s"
+
+msgid " en %d meer"
+msgstr " and %d more"
+
+msgid "%1$d / %2$d"
+msgstr "%1$d / %2$d"
+
+msgid "%d oefening geselecteerd"
+msgstr "%d drill selected"
+
+msgid "%d oefeningen geselecteerd"
+msgstr "%d drills selected"
+
+msgid "+ %d andere vaardigheden"
+msgstr "+ %d other skills"
+
+msgid "+ %d andere vaardigheid"
+msgstr "+ %d other skill"
+
+msgid "+ Vaardigheid toevoegen"
+msgstr "+ Add skill"
+
+msgid "+ Vaardigheid toevoegen (%d gevonden)"
+msgstr "+ Add skill (%d found)"
+
+msgid "Alle onderdelen tonen"
+msgstr "Show all parts"
+
+msgid "Alles in deze lijst selecteren"
+msgstr "Select everything in this list"
+
+msgid ""
+"Automatisch voorstel op basis van de gekoppelde vaardigheden en leeftijden. "
+"Het verandert mee als je die aanpast; pas het zelf aan om het vast te "
+"zetten."
+msgstr ""
+"Automatic suggestion based on the linked skills and ages. It changes along "
+"when you change those; adjust it yourself to fix it."
+
+msgid ""
+"Automatisch voorstel: de gekoppelde vaardigheden horen bij geen leerdoel. "
+"Kies zelf een leerdoel."
+msgstr ""
+"Automatic suggestion: the linked skills belong to no learning goal. Choose a"
+" learning goal yourself."
+
+msgid ""
+"Automatisch voorstel: koppel eerst vaardigheden, dan stelt de app de "
+"leerdoelen en fases per leeftijd voor."
+msgstr ""
+"Automatic suggestion: link skills first, then the app suggests the learning "
+"goals and phases per age."
+
+msgid ""
+"Bijvoorbeeld een foto van de opstelling of een filmpje van de oefening."
+msgstr "For example a photo of the setup or a short video of the drill."
+
+msgid ""
+"Bijvoorbeeld een vaardigheid van onlinebasketballcoach.nl onder de "
+"Masterplan-techniek waar ze bij hoort."
+msgstr ""
+"For example a skill of onlinebasketballcoach.nl under the Masterplan "
+"technique it belongs to."
+
+msgid "Blauw"
+msgstr "Blue"
+
+msgid ""
+"De video komt onderaan het blok, met de link en waar je op let. Volgorde, "
+"minuten en notities pas je aan in de training."
+msgstr ""
+"The video goes at the bottom of the block, with the link and what to look "
+"for. You change the order, minutes and notes in the practice."
+
+msgid "Delen"
+msgstr "Sharing"
+
+msgid ""
+"Deze oefening is in het Engels. Vertalen gaat met Claude; de sitebeheerder "
+"zet daarvoor een Anthropic API-sleutel in wp-admin onder Basketball Coach."
+msgstr ""
+"This drill is in English. Translating is done with Claude; the site "
+"administrator sets an Anthropic API key for it in wp-admin under Basketball "
+"Coach."
+
+msgid ""
+"Deze vaardigheid heeft zelf %d onderdeel en kan daarom geen onderdeel zijn."
+msgstr "This skill has %d part of its own and therefore can't be a part."
+
+msgid ""
+"Deze vaardigheid heeft zelf %d onderdelen en kan daarom geen onderdeel zijn."
+msgstr "This skill has %d parts of its own and therefore can't be a part."
+
+msgid "Diagram %1$d van %2$d"
+msgstr "Diagram %1$d of %2$d"
+
+msgid "Grijs"
+msgstr "Grey"
+
+msgid "Groen"
+msgstr "Green"
+
+msgid "Hoe de oefening gaat, hoe je hem varieert en waar je op coacht."
+msgstr "How the drill goes, how you vary it and what you coach on."
+
+msgid "Kenmerken"
+msgstr "Properties"
+
+msgid "Kenmerken en koppelingen"
+msgstr "Properties and links"
+
+msgid "Kleuren per soort"
+msgstr "Colours by type"
+
+msgid "Kleuren weghalen"
+msgstr "Remove colours"
+
+msgid "Lijst inperken: typ een deel van de naam"
+msgstr "Narrow the list: type part of the name"
+
+msgid "Media"
+msgstr "Media"
+
+msgid "Naam en doel"
+msgstr "Name and goal"
+
+msgid "Naar diagram %d"
+msgstr "Go to diagram %d"
+
+msgid "Niet delen: alleen ik"
+msgstr "Don't share: only me"
+
+msgid "Niet vertaald (%s); de tekst staat er in het Engels."
+msgstr "Not translated (%s); the text is in English."
+
+msgid "Onderdeel van"
+msgstr "Part of"
+
+msgid "Onderdeel van %s"
+msgstr "Part of %s"
+
+msgid "Onderdelen"
+msgstr "Parts"
+
+msgid "Onderdelen van %s tonen"
+msgstr "Show parts of %s"
+
+msgid "Onderdelen van %s verbergen"
+msgstr "Hide parts of %s"
+
+msgid "Onderdelen:"
+msgstr "Parts:"
+
+msgid "Opstelling"
+msgstr "Setup"
+
+msgid "Paars"
+msgstr "Purple"
+
+msgid "Rood"
+msgstr "Red"
+
+msgid "Selectie exporteren"
+msgstr "Export selection"
+
+msgid ""
+"Teken de opstelling en het verloop. Afbeeldingen en video’s kunnen er ook "
+"bij."
+msgstr "Draw the setup and how it goes. Images and videos can be added too."
+
+msgid "Vaardigheden zoeken"
+msgstr "Search skills"
+
+msgid "Vaardigheid toevoegen aan %s"
+msgstr "Add skill to %s"
+
+msgid "Verder: Diagrammen →"
+msgstr "Next: Diagrams →"
+
+msgid "Verder: Kenmerken →"
+msgstr "Next: Properties →"
+
+msgid "Verder: Media →"
+msgstr "Next: Media →"
+
+msgid "Verder: Uitvoering →"
+msgstr "Next: Execution →"
+
+msgid "Vertaald uit het Engels; lees hem even na."
+msgstr "Translated from English; please read it through."
+
+msgid "Vertalen naar het Nederlands (%1$d van %2$d)…"
+msgstr "Translating into Dutch (%1$d of %2$d)…"
+
+msgid "Vertalen naar het Nederlands…"
+msgstr "Translating into Dutch…"
+
+msgid "Volgend diagram"
+msgstr "Next diagram"
+
+msgid "Vorig diagram"
+msgstr "Previous diagram"
+
+msgid "Wat leert de speler, en wat moet het opleveren?"
+msgstr "What does the player learn, and what should it lead to?"
+
+msgid "Weghalen"
+msgstr "Remove"
+
+msgid "Zo gaat het"
+msgstr "How it goes"
+
+msgid ""
+"Zo vinden coaches de oefening, en zo hangt hij aan vaardigheden, leeftijden "
+"en de leerlijn."
+msgstr ""
+"How coaches find the drill, and how it links to skills, ages and the "
+"learning pathway."
+
+msgid "diagrammen"
+msgstr "diagrams"
+
+msgid "waarvan %d buiten dit filter"
+msgstr "of which %d outside this filter"
+
+msgid "— Geen: een vaardigheid op zichzelf"
+msgstr "— None: a skill on its own"
+
+msgid "De API-sleutel klopt niet. Neem contact op met de sitebeheerder."
+msgstr "The API key is not correct. Contact the site administrator."
+
+msgid ""
+"Deze vaardigheid heeft zelf onderdelen en kan daarom geen onderdeel zijn."
+msgstr "This skill has parts of its own and therefore can't be a part."
+
+msgid ""
+"Deze vaardigheid is zelf al een onderdeel. Kies de vaardigheid waar ze onder"
+" valt."
+msgstr "This skill is already a part itself. Choose the skill it belongs to."
+
+msgid "Kies een pagina uit de eigen wiki om deze pagina onder te zetten."
+msgstr "Choose a page from your own wiki to put this page under."
+
+msgid "Kies een vaardigheid uit de bibliotheek."
+msgstr "Choose a skill from the library."
+
+msgid "Maximaal %d keer per dag vertalen. Probeer het morgen opnieuw."
+msgstr "Translating is limited to %d times a day. Try again tomorrow."
+
+msgid ""
+"Vertalen gaat met Claude en is niet ingesteld. De sitebeheerder zet een "
+"Anthropic API-sleutel in wp-admin onder Basketball Coach."
+msgstr ""
+"Translating is done with Claude and has not been set up. The site "
+"administrator sets an Anthropic API key in wp-admin under Basketball Coach."
+
+msgid "Vertalen is er alleen voor een Nederlandse site."
+msgstr "Translating is only available on a Dutch site."
+
+msgid "Vertalen is niet gelukt. Probeer het opnieuw."
+msgstr "Translating failed. Please try again."

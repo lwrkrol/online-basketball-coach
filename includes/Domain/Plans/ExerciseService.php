@@ -29,6 +29,8 @@ final class ExerciseService {
 	public const MAX_DIAGRAMS = 12;
 	public const MAX_OBJECTS  = 200;
 	public const LAYERS       = [ 'bucket', 'lane', 'three', 'center', 'nocharge' ];
+	/** Colours a diagram object may have; none means the default look. */
+	public const COLORS       = [ 'blue', 'red', 'orange', 'green', 'purple', 'grey' ];
 	/** An underlay (image to trace, e.g. from a pdf) as a png/jpeg data url, at most this many bytes. */
 	public const MAX_UNDERLAY = 600000;
 
@@ -244,6 +246,7 @@ final class ExerciseService {
 		}
 		$num   = static fn( $v ) => is_numeric( $v ) ? round( max( -50.0, min( 330.0, (float) $v ) ), 1 ) : 0.0;
 		$label = static fn( $v, int $max ) => is_scalar( $v ) ? mb_substr( sanitize_text_field( (string) $v ), 0, $max ) : '';
+		$color = static fn( array $o ) => in_array( $o['color'] ?? '', self::COLORS, true ) ? [ 'color' => $o['color'] ] : [];
 		$objs  = [];
 		foreach ( array_slice( is_array( $d['objects'] ?? null ) ? array_values( $d['objects'] ) : [], 0, self::MAX_OBJECTS ) as $o ) {
 			if ( ! is_array( $o ) ) {
@@ -257,7 +260,7 @@ final class ExerciseService {
 					'label' => $label( $o['label'] ?? '', 12 ),
 					'x'     => $num( $o['x'] ?? 0 ),
 					'y'     => $num( $o['y'] ?? 0 ),
-				] + ( 'orange' === ( $o['color'] ?? '' ) ? [ 'color' => 'orange' ] : [] );
+				] + $color( $o );
 			} elseif ( 'misc' === $kind && in_array( $o['what'] ?? '', [ 'basket', 'ball', 'pole', 'pylon', 'text' ], true ) ) {
 				$objs[] = [
 					'kind'  => 'misc',
@@ -266,7 +269,7 @@ final class ExerciseService {
 					'y'     => $num( $o['y'] ?? 0 ),
 					'rot'   => is_numeric( $o['rot'] ?? null ) ? (int) round( fmod( (float) $o['rot'], 360 ) ) : 0,
 					'label' => 'text' === $o['what'] ? $label( $o['label'] ?? '', 80 ) : '',
-				];
+				] + $color( $o );
 			} elseif ( 'line' === $kind && in_array( $o['type'] ?? '', [ 'move', 'pass', 'dribble', 'screen' ], true ) ) {
 				$nodes = [];
 				foreach ( array_slice( is_array( $o['nodes'] ?? null ) ? array_values( $o['nodes'] ) : [], 0, 10 ) as $n ) {
@@ -282,7 +285,7 @@ final class ExerciseService {
 					$nodes[] = $node;
 				}
 				if ( count( $nodes ) >= 2 ) {
-					$objs[] = [ 'kind' => 'line', 'type' => $o['type'], 'nodes' => $nodes ];
+					$objs[] = [ 'kind' => 'line', 'type' => $o['type'], 'nodes' => $nodes ] + $color( $o );
 				}
 			}
 		}
@@ -624,6 +627,8 @@ final class ExerciseService {
 			'is_central' => $central,
 			'can_import_obc' => $central && Policy::is_platform_admin( (int) $this->ctx->user ) && ExerciseImport::available(),
 			'site_admin' => self::site_admin( $this->ctx ),
+			'content_lang' => ExerciseTranslator::language(),
+			'translate'  => ExerciseTranslator::available( $this->ctx ),
 			'skills'     => array_values( $skills ),
 			'categories' => array_values( $cats ),
 			'phases'     => array_map( static fn( $k ) => [ 'key' => $k, 'name' => $labels[ $k ] ] + ( isset( $info[ $k ] ) && ContentI18n::nbb() ? [ 'core' => $info[ $k ][0], 'principles' => $info[ $k ][1] ] : [] ), self::PHASES ),

@@ -3,7 +3,7 @@
  * Plugin Name:       Online Basketball Coach
  * Plugin URI:        https://onlinebasketballcoach.nl
  * Description:       Remake van onlinebasketballcoach.nl op basis van TC Manager, voor zelfstandige basketbalcoaches: opleidingsplan, vaardigheden, oefeningen met tekentool, trainingen en playbooks. Clubcoaches gebruiken TC Portaal (tcportaal.nl).
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Author:            De NAK
@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'OBC_VERSION', '1.0.0' );
+define( 'OBC_VERSION', '1.1.0' );
 define( 'OBC_FILE', __FILE__ );
 define( 'OBC_DIR', plugin_dir_path( __FILE__ ) );
 define( 'OBC_URL', plugin_dir_url( __FILE__ ) );

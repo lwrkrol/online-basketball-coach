@@ -4,7 +4,7 @@ Tags: basketball, coach, training, opleidingsplan, playbook
 Requires at least: 6.5
 Tested up to: 6.8
 Requires PHP: 8.1
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 
 Remake van onlinebasketballcoach.nl als WordPress-plugin, gebouwd op de modules van TC Manager.
@@ -30,6 +30,16 @@ Elke coach maakt na het inloggen zijn eigen omgeving aan, met teams per seizoen.
 3. Ga naar Basketball Coach in wp-admin voor de instellingen en het overzicht van coaches.
 
 == Changelog ==
+
+= 1.1.0 =
+* Diagrammen in kleur: geef spelers, lijnen, tekst, pionnen en andere objecten een kleur (blauw, rood, oranje, groen, paars of grijs). Kleuren per soort kleurt alles in één klik; Kleuren weghalen zet het terug.
+* Vaardigheden als onderdeel: een vaardigheid kan onder een andere vallen, zoals een vaardigheid van onlinebasketballcoach.nl onder haar Masterplan-techniek. In de bibliotheek staan de onderdelen ingeklapt onder hun techniek; bestaande bibliotheken krijgen de indeling bij deze update. Een geïmporteerde vaardigheid die je niet hebt, koppelt aan de techniek waar ze onder valt.
+* Oefening bewerken in tabbladen (Naam en doel, Uitvoering, Kenmerken, Diagrammen), met keuzelijsten voor vaardigheden en delen. Oefening bekijken: doel en beoogd leereffect bovenaan, de diagrammen in een slider.
+* Oefeningen selecteren en exporteren: vink oefeningen aan en kies Selectie exporteren.
+* Leerlijn bij een oefening: het automatische voorstel rekent mee terwijl je vaardigheden en leeftijden kiest.
+* Oefeningen uit pdf: Organisatie komt onder Opstelling, elke Uitvoering onder Zo gaat het, ook onder de tekening. Copyrightregels en paginanummers van de bladen vallen weg, ook in oefeningen die al geïmporteerd waren. Op een Nederlandse site wordt een Engelse oefening direct vertaald (met Claude).
+* Termen volgens het woordenboek: Dish-pass in plaats van dump-off pass, finishen / de finish in plaats van afwerken / afwerking; bestaande teksten zijn bijgewerkt.
+* Vaardigheid bewerken: de beschrijving heeft een volledige opmaakbalk (kop, subkop, tekst, vet, cursief, lijsten, citaat, link en tabel).
 
 = 1.0.0 =
 * Eerste versie.

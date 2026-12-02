@@ -45,7 +45,7 @@ Schema:
 {"field":{"size":"half"|"full"},"objects":[ ... ]}
 Objects:
 - Player: {"kind":"player","style":"attack"|"ball"|"alt"|"defense","label":"1","x":75,"y":95}
-  attack = a number without circle; ball = a number with a circle around it (player with the ball); alt = a filled circle with a number; defense = an X or a number preceded by X (label "X1", "X2", or "X" if no number). Add "color":"orange" if the player is drawn in orange or red.
+  attack = a number without circle; ball = a number with a circle around it (player with the ball); alt = a filled circle with a number; defense = an X or a number preceded by X (label "X1", "X2", or "X" if no number). If an object is clearly drawn in a colour, add "color" with one of "blue", "red", "orange", "green", "purple", "grey" (players, lines and text alike); leave it out for black or dark lines.
 - Line: {"kind":"line","type":"move"|"pass"|"dribble"|"screen","nodes":[{"t":"M","x":..,"y":..},{"t":"L","x":..,"y":..},{"t":"Q","cx":..,"cy":..,"x":..,"y":..}]}
   move = solid line with arrow; pass = dashed line with arrow; dribble = wavy/zigzag line with arrow; screen = line ending in a short perpendicular bar. The first node is "M" at the start, the last node is at the arrow tip or bar. Use "Q" (quadratic curve, cx/cy the control point) for curves, "L" for straight parts, at most 6 nodes. Start lines at the edge of the player, not in its centre.
 - Other: {"kind":"misc","what":"ball"|"pylon"|"pole"|"basket"|"text","x":..,"y":..,"rot":0,"label":""} (pylon = cone, pole = flag/stick; text only for written words on the court, label = the words). Do not add the court's own basket.

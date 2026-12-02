@@ -579,6 +579,19 @@
  ],
  "changelog": [
   {
+   "version": "1.1.0",
+   "items": [
+    "Diagrams in colour: give players, lines, text, cones and other objects a colour (blue, red, orange, green, purple or grey). Colours by type colours everything in one click; Remove colours resets it.",
+    "Skills as parts: a skill can belong to another, such as a skill of onlinebasketballcoach.nl under its Masterplan technique. In the library the parts are folded under their technique; existing libraries get this structure with this update. An imported skill you don't have links to the technique it belongs to.",
+    "Editing a drill in tabs (Name and goal, Execution, Properties, Diagrams), with drop-down lists for skills and sharing. Viewing a drill: goal and intended learning effect at the top, the diagrams in a slider.",
+    "Selecting and exporting drills: tick drills and choose Export selection.",
+    "Learning pathway of a drill: the automatic suggestion updates while you choose skills and ages.",
+    "Drills from pdf: Organisation goes under Setup, each Execution under How it goes, also below the drawing. Copyright lines and page numbers of the sheets are left out, also in drills imported before. On an English site the drill is written in English.",
+    "Dutch terms as in the dictionary: Dish-pass instead of dump-off pass, finishen instead of afwerken; existing Dutch texts have been updated.",
+    "Editing a skill: the description has a full formatting bar (heading, subheading, text, bold, italic, lists, quote, link and table)."
+   ]
+  },
+  {
    "version": "1.0.0",
    "date": "November 2026",
    "title": "Help, your account and the court view",

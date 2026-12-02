@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Migrator {
 
-	public const VERSION = 20;
+	public const VERSION = 23;
 
 	public static function maybe_migrate(): void {
 		if ( (int) get_option( 'obc_db_version', 0 ) >= self::VERSION ) {
@@ -52,7 +52,129 @@ final class Migrator {
 			18 => [ self::class, 'v18_masterplan_taal' ],
 			19 => [ self::class, 'v18_masterplan_taal' ],
 			20 => [ self::class, 'v18_masterplan_taal' ],
+			21 => [ self::class, 'v21_skill_parents' ],
+			22 => [ self::class, 'v22_strip_pdf_footers' ],
+			23 => [ self::class, 'v23_terms' ],
 		];
+	}
+
+	/**
+	 * v21: skills of onlinebasketballcoach.nl hang under a Masterplan technique or game principle (parent_id). Existing
+	 * libraries get the links of the template where both skills are there and nothing was set yet.
+	 */
+	public static function v21_skill_parents(): void {
+		global $wpdb;
+		$t = $wpdb->prefix . 'obc_skill_library';
+		if ( ! in_array( 'parent_id', (array) $wpdb->get_col( "SHOW COLUMNS FROM {$t}" ), true ) ) { // phpcs:ignore
+			$wpdb->query( "ALTER TABLE {$t} ADD COLUMN parent_id bigint(20) unsigned DEFAULT NULL AFTER related, ADD KEY club_parent (club_id,parent_id)" ); // phpcs:ignore
+		}
+		foreach ( (array) $wpdb->get_col( "SELECT DISTINCT club_id FROM {$t}" ) as $club ) { // phpcs:ignore
+			\OBC\Domain\Plans\SkillLibrary::link_parents( \OBC\Infrastructure\Context::system( (int) $club ) );
+		}
+	}
+
+	/**
+	 * v22: exercises imported from pdf sheets carried the sheet's footer ("onlinebasketballcoach.nl © 2020 INCITE 2 / 2")
+	 * in their texts and diagram captions, and captions could end in a page number ("… vullen op 1 / 2"). Only that footer
+	 * and such a trailing page number go; the rest stays as it is.
+	 */
+	public static function v22_strip_pdf_footers(): void {
+		global $wpdb;
+		$t    = $wpdb->prefix . 'obc_exercises';
+		$foot = '/\s*(onlinebasketballcoach\.nl\s*)?(©|&copy;)\s*\d{4}\s*INCITE(\s*\d{1,3}\s*\/\s*\d{1,3})?/iu';
+		$rows = (array) $wpdb->get_results( "SELECT id, description, variation, coaching, effect, diagrams FROM {$t} WHERE CONCAT_WS(' ', description, variation, coaching, effect, diagrams) LIKE '%INCITE%' OR diagrams REGEXP '[0-9] ?/ ?[0-9]{1,3}\"'", ARRAY_A ); // phpcs:ignore
+		foreach ( $rows as $r ) {
+			$u = [];
+			foreach ( [ 'description', 'variation', 'coaching', 'effect' ] as $f ) {
+				$v = (string) ( $r[ $f ] ?? '' );
+				$n = preg_replace( '#<(p|li)>\s*</\1>#', '', (string) preg_replace( $foot, '', $v ) );
+				if ( $n !== $v ) {
+					$u[ $f ] = $n;
+				}
+			}
+			$dgs = json_decode( (string) ( $r['diagrams'] ?? '' ), true );
+			if ( is_array( $dgs ) ) {
+				$changed = false;
+				foreach ( $dgs as &$dg ) {
+					if ( ! is_array( $dg ) || ! isset( $dg['caption'] ) || ! is_string( $dg['caption'] ) ) {
+						continue;
+					}
+					$c = trim( (string) preg_replace( '/\s+\d{1,3}\s*\/\s*\d{1,3}\s*$/', '', (string) preg_replace( $foot, '', $dg['caption'] ) ) );
+					if ( $c !== $dg['caption'] ) {
+						$dg['caption'] = $c;
+						$changed       = true;
+					}
+				}
+				unset( $dg );
+				if ( $changed ) {
+					$u['diagrams'] = wp_json_encode( $dgs );
+				}
+			}
+			if ( $u ) {
+				$wpdb->update( $t, $u, [ 'id' => (int) $r['id'] ] );
+			}
+		}
+	}
+
+	/**
+	 * v23: the preferred terms (Terms): "Dish-pass" instead of "dump-off pass", "finishen" instead of "afwerken". In
+	 * exercises, the skill library, skills in the opleidingsplannen and the leerlijn versions.
+	 */
+	public static function v23_terms(): void {
+		global $wpdb;
+		$like  = "LIKE '%%afwerk%%' OR %s LIKE '%%dump%%off%%' OR %s LIKE '%%af te werken%%' OR %s LIKE '%%afgewerkt%%' OR %s LIKE '%%werken af%%' OR %s LIKE '%%werkt af%%'";
+		$where = static fn( array $cols ) => implode( ' OR ', array_map( static fn( $c ) => sprintf( "{$c} {$like}", $c, $c, $c, $c, $c ), $cols ) );
+		$tables = [
+			'exercises'     => [ 'title', 'tags', 'goal', 'description', 'variation', 'question', 'coaching', 'effect', 'diagrams', 'media' ],
+			'skill_library' => [ 'title', 'tags', 'description', 'points', 'media' ],
+			'plan_skills'   => [ 'title', 'tags', 'description', 'points', 'media', 'accent' ],
+		];
+		foreach ( $tables as $name => $cols ) {
+			$t = $wpdb->prefix . 'obc_' . $name;
+			if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $t ) ) !== $t ) {
+				continue;
+			}
+			$have = (array) $wpdb->get_col( "SHOW COLUMNS FROM {$t}" ); // phpcs:ignore
+			$cols = array_values( array_intersect( $cols, $have ) );
+			$rows = (array) $wpdb->get_results( "SELECT * FROM {$t} WHERE " . $where( $cols ), ARRAY_A ); // phpcs:ignore
+			// A copy that still matched its fingerprint (of the plan template or the central bank) keeps matching, so it keeps following.
+			$hash = [ 'skill_library' => [ \OBC\Domain\Plans\SkillLibrary::class, 'content_hash' ], 'exercises' => [ \OBC\Domain\Plans\ExerciseService::class, 'content_hash' ] ][ $name ] ?? null;
+			foreach ( $rows as $r ) {
+				$u = [];
+				foreach ( $cols as $c ) {
+					$v = (string) ( $r[ $c ] ?? '' );
+					$n = \OBC\Domain\Plans\Terms::apply( $v );
+					if ( $n !== $v ) {
+						$u[ $c ] = $n;
+					}
+				}
+				if ( ! $u ) {
+					continue;
+				}
+				if ( $hash ) {
+					$old = $hash( $r );
+					$new = $hash( array_merge( $r, $u ) );
+					foreach ( [ 'origin_hash', 'central_hash' ] as $h ) {
+						if ( ! empty( $r[ $h ] ) && $old === (string) $r[ $h ] ) {
+							$u[ $h ] = $new;
+						}
+					}
+				}
+				$wpdb->update( $t, $u, [ 'id' => (int) $r['id'] ] );
+			}
+		}
+		$t = $wpdb->prefix . 'obc_lrn_versions';
+		if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $t ) ) === $t ) {
+			foreach ( (array) $wpdb->get_results( "SELECT id, data FROM {$t} WHERE " . $where( [ 'data' ] ), ARRAY_A ) as $r ) { // phpcs:ignore
+				$n = \OBC\Domain\Plans\Terms::apply( (string) $r['data'] );
+				if ( $n !== $r['data'] && is_array( json_decode( $n, true ) ) ) {
+					$wpdb->update( $t, [ 'data' => $n ], [ 'id' => (int) $r['id'] ] );
+				}
+			}
+			if ( class_exists( '\\OBC\\Domain\\Leerlijn\\Leerlijn' ) ) {
+				\OBC\Domain\Leerlijn\Leerlijn::forget();
+			}
+		}
 	}
 
 	/** All tables of the plugin, without prefix (for uninstall). */
