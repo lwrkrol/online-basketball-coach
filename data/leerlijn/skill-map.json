@@ -1,0 +1,822 @@
+{
+ "note": "Titels van vaardigheden uit de vaardighedenbank (genormaliseerd) → vaardigheids-ID's van de leerlijn. Gebruikt voor het automatische voorstel bij oefeningen. Masterplan-principes en -technieken toegevoegd (november 2026).",
+ "map": {
+  "balans": [
+   "FTW-001",
+   "SCH-002",
+   "MOT-004"
+  ],
+  "houding stance": [
+   "FTW-001",
+   "IVD-001"
+  ],
+  "stoppen en pivoteren": [
+   "FTW-002",
+   "FTW-003"
+  ],
+  "dribbelstart": [
+   "FTW-002"
+  ],
+  "een tel stop jumpstop": [
+   "FTW-004"
+  ],
+  "tweetellenstop": [
+   "FTW-005"
+  ],
+  "front pivot": [
+   "FTW-006"
+  ],
+  "reverse pivot": [
+   "FTW-007"
+  ],
+  "agility": [
+   "FTW-008",
+   "MOT-012"
+  ],
+  "snelheid": [
+   "FTW-009",
+   "MOT-013"
+  ],
+  "power": [
+   "FTW-010"
+  ],
+  "triple threat": [
+   "FTW-011",
+   "BAL-010"
+  ],
+  "jab step": [
+   "FTW-012"
+  ],
+  "rockerstep": [
+   "FTW-013"
+  ],
+  "balgevoel": [
+   "BAL-001"
+  ],
+  "ball handling": [
+   "BAL-002",
+   "DRI-001",
+   "DRI-002"
+  ],
+  "bal beschermen": [
+   "BAL-003",
+   "REB-008"
+  ],
+  "vasthouden van de bal": [
+   "BAL-004"
+  ],
+  "schot techniek": [
+   "BAL-004",
+   "SCH-001",
+   "SCH-002"
+  ],
+  "vangen van de bal": [
+   "BAL-005",
+   "BAL-006"
+  ],
+  "passen en vangen": [
+   "BAL-007",
+   "PAS-010"
+  ],
+  "fake pass": [
+   "BAL-011",
+   "PAS-008"
+  ],
+  "speed dribbel": [
+   "DRI-004",
+   "TRO-006"
+  ],
+  "cross over dribbel": [
+   "DRI-007"
+  ],
+  "between the legs dribbel": [
+   "DRI-008"
+  ],
+  "behind the back dribbel": [
+   "DRI-009"
+  ],
+  "reverse of spin dribbel": [
+   "DRI-010"
+  ],
+  "hesitation dribbel": [
+   "DRI-011"
+  ],
+  "dribbel backwards": [
+   "DRI-013"
+  ],
+  "pull back dribbel": [
+   "DRI-013"
+  ],
+  "verandering van snelheid dribbel": [
+   "DRI-014"
+  ],
+  "verandering van richting dribbel": [
+   "DRI-015"
+  ],
+  "dribble drive": [
+   "DRI-016"
+  ],
+  "cross over step": [
+   "DRI-017"
+  ],
+  "borstpass": [
+   "PAS-001"
+  ],
+  "stuit of bounce pass": [
+   "PAS-002"
+  ],
+  "overhead pass": [
+   "PAS-003"
+  ],
+  "eenhandige pushpass": [
+   "PAS-004",
+   "PAS-005"
+  ],
+  "baseball pass lange pass": [
+   "PAS-006"
+  ],
+  "wrap around pass": [
+   "PAS-007"
+  ],
+  "outlet pass": [
+   "PAS-012",
+   "TRO-004"
+  ],
+  "skip pass": [
+   "PAS-014"
+  ],
+  "behind the back pass": [
+   "PAS-017"
+  ],
+  "set shot": [
+   "SCH-003"
+  ],
+  "jump shot": [
+   "SCH-004",
+   "SCH-007"
+  ],
+  "turn around jumpshot": [
+   "SCH-009"
+  ],
+  "3 punter": [
+   "SCH-013"
+  ],
+  "fade away jumpshot": [
+   "SCH-014"
+  ],
+  "schieten onder druk": [
+   "SCH-016",
+   "SCH-017"
+  ],
+  "layup": [
+   "FIN-001",
+   "FIN-002"
+  ],
+  "layup vanuit pass": [
+   "FIN-003"
+  ],
+  "layup vanuit dribbel": [
+   "FIN-004"
+  ],
+  "power layup": [
+   "FIN-006"
+  ],
+  "reverse layup": [
+   "FIN-007"
+  ],
+  "layup onderhands": [
+   "FIN-009"
+  ],
+  "layin": [
+   "FIN-009"
+  ],
+  "layback": [
+   "FIN-010"
+  ],
+  "up and under": [
+   "FIN-013"
+  ],
+  "hook shot": [
+   "FIN-014"
+  ],
+  "jump hookshot": [
+   "FIN-014"
+  ],
+  "finishen": [
+   "FIN-016"
+  ],
+  "spacing": [
+   "ZBL-001",
+   "ZBL-003"
+  ],
+  "vragen om de bal": [
+   "ZBL-002",
+   "ZBL-015"
+  ],
+  "front cut": [
+   "ZBL-004"
+  ],
+  "v cut": [
+   "ZBL-005"
+  ],
+  "backdoor cut": [
+   "ZBL-007"
+  ],
+  "rear cut": [
+   "ZBL-007"
+  ],
+  "give and go": [
+   "ZBL-008"
+  ],
+  "pass cut": [
+   "ZBL-008"
+  ],
+  "snijden opvullen": [
+   "ZBL-009"
+  ],
+  "curl cut": [
+   "ZBL-013"
+  ],
+  "fade cut": [
+   "ZBL-014"
+  ],
+  "screenen": [
+   "SCR-001",
+   "SCR-004",
+   "SCR-005"
+  ],
+  "screen away": [
+   "SCR-005"
+  ],
+  "cross screen": [
+   "SCR-005"
+  ],
+  "post screens": [
+   "SCR-005"
+  ],
+  "pick roll": [
+   "SCR-006"
+  ],
+  "down screen": [
+   "SCR-009"
+  ],
+  "backscreens": [
+   "SCR-010"
+  ],
+  "flare screen": [
+   "SCR-011"
+  ],
+  "staggered screen": [
+   "SCR-013"
+  ],
+  "handoff pass": [
+   "SCR-016"
+  ],
+  "post fundamentals": [
+   "PST-001",
+   "PST-008"
+  ],
+  "sealen": [
+   "PST-002"
+  ],
+  "drop step": [
+   "PST-006",
+   "IVD-003"
+  ],
+  "ready stance": [
+   "IVD-001"
+  ],
+  "slides": [
+   "IVD-002"
+  ],
+  "open step": [
+   "IVD-004"
+  ],
+  "tussen man en basket": [
+   "IVD-006"
+  ],
+  "druk op de bal": [
+   "IVD-007"
+  ],
+  "close out": [
+   "IVD-009"
+  ],
+  "charge": [
+   "IVD-014"
+  ],
+  "denial": [
+   "IVD-017"
+  ],
+  "face guarding": [
+   "IVD-017"
+  ],
+  "fronten": [
+   "IVD-017"
+  ],
+  "sturen": [
+   "IVD-018"
+  ],
+  "man en bal zien": [
+   "TVD-001"
+  ],
+  "helpside en ballside": [
+   "TVD-002"
+  ],
+  "jump to the ball": [
+   "TVD-003"
+  ],
+  "close the gap": [
+   "TVD-003"
+  ],
+  "help and recover": [
+   "TVD-004"
+  ],
+  "help de helper": [
+   "TVD-006"
+  ],
+  "switchen": [
+   "TVD-008"
+  ],
+  "hedging": [
+   "TVD-012"
+  ],
+  "double teaming": [
+   "TVD-014"
+  ],
+  "communicatie": [
+   "TVD-017",
+   "TRD-008"
+  ],
+  "timing rebound": [
+   "REB-002"
+  ],
+  "boxing out": [
+   "REB-005"
+  ],
+  "rebounden": [
+   "REB-010",
+   "REB-011"
+  ],
+  "tip in": [
+   "REB-013"
+  ],
+  "fast break": [
+   "TRO-006",
+   "TRO-011"
+  ],
+  "oog hand coordinatie": [
+   "MOT-001"
+  ],
+  "evenwichtsvermogen": [
+   "MOT-003",
+   "MOT-004"
+  ],
+  "ruimtelijkorientatie vermogen": [
+   "MOT-005"
+  ],
+  "reactievermogen": [
+   "MOT-006"
+  ],
+  "ritmisch vermogen": [
+   "MOT-007"
+  ],
+  "koppelingsvermogen": [
+   "MOT-008"
+  ],
+  "kinetischdifferentiatie vermogen": [
+   "MOT-009"
+  ],
+  "aanpassingsvermogen": [
+   "MOT-010"
+  ],
+  "stabiliteit": [
+   "MOT-015"
+  ],
+  "crossover": [
+   "DRI-007"
+  ],
+  "verdedigende houding en voetenwerk slide": [
+   "IVD-002"
+  ],
+  "hand off": [
+   "SCR-016"
+  ],
+  "uitboxen en rebounden": [
+   "REB-005"
+  ],
+  "helpdefense en herstellen": [
+   "TVD-004"
+  ],
+  "jumpshot": [
+   "SCH-004",
+   "SCH-007"
+  ],
+  "schothouding set shot": [
+   "SCH-003"
+  ],
+  "screen zetten en gebruiken on en off ball": [
+   "SCR-001",
+   "SCR-004",
+   "SCR-005"
+  ],
+  "stoppen starten en pivoteren": [
+   "FTW-002",
+   "FTW-003"
+  ],
+  "change of pace hesitation": [
+   "DRI-011"
+  ],
+  "baseball pass": [
+   "PAS-006"
+  ],
+  "help recover": [
+   "TVD-004"
+  ],
+  "kinesthetic differentiation": [
+   "MOT-009"
+  ],
+  "coupling ability": [
+   "MOT-008"
+  ],
+  "hand eye coordination": [
+   "MOT-001"
+  ],
+  "rhythm": [
+   "MOT-007"
+  ],
+  "stability": [
+   "MOT-015"
+  ],
+  "protecting the ball": [
+   "BAL-003",
+   "REB-008"
+  ],
+  "ball feel": [
+   "BAL-001"
+  ],
+  "dribble start": [
+   "FTW-002"
+  ],
+  "one hand push pass": [
+   "PAS-004",
+   "PAS-005"
+  ],
+  "stance": [
+   "FTW-001",
+   "IVD-001"
+  ],
+  "layup off the dribble": [
+   "FIN-004"
+  ],
+  "passing and catching": [
+   "BAL-007",
+   "PAS-010"
+  ],
+  "holding the ball": [
+   "BAL-004"
+  ],
+  "adaptability": [
+   "MOT-010"
+  ],
+  "balance": [
+   "FTW-001",
+   "SCH-002",
+   "MOT-004"
+  ],
+  "reaction": [
+   "MOT-006"
+  ],
+  "speed": [
+   "FTW-009",
+   "MOT-013"
+  ],
+  "chest pass": [
+   "PAS-001"
+  ],
+  "crossover step": [
+   "DRI-017"
+  ],
+  "retreat dribble": [
+   "DRI-013"
+  ],
+  "jump stop": [
+   "FTW-004"
+  ],
+  "rebounding": [
+   "REB-010",
+   "REB-011"
+  ],
+  "shooting technique": [
+   "BAL-004",
+   "SCH-001",
+   "SCH-002"
+  ],
+  "bounce pass": [
+   "PAS-002"
+  ],
+  "rebound timing": [
+   "REB-002"
+  ],
+  "two count stop": [
+   "FTW-005"
+  ],
+  "catching the ball": [
+   "BAL-005",
+   "BAL-006"
+  ],
+  "change of direction dribble": [
+   "DRI-015"
+  ],
+  "change of pace dribble": [
+   "DRI-014"
+  ],
+  "calling for the ball": [
+   "ZBL-002",
+   "ZBL-015"
+  ],
+  "communication": [
+   "TVD-017",
+   "TRD-008"
+  ],
+  "ball pressure": [
+   "IVD-007"
+  ],
+  "help side and ball side": [
+   "TVD-002"
+  ],
+  "seeing man and ball": [
+   "TVD-001"
+  ],
+  "between man and basket": [
+   "IVD-006"
+  ],
+  "equilibrium": [
+   "MOT-003",
+   "MOT-004"
+  ],
+  "spatial orientation": [
+   "MOT-005"
+  ],
+  "behind the back dribble": [
+   "DRI-009"
+  ],
+  "between the legs dribble": [
+   "DRI-008"
+  ],
+  "pass fake": [
+   "BAL-011",
+   "PAS-008"
+  ],
+  "finishing": [
+   "FIN-016"
+  ],
+  "lay in": [
+   "FIN-009"
+  ],
+  "underhand layup": [
+   "FIN-009"
+  ],
+  "layup off the pass": [
+   "FIN-003"
+  ],
+  "reverse or spin dribble": [
+   "DRI-010"
+  ],
+  "rocker step": [
+   "FTW-013"
+  ],
+  "cutting filling": [
+   "ZBL-009"
+  ],
+  "wraparound pass": [
+   "PAS-007"
+  ],
+  "forcing direction": [
+   "IVD-018"
+  ],
+  "back screens": [
+   "SCR-010"
+  ],
+  "3 pointer": [
+   "SCH-013"
+  ],
+  "jump hook": [
+   "FIN-014"
+  ],
+  "pull back dribble": [
+   "DRI-013"
+  ],
+  "shooting under pressure": [
+   "SCH-016",
+   "SCH-017"
+  ],
+  "speed dribble": [
+   "DRI-004",
+   "TRO-006"
+  ],
+  "fronting": [
+   "IVD-017"
+  ],
+  "help the helper": [
+   "TVD-006"
+  ],
+  "sealing": [
+   "PST-002"
+  ],
+  "fadeaway jump shot": [
+   "SCH-014"
+  ],
+  "turnaround jump shot": [
+   "SCH-009"
+  ],
+  "switching": [
+   "TVD-008"
+  ],
+  "crossover dribble": [
+   "DRI-007"
+  ],
+  "screening": [
+   "SCR-001",
+   "SCR-004",
+   "SCR-005"
+  ],
+  "stopping and pivoting": [
+   "FTW-002",
+   "FTW-003"
+  ],
+  "hesitation dribble": [
+   "DRI-011"
+  ],
+  "baseball pass long pass": [
+   "PAS-006"
+  ],
+  "spacing positie": [
+   "ZBL-001",
+   "ZBL-003",
+   "ZBL-009"
+  ],
+  "timing passinglijnen": [
+   "ZBL-015",
+   "ZBL-016",
+   "PAS-019"
+  ],
+  "drive kick": [
+   "DRI-016",
+   "PAS-016",
+   "DEC-015"
+  ],
+  "create advantage 1v1": [
+   "DEC-006",
+   "DEC-018",
+   "FTW-011"
+  ],
+  "screening on en off ball": [
+   "SCR-004",
+   "SCR-005"
+  ],
+  "herkennen van mismatch": [
+   "DEC-013",
+   "DEC-014",
+   "PST-010"
+  ],
+  "herkennen van een mismatch": [
+   "DEC-013",
+   "DEC-014",
+   "PST-010"
+  ],
+  "use of advantage": [
+   "DEC-020",
+   "PAS-018",
+   "SCH-018"
+  ],
+  "rebounding aanvallend": [
+   "REB-010",
+   "REB-012"
+  ],
+  "immediate defensive transition": [
+   "TRD-001",
+   "TRD-002",
+   "TRD-003"
+  ],
+  "stop the ball early": [
+   "TRD-005",
+   "TRD-006",
+   "TRD-004"
+  ],
+  "defending numerical advantages": [
+   "TRD-009",
+   "TRD-010",
+   "TRD-011"
+  ],
+  "defending spatial advantages": [
+   "TRD-012",
+   "IVD-005"
+  ],
+  "protect the paint": [
+   "IVD-006",
+   "TVD-002"
+  ],
+  "close out contain": [
+   "IVD-009",
+   "IVD-010",
+   "IVD-008"
+  ],
+  "communicatie assignments": [
+   "TVD-017",
+   "TVD-018"
+  ],
+  "box out positioning": [
+   "REB-004",
+   "REB-005"
+  ],
+  "switching rotations": [
+   "TVD-008",
+   "TVD-007"
+  ],
+  "secure rebound outlet": [
+   "REB-011",
+   "REB-015",
+   "TRO-004"
+  ],
+  "fastbreak early offense": [
+   "TRO-001",
+   "TRO-006",
+   "TRO-007"
+  ],
+  "exploiting numerical advantages": [
+   "TRO-011",
+   "TRO-012",
+   "TRO-013"
+  ],
+  "exploiting spatial advantages": [
+   "TRO-016",
+   "DEC-012"
+  ],
+  "secondary break flow": [
+   "TRO-017",
+   "TRO-018"
+  ],
+  "rebounden o d": [
+   "REB-003",
+   "REB-010",
+   "REB-011"
+  ],
+  "decision making onder druk": [
+   "DEC-005",
+   "DEC-024",
+   "DEC-025"
+  ],
+  "tempo control change of pace": [
+   "DEC-022",
+   "DRI-014"
+  ],
+  "balance offense defense": [
+   "DEC-026"
+  ],
+  "dribbel met beide handen": [
+   "DRI-001",
+   "DRI-002"
+  ],
+  "between the legs behind the back": [
+   "DRI-008",
+   "DRI-009"
+  ],
+  "chest pass en bounce pass": [
+   "PAS-001",
+   "PAS-002"
+  ],
+  "overhead pass skip pass": [
+   "PAS-003",
+   "PAS-014"
+  ],
+  "lay up aan beide kanten": [
+   "FIN-001",
+   "FIN-002"
+  ],
+  "lay up met ander voetenwerk power reverse euro step": [
+   "FIN-006",
+   "FIN-007",
+   "FIN-011"
+  ],
+  "catch and shoot en pull up": [
+   "SCH-006",
+   "SCH-007"
+  ],
+  "schotselectie en verschillende afstanden": [
+   "SCH-018",
+   "DEC-017"
+  ],
+  "pass and cut v cut": [
+   "ZBL-008",
+   "ZBL-005"
+  ],
+  "screens verdedigen switchen en roteren": [
+   "TVD-008",
+   "TVD-010",
+   "TVD-011"
+  ],
+  "traps": [
+   "TVD-014"
+  ]
+ }
+}

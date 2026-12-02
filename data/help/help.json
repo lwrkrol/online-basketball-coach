@@ -1,0 +1,894 @@
+{
+ "screens": {
+  "dashboard": {
+   "title": "Dashboard",
+   "intro": "Je startpunt: je komende trainingen, je opleidingsplan, je teams en de nieuwste pagina’s uit de wiki voor alle coaches. Klik op een training om hem te openen.",
+   "guide": "aan-de-slag"
+  },
+  "start": {
+   "title": "Je omgeving inrichten",
+   "intro": "In vier stappen richt je je coachomgeving in: je ziet wat er al klaarstaat, je kiest je opleidingsplan (het basisplan, een concept uit het Masterplan, een leeg plan of later), je vult het planbord met de basisplanning, en klaar. Alles kun je daarna aanpassen.",
+   "guide": "aan-de-slag"
+  },
+  "opleidingsplan": {
+   "title": "Opleidingsplan",
+   "intro": "Op het tabblad Leerlijn per leeftijd zie je alle leerdoelen met hun fase van U10 tot U20, en de spelprincipes in coachtaal. Op het tabblad Plan en visie staat je eigen plan; daar laad je ook het Masterplan als je dat wilt.",
+   "guide": "opleidingsplan-masterplan"
+  },
+  "leerlijn": {
+   "title": "Leerlijn",
+   "intro": "Wat je per leeftijd traint. Kies een leeftijd, een thema en een leerdoel: je ziet welke vaardigheden erbij horen en welke oefeningen passen bij de leeftijd en de fase (aanleren, toepassen of verbeteren).",
+   "guide": "leerlijn"
+  },
+  "planbord": {
+   "title": "Planbord",
+   "intro": "Welke leerdoelen je per leeftijdscategorie in welk blok van het seizoen traint, en wat je team al heeft getraind. Sleep leerdoelen naar een blok; met Vaardigheden zie je de vaardigheden. De oranje rand markeert deze week.",
+   "guide": "planbord"
+  },
+  "vaardigheden": {
+   "title": "Vaardigheden",
+   "intro": "Alle vaardigheden met uitleg, leerpunten, afbeeldingen, video’s en gekoppelde oefeningen. Vaardigheden uit de Vaardighedenbank en het Masterplan beheert de sitebeheerder; eigen vaardigheden maak je zelf.",
+   "guide": "vaardigheden"
+  },
+  "oefeningen": {
+   "title": "Oefeningen",
+   "intro": "De Oefeningenbank en je eigen oefeningen. Filter op vaardigheid, spelmoment, leeftijd of datum toegevoegd; bovenaan zie je de laatst toegevoegde oefeningen. Zet een oefening met één klik in een training. Met Exporteren en Importeren wissel je oefeningen uit met Online Basketball Coach of TC Portaal.",
+   "guide": "oefeningen"
+  },
+  "trainingen": {
+   "title": "Trainingen",
+   "intro": "Je trainingen per team. Op de pc stel je een training samen; in de zaal gebruik je de zaalversie met grote letters, starttijden en afvinken. Na de training bevestig je bij Training gegeven welke leerdoelen je hebt getraind.",
+   "guide": "trainingen"
+  },
+  "playbook": {
+   "title": "Playbooks",
+   "intro": "Je plays per team, stap voor stap getekend. Deel een playbook via een link met je spelers. Met Exporteren en Importeren neem je plays (met hun oefeningen) mee naar een ander team, een andere site of TC Portaal.",
+   "guide": "playbooks"
+  },
+  "wiki": {
+   "title": "Wiki",
+   "intro": "Je eigen naslag: spelregels, afspraken, teamregels. Pagina’s linken naar elkaar en de hele wiki download je als pdf.",
+   "guide": "wiki"
+  },
+  "teams": {
+   "title": "Teams",
+   "intro": "Je teams per seizoen met leeftijdscategorie, spelers en trainingstijden. Met de trainingstijden stelt Trainingen de volgende datums en tijden voor.",
+   "guide": "teams-instellingen"
+  },
+  "beheer": {
+   "title": "Instellingen",
+   "intro": "Je seizoenen, leeftijdscategorieën, locaties en logo.",
+   "guide": "teams-instellingen"
+  },
+  "account": {
+   "title": "Mijn account",
+   "intro": "Je naam, e-mailadres en wachtwoord. Hier kun je ook je account verwijderen.",
+   "guide": "account"
+  },
+  "help": {
+   "title": "Help",
+   "intro": "Handleidingen, veelgestelde vragen, wat er nieuw is, en een formulier om een vraag te stellen.",
+   "guide": "aan-de-slag"
+  },
+  "abonnement": {
+   "title": "Abonnement",
+   "intro": "Je jaarabonnement: tot wanneer het loopt, wanneer het automatisch wordt verlengd, je betalingen, en opzeggen of weer aanzetten.",
+   "guide": "abonnement"
+  }
+ },
+ "guides": [
+  {
+   "key": "aan-de-slag",
+   "title": "Aan de slag",
+   "blocks": [
+    {
+     "p": "Online Basketball Coach is je eigen coachomgeving: je plant je seizoen, bereidt trainingen voor met oefeningen uit de bank en houdt je plays en afspraken bij. Alles staat op één plek, ook op je telefoon langs de lijn."
+    },
+    {
+     "h": "Wat je meteen hebt"
+    },
+    {
+     "ul": [
+      "De leerlijn: per leeftijd de leerdoelen met hun fase (aanleren, toepassen, verbeteren) en de oefeningen die erbij passen.",
+      "De leeftijdscategorieën van U8 tot senioren.",
+      "De Vaardighedenbank: ruim 120 vaardigheden van onlinebasketballcoach.nl met uitleg, leerpunten en video’s.",
+      "De Oefeningenbank: oefeningen die aan die vaardigheden gekoppeld zijn.",
+      "Het planbord met per leeftijdscategorie de leerdoelen verdeeld over de blokken van het seizoen, en een basisplanning van vaardigheden."
+     ]
+    },
+    {
+     "h": "In vijf stappen klaar"
+    },
+    {
+     "ol": [
+      "Doorloop Je omgeving inrichten. Kies daar of je het Masterplan wilt laden (kan later ook).",
+      "Maak onder Teams je team aan, met leeftijdscategorie en trainingstijden.",
+      "Kijk op het Planbord welke leerdoelen er dit blok op de planning staan, en zoek onder Leerlijn passende oefeningen.",
+      "Maak onder Trainingen je eerste training. Voeg oefeningen toe vanuit de bank of vanaf het planbord.",
+      "Na de training klik je op Training gegeven en vul je de reflectie in. Je ziet dan op het planbord wat je team heeft getraind, en je aandachtspunten zie je bij de volgende training terug."
+     ]
+    },
+    {
+     "h": "Hulp nodig?"
+    },
+    {
+     "p": "Rechtsboven op elk scherm staat een vraagteken met uitleg over dat scherm. Alle handleidingen vind je in het menu onder Mijn omgeving → Help. Kom je er niet uit, stel dan je vraag via Help → Contact."
+    }
+   ]
+  },
+  {
+   "key": "opleidingsplan-masterplan",
+   "title": "Opleidingsplan en Masterplan",
+   "blocks": [
+    {
+     "p": "Het opleidingsplan heeft twee tabbladen. Leerlijn per leeftijd toont de leerdoelen van de leerlijn met hun fase van U10 tot U20, gegroepeerd per thema, en daaronder de spelprincipes in coachtaal. Plan en visie is je eigen plan: je visie en wat spelers per leeftijdscategorie leren. Dat bouw je zelf op of je start vanuit het Masterplan Spelersontwikkeling van Basketball Nederland."
+    },
+    {
+     "h": "Leerlijn per leeftijd"
+    },
+    {
+     "p": "Klik op een fase (A, T of V) om naar de oefeningen voor dat leerdoel bij die leeftijd te gaan. Meer over de fasen lees je in de handleiding De leerlijn."
+    },
+    {
+     "h": "Het Masterplan laden"
+    },
+    {
+     "p": "Het Masterplan laden is een keuze. Doe je het, dan krijg je:"
+    },
+    {
+     "ul": [
+      "het plan met de spelprincipes per leeftijdscategorie;",
+      "de Masterplan-vaardigheden: principes en technieken;",
+      "de 22 specifieke Masterplan-oefeningen."
+     ]
+    },
+    {
+     "p": "De Masterplan-vaardigheden worden ook op het planbord ingepland. Technieken uit je basisplanning die in het Masterplan in een andere leeftijdscategorie of een ander blok staan, schuiven mee, zolang je ze nog niet als behandeld hebt gemarkeerd. Er ontstaan geen dubbele vaardigheden: een techniek die al in de Vaardighedenbank staat, wordt aan de Masterplan-naam gekoppeld."
+    },
+    {
+     "h": "Concept en vastgesteld plan"
+    },
+    {
+     "p": "Je werkt in een concept. Ben je tevreden, stel het dan vast. Een vastgesteld plan verandert niet meer; voor wijzigingen maak je een nieuw concept, bijvoorbeeld voor het volgende seizoen."
+    }
+   ]
+  },
+  {
+   "key": "leerlijn",
+   "title": "De leerlijn",
+   "blocks": [
+    {
+     "p": "De leerlijn beschrijft wat spelers per leeftijd leren, in 12 thema’s (zoals Dribbelen, Schieten en Verdedigen) en 37 leerdoelen. Per leeftijd heeft een leerdoel een fase:"
+    },
+    {
+     "ul": [
+      "Aanleren (A): een nieuwe techniek oefenen in eenvoudige situaties.",
+      "Toepassen (T): de vaardigheid gebruiken in spelvormen.",
+      "Verbeteren (V): sneller en effectiever uitvoeren onder weerstand."
+     ]
+    },
+    {
+     "p": "Een leeg vak betekent dat het leerdoel bij die leeftijd nog geen trainingsdoel is. U22 en senioren volgen U20."
+    },
+    {
+     "h": "Een oefening vinden"
+    },
+    {
+     "ol": [
+      "Kies onder Leerlijn een leeftijd. Je teams staan erbij; de leeftijd van je eerste team staat al klaar.",
+      "Kies een thema. Je ziet alleen de thema’s met leerdoelen voor die leeftijd.",
+      "Kies een leerdoel. Onder Wat je bij deze leeftijd traint staan de vaardigheden van het leerdoel. Klik op een vaardigheid om alleen de oefeningen daarvoor te zien. Onder Later staan vaardigheden die pas bij een oudere leeftijd beginnen.",
+      "Klik op een oefening voor de uitleg en de diagrammen, of zet hem in een training."
+     ]
+    },
+    {
+     "p": "Op je telefoon ga je stap voor stap: leeftijd, thema, leerdoel, oefening. Met de pijl ga je een stap terug."
+    },
+    {
+     "h": "Welke oefeningen je ziet"
+    },
+    {
+     "p": "Een oefening hoort bij een leerdoel als hij een vaardigheid van dat leerdoel traint en geschikt is voor de leeftijd. Bovenaan staan de oefeningen in de fase van het leerdoel; onder Meer oefeningen staan oefeningen in een andere fase. Zie je weinig oefeningen, kies dan een ander leerdoel uit hetzelfde thema of kijk bij een jongere leeftijd."
+    },
+    {
+     "p": "Oefeningen worden automatisch ingedeeld op basis van hun gekoppelde vaardigheden en leeftijdscategorieën. In je eigen oefening pas je die indeling aan onder Leerlijn; je keuze blijft dan staan."
+    },
+    {
+     "h": "Leerlijn, opleidingsplan en planbord"
+    },
+    {
+     "ul": [
+      "Opleidingsplan → Leerlijn per leeftijd: alle leerdoelen met hun fase in één tabel. Klik op een fase voor de oefeningen.",
+      "Planbord: per leeftijdscategorie verdeel je de leerdoelen over de blokken van het seizoen.",
+      "Planbord → Wat is getraind: welke leerdoelen je team al heeft getraind, hoe vaak en wanneer."
+     ]
+    },
+    {
+     "p": "De leerlijn wordt centraal beheerd door de sitebeheerder. Je ziet altijd de gepubliceerde versie."
+    }
+   ]
+  },
+  {
+   "key": "planbord",
+   "title": "Planbord, leerdoelen en wat is getraind",
+   "blocks": [
+    {
+     "p": "Het planbord laat per leeftijdscategorie zien welke leerdoelen je in welk blok van het seizoen traint. Het seizoen is verdeeld in blokken van een paar weken; de huidige week heeft een oranje rand."
+    },
+    {
+     "h": "Drie weergaven"
+    },
+    {
+     "ul": [
+      "Per team: wat jouw team in de huidige week en het huidige blok traint, met de leerdoelen van het blok. Klik op een leerdoel voor de oefeningen. Met de pijlen ga je naar de vorige of volgende week, en met Training maken voor deze week start je direct een training.",
+      "Planning per leeftijd: de blokken van één leeftijdscategorie naast elkaar, met rechts de leerdoelen van die leeftijd.",
+      "Wat is getraind: per leerdoel hoe vaak en wanneer je team het heeft getraind."
+     ]
+    },
+    {
+     "h": "Leerdoelen plannen"
+    },
+    {
+     "ul": [
+      "Een nieuwe omgeving krijgt de leerdoelen al ingepland: per leeftijd verdeeld over de blokken, van aanleren naar toepassen en verbeteren. Staat er bij een leeftijd nog niets, klik dan op Leerdoelen inplannen.",
+      "Sleep een leerdoel uit de lijst rechts naar een blok, of kies het met + Leerdoel onder een blok. Oranje in de lijst: nog in geen enkel blok. Filter de lijst op thema of zoek op naam.",
+      "Met het kruisje haal je een leerdoel uit een blok. Een leerdoel mag in meer blokken staan, bijvoorbeeld om het te herhalen.",
+      "Klik op een leerdoel om de passende oefeningen in de Leerlijn te zien."
+     ]
+    },
+    {
+     "h": "Vaardigheden"
+    },
+    {
+     "p": "Met de knop Vaardigheden schakel je naar de vaardigheden op het planbord. Die werken zoals je gewend bent: sleep vaardigheden uit de bibliotheek naar een blok, klik op een vaardigheid voor de uitleg en de oefeningen, en zet hem met Aan training toevoegen in een komende training. Met Basisplanning per leeftijd vul je ontbrekende vaardigheden aan; wat er al staat, blijft staan."
+    },
+    {
+     "h": "Wat is getraind"
+    },
+    {
+     "p": "Als je bij een training op Training gegeven klikt, bevestig je welke leerdoelen je hebt getraind. Onder Wat is getraind zie je dat terug:"
+    },
+    {
+     "ul": [
+      "Bovenaan: hoeveel van de leerdoelen uit de blokken die al begonnen zijn, getraind zijn; hoeveel aandacht nodig hebben; hoeveel trainingen je hebt gegeven; en wat je buiten de planning hebt getraind.",
+      "Per thema een tabel met per leerdoel het geplande blok, een strook met de weken van het seizoen (donker: getraind, lichtblauw: gepland blok), hoe vaak en wanneer voor het laatst.",
+      "De status: Getraind, Nog niet getraind, Lang niet herhaald (het blok is voorbij en het leerdoel is meer dan zes weken niet getraind), Al begonnen (gepland voor een later blok), Later gepland of Niet gepland.",
+      "Klik op een leerdoel voor de trainingen en oefeningen die meetelden, en een knop naar de oefeningen voor dat leerdoel.",
+      "Met de filters zie je alleen wat aandacht nodig heeft, wat getraind is of wat buiten de planning valt."
+     ]
+    },
+    {
+     "p": "Trainingen die je gaf voordat dit bestond, tellen mee met de leerdoelen die uit hun oefeningen herkend worden."
+    },
+    {
+     "h": "Weken en blokken"
+    },
+    {
+     "ul": [
+      "Klik in de weekstrook op een week om er een vakantieweek van te maken. Vakantieweken tellen niet mee; de blokken schuiven door.",
+      "Onder Instellingen kies je het aantal blokken, de eerste trainingsweek en een thema per blok.",
+      "Met Overnemen van… neem je de planning van een andere leeftijdscategorie over."
+     ]
+    },
+    {
+     "h": "Met of zonder Masterplan"
+    },
+    {
+     "p": "Het planbord is er altijd, ook zonder Masterplan. Laad je het Masterplan, dan worden de spelprincipes en technieken uit het Masterplan bij de vaardigheden gepland (vet weergegeven) en schuiven gelijke technieken uit je basisplanning mee."
+    }
+   ]
+  },
+  {
+   "key": "vaardigheden",
+   "title": "Vaardigheden",
+   "blocks": [
+    {
+     "p": "Een vaardigheid is iets wat een speler leert: een techniek zoals een lay-up of crossover, of een principe zoals help defense of close-out. Elke vaardigheid heeft uitleg, leerpunten, afbeeldingen, video’s, gekoppelde oefeningen en gerelateerde vaardigheden."
+    },
+    {
+     "h": "Waar een vaardigheid vandaan komt"
+    },
+    {
+     "ul": [
+      "Vaardighedenbank: de vaardigheden van onlinebasketballcoach.nl. Iedere coach heeft ze.",
+      "Masterplan: de principes en technieken uit het Masterplan, als je dat geladen hebt.",
+      "Eigen: wat je zelf hebt gemaakt of geïmporteerd."
+     ]
+    },
+    {
+     "p": "Vaardigheden uit de Vaardighedenbank en het Masterplan beheert de sitebeheerder centraal. Je ziet verbeteringen dus automatisch. Je kunt ze niet zelf bewerken; wil je een eigen variant, maak dan een eigen vaardigheid."
+    },
+    {
+     "h": "Zoeken en filteren"
+    },
+    {
+     "p": "Filter op leeftijdscategorie, categorie, bron of tag. Klik op een tag bij een vaardigheid om alle vaardigheden met die tag te zien."
+    },
+    {
+     "h": "Eigen vaardigheid maken"
+    },
+    {
+     "ol": [
+      "Klik op + Vaardigheid.",
+      "Vul naam, categorie en de leeftijdscategorie waarin hij begint in.",
+      "Schrijf een korte uitleg en de leerpunten, één per regel.",
+      "Voeg afbeeldingen of een link naar YouTube of Vimeo toe.",
+      "Koppel oefeningen. De koppeling geldt twee kanten op."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "oefeningen",
+   "title": "Oefeningen en de tekentool",
+   "blocks": [
+    {
+     "p": "Onder Oefeningen vind je de Oefeningenbank en je eigen oefeningen. Een oefening heeft een beschrijving, organisatie, coachingspunten, coachvragen, variaties, diagrammen en gekoppelde vaardigheden."
+    },
+    {
+     "h": "Oefeningenbank"
+    },
+    {
+     "p": "De oefeningen in de Oefeningenbank beheert de sitebeheerder. Ze zijn gekoppeld aan de vaardigheden uit de Vaardighedenbank. Heb je het Masterplan geladen, dan staan de Masterplan-oefeningen er ook bij. Wil je een oefening aanpassen, maak dan een kopie: die is van jou."
+    },
+    {
+     "h": "Nieuwe oefeningen vinden"
+    },
+    {
+     "p": "Bovenaan de lijst staat Laatst toegevoegd: de nieuwste oefeningen met de datum. Met Alles van de afgelopen maand of het filter Toegevoegd (afgelopen week, maand of drie maanden) zie je alleen wat er nieuw is; de lijst staat dan op datum, nieuwste eerst. De kolom Toegevoegd toont wanneer een oefening is toegevoegd."
+    },
+    {
+     "h": "Eigen oefening maken"
+    },
+    {
+     "ol": [
+      "Klik op + Oefening.",
+      "Geef de oefening een naam en kies spelmoment, leeftijd en minimaal aantal spelers.",
+      "Beschrijf de organisatie en het verloop. Onder Coachingspunten zet je waar je op let en wat je roept; coachvragen en variaties maken de oefening lastiger of makkelijker.",
+      "Teken een of meer diagrammen.",
+      "Koppel de vaardigheden die je ermee traint.",
+      "Kijk onder Leerlijn bij welke leerdoelen en leeftijden de oefening hoort. Dat wordt voorgesteld op basis van de vaardigheden en leeftijdscategorieën; pas het aan als het niet klopt."
+     ]
+    },
+    {
+     "h": "De tekentool"
+    },
+    {
+     "ul": [
+      "Kies halve veld of heel veld.",
+      "Sleep aanvallers, verdedigers, de bal, pionnen en de coach naar het veld, of klik erop om ze in het midden te zetten.",
+      "Teken een pass, een dribbel, een cut of een screen met de lijnen. Een bocht maak je door de oranje punten van een lijn te verslepen.",
+      "Selecteer meerdere elementen om ze samen te verplaatsen.",
+      "Download een diagram als PNG of SVG."
+     ]
+    },
+    {
+     "h": "Sjablonen voor diagrammen"
+    },
+    {
+     "p": "Teken je vaak dezelfde opstelling, sla hem dan op als sjabloon. Dat werkt in oefeningen en in de stappen van een play."
+    },
+    {
+     "ol": [
+      "Teken de opstelling in de tekentool.",
+      "Klik op Sjablonen, geef het sjabloon een naam en klik op Opslaan als sjabloon.",
+      "Bij een volgende oefening of play open je de tekentool, klik je op Sjablonen en kies je Gebruiken. Het sjabloon komt op het veld; daarna teken je verder."
+     ]
+    },
+    {
+     "p": "Je ziet je eigen sjablonen en de sjablonen die de sitebeheerder voor alle coaches heeft gemaakt. Een onderlegger en een bijschrift gaan niet mee in een sjabloon."
+    },
+    {
+     "h": "Delen"
+    },
+    {
+     "p": "Een eigen oefening ziet alleen jij. Zet Delen met andere coaches aan om hem voor iedereen zichtbaar te maken. Anderen kunnen hem kopiëren, maar jouw versie niet aanpassen."
+    },
+    {
+     "h": "Tags"
+    },
+    {
+     "p": "Met tags (zoals #rebound of #1 tegen 1) vind je oefeningen snel terug: klik op een tag bij een oefening of kies hem in het filter. De tags van de Oefeningenbank beheert de sitebeheerder; bij je eigen oefeningen kies je ze zelf."
+    },
+    {
+     "h": "Leerlijn"
+    },
+    {
+     "p": "Een oefening hoort bij een leerdoel van de leerlijn als hij een vaardigheid van dat leerdoel traint en geschikt is voor de leeftijd. Dat wordt automatisch voorgesteld. In je eigen oefening zie je onder Leerlijn de leerdoelen, de vaardigheden en per leeftijd de fase. Pas je het aan, dan blijft jouw keuze staan; met Automatisch voorstel gebruiken ga je terug."
+    }
+   ]
+  },
+  {
+   "key": "trainingen",
+   "title": "Trainingen voorbereiden en terugkijken",
+   "blocks": [
+    {
+     "p": "Een training heeft twee weergaven. In de bewerkweergave stel je hem samen, met de tabbladen Programma, Voor de training, Reflectie en Gegevens. De zaalversie gebruik je tijdens de training. Op telefoon en tablet opent een training altijd in de zaalversie."
+    },
+    {
+     "h": "Een training maken"
+    },
+    {
+     "ol": [
+      "Klik op + Training en kies het team.",
+      "Datum, tijd en locatie komen uit de trainingstijden van het team; pas ze aan als het nodig is.",
+      "Kies een opbouw: leeg, of een sjabloon dat je eerder hebt bewaard."
+     ]
+    },
+    {
+     "h": "Programma"
+    },
+    {
+     "p": "Het programma bestaat uit blokken, zoals warming-up, kern en afsluiting. Voeg oefeningen toe uit de bank of een vrij onderdeel. Bij elk onderdeel zet je de minuten; bovenaan zie je hoeveel minuten je hebt ingedeeld."
+    },
+    {
+     "p": "Verander je de begin- of eindtijd, bijvoorbeeld van 90 naar 75 minuten, dan worden de minuten van de blokken en onderdelen naar verhouding aangepast. Klopt het totaal niet met de trainingstijd, dan zie je een melding met de knop Tijden verdelen; die past de blokken aan de trainingstijd aan."
+    },
+    {
+     "h": "Voorbereiding"
+    },
+    {
+     "ul": [
+      "Mededelingen voor je spelers.",
+      "Afwezigheid: één speler per regel, eventueel met reden.",
+      "Aandachtspunten: wat je deze training wilt zien. Wat bij de vorige training onder Wat kan beter stond, zie je hier terug."
+     ]
+    },
+    {
+     "h": "De zaalversie"
+    },
+    {
+     "ul": [
+      "Grote letters en per blok de starttijd, zodat je in één oogopslag ziet waar je bent. Tijdens de training staat bij het huidige blok Nu.",
+      "Bovenaan staan de mededelingen, wie er afwezig is en je aandachtspunten.",
+      "Tik op Uitleg voor de beschrijving, de coachvraag en de diagrammen. Tik op een diagram om het te vergroten.",
+      "Vink een oefening af als je hem gedaan hebt. Rechtsboven zie je hoeveel je er al hebt gehad.",
+      "Het scherm blijft aan zolang de zaalversie open is (in browsers die dat ondersteunen).",
+      "Op de pc open je de zaalversie met de knop Zaalversie; met Bewerken ga je terug."
+     ]
+    },
+    {
+     "h": "Training gegeven"
+    },
+    {
+     "p": "Na de training klik je op Training gegeven. Je bevestigt dan wat je hebt gedaan:"
+    },
+    {
+     "ul": [
+      "Leerdoelen: de leerdoelen die uit je oefeningen worden herkend, staan al aangevinkt, met de oefening waar ze uit komen. Vink uit wat je niet hebt gedaan.",
+      "Een onderdeel zonder leerdoel, zoals een partijspel, staat apart. Met + Ander leerdoel toevoegen kies je zelf een leerdoel.",
+      "Vaardigheden: vink de vaardigheden van het planbord af die je hebt behandeld."
+     ]
+    },
+    {
+     "p": "Op de training zie je daarna Getraind in deze training. Op het planbord onder Wat is getraind zie je per leerdoel hoe vaak en wanneer je team het heeft getraind. Met Toch niet gegeven zet je de training terug."
+    },
+    {
+     "h": "Reflectie"
+    },
+    {
+     "p": "Kijk na de training terug: wat heb ik geleerd, wat ging goed, wat kan beter. Het kost twee minuten en je volgende training wordt er beter van."
+    },
+    {
+     "h": "Afdrukken en sjablonen"
+    },
+    {
+     "p": "Met Afdrukken maak je de training op A4, op papier of als pdf. De titel staat over de hele breedte, daaronder een overzicht van de blokken met hun tijden, en dan per blok de onderdelen met doel, beschrijving, coachingspunten en diagrammen. Eén diagram staat naast de tekst; twee of drie diagrammen staan op een rij eronder, zodat een onderdeel op een pagina past. Tags staan niet op de afdruk. Een vaste opbouw bewaar je met Kopiëren → Als sjabloon."
+    }
+   ]
+  },
+  {
+   "key": "playbooks",
+   "title": "Playbooks",
+   "blocks": [
+    {
+     "p": "In een playbook teken je de plays van je team, stap voor stap. Denk aan een set tegen man-to-man, een inbound of een press break."
+    },
+    {
+     "h": "Een play tekenen"
+    },
+    {
+     "ol": [
+      "Kies het team en klik op + Play.",
+      "Geef de play een naam en eventueel een roepnaam of signaal, bijvoorbeeld Horns – vuist omhoog.",
+      "Teken de beginopstelling en voeg met + Stap tekenen elke volgende stap toe. Een nieuwe stap begint met de spelers van de vorige stap.",
+      "Schrijf bij elke stap wat er gebeurt, bijvoorbeeld 1 maakt een drive naar binnen en geeft een dish pass naar de hoek."
+     ]
+    },
+    {
+     "h": "Oefeningen en vaardigheden koppelen"
+    },
+    {
+     "ul": [
+      "Open een play met Bewerken. Typ onder Inoefenen met een paar letters van een oefening, een tag of een vaardigheid en kies de oefening uit de lijst.",
+      "Op dezelfde manier koppel je spelprincipes en vaardigheden.",
+      "Vanuit een oefening kan het ook: open de oefening en kies onder Playbook de knop Aan playbook koppelen. Vink de plays aan waarbij de oefening hoort.",
+      "Zet je een play in een training, dan komen de gekoppelde oefeningen mee."
+     ]
+    },
+    {
+     "h": "Delen met je spelers"
+    },
+    {
+     "p": "Met Link aanmaken krijg je een link die je in de teamapp zet. Spelers zien het playbook zonder in te loggen. Met Link uitzetten werkt de link niet meer."
+    }
+   ]
+  },
+  {
+   "key": "wiki",
+   "title": "Wiki",
+   "blocks": [
+    {
+     "p": "De wiki is je eigen naslagwerk: teamregels, afspraken met ouders, spelregels, je eigen aantekeningen. Pagina’s staan in hoofdstukken."
+    },
+    {
+     "p": "Naast je eigen pagina’s zie je de wiki voor alle coaches, die de sitebeheerder bijhoudt. De nieuwste pagina’s daarvan staan ook op je dashboard."
+    },
+    {
+     "ul": [
+      "Klik op Bewerken om een pagina te schrijven. Je kunt koppen, lijsten, tabellen, afbeeldingen en links gebruiken.",
+      "Link naar een andere pagina met [[Titel]] en naar een vaardigheid met [[vaardigheid:Naam]]. Een YouTube- of Vimeo-link op een eigen regel wordt een video.",
+      "Met Hele wiki als pdf download je alles met inhoudsopgave.",
+      "Importeren uit Word of WordPress zet bestaande teksten in één keer over."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "teams-instellingen",
+   "title": "Teams, seizoenen en instellingen",
+   "blocks": [
+    {
+     "h": "Teams"
+    },
+    {
+     "p": "Een team hoort bij een seizoen en een leeftijdscategorie. De leeftijdscategorie bepaalt wat je op het planbord ziet bij dit team. Voeg trainingstijden toe met dag, tijd en locatie; daarmee stelt Trainingen de volgende datums voor."
+    },
+    {
+     "h": "Seizoenen"
+    },
+    {
+     "p": "Onder Instellingen → Seizoenen maak je een nieuw seizoen en zet je het actief. Een gesloten seizoen is alleen-lezen: je trainingen en plays blijven bewaard."
+    },
+    {
+     "h": "Leeftijdscategorieën en locaties"
+    },
+    {
+     "p": "De leeftijdscategorieën staan klaar; je kunt de leeftijden aanpassen of een categorie toevoegen, bijvoorbeeld een G-team. Locaties zijn je sporthallen; je kiest ze bij trainingstijden en trainingen."
+    },
+    {
+     "h": "Logo"
+    },
+    {
+     "p": "Met een logo zie je je eigen beeldmerk linksboven in de app."
+    }
+   ]
+  },
+  {
+   "key": "abonnement",
+   "title": "Abonnement en betalen",
+   "blocks": [
+    {
+     "p": "Online Basketball Coach is een jaarabonnement. Je betaalt bij het aanmelden direct via Mollie, met iDEAL, creditcard of Bancontact. Daarna maak je je coachomgeving."
+    },
+    {
+     "h": "Herroepen binnen 14 dagen"
+    },
+    {
+     "p": "Je hebt 14 dagen bedenktijd. Ga naar Mijn account → Abonnement en klik op Abonnement herroepen, en daarna op Herroeping bevestigen. Je betaalt alleen voor de dagen dat je de app kon gebruiken; de rest krijg je binnen 14 dagen terug. Je krijgt direct een bevestiging per e-mail."
+    },
+    {
+     "h": "Verlengen"
+    },
+    {
+     "p": "Na een jaar loopt het abonnement automatisch door en schrijft Mollie het jaarbedrag af. 30 dagen van tevoren krijg je daarover een e-mail."
+    },
+    {
+     "h": "Opzeggen"
+    },
+    {
+     "ul": [
+      "In het eerste jaar: klik op Opzeggen. Je kunt de app gebruiken tot het einde van het jaar; daarna wordt er niet verlengd.",
+      "Na het eerste jaar: je kunt altijd opzeggen met een maand opzegtermijn. De volle maanden daarna krijg je terug. Bij Opzeggen zie je vooraf tot wanneer het loopt en wat je terugkrijgt.",
+      "Bedenk je je, klik dan op Toch verlengen."
+     ]
+    },
+    {
+     "h": "Als het abonnement afloopt"
+    },
+    {
+     "p": "Zonder betaald jaar blijft alles bewaard en kun je alles bekijken, maar niets wijzigen. Bovenaan staat een balk met een knop om te betalen."
+    },
+    {
+     "h": "Verlenging mislukt"
+    },
+    {
+     "p": "Lukt de automatische afschrijving niet, dan krijg je een e-mail en kun je de app nog 14 dagen gewoon gebruiken. Betaal in die tijd onder Abonnement met de knop Nu betalen."
+    }
+   ]
+  },
+  {
+   "key": "account",
+   "title": "Je account",
+   "blocks": [
+    {
+     "p": "Onder Mijn account (klik rechtsboven op je initialen) beheer je je eigen gegevens."
+    },
+    {
+     "ul": [
+      "Naam: zo zien andere coaches je, bijvoorbeeld bij een gedeelde oefening.",
+      "E-mailadres: je nieuwe adres geldt pas als je op de bevestigingslink klikt die we ernaartoe sturen. Een typfout sluit je dus nooit buiten.",
+      "Wachtwoord: minstens 10 tekens. Na het wijzigen moet je op je andere apparaten opnieuw inloggen.",
+      "Account verwijderen: je account en je coachomgeving worden definitief verwijderd. Oefeningen die je gedeeld had, blijven voor andere coaches in de Oefeningenbank."
+     ]
+    },
+    {
+     "p": "Wachtwoord vergeten? Gebruik Wachtwoord vergeten op het inlogscherm."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Waarom kan ik een vaardigheid of oefening niet bewerken?",
+   "a": "Vaardigheden uit de Vaardighedenbank en het Masterplan, en oefeningen uit de Oefeningenbank, beheert de sitebeheerder centraal. Zo krijgt iedereen verbeteringen automatisch. Maak een kopie of een eigen vaardigheid als je een eigen versie wilt."
+  },
+  {
+   "q": "Moet ik het Masterplan laden?",
+   "a": "Nee. Zonder Masterplan heb je de Vaardighedenbank, de Oefeningenbank en een basisplanning op het planbord. Het Masterplan voegt het plan van Basketball Nederland, de spelprincipes en 22 oefeningen toe. Je kunt het later nog laden onder Opleidingsplan."
+  },
+  {
+   "q": "Krijg ik dubbele vaardigheden als ik het Masterplan laad?",
+   "a": "Nee. Technieken die al in de Vaardighedenbank staan, zoals de close-out of de box-out, worden aan de Masterplan-naam gekoppeld. Je houdt één vaardigheid met de oefeningen van beide."
+  },
+  {
+   "q": "Verandert mijn planbord als ik het Masterplan laad?",
+   "a": "De Masterplan-vaardigheden komen erbij. Technieken uit je basisplanning die in het Masterplan elders staan, schuiven mee, behalve als je ze al als behandeld hebt gemarkeerd of zelf hebt verplaatst."
+  },
+  {
+   "q": "Kan ik mijn basisplanning terugzetten?",
+   "a": "Kies op het planbord de knop Basisplanning per leeftijd en vink de leeftijdscategorieën aan. Wat er al staat blijft staan; alleen ontbrekende vaardigheden worden toegevoegd."
+  },
+  {
+   "q": "Hoe zet ik oefeningen van het planbord in een training?",
+   "a": "Klik op een leerdoel op het planbord: je komt in de Leerlijn bij de oefeningen voor dat leerdoel en die leeftijd, en zet een oefening met één klik in een training. Bij de vaardigheden klik je op een vaardigheid en kies je Aan training toevoegen; de gekoppelde oefeningen komen dan mee. In de weergave Per team kun je ook direct een training maken voor deze week."
+  },
+  {
+   "q": "Welke leerdoelen train ik met mijn team?",
+   "a": "Kijk onder Leerlijn bij de leeftijd van je team, of onder Opleidingsplan → Leerlijn per leeftijd. Op het planbord staat per blok welke leerdoelen je dit seizoen traint."
+  },
+  {
+   "q": "Wat betekenen A, T en V?",
+   "a": "De fase van een leerdoel bij een leeftijd: Aanleren (nieuwe techniek in eenvoudige situaties), Toepassen (gebruiken in spelvormen) en Verbeteren (sneller en effectiever onder weerstand). Een leeg vak betekent: bij deze leeftijd nog geen trainingsdoel."
+  },
+  {
+   "q": "Waarom zie ik bij een leerdoel weinig of geen oefeningen?",
+   "a": "Een oefening verschijnt alleen als hij een vaardigheid van het leerdoel traint en geschikt is voor die leeftijd. Kijk ook onder Meer oefeningen (andere fase), kies een ander leerdoel uit het thema of kijk bij een jongere leeftijd. Bij je eigen oefeningen pas je de indeling aan onder Leerlijn."
+  },
+  {
+   "q": "Kan ik zelf bepalen bij welk leerdoel een oefening hoort?",
+   "a": "Ja, bij je eigen oefeningen: open de oefening, kies Bewerken en pas onder Leerlijn de leerdoelen, vaardigheden en leeftijden aan. Oefeningen uit de Oefeningenbank deelt de sitebeheerder in."
+  },
+  {
+   "q": "Hoe houd ik bij wat mijn team heeft getraind?",
+   "a": "Klik na elke training op Training gegeven en bevestig de leerdoelen. Op het planbord onder Wat is getraind zie je per leerdoel hoe vaak en wanneer je het hebt getraind, en wat nog niet aan bod is geweest."
+  },
+  {
+   "q": "Mijn training duurt korter dan gepland. Moet ik alle tijden aanpassen?",
+   "a": "Nee. Pas de begin- of eindtijd aan; de minuten van de blokken en onderdelen worden naar verhouding aangepast. Klopt het totaal niet, dan zie je de knop Tijden verdelen."
+  },
+  {
+   "q": "Hoe zie ik welke oefeningen nieuw zijn?",
+   "a": "Bovenaan de lijst met oefeningen staat Laatst toegevoegd. Met het filter Toegevoegd zie je alleen de oefeningen van de afgelopen week, maand of drie maanden, nieuwste eerst."
+  },
+  {
+   "q": "Ik zie geen komende training bij Aan training toevoegen.",
+   "a": "Je hebt nog geen komende training van dit team. Maak eerst een training onder Trainingen."
+  },
+  {
+   "q": "Waar komen datum, tijd en locatie van een nieuwe training vandaan?",
+   "a": "Uit de trainingstijden van het team, onder Teams. Staan die er niet, dan vul je ze zelf in."
+  },
+  {
+   "q": "Zien andere coaches mijn oefeningen?",
+   "a": "Alleen als je Delen met andere coaches aanzet. Anders zie alleen jij ze, en de sitebeheerder."
+  },
+  {
+   "q": "Kan ik oefeningen uit een pdf importeren?",
+   "a": "Nee, dat doet de sitebeheerder voor de Oefeningenbank. Je kunt wel zelf oefeningen maken, of een oefening uit de bank kopiëren en aanpassen."
+  },
+  {
+   "q": "Hoe deel ik een playbook met mijn spelers?",
+   "a": "Open het playbook en kies Link aanmaken. Zet de link in de teamapp. Spelers hoeven niet in te loggen."
+  },
+  {
+   "q": "Hoe koppel ik een oefening aan een play?",
+   "a": "Open de oefening en kies onder Playbook de knop Aan playbook koppelen, of open de play met Bewerken en zoek de oefening onder Inoefenen met. Bij Aan training toevoegen van de play komt de oefening mee."
+  },
+  {
+   "q": "Kan ik een getekende opstelling hergebruiken?",
+   "a": "Ja. Klik in de tekentool op Sjablonen en sla de tekening op als sjabloon. Bij een volgende oefening of play kies je hem via Sjablonen → Gebruiken."
+  },
+  {
+   "q": "Kan ik een training afdrukken?",
+   "a": "Ja. Open de training en kies Afdrukken. Je krijgt de training op A4 met een overzicht van de tijden en per onderdeel de beschrijving, de coachingspunten en de diagrammen, ook op te slaan als pdf. Tags staan er niet op."
+  },
+  {
+   "q": "Kan ik een training bewerken op mijn telefoon?",
+   "a": "Ja. Open de training en tik rechtsboven op Bewerken. Met de knop Zaalversie ga je terug naar de leesversie."
+  },
+  {
+   "q": "Werkt het op mijn telefoon?",
+   "a": "Ja. Op een telefoon of tablet opent een training in de zaalversie: grote letters, starttijden per blok, oefeningen afvinken en het scherm blijft aan. Met Bewerken pas je de training aan."
+  },
+  {
+   "q": "Wat is het verschil met TC Portaal?",
+   "a": "Online Basketball Coach is voor de coach zelf. TC Portaal is voor technische commissies van clubs: teams, trainers, evaluaties en vergaderingen voor de hele club."
+  },
+  {
+   "q": "Hoe wijzig ik mijn e-mailadres?",
+   "a": "Klik rechtsboven op je initialen en kies bij E-mailadres Wijzigen. We sturen een bevestigingslink naar je nieuwe adres; pas na het klikken verandert het."
+  },
+  {
+   "q": "Wat gebeurt er als ik mijn account verwijder?",
+   "a": "Je account en je coachomgeving met teams, trainingen, playbooks, wiki en eigen vaardigheden worden definitief verwijderd. Oefeningen die je gedeeld had, blijven in de Oefeningenbank voor andere coaches."
+  },
+  {
+   "q": "Hoe betaal ik mijn abonnement?",
+   "a": "Bij het aanmelden betaal je direct via Mollie met iDEAL, creditcard of Bancontact. Daarna wordt het abonnement elk jaar automatisch verlengd."
+  },
+  {
+   "q": "Hoe zeg ik mijn abonnement op?",
+   "a": "Ga naar Mijn account → Abonnement en klik op Opzeggen. In het eerste jaar loopt het abonnement tot het einde van dat jaar. Daarna geldt een opzegtermijn van een maand en krijg je de volle maanden erna terug."
+  },
+  {
+   "q": "Waarom kan ik niets meer wijzigen?",
+   "a": "Je abonnement is verlopen of nog niet betaald. Je gegevens blijven bewaard. Klik op Betalen in de balk bovenaan om weer verder te kunnen."
+  },
+  {
+   "q": "Kan ik mijn abonnement ongedaan maken?",
+   "a": "Ja, binnen 14 dagen na je eerste betaling. Ga naar Mijn account → Abonnement → Abonnement herroepen. Je betaalt alleen voor de dagen dat je de app kon gebruiken."
+  }
+ ],
+ "changelog": [
+  {
+   "version": "1.0.0",
+   "date": "november 2026",
+   "title": "Help, je account en de zaalversie",
+   "items": [
+    {
+     "type": "nieuw",
+     "text": "De leerlijn: per leeftijd 12 thema’s en 37 leerdoelen met hun fase (aanleren, toepassen, verbeteren). Kies een leeftijd, thema en leerdoel en je ziet de vaardigheden en de oefeningen die passen."
+    },
+    {
+     "type": "nieuw",
+     "text": "Opleidingsplan: eerst de leerlijn per leeftijd, met alle leerdoelen van U10 tot U20 en de spelprincipes in coachtaal. Je eigen plan staat onder Plan en visie."
+    },
+    {
+     "type": "nieuw",
+     "text": "Planbord met leerdoelen: per leeftijd verdeel je de leerdoelen over de blokken. De vaardigheden blijven beschikbaar met de knop Vaardigheden."
+    },
+    {
+     "type": "nieuw",
+     "text": "Wat is getraind: bij Training gegeven bevestig je welke leerdoelen je hebt getraind. Op het planbord zie je per leerdoel hoe vaak en wanneer, en wat nog aandacht nodig heeft."
+    },
+    {
+     "type": "nieuw",
+     "text": "Oefeningen worden automatisch ingedeeld in de leerlijn. In je eigen oefening pas je dat aan onder Leerlijn."
+    },
+    {
+     "type": "nieuw",
+     "text": "Coachingspunten bij een oefening: waar je op let en wat je roept. Ze staan ook in de zaalversie en op de afdruk."
+    },
+    {
+     "type": "nieuw",
+     "text": "Oefeningen: Laatst toegevoegd bovenaan de lijst en een filter op datum toegevoegd."
+    },
+    {
+     "type": "beter",
+     "text": "Verander je de begin- of eindtijd van een training, dan worden de tijden van de blokken en onderdelen naar verhouding aangepast."
+    },
+    {
+     "type": "beter",
+     "text": "Training afdrukken: op A4, met de titel over de hele breedte, een overzicht van de tijden en de diagrammen naast of onder de tekst. Zonder tags."
+    },
+    {
+     "type": "opgelost",
+     "text": "Prijs en valuta: de prijs per jaar wordt goed opgeslagen ook als je hem invult als 89,00, en je kiest de valuta (euro, dollar of pond)."
+    },
+    {
+     "type": "nieuw",
+     "text": "Oefeningen en plays exporteren en importeren: één bestand met diagrammen, afbeeldingen en video's, dat je ook in TC Portaal kunt importeren (en andersom)."
+    },
+    {
+     "type": "nieuw",
+     "text": "De app is beschikbaar in het Engels. Hij volgt de taal van de site. Op een Engelse site zijn ook de vaardigheden en de oefeningen uit de import Engels."
+    },
+    {
+     "type": "nieuw",
+     "text": "Op een site in een andere taal dan Nederlands zit niets meer van de NBB in de app: geen Masterplan, geen NBB-leeftijdscategorieën, en de centrale bank bevat alleen de vaardigheden van onlinebasketballcoach.nl."
+    },
+    {
+     "type": "opgelost",
+     "text": "Een site die in het Nederlands is gevuld en nu Engels draait, wordt eenmalig omgezet: Nederlandse en Engelse versies van dezelfde vaardigheid worden samengevoegd, en vaardigheden, categorieën en geïmporteerde oefeningen worden Engels. Tekst die je zelf hebt aangepast, blijft staan."
+    },
+    {
+     "type": "opgelost",
+     "text": "Account verwijderen op een Engelse site: DELETE typen werkt nu (VERWIJDER blijft ook werken). Wordt een coach verwijderd, dan verdwijnen ook zijn teamtoewijzingen en plan-bevestigingen in een club waar hij lid van was."
+    },
+    {
+     "type": "nieuw",
+     "text": "Aanmelden met een jaarabonnement: direct betalen via Mollie, daarna automatisch verlengen. Opzeggen kan in Mijn account."
+    },
+    {
+     "type": "nieuw",
+     "text": "Herroepen binnen 14 dagen met één knop, opzeggen na het eerste jaar met een maand opzegtermijn en terugbetaling, en een herinnering 30 dagen voor elke verlenging."
+    },
+    {
+     "type": "nieuw",
+     "text": "Zaalversie van een training: grote letters, starttijd per blok, oefeningen afvinken en het scherm blijft aan. Op telefoon en tablet opent een training zo; met Bewerken pas je hem aan."
+    },
+    {
+     "type": "nieuw",
+     "text": "Help in de app: een vraagteken met uitleg op elk scherm, handleidingen, veelgestelde vragen en een contactformulier."
+    },
+    {
+     "type": "nieuw",
+     "text": "Mijn account: naam, e-mailadres en wachtwoord wijzigen, en je account verwijderen."
+    },
+    {
+     "type": "nieuw",
+     "text": "Op het dashboard: de nieuwste pagina’s uit de wiki voor alle coaches."
+    },
+    {
+     "type": "nieuw",
+     "text": "Bij trainingen: locatie, mededelingen, afwezigheid, aandachtspunten van de vorige training en reflectie."
+    },
+    {
+     "type": "nieuw",
+     "text": "Oefeningen aan een play koppelen vanuit de oefening, en zoeken bij het koppelen van oefeningen en vaardigheden in een play."
+    },
+    {
+     "type": "nieuw",
+     "text": "Sjablonen voor diagrammen: sla een getekende opstelling op en gebruik hem opnieuw in een oefening of play."
+    },
+    {
+     "type": "beter",
+     "text": "Koppen in oefeningen en vaardigheden zijn vet en groter."
+    },
+    {
+     "type": "nieuw",
+     "text": "Basisplanning op het planbord uit de Vaardighedenbank; het Masterplan laden is een keuze."
+    },
+    {
+     "type": "beter",
+     "text": "Help staat in het menu onder Mijn omgeving; je account open je rechtsboven via je initialen."
+    },
+    {
+     "type": "beter",
+     "text": "Trainingen met tabbladen Programma, Voor de training, Reflectie en Gegevens."
+    },
+    {
+     "type": "beter",
+     "text": "Vaardigheden en oefeningen in een overzichtelijker indeling, ook op telefoon en tablet."
+    },
+    {
+     "type": "beter",
+     "text": "Nieuwe huisstijl, gelijk aan TC Portaal."
+    },
+    {
+     "type": "opgelost",
+     "text": "Geen dubbele vaardigheden meer tussen de Vaardighedenbank en het Masterplan."
+    },
+    {
+     "type": "opgelost",
+     "text": "De lijn rond de huidige week op het planbord is overal even dik en valt niet meer weg."
+    },
+    {
+     "type": "opgelost",
+     "text": "Knoppen zoals Annuleren kregen in sommige thema’s een zwarte balk bij hover."
+    }
+   ]
+  }
+ ]
+}

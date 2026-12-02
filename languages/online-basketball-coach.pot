@@ -1,0 +1,8480 @@
+# Copyright (C) 2026 De NAK
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Online Basketball Coach 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/online-basketball-coach\n"
+"POT-Creation-Date: 2026-11-24T13:42:09+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: online-basketball-coach\n"
+"X-Generator: WP-CLI 2.12.0\n"
+
+#. Plugin Name of the plugin
+#: online-basketball-coach.php includes/Domain/Core/AccountCleanup.php:31
+msgid "Online Basketball Coach"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: online-basketball-coach.php
+msgid "https://onlinebasketballcoach.nl"
+msgstr ""
+
+#. Description of the plugin
+#: online-basketball-coach.php
+msgid ""
+"Remake van onlinebasketballcoach.nl op basis van TC Manager, voor "
+"zelfstandige basketbalcoaches: opleidingsplan, vaardigheden, oefeningen met "
+"tekentool, trainingen en playbooks. Clubcoaches gebruiken TC Portaal "
+"(tcportaal.nl)."
+msgstr ""
+
+#. Author of the plugin
+#: online-basketball-coach.php
+msgid "De NAK"
+msgstr ""
+
+#: includes/Admin/HelpAdmin.php:13 includes/Admin/HelpAdmin.php:70
+#: assets/app/app.js:4514
+msgid "Schermteksten"
+msgstr ""
+
+#: includes/Admin/HelpAdmin.php:26
+msgid ""
+"Deze teksten staan in de app onder Help. Gepubliceerde items zijn direct "
+"zichtbaar voor alle coaches; concepten niet. Het veld Volgorde (rechts bij "
+"het bewerken) bepaalt de volgorde in de app."
+msgstr ""
+
+#: includes/Admin/HelpAdmin.php:35
+msgid "Nieuwere standaardtekst beschikbaar"
+msgstr ""
+
+#: includes/Admin/HelpAdmin.php:35
+msgid ""
+"Deze teksten zijn hier aangepast, en de plugin heeft er een nieuwere versie "
+"van. Jouw tekst blijft staan. Neem je de standaardtekst over, dan blijft "
+"jouw versie bewaard onder Revisies."
+msgstr ""
+
+#: includes/Admin/HelpAdmin.php:38
+msgid "Standaardtekst overnemen"
+msgstr ""
+
+#: includes/Admin/HelpAdmin.php:38
+msgid "Mijn tekst houden"
+msgstr ""
+
+#: includes/Admin/HelpAdmin.php:46 includes/Admin/HelpAdmin.php:118
+msgid "Geen toegang."
+msgstr ""
+
+#: includes/Admin/HelpAdmin.php:52
+msgid "Je tekst blijft staan."
+msgstr ""
+
+#: includes/Admin/HelpAdmin.php:55
+msgid "Standaardtekst overgenomen. Je eigen versie staat onder Revisies."
+msgstr ""
+
+#: includes/Admin/HelpAdmin.php:74
+msgid ""
+"Elk scherm in de app heeft een vraagteken rechtsboven. Daarachter staat een "
+"korte uitleg en een link naar een handleiding. Laat een veld leeg voor de "
+"standaardtekst (lichtgrijs)."
+msgstr ""
+
+#: includes/Admin/HelpAdmin.php:76
+msgid "Handleidingen bewerken"
+msgstr ""
+
+#: includes/Admin/HelpAdmin.php:77
+msgid "Veelgestelde vragen bewerken"
+msgstr ""
+
+#: includes/Admin/HelpAdmin.php:83
+msgid "Scherm"
+msgstr ""
+
+#: includes/Admin/HelpAdmin.php:83 assets/app/app.js:636
+#: assets/app/app.js:3817 assets/app/app.js:3939
+msgid "Uitleg"
+msgstr ""
+
+#: includes/Admin/HelpAdmin.php:83 includes/Domain/Help/HelpContent.php:50
+msgid "Handleiding"
+msgstr ""
+
+#: includes/Admin/HelpAdmin.php:92
+#, php-format
+msgid "Standaard (%s)"
+msgstr ""
+
+#: includes/Admin/HelpAdmin.php:102 assets/app/app.js:191
+#: assets/app/app.js:465 assets/app/app.js:718 assets/app/app.js:1175
+#: assets/app/app.js:1239 assets/app/app.js:1471 assets/app/app.js:1616
+#: assets/app/app.js:2289 assets/app/app.js:2549 assets/app/app.js:2688
+#: assets/app/app.js:3494 assets/app/app.js:3686 assets/app/app.js:4029
+#: assets/app/app.js:4320 assets/app/app.js:4580
+msgid "Opslaan"
+msgstr ""
+
+#: includes/Admin/HelpAdmin.php:105
+msgid "Standaardteksten"
+msgstr ""
+
+#: includes/Admin/HelpAdmin.php:106
+msgid ""
+"Bij een update van de plugin worden nieuwe handleidingen en vragen "
+"automatisch toegevoegd. Wat je zelf hebt aangepast of verwijderd blijft "
+"zoals het is. Met de knop hieronder zet je verwijderde standaardteksten "
+"terug; bestaande teksten worden niet overschreven."
+msgstr ""
+
+#: includes/Admin/HelpAdmin.php:110
+msgid "Ontbrekende standaardteksten terugzetten"
+msgstr ""
+
+#: includes/Admin/HelpAdmin.php:149 includes/Domain/Help/HelpService.php:145
+msgid "Schermteksten opgeslagen."
+msgstr ""
+
+#. translators: %d: number of texts
+#: includes/Admin/HelpAdmin.php:172
+#, php-format
+msgid "%d standaardteksten teruggezet."
+msgstr ""
+
+#. translators: %d: number of texts
+#: includes/Admin/HelpAdmin.php:172
+msgid "Er ontbrak niets."
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:23 includes/Admin/SettingsAdmin.php:114
+#: assets/app/app.js:1757 assets/app/app.js:4042 assets/app/app.js:4057
+#: assets/app/app.js:4386
+msgid "Instellingen"
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:49 includes/Admin/SettingsAdmin.php:68
+msgid "Geen rechten."
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:99
+msgid "Coachomgeving aangemaakt."
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:101
+msgid "Vul een naam in en een e-mailadres van een bestaand account."
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:103
+msgid ""
+"Voor zelfstandige coaches: elke coach werkt in een eigen omgeving met "
+"opleidingsplan, vaardigheden, oefeningen, trainingen en playbooks. "
+"Clubcoaches verwijs je naar TC Portaal (tcportaal.nl). De app staat op de "
+"pagina met de shortcode [online_basketball_coach]."
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:104
+msgid "App openen"
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:106
+#: includes/Domain/Core/ClubService.php:48
+msgid "Centrale oefeningenbank"
+msgstr ""
+
+#. translators: 1: central, 2: shared, 3: private exercises
+#: includes/Admin/SettingsAdmin.php:109
+#, php-format
+msgid ""
+"%1$d oefeningen in de centrale bank (zichtbaar voor alle coaches) · %2$d "
+"gedeeld door coaches · %3$d niet gedeeld (alleen zichtbaar voor de coach en "
+"sitebeheerders)."
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:111
+msgid "Centrale oefeningenbank beheren"
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:112
+msgid ""
+"In de app kies je bovenaan de werkruimte \"Centrale oefeningenbank\". "
+"Oefeningen die je daar maakt, ziet elke coach. Oefeningen van coaches zie je"
+" daar ook; met Kopiëren neem je er een op in de centrale bank."
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:118
+msgid "App-pagina"
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:120
+msgid "Zelf aanmelden"
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:121
+msgid "Ingelogde coaches zonder omgeving maken er zelf één aan."
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:122
+msgid ""
+"Zet ook Instellingen → Algemeen → \"Iedereen kan registreren\" aan als "
+"coaches zelf een account moeten kunnen maken."
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:124
+msgid "Betaald abonnement"
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:125
+msgid ""
+"Coaches melden zich aan op de app-pagina en betalen direct via Mollie voor "
+"een jaar. Daarna verlengt Mollie elk jaar automatisch, tot de coach opzegt. "
+"Zonder betaald jaar is de eigen omgeving van een coach alleen-lezen. "
+"Sitebeheerders en coaches met gratis toegang betalen niet."
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:127
+msgid "Abonnement verplicht"
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:128
+msgid "Coaches betalen per jaar om de app te gebruiken"
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:129
+msgid ""
+"Vul een Mollie API-sleutel in; zonder sleutel kan niemand betalen of zich "
+"aanmelden."
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:130
+msgid "Mollie API-sleutel"
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:132
+msgid ""
+"Mollie-dashboard → Ontwikkelaars → API-sleutels. Begin met de test_-sleutel;"
+" dan betaal je niet echt. Of zet OBC_MOLLIE_KEY in wp-config.php."
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:133 includes/Frontend/App.php:168
+msgid "Testmodus: er wordt niet echt betaald."
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:134
+msgid ""
+"Voor de automatische verlenging moeten in Mollie SEPA-incasso en (voor "
+"creditcard) terugkerende betalingen aan staan. Webhook (wordt automatisch "
+"meegegeven):"
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:135
+msgid "Prijs per jaar"
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:136
+msgid "inclusief btw"
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:137
+msgid ""
+"Een nieuwe prijs geldt voor nieuwe abonnementen; lopende abonnementen "
+"verlengen tegen hun oude prijs."
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:138
+msgid "Omschrijving"
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:139
+#: includes/Domain/Billing/Subscription.php:64
+msgid "Online Basketball Coach – jaarabonnement"
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:139
+msgid "Staat op het bankafschrift en in de bevestigingsmail."
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:140
+msgid "Algemene voorwaarden"
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:141
+msgid ""
+"Met een link moet een nieuwe coach de voorwaarden accepteren bij het "
+"aanmelden."
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:142
+msgid "Privacyverklaring"
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:143
+msgid "Leeg = de privacypagina uit Instellingen → Privacy van WordPress."
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:144
+msgid "Aanmeldpagina"
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:145
+msgid "— Op de app-pagina zelf —"
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:146
+msgid ""
+"Zet de shortcode <code>[obc_aanmelden]</code> op een eigen pagina "
+"(bijvoorbeeld met uitleg en prijs erboven) en kies die pagina hier. De app-"
+"pagina toont dan een knop Aanmelden naar die pagina. Opties: "
+"<code>title=\"…\"</code>, <code>intro=\"…\"</code>, <code>login=\"0\"</code>"
+" (zonder link naar inloggen)."
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:148 assets/app/app.js:2256
+#: assets/app/app.js:2315
+msgid "Overig"
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:150
+msgid "Logboek bewaren"
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:151
+msgid "maanden"
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:151
+msgid ""
+"Oudere regels uit het logboek van handelingen worden elke nacht verwijderd. "
+"Noem deze termijn in je privacyverklaring."
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:152
+msgid "E-mail voor vragen"
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:154
+msgid ""
+"Vragen die coaches via Help → Contact sturen, komen op dit adres binnen. "
+"Leeg = het beheerdersadres van de site."
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:154
+msgid "Handleidingen en schermteksten beheren"
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:155
+msgid "Anthropic API-sleutel"
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:157
+msgid ""
+"Optioneel, aanbevolen: Claude leest pdf’s met oefeningen in elke opmaak en "
+"taal (ook gescand en met meerdere oefeningen per pdf) en zet tekeningen om "
+"naar bewerkbare diagrammen. Zonder sleutel worden alleen pdf’s met tekst en "
+"herkenbare koppen gelezen. Of zet OBC_ANTHROPIC_KEY in wp-config.php."
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:158
+msgid "Model"
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:164
+msgid "Coaches"
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:173
+msgid "Sitebeheerder"
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:173
+msgid "Gratis toegang"
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:177
+#, php-format
+msgid "Betaald, verlengt op %s"
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:177
+#, php-format
+msgid "Betaald tot %s"
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:178
+#, php-format
+msgid "Betaald tot %s (geen automatische verlenging)"
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:179
+#, php-format
+msgid "Opgezegd, loopt tot %s"
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:180
+msgid "Verlenging mislukt"
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:181
+msgid "Geen abonnement"
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:184
+msgid "alleen-lezen"
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:188 assets/app/app.js:4092
+msgid "Omgeving"
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:188
+#: includes/Infrastructure/Authorization/Policy.php:29
+#: includes/Infrastructure/Authorization/Policy.php:30 includes/Plugin.php:18
+#: assets/app/app.js:23
+msgid "Coach"
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:188
+msgid "Aangemaakt"
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:188 assets/app/app.js:4657
+#: assets/app/app.js:4809
+msgid "Abonnement"
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:191
+msgid "Nog geen coaches."
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:200
+msgid "Gratis toegang intrekken"
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:200
+msgid "Gratis toegang geven"
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:207
+msgid ""
+"Alle huidige coaches gratis toegang geven? Nieuwe coaches betalen gewoon."
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:210
+msgid "Alle huidige coaches gratis toegang geven"
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:211
+msgid ""
+"Handig voordat je het abonnement verplicht maakt, zodat bestaande coaches "
+"niet ineens alleen-lezen zijn."
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:215
+msgid "Omgeving aanmaken voor een coach"
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:220 includes/Frontend/App.php:162
+#: assets/app/app.js:219 assets/app/app.js:358 assets/app/app.js:671
+#: assets/app/app.js:1222 assets/app/app.js:1240 assets/app/app.js:2065
+#: assets/app/app.js:2693 assets/app/app.js:3218 assets/app/app.js:3499
+#: assets/app/app.js:3974 assets/app/app.js:4085 assets/app/app.js:4321
+#: assets/app/app.js:4354 assets/app/app.js:4361 assets/app/app.js:4405
+#: assets/app/app.js:4429 assets/app/app.js:4642
+msgid "Naam"
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:221
+msgid "Coach (e-mail)"
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:221
+msgid "Leeg = jij"
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:221
+msgid "Een bestaand WordPress-account. Elke coach heeft één omgeving."
+msgstr ""
+
+#: includes/Admin/SettingsAdmin.php:223
+msgid "Aanmaken"
+msgstr ""
+
+#: includes/Api/V1/Router.php:201
+msgid "Log in om verder te gaan."
+msgstr ""
+
+#: includes/Api/V1/Router.php:212
+msgid "Geen toegang tot deze werkruimte."
+msgstr ""
+
+#: includes/Api/V1/Router.php:215
+msgid ""
+"Je abonnement is verlopen. Je kunt alles bekijken, maar pas weer iets "
+"wijzigen als je hebt betaald (Mijn account → Abonnement)."
+msgstr ""
+
+#: includes/Api/V1/Router.php:253
+msgid "Er ging iets mis. Probeer het opnieuw."
+msgstr ""
+
+#: includes/Domain/Billing/Mollie.php:28 assets/app/app.js:4771
+msgid ""
+"Betalen is nog niet ingesteld. Neem contact op met de beheerder van de site."
+msgstr ""
+
+#: includes/Domain/Billing/Mollie.php:41
+msgid ""
+"De betaalprovider is even niet bereikbaar. Probeer het over een paar minuten"
+" opnieuw."
+msgstr ""
+
+#: includes/Domain/Billing/Mollie.php:50
+msgid ""
+"De betaling kon niet worden gestart. Probeer het later opnieuw of neem "
+"contact op met de beheerder."
+msgstr ""
+
+#: includes/Domain/Billing/Subscription.php:199 assets/app/app.js:4747
+#: assets/app/app.js:4748
+msgid "Er is geen abonnement nodig."
+msgstr ""
+
+#: includes/Domain/Billing/Subscription.php:204
+msgid ""
+"Je hebt al een paar keer een betaling gestart. Probeer het over een uur "
+"opnieuw."
+msgstr ""
+
+#: includes/Domain/Billing/Subscription.php:363
+msgid "Terugbetaling handmatig doen"
+msgstr ""
+
+#: includes/Domain/Billing/Subscription.php:363
+#, php-format
+msgid ""
+"De terugbetaling van %1$s aan %2$s <%3$s> (%4$s) is niet gelukt via de API.\n"
+"Betaling: %5$s\n"
+"Doe de terugbetaling in het Mollie-dashboard.\n"
+"\n"
+"Fout: %6$s"
+msgstr ""
+
+#: includes/Domain/Billing/Subscription.php:386
+#, php-format
+msgid "Opzegging Online Basketball Coach: %d maanden terug"
+msgstr ""
+
+#: includes/Domain/Billing/Subscription.php:389
+#, php-format
+msgid ""
+"Je krijgt %1$s terug voor %2$d maanden. Dat staat binnen een paar werkdagen "
+"op je rekening."
+msgstr ""
+
+#: includes/Domain/Billing/Subscription.php:389
+#: includes/Domain/Billing/Subscription.php:436
+msgid ""
+"We regelen de terugbetaling met de hand; je hoort van ons als het gedaan is."
+msgstr ""
+
+#: includes/Domain/Billing/Subscription.php:390
+msgid "Je abonnement is opgezegd"
+msgstr ""
+
+#: includes/Domain/Billing/Subscription.php:390
+#, php-format
+msgid ""
+"Je hebt je abonnement op Online Basketball Coach opgezegd. Je kunt de app gewoon gebruiken tot %s; daarna kun je alles nog bekijken, maar niet meer wijzigen.\n"
+"\n"
+"%s\n"
+"\n"
+"Bedenk je je? In Mijn account zet je de verlenging weer aan."
+msgstr ""
+
+#: includes/Domain/Billing/Subscription.php:391
+#, php-format
+msgid "Opgezegd. Je kunt de app gebruiken tot %s."
+msgstr ""
+
+#: includes/Domain/Billing/Subscription.php:423
+msgid "Je abonnement is al herroepen."
+msgstr ""
+
+#: includes/Domain/Billing/Subscription.php:426
+msgid ""
+"De bedenktijd van 14 dagen is voorbij. Je kunt het abonnement wel opzeggen."
+msgstr ""
+
+#: includes/Domain/Billing/Subscription.php:429
+msgid "Bevestig de herroeping."
+msgstr ""
+
+#: includes/Domain/Billing/Subscription.php:433
+msgid "Herroeping Online Basketball Coach"
+msgstr ""
+
+#: includes/Domain/Billing/Subscription.php:435
+#, php-format
+msgid ""
+"Je hebt je abonnement op Online Basketball Coach herroepen op %1$s.\n"
+"\n"
+"Je hebt de app %2$d dagen kunnen gebruiken; daarvoor betaal je %3$s. Je krijgt %4$s terug op de rekening of kaart waarmee je betaalde, binnen 14 dagen.\n"
+"\n"
+"Je coachomgeving is nu alleen-lezen. Wil je alles laten verwijderen, verwijder dan je account in Mijn account."
+msgstr ""
+
+#: includes/Domain/Billing/Subscription.php:437
+msgid "Bevestiging van je herroeping"
+msgstr ""
+
+#: includes/Domain/Billing/Subscription.php:439
+msgid "Herroeping"
+msgstr ""
+
+#: includes/Domain/Billing/Subscription.php:439
+#, php-format
+msgid "%1$s <%2$s> heeft het abonnement herroepen. Terug: %3$s%4$s."
+msgstr ""
+
+#: includes/Domain/Billing/Subscription.php:439
+msgid "(NIET gelukt via de API: doe het in het Mollie-dashboard)"
+msgstr ""
+
+#: includes/Domain/Billing/Subscription.php:440
+#, php-format
+msgid ""
+"Je abonnement is herroepen. Je krijgt %s terug; de bevestiging staat in je "
+"e-mail."
+msgstr ""
+
+#: includes/Domain/Billing/Subscription.php:455
+msgid "Je abonnement wordt binnenkort verlengd"
+msgstr ""
+
+#: includes/Domain/Billing/Subscription.php:456
+#, php-format
+msgid ""
+"Op %1$s wordt je abonnement op Online Basketball Coach automatisch verlengd. We schrijven dan %2$s af.\n"
+"\n"
+"Wil je niet verlengen? Zeg dan vóór die datum op in de app onder Mijn account → Abonnement. Ook na de verlenging kun je altijd opzeggen met een maand opzegtermijn; de volle maanden daarna krijg je terug."
+msgstr ""
+
+#: includes/Domain/Billing/Subscription.php:486
+msgid ""
+"Er is geen machtiging meer voor automatische verlenging. Je kunt opnieuw "
+"betalen zodra je jaar afloopt."
+msgstr ""
+
+#: includes/Domain/Billing/Subscription.php:489
+#, php-format
+msgid "Je abonnement wordt op %s weer automatisch verlengd."
+msgstr ""
+
+#: includes/Domain/Billing/Subscription.php:582
+#, php-format
+msgid "Hallo %s,"
+msgstr ""
+
+#: includes/Domain/Billing/Subscription.php:590
+msgid "Je abonnement is verlengd"
+msgstr ""
+
+#: includes/Domain/Billing/Subscription.php:590
+msgid "Bedankt voor je betaling"
+msgstr ""
+
+#: includes/Domain/Billing/Subscription.php:591
+#, php-format
+msgid ""
+"We hebben je betaling van %1$s ontvangen voor %2$s.\n"
+"Je abonnement loopt tot en met %3$s."
+msgstr ""
+
+#: includes/Domain/Billing/Subscription.php:592
+msgid ""
+"Je hebt gevraagd om direct te beginnen. Je kunt het abonnement binnen 14 "
+"dagen na deze bevestiging herroepen; je betaalt dan alleen voor de dagen dat"
+" je de app kon gebruiken."
+msgstr ""
+
+#: includes/Domain/Billing/Subscription.php:593
+#, php-format
+msgid "Algemene voorwaarden: %s"
+msgstr ""
+
+#: includes/Domain/Billing/Subscription.php:594
+#, php-format
+msgid ""
+"Op %s wordt het abonnement automatisch met een jaar verlengd. Opzeggen kan "
+"in de app onder Mijn account."
+msgstr ""
+
+#: includes/Domain/Billing/Subscription.php:594
+msgid "Je abonnement wordt niet automatisch verlengd."
+msgstr ""
+
+#: includes/Domain/Billing/Subscription.php:599
+msgid "Verlenging niet gelukt"
+msgstr ""
+
+#: includes/Domain/Billing/Subscription.php:599
+#, php-format
+msgid ""
+"De automatische verlenging van je abonnement is niet gelukt. Je kunt de app nog %d dagen gewoon gebruiken.\n"
+"\n"
+"Betaal in de app onder Mijn account → Abonnement om door te gaan."
+msgstr ""
+
+#: includes/Domain/Core/AccountCleanup.php:32
+msgid ""
+"de coachomgeving van deze gebruiker wordt ook verwijderd: teams, "
+"opleidingsplannen, vaardigheden, oefeningen, trainingen, playbooks, wiki, "
+"planbord en bestanden. Gedeelde oefeningen gaan naar de centrale "
+"oefeningenbank, zodat andere coaches ze houden. Dit kan niet ongedaan worden"
+" gemaakt."
+msgstr ""
+
+#: includes/Domain/Core/AccountService.php:63
+msgid "Je gegevens zijn opgeslagen."
+msgstr ""
+
+#: includes/Domain/Core/AccountService.php:70
+msgid "Je huidige wachtwoord klopt niet."
+msgstr ""
+
+#: includes/Domain/Core/AccountService.php:70
+msgid "Klopt niet."
+msgstr ""
+
+#: includes/Domain/Core/AccountService.php:82
+msgid "Vul een geldig e-mailadres in."
+msgstr ""
+
+#: includes/Domain/Core/AccountService.php:82
+msgid "Ongeldig."
+msgstr ""
+
+#: includes/Domain/Core/AccountService.php:86
+msgid "Dit is al je e-mailadres."
+msgstr ""
+
+#: includes/Domain/Core/AccountService.php:90
+msgid "Dit e-mailadres is al in gebruik."
+msgstr ""
+
+#. translators: 1: name, 2: link
+#: includes/Domain/Core/AccountService.php:97
+#, php-format
+msgid ""
+"Hallo %1$s,\n"
+"\n"
+"Je wilt je e-mailadres bij Online Basketball Coach wijzigen naar dit adres. Klik binnen 24 uur op deze link om het te bevestigen:\n"
+"\n"
+"%2$s\n"
+"\n"
+"Heb je dit niet zelf gedaan? Dan kun je deze e-mail negeren."
+msgstr ""
+
+#: includes/Domain/Core/AccountService.php:101
+msgid "[Online Basketball Coach] Bevestig je nieuwe e-mailadres"
+msgstr ""
+
+#: includes/Domain/Core/AccountService.php:102
+msgid ""
+"De bevestigingsmail kon niet worden verstuurd. Probeer het later opnieuw."
+msgstr ""
+
+#. translators: %s: e-mail address
+#: includes/Domain/Core/AccountService.php:106
+#, php-format
+msgid ""
+"We hebben een bevestigingslink gestuurd naar %s. Je e-mailadres verandert "
+"pas na het klikken op die link."
+msgstr ""
+
+#: includes/Domain/Core/AccountService.php:148 includes/Frontend/App.php:129
+msgid "Kies een wachtwoord van minstens 10 tekens."
+msgstr ""
+
+#: includes/Domain/Core/AccountService.php:148
+msgid "Te kort."
+msgstr ""
+
+#: includes/Domain/Core/AccountService.php:151
+msgid "Je nieuwe wachtwoord is hetzelfde als je huidige."
+msgstr ""
+
+#: includes/Domain/Core/AccountService.php:165
+msgid ""
+"Je wachtwoord is gewijzigd. Op andere apparaten moet je opnieuw inloggen."
+msgstr ""
+
+#: includes/Domain/Core/AccountService.php:171
+msgid "Een sitebeheerder kan zijn account niet hier verwijderen."
+msgstr ""
+
+#: includes/Domain/Core/AccountService.php:175
+msgid "Typ VERWIJDER om te bevestigen."
+msgstr ""
+
+#: includes/Domain/Core/AccountService.php:175
+msgid "Typ VERWIJDER."
+msgstr ""
+
+#: includes/Domain/Core/AccountService.php:181
+msgid ""
+"Je account kon niet worden verwijderd. Neem contact op met de sitebeheerder."
+msgstr ""
+
+#: includes/Domain/Core/ClubService.php:132
+msgid "Sluit eerst een abonnement af."
+msgstr ""
+
+#: includes/Domain/Core/ClubService.php:201
+msgid "Trainer"
+msgstr ""
+
+#: includes/Domain/Core/ClubService.php:244
+#: includes/Infrastructure/AttachmentStore.php:59
+msgid "Het uploaden is mislukt. Probeer het opnieuw."
+msgstr ""
+
+#: includes/Domain/Core/ClubService.php:248
+msgid "Kies een png-, jpg- of webp-afbeelding."
+msgstr ""
+
+#: includes/Domain/Core/ClubService.php:257 assets/app/app.js:4407
+msgid "Logo"
+msgstr ""
+
+#: includes/Domain/Core/SeasonService.php:35
+#: includes/Domain/Core/SeasonService.php:80
+msgid "De einddatum moet na de startdatum liggen."
+msgstr ""
+
+#: includes/Domain/Core/SeasonService.php:65
+msgid ""
+"Vul voor de zaalperiode een begin- en een latere einddatum in, of laat beide"
+" leeg."
+msgstr ""
+
+#: includes/Domain/Core/SeasonService.php:120 assets/app/app.js:2256
+#: assets/app/app.js:2295
+msgid "Veld"
+msgstr ""
+
+#: includes/Domain/Core/SeasonService.php:120
+msgid "Zaal"
+msgstr ""
+
+#: includes/Domain/Core/SeasonService.php:122
+msgid "Trainingsrooster"
+msgstr ""
+
+#: includes/Domain/Core/SeasonService.php:128
+msgid "De start van de tweede seizoenshelft moet binnen het seizoen liggen."
+msgstr ""
+
+#: includes/Domain/Core/SeasonService.php:134
+msgid "Dit seizoen is gesloten en alleen-lezen."
+msgstr ""
+
+#: includes/Domain/Core/TeamService.php:47
+msgid ""
+"Deze leeftijdscategorie heeft teams of vaardigheden in een opleidingsplan en"
+" kan niet weg."
+msgstr ""
+
+#: includes/Domain/Core/TeamService.php:64
+msgid "Maximumleeftijd moet groter zijn dan minimumleeftijd."
+msgstr ""
+
+#. translators: %s: category
+#: includes/Domain/Core/TeamService.php:73
+#, php-format
+msgid "Er is al een leeftijdscategorie %s."
+msgstr ""
+
+#. translators: %s: location
+#: includes/Domain/Core/TeamService.php:104
+#, php-format
+msgid "Er is al een locatie %s."
+msgstr ""
+
+#. translators: %d: row
+#: includes/Domain/Core/TeamService.php:167
+#, php-format
+msgid "Trainingstijd %d: kies een dag en vul een begin- en eindtijd in."
+msgstr ""
+
+#. translators: %d: row
+#: includes/Domain/Core/TeamService.php:170
+#, php-format
+msgid "Trainingstijd %d: de eindtijd moet na de begintijd liggen."
+msgstr ""
+
+#: includes/Domain/Core/TeamService.php:253
+msgid "Maak eerst een seizoen aan."
+msgstr ""
+
+#: includes/Domain/Help/HelpContent.php:49
+#: includes/Domain/Help/HelpContent.php:54 assets/app/app.js:4494
+#: assets/app/app.js:4514 assets/app/app.js:4550
+msgid "Handleidingen"
+msgstr ""
+
+#: includes/Domain/Help/HelpContent.php:51
+#: includes/Domain/Help/HelpContent.php:52 assets/app/app.js:4571
+msgid "Nieuwe handleiding"
+msgstr ""
+
+#: includes/Domain/Help/HelpContent.php:53 assets/app/app.js:4571
+msgid "Handleiding bewerken"
+msgstr ""
+
+#: includes/Domain/Help/HelpContent.php:55
+msgid "Handleidingen zoeken"
+msgstr ""
+
+#: includes/Domain/Help/HelpContent.php:56
+msgid "Geen handleidingen."
+msgstr ""
+
+#: includes/Domain/Help/HelpContent.php:65
+#: includes/Domain/Help/HelpContent.php:70 assets/app/app.js:4495
+#: assets/app/app.js:4514 assets/app/app.js:4618
+msgid "Veelgestelde vragen"
+msgstr ""
+
+#: includes/Domain/Help/HelpContent.php:66 assets/app/app.js:4577
+msgid "Vraag"
+msgstr ""
+
+#: includes/Domain/Help/HelpContent.php:67
+#: includes/Domain/Help/HelpContent.php:68 assets/app/app.js:4571
+msgid "Nieuwe vraag"
+msgstr ""
+
+#: includes/Domain/Help/HelpContent.php:69 assets/app/app.js:4571
+msgid "Vraag bewerken"
+msgstr ""
+
+#: includes/Domain/Help/HelpContent.php:71
+msgid "Geen vragen."
+msgstr ""
+
+#: includes/Domain/Help/HelpService.php:87
+msgid "Schrijf een antwoord."
+msgstr ""
+
+#: includes/Domain/Help/HelpService.php:87
+msgid "Schrijf de tekst van de handleiding."
+msgstr ""
+
+#: includes/Domain/Help/HelpService.php:102 assets/app/app.js:4397
+msgid "Opgeslagen."
+msgstr ""
+
+#: includes/Domain/Help/HelpService.php:111
+msgid "Verwijderd. Je vindt het terug in de prullenbak in WordPress."
+msgstr ""
+
+#: includes/Domain/Help/HelpService.php:156
+msgid ""
+"Je hebt het afgelopen uur al een paar vragen gestuurd. Probeer het later "
+"opnieuw."
+msgstr ""
+
+#: includes/Domain/Help/HelpService.php:167
+#, php-format
+msgid "Coach: %1$s <%2$s> (#%3$d)"
+msgstr ""
+
+#: includes/Domain/Help/HelpService.php:168
+#, php-format
+msgid "Coachomgeving: %1$s (#%2$d)"
+msgstr ""
+
+#: includes/Domain/Help/HelpService.php:169
+#, php-format
+msgid "Scherm: #/%s"
+msgstr ""
+
+#: includes/Domain/Help/HelpService.php:170
+#, php-format
+msgid "Versie: %s"
+msgstr ""
+
+#: includes/Domain/Help/HelpService.php:171
+#, php-format
+msgid "Browser: %s"
+msgstr ""
+
+#: includes/Domain/Help/HelpService.php:179
+msgid "Je vraag kon niet worden verstuurd. Probeer het later opnieuw."
+msgstr ""
+
+#: includes/Domain/Help/HelpService.php:181
+msgid "Je vraag is verstuurd. Je krijgt antwoord per e-mail."
+msgstr ""
+
+#: includes/Domain/Plans/DiagramTemplates.php:62
+msgid "Het veld is nog leeg. Teken eerst iets."
+msgstr ""
+
+#. translators: %d: maximum
+#: includes/Domain/Plans/DiagramTemplates.php:67
+#, php-format
+msgid "Je hebt al %d sjablonen. Verwijder er eerst een paar."
+msgstr ""
+
+#: includes/Domain/Plans/DiagramTemplates.php:70
+#, php-format
+msgid "Sjabloon \"%s\" opgeslagen."
+msgstr ""
+
+#: includes/Domain/Plans/DiagramVision.php:63
+#: includes/Domain/Plans/ExerciseService.php:372
+msgid "Diagrammen zijn voorlopig alleen beschikbaar voor basketbal."
+msgstr ""
+
+#: includes/Domain/Plans/DiagramVision.php:66
+msgid ""
+"Tekeningen herkennen is niet ingesteld. De platformbeheerder zet een API-"
+"sleutel onder Platformbeheer → Instellingen."
+msgstr ""
+
+#: includes/Domain/Plans/DiagramVision.php:70
+msgid "De afbeelding kon niet worden gelezen."
+msgstr ""
+
+#. translators: %d: maximum per day
+#: includes/Domain/Plans/DiagramVision.php:76
+#, php-format
+msgid ""
+"Maximaal %d tekeningen per dag laten herkennen. Probeer het morgen opnieuw."
+msgstr ""
+
+#: includes/Domain/Plans/DiagramVision.php:104
+msgid ""
+"De herkenning is niet bereikbaar. Probeer het over een paar minuten opnieuw."
+msgstr ""
+
+#: includes/Domain/Plans/DiagramVision.php:110
+msgid ""
+"De API-sleutel voor het herkennen klopt niet. Neem contact op met de "
+"platformbeheerder."
+msgstr ""
+
+#: includes/Domain/Plans/DiagramVision.php:110
+#: includes/Domain/Plans/DiagramVision.php:122
+msgid ""
+"Het herkennen is niet gelukt. Probeer het opnieuw of teken het diagram zelf."
+msgstr ""
+
+#: includes/Domain/Plans/ExerciseImport.php:112
+msgid "Niet gevonden in het importbestand."
+msgstr ""
+
+#: includes/Domain/Plans/ExercisePdfReader.php:40
+msgid ""
+"Pdf’s lezen met Claude is niet ingesteld. De sitebeheerder zet een Anthropic"
+" API-sleutel in wp-admin onder Basketball Coach."
+msgstr ""
+
+#: includes/Domain/Plans/ExercisePdfReader.php:46
+msgid "Het bestand is niet meer beschikbaar. Kies de pdf opnieuw."
+msgstr ""
+
+#: includes/Domain/Plans/ExercisePdfReader.php:51
+msgid "Kies een pdf-bestand."
+msgstr ""
+
+#: includes/Domain/Plans/ExercisePdfReader.php:54
+msgid "Deze pdf is groter dan 20 MB. Splits hem in delen."
+msgstr ""
+
+#: includes/Domain/Plans/ExercisePdfReader.php:58
+msgid "Dit is geen pdf-bestand."
+msgstr ""
+
+#. translators: %d: maximum per day
+#: includes/Domain/Plans/ExercisePdfReader.php:64
+#, php-format
+msgid "Maximaal %d pdf’s per dag laten lezen. Probeer het morgen opnieuw."
+msgstr ""
+
+#: includes/Domain/Plans/ExercisePdfReader.php:113
+msgid "Claude is niet bereikbaar. Probeer het over een paar minuten opnieuw."
+msgstr ""
+
+#: includes/Domain/Plans/ExercisePdfReader.php:119
+msgid "De API-sleutel klopt niet. Neem contact op met de platformbeheerder."
+msgstr ""
+
+#: includes/Domain/Plans/ExercisePdfReader.php:120
+msgid ""
+"Deze pdf is te groot of heeft te veel pagina’s (maximaal 100). Splits hem in"
+" delen."
+msgstr ""
+
+#: includes/Domain/Plans/ExercisePdfReader.php:120
+msgid "Het lezen van de pdf is niet gelukt. Probeer het opnieuw."
+msgstr ""
+
+#: includes/Domain/Plans/ExercisePdfReader.php:164
+#: includes/Domain/Plans/ExercisePdfReader.php:197
+msgid "In deze pdf zijn geen oefeningen gevonden."
+msgstr ""
+
+#: includes/Domain/Plans/ExerciseService.php:39
+#: includes/Domain/Plans/PlaybookService.php:38
+msgid "Aanval"
+msgstr ""
+
+#: includes/Domain/Plans/ExerciseService.php:40
+msgid "Transitie naar verdediging"
+msgstr ""
+
+#: includes/Domain/Plans/ExerciseService.php:41
+#: includes/Domain/Plans/PlaybookService.php:39
+msgid "Verdediging"
+msgstr ""
+
+#: includes/Domain/Plans/ExerciseService.php:42
+msgid "Transitie naar aanval"
+msgstr ""
+
+#: includes/Domain/Plans/ExerciseService.php:43 assets/app/app.js:2816
+#: assets/app/app.js:2881 assets/app/app.js:3668
+msgid "Alle spelmomenten"
+msgstr ""
+
+#: includes/Domain/Plans/ExerciseService.php:52
+msgid "Voordeel creëren en benutten"
+msgstr ""
+
+#: includes/Domain/Plans/ExerciseService.php:53
+msgid "Direct omschakelen na balverlies"
+msgstr ""
+
+#: includes/Domain/Plans/ExerciseService.php:54
+msgid "Score voorkomen, bal heroveren"
+msgstr ""
+
+#: includes/Domain/Plans/ExerciseService.php:55
+msgid "Numeriek voordeel uitspelen"
+msgstr ""
+
+#: includes/Domain/Plans/ExerciseService.php:56
+msgid "Geldt continu"
+msgstr ""
+
+#: includes/Domain/Plans/ExerciseService.php:237
+msgid "Het diagram kon niet worden gelezen."
+msgstr ""
+
+#: includes/Domain/Plans/ExerciseService.php:313
+msgid "Geef de oefening een naam."
+msgstr ""
+
+#: includes/Domain/Plans/ExerciseService.php:329
+msgid "Kies een spelmoment."
+msgstr ""
+
+#: includes/Domain/Plans/ExerciseService.php:343
+#, php-format
+msgid "Vul een aantal spelers in van 1 tot %d."
+msgstr ""
+
+#: includes/Domain/Plans/ExerciseService.php:343
+#, php-format
+msgid "Kies een intensiteit van 1 tot %d."
+msgstr ""
+
+#. translators: %d: maximum
+#: includes/Domain/Plans/ExerciseService.php:376
+#, php-format
+msgid "Maximaal %d diagrammen per oefening."
+msgstr ""
+
+#: includes/Domain/Plans/ExerciseService.php:456
+msgid "Vul een tag in."
+msgstr ""
+
+#. translators: %d: number of exercises
+#: includes/Domain/Plans/ExerciseService.php:474
+#, php-format
+msgid "Tag verwijderd bij %d oefening."
+msgid_plural "Tag verwijderd bij %d oefeningen."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of exercises
+#: includes/Domain/Plans/ExerciseService.php:474
+#, php-format
+msgid "Tag aangepast bij %d oefening."
+msgid_plural "Tag aangepast bij %d oefeningen."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: maximum
+#: includes/Domain/Plans/ExerciseService.php:539
+#: includes/Domain/Plans/ExerciseService.php:556
+#, php-format
+msgid "Maximaal %d afbeeldingen en video’s per oefening."
+msgstr ""
+
+#. translators: %s: maximum size
+#. translators: %s: maximum size, e.g. 8 MB
+#: includes/Domain/Plans/ExerciseService.php:552
+#: includes/Domain/Plans/SkillMedia.php:111
+#, php-format
+msgid ""
+"De afbeelding is te groot voor deze server (maximaal %s). Kies een kleinere "
+"afbeelding."
+msgstr ""
+
+#. translators: %s: maximum size
+#: includes/Domain/Plans/ExerciseService.php:552
+#: includes/Domain/Wiki/WikiService.php:232
+msgid "Kies een afbeelding."
+msgstr ""
+
+#: includes/Domain/Plans/PlanImport.php:26
+msgid ""
+"Word-bestanden lezen is op deze server niet mogelijk (zip of dom ontbreekt)."
+msgstr ""
+
+#: includes/Domain/Plans/PlanImport.php:30
+msgid "Dit is geen leesbaar Word-bestand (.docx)."
+msgstr ""
+
+#: includes/Domain/Plans/PlanImport.php:69
+msgid "Inleiding"
+msgstr ""
+
+#: includes/Domain/Plans/PlanImport.php:84
+msgid "Kies een Word-bestand (.docx)."
+msgstr ""
+
+#: includes/Domain/Plans/PlanImport.php:88
+msgid "In dit document staat geen tekst."
+msgstr ""
+
+#: includes/Domain/Plans/PlanImport.php:109
+msgid "De voorbereiding is verlopen. Kies het bestand opnieuw."
+msgstr ""
+
+#: includes/Domain/Plans/PlanImport.php:118
+msgid "Kies minstens één onderdeel."
+msgstr ""
+
+#: includes/Domain/Plans/PlanImport.php:123
+#: includes/Domain/Plans/PlanService.php:303
+#, php-format
+msgid "Technisch opleidingsplan %s"
+msgstr ""
+
+#: includes/Domain/Plans/PlanImport.php:128
+#: includes/Domain/Plans/PlanService.php:109
+msgid "Opleidingslijn"
+msgstr ""
+
+#: includes/Domain/Plans/PlanImport.php:134
+msgid ""
+"Geïmporteerd als concept. Verplaats de opleidingslijn naar de juiste plek en"
+" vul de vaardigheden in."
+msgstr ""
+
+#: includes/Domain/Plans/PlanImport.php:141
+msgid ""
+"Pdf maken is op deze server niet ingesteld. Gebruik Afdrukken in de browser."
+msgstr ""
+
+#: includes/Domain/Plans/PlanImport.php:147
+#, php-format
+msgid "Vastgesteld op %1$s%2$s"
+msgstr ""
+
+#: includes/Domain/Plans/PlanImport.php:147 assets/app/app.js:22
+#: assets/app/app.js:375
+msgid "Concept"
+msgstr ""
+
+#: includes/Domain/Plans/PlanImport.php:161
+msgid "herhaling"
+msgstr ""
+
+#: includes/Domain/Plans/PlanImport.php:167
+#: includes/Domain/Wiki/WikiPdf.php:121
+msgid "Pagina"
+msgstr ""
+
+#: includes/Domain/Plans/PlanImport.php:169
+msgid "CONCEPT"
+msgstr ""
+
+#. translators: 1: new skills, 2: existing skills
+#: includes/Domain/Plans/PlanService.php:82
+#, php-format
+msgid ""
+"%1$d Masterplan-vaardigheden toegevoegd aan de bibliotheek en in het concept"
+" gezet."
+msgstr ""
+
+#. translators: 1: new skills, 2: existing skills
+#: includes/Domain/Plans/PlanService.php:82
+#, php-format
+msgid ""
+"%d stonden al in je bibliotheek: niet gewijzigd, wel in het concept gezet."
+msgstr ""
+
+#. translators: 1: skills added, 2: skills moved
+#: includes/Domain/Plans/PlanService.php:90
+#, php-format
+msgid ""
+"Planbord: %1$d Masterplan-vaardigheden ingepland, %2$d technieken verplaatst"
+" naar de leeftijd en het blok van het Masterplan."
+msgstr ""
+
+#. translators: %d: number of exercises
+#: includes/Domain/Plans/PlanService.php:100
+#, php-format
+msgid ""
+"%d Masterplan-oefeningen staan bij je oefeningen, gekoppeld aan hun "
+"vaardigheden."
+msgstr ""
+
+#: includes/Domain/Plans/PlanService.php:107
+msgid "Visie en doelen"
+msgstr ""
+
+#: includes/Domain/Plans/PlanService.php:108
+msgid "Mijn teams en spelers"
+msgstr ""
+
+#: includes/Domain/Plans/PlanService.php:110
+msgid "Coachstijl en werkwijze"
+msgstr ""
+
+#: includes/Domain/Plans/PlanService.php:111
+msgid "Doorstroming en niveaus"
+msgstr ""
+
+#: includes/Domain/Plans/PlanService.php:112
+msgid "Seizoensopbouw"
+msgstr ""
+
+#: includes/Domain/Plans/PlanService.php:113
+msgid "Evaluatie en herziening"
+msgstr ""
+
+#: includes/Domain/Plans/PlanService.php:118
+msgid "Techniek"
+msgstr ""
+
+#: includes/Domain/Plans/PlanService.php:118
+msgid "Spelinzicht"
+msgstr ""
+
+#: includes/Domain/Plans/PlanService.php:118
+msgid "Fysiek"
+msgstr ""
+
+#: includes/Domain/Plans/PlanService.php:118
+msgid "Houding"
+msgstr ""
+
+#: includes/Domain/Plans/PlanService.php:139
+msgid "Een vastgestelde versie wijzig je niet. Maak een nieuwe versie."
+msgstr ""
+
+#: includes/Domain/Plans/PlanService.php:297
+msgid "Dit sjabloon bestaat niet (meer)."
+msgstr ""
+
+#: includes/Domain/Plans/PlanService.php:353
+msgid "Geef het plan een titel."
+msgstr ""
+
+#. translators: %d: number of skills
+#: includes/Domain/Plans/PlanService.php:369
+#, php-format
+msgid "%d vaardigheid uit het sjabloon is ook verwijderd."
+msgid_plural "%d vaardigheden uit het sjabloon zijn ook verwijderd."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of skills
+#: includes/Domain/Plans/PlanService.php:370
+#, php-format
+msgid "%d aangepaste of gebruikte vaardigheid blijft in je bibliotheek."
+msgid_plural ""
+"%d aangepaste of gebruikte vaardigheden blijven in je bibliotheek."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Domain/Plans/PlanService.php:424
+msgid "Vastgesteld. De vorige versie is gearchiveerd."
+msgstr ""
+
+#: includes/Domain/Plans/PlanService.php:430
+msgid "Alleen het vastgestelde plan kun je bevestigen."
+msgstr ""
+
+#: includes/Domain/Plans/PlanService.php:445
+msgid "Geef het hoofdstuk een titel."
+msgstr ""
+
+#: includes/Domain/Plans/PlanService.php:486
+msgid ""
+"De opleidingslijn kun je niet verwijderen. Laat hem leeg als je hem niet "
+"gebruikt."
+msgstr ""
+
+#: includes/Domain/Plans/PlanService.php:500
+msgid "Kies een van je leeftijdscategorieën."
+msgstr ""
+
+#: includes/Domain/Plans/PlanService.php:530
+#: includes/Domain/Plans/PlanService.php:723
+msgid ""
+"Een herhaling staat in een latere leeftijdscategorie dan de vaardigheid "
+"zelf."
+msgstr ""
+
+#: includes/Domain/Plans/PlanService.php:533
+#: includes/Domain/Plans/PlanService.php:726
+msgid "Deze vaardigheid wordt in die categorie al herhaald."
+msgstr ""
+
+#: includes/Domain/Plans/PlanService.php:554
+msgid ""
+"Deze vaardigheid staat al in het plan. Versleep hem of voeg een herhaling "
+"toe."
+msgstr ""
+
+#. translators: %s: skill name
+#: includes/Domain/Plans/PlanService.php:565
+#, php-format
+msgid ""
+"\"%s\" staat al in dit plan. Voeg een herhaling toe of versleep de "
+"vaardigheid."
+msgstr ""
+
+#. translators: %s: skill name
+#: includes/Domain/Plans/PlanService.php:565
+#, php-format
+msgid ""
+"\"%s\" staat al in de bibliotheek. Kies de vaardigheid bij \"Uit de "
+"bibliotheek\"."
+msgstr ""
+
+#: includes/Domain/Plans/PlanService.php:685
+msgid ""
+"Deze vaardigheid komt uit de centrale bank; alleen de sitebeheerder kan haar"
+" aanpassen."
+msgstr ""
+
+#: includes/Domain/Plans/PlanService.php:719
+msgid "Herhaal de vaardigheid zelf, niet een herhaling."
+msgstr ""
+
+#: includes/Domain/Plans/PlanService.php:747
+msgid ""
+"Een herhaling toont de afbeeldingen en video’s van de vaardigheid zelf."
+msgstr ""
+
+#: includes/Domain/Plans/PlanService.php:789
+msgid "Geef de categorie een naam."
+msgstr ""
+
+#: includes/Domain/Plans/PlaybookService.php:40
+msgid "Inbounds"
+msgstr ""
+
+#: includes/Domain/Plans/PlaybookService.php:41
+msgid "Special situations"
+msgstr ""
+
+#: includes/Domain/Plans/PlaybookService.php:42
+msgid "Fastbreak"
+msgstr ""
+
+#: includes/Domain/Plans/PlaybookService.php:48
+msgid "Het playbook is voorlopig alleen beschikbaar voor basketbal."
+msgstr ""
+
+#. translators: %d: maximum
+#: includes/Domain/Plans/PlaybookService.php:87
+#, php-format
+msgid "Maximaal %d stappen per play."
+msgstr ""
+
+#: includes/Domain/Plans/PlaybookService.php:109
+msgid "Geef de play een naam."
+msgstr ""
+
+#: includes/Domain/Plans/PlaybookService.php:222
+msgid "hoofdtrainer"
+msgstr ""
+
+#: includes/Domain/Plans/PlaybookService.php:222
+msgid "assistent"
+msgstr ""
+
+#: includes/Domain/Plans/PlaybookService.php:290
+msgid "Aan een play koppel je hoogstens 20 oefeningen."
+msgstr ""
+
+#. translators: %d: number of plays
+#: includes/Domain/Plans/PlaybookService.php:317
+#, php-format
+msgid "%d play overgenomen, met status Nieuw."
+msgid_plural "%d plays overgenomen, met status Nieuw."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: play name
+#: includes/Domain/Plans/PlaybookService.php:351
+#, php-format
+msgid "Play: %s"
+msgstr ""
+
+#: includes/Domain/Plans/PlaybookService.php:388
+msgid "Deze link werkt niet meer. Vraag je trainer om de nieuwe link."
+msgstr ""
+
+#. translators: %s: team
+#: includes/Domain/Plans/PlaybookService.php:396
+#: includes/Domain/Plans/PlaybookService.php:398 assets/app/app.js:2505
+#: assets/app/app.js:3489 assets/app/app.js:3596
+#, php-format, js-format
+msgid "Playbook %s"
+msgstr ""
+
+#: includes/Domain/Plans/PlaybookService.php:400
+msgid "Er staan nog geen geoefende plays in het playbook."
+msgstr ""
+
+#: includes/Domain/Plans/SeasonPlanService.php:238
+msgid "De eerste trainingsweek moet binnen het seizoen liggen."
+msgstr ""
+
+#: includes/Domain/Plans/SeasonPlanService.php:270
+msgid "Dit blok bestaat niet."
+msgstr ""
+
+#. translators: 1: skill, 2: block
+#: includes/Domain/Plans/SeasonPlanService.php:286
+#, php-format
+msgid "%1$s staat al in blok %2$d."
+msgstr ""
+
+#: includes/Domain/Plans/SeasonPlanService.php:304
+msgid "Deze vaardigheid staat al in dat blok."
+msgstr ""
+
+#: includes/Domain/Plans/SeasonPlanService.php:564
+msgid "Kies een of meer leeftijdscategorieën."
+msgstr ""
+
+#. translators: 1: number of skills, 2: number of age categories
+#: includes/Domain/Plans/SeasonPlanService.php:630
+#, php-format
+msgid ""
+"Basisplanning ingevuld: %1$d vaardigheden in %2$d leeftijdscategorieën."
+msgstr ""
+
+#. translators: %d: number
+#: includes/Domain/Plans/SeasonPlanService.php:633
+#, php-format
+msgid "%d vaardigheden zijn eerst aan je bibliotheek toegevoegd."
+msgstr ""
+
+#. translators: %d: number of skills
+#: includes/Domain/Plans/SeasonPlanService.php:660
+#, php-format
+msgid "%d vaardigheid overgenomen."
+msgid_plural "%d vaardigheden overgenomen."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Domain/Plans/SeasonPlanService.php:756
+msgid "Deze week valt buiten het seizoen."
+msgstr ""
+
+#. translators: %s: season
+#: includes/Domain/Plans/SeasonPlanService.php:853
+#, php-format
+msgid "Seizoensplanning %s"
+msgstr ""
+
+#: includes/Domain/Plans/SeasonPlanService.php:856
+msgid "Vakantieweken:"
+msgstr ""
+
+#. translators: %d: week
+#: includes/Domain/Plans/SeasonPlanService.php:856
+#, php-format
+msgid "week %d"
+msgstr ""
+
+#. translators: %d: block
+#. translators: %d: block number
+#: includes/Domain/Plans/SeasonPlanService.php:859
+#: includes/Domain/Plans/TrainingService.php:213 assets/app/app.js:1604
+#: assets/app/app.js:1657 assets/app/app.js:1716 assets/app/app.js:1723
+#: assets/app/app.js:1825 assets/app/app.js:1838 assets/app/app.js:3847
+#: assets/app/app.js:3964
+#, php-format, js-format
+msgid "Blok %d"
+msgstr ""
+
+#: includes/Domain/Plans/SeasonPlanService.php:865
+msgid "Geen vaardigheden gepland."
+msgstr ""
+
+#: includes/Domain/Plans/SeasonPlanService.php:868 assets/app/app.js:799
+#: assets/app/app.js:854 assets/app/app.js:945 assets/app/app.js:1122
+#: assets/app/app.js:1436 assets/app/app.js:1587 assets/app/app.js:4257
+msgid "Vaardigheid"
+msgstr ""
+
+#: includes/Domain/Plans/SeasonPlanService.php:868 assets/app/app.js:855
+#: assets/app/app.js:946 assets/app/app.js:1108 assets/app/app.js:3515
+#: assets/app/app.js:4250 assets/app/app.js:4262
+msgid "Categorie"
+msgstr ""
+
+#: includes/Domain/Plans/SeasonPlanService.php:868
+msgid "Behandeld"
+msgstr ""
+
+#: includes/Domain/Plans/SeasonPlanService.php:875 assets/app/app.js:1842
+msgid "Notities"
+msgstr ""
+
+#: includes/Domain/Plans/SkillLibrary.php:94
+msgid ""
+"Deze vaardigheid komt uit de centrale bank; alleen de sitebeheerder kan haar"
+" aanpassen of verwijderen."
+msgstr ""
+
+#. translators: %s: skill name
+#: includes/Domain/Plans/SkillLibrary.php:117
+#, php-format
+msgid ""
+"\"%s\" is niet gedeeld en kan daarom niet in het opleidingsplan of de "
+"seizoensplanning."
+msgstr ""
+
+#: includes/Domain/Plans/SkillLibrary.php:264
+msgid "Er zijn geen vaardigheden gekozen."
+msgstr ""
+
+#. translators: %d: number of skills
+#: includes/Domain/Plans/SkillLibrary.php:269
+#, php-format
+msgid ""
+"%d vaardigheden uit de centrale bank toegevoegd. Wijzigt de sitebeheerder ze"
+" in de bank, dan volgen ze zolang je ze zelf niet aanpast."
+msgstr ""
+
+#. translators: 1: added, 2: where, 3: already there
+#: includes/Domain/Plans/SkillLibrary.php:277
+#, php-format
+msgid "%1$d vaardigheden toegevoegd%2$s."
+msgstr ""
+
+#. translators: 1: added, 2: where, 3: already there
+#: includes/Domain/Plans/SkillLibrary.php:277
+msgid " en in je concept-opleidingsplan gezet"
+msgstr ""
+
+#. translators: %d: number
+#: includes/Domain/Plans/SkillLibrary.php:280
+#, php-format
+msgid "%d stonden al in je bibliotheek: niet gewijzigd."
+msgstr ""
+
+#: includes/Domain/Plans/SkillLibrary.php:318
+msgid "Geef de vaardigheid een naam."
+msgstr ""
+
+#: includes/Domain/Plans/SkillLibrary.php:369
+msgid ""
+"Iemand anders heeft al een niet-gedeelde vaardigheid met deze naam. Kies een"
+" andere naam."
+msgstr ""
+
+#. translators: %s: skill name
+#: includes/Domain/Plans/SkillLibrary.php:372
+#, php-format
+msgid "Er staat al een vaardigheid \"%s\" in de bibliotheek."
+msgstr ""
+
+#: includes/Domain/Plans/SkillLibrary.php:580
+msgid ""
+"Deze vaardigheid staat in het opleidingsplan of de seizoensplanning en "
+"blijft daarom gedeeld."
+msgstr ""
+
+#: includes/Domain/Plans/SkillLibrary.php:596
+msgid ""
+"Deze vaardigheid staat in het opleidingsplan of op het planbord. Haal haar "
+"daar eerst weg."
+msgstr ""
+
+#: includes/Domain/Plans/SkillLibrary.php:620
+msgid "Kies eerst een of meer vaardigheden."
+msgstr ""
+
+#. translators: %d: maximum
+#: includes/Domain/Plans/SkillLibrary.php:624
+#, php-format
+msgid "Maximaal %d vaardigheden per keer."
+msgstr ""
+
+#: includes/Domain/Plans/SkillLibrary.php:687
+msgid "Het bestand bevat geen rijen."
+msgstr ""
+
+#. translators: %d: maximum
+#: includes/Domain/Plans/SkillLibrary.php:691
+#, php-format
+msgid "Maximaal %d rijen per keer."
+msgstr ""
+
+#: includes/Domain/Plans/SkillLibrary.php:750
+msgid "De naam van de vaardigheid ontbreekt."
+msgstr ""
+
+#. translators: %d: line number
+#: includes/Domain/Plans/SkillLibrary.php:755
+#, php-format
+msgid "Staat dubbel in het bestand (zie regel %d)."
+msgstr ""
+
+#: includes/Domain/Plans/SkillLibrary.php:850
+msgid "Kies een concept om de leeftijdscategorieën te koppelen."
+msgstr ""
+
+#. translators: %s: age category from the file
+#: includes/Domain/Plans/SkillLibrary.php:856
+#: includes/Domain/Plans/SkillLibrary.php:874
+#, php-format
+msgid "Leeftijdscategorie \"%s\" bestaat niet."
+msgstr ""
+
+#: includes/Domain/Plans/SkillLibrary.php:860
+msgid ""
+"Herhalingen zonder leeftijdscategorie waar de vaardigheid begint, zijn "
+"overgeslagen."
+msgstr ""
+
+#. translators: 1: repetition, 2: start
+#: includes/Domain/Plans/SkillLibrary.php:877
+#, php-format
+msgid "Herhaling in %1$s overgeslagen: die ligt niet na %2$s."
+msgstr ""
+
+#. translators: %s: list of names
+#: includes/Domain/Plans/SkillLibrary.php:909
+#, php-format
+msgid ""
+"Deze vaardigheidscategorieën worden aangemaakt: %s. De kleur pas je daarna "
+"aan onder Instellingen."
+msgstr ""
+
+#. translators: %s: list of names
+#: includes/Domain/Plans/SkillLibrary.php:909
+#, php-format
+msgid ""
+"Aangemaakte vaardigheidscategorieën: %s. De kleur pas je aan onder "
+"Instellingen."
+msgstr ""
+
+#: includes/Domain/Plans/SkillLibrary.php:915
+msgid ""
+"Er is een nieuw concept van het opleidingsplan gemaakt met deze "
+"vaardigheden."
+msgstr ""
+
+#: includes/Domain/Plans/SkillMedia.php:34 assets/app/app.js:566
+#: assets/app/app.js:2676
+msgid "Vul een volledige link in, beginnend met https://."
+msgstr ""
+
+#: includes/Domain/Plans/SkillMedia.php:44
+msgid "Kies een afbeelding (png of jpg) of plak een videolink."
+msgstr ""
+
+#: includes/Domain/Plans/SkillMedia.php:56
+msgid "Ongeldig adres van de afbeelding."
+msgstr ""
+
+#. translators: %s: reason
+#: includes/Domain/Plans/SkillMedia.php:64
+#, php-format
+msgid "De afbeelding kon niet worden opgehaald (%s)."
+msgstr ""
+
+#: includes/Domain/Plans/SkillMedia.php:70
+msgid ""
+"Het bestand is geen afbeelding (png, jpg, gif of webp) of groter dan 10 MB."
+msgstr ""
+
+#: includes/Domain/Plans/SkillMedia.php:113
+msgid "Kies een afbeelding of vul een videolink in."
+msgstr ""
+
+#. translators: %d: maximum
+#: includes/Domain/Plans/SkillMedia.php:121
+#, php-format
+msgid "Maximaal %d afbeeldingen en video’s per vaardigheid."
+msgstr ""
+
+#: includes/Domain/Plans/SkillMedia.php:124
+msgid "Deze video staat er al bij."
+msgstr ""
+
+#: includes/Domain/Plans/SkillMedia.php:127
+msgid "Deze afbeelding staat er al bij."
+msgstr ""
+
+#: includes/Domain/Plans/TrainingService.php:34
+msgid "Warming-up"
+msgstr ""
+
+#: includes/Domain/Plans/TrainingService.php:35
+msgid "Kern"
+msgstr ""
+
+#: includes/Domain/Plans/TrainingService.php:36
+msgid "Partijvorm"
+msgstr ""
+
+#: includes/Domain/Plans/TrainingService.php:37
+msgid "Afsluiting"
+msgstr ""
+
+#: includes/Domain/Plans/TrainingService.php:175
+msgid "De opbouw van de training kon niet worden gelezen."
+msgstr ""
+
+#. translators: %d: maximum
+#: includes/Domain/Plans/TrainingService.php:179
+#, php-format
+msgid "Maximaal %d blokken per training."
+msgstr ""
+
+#: includes/Domain/Plans/TrainingService.php:351
+msgid "Kies een datum."
+msgstr ""
+
+#: includes/Domain/Plans/TrainingService.php:363
+msgid "De eindtijd moet na de begintijd liggen."
+msgstr ""
+
+#: includes/Domain/Plans/TrainingService.php:407
+#: includes/Domain/Plans/TrainingService.php:433
+msgid "Kies een blok van de training."
+msgstr ""
+
+#. translators: %d: maximum
+#: includes/Domain/Plans/TrainingService.php:412
+#: includes/Domain/Plans/TrainingService.php:438
+#, php-format
+msgid "Maximaal %d onderdelen per blok."
+msgstr ""
+
+#: includes/Domain/Plans/TrainingService.php:460
+#: includes/Domain/Plans/TrainingService.php:493
+msgid "Geef het sjabloon een naam."
+msgstr ""
+
+#: includes/Domain/Plans/TrainingService.php:510
+msgid "Een sjabloon kun je niet geven."
+msgstr ""
+
+#: includes/Domain/Wiki/WikiPdf.php:73
+#, php-format
+msgid "Wiki: %s"
+msgstr ""
+
+#: includes/Domain/Wiki/WikiPdf.php:73 assets/app/app.js:1309
+#: assets/app/app.js:4042 assets/app/app.js:4053
+msgid "Wiki"
+msgstr ""
+
+#: includes/Domain/Wiki/WikiPdf.php:83
+#, php-format
+msgid "Afgedrukt op %1$s · %2$d pagina's"
+msgstr ""
+
+#: includes/Domain/Wiki/WikiPdf.php:84 assets/app/app.js:2831
+#: assets/app/app.js:4264
+msgid "Inhoud"
+msgstr ""
+
+#: includes/Domain/Wiki/WikiPdf.php:131
+msgid "Kies Afdrukken en dan \"Opslaan als pdf\"."
+msgstr ""
+
+#: includes/Domain/Wiki/WikiPdf.php:158
+msgid "Video:"
+msgstr ""
+
+#: includes/Domain/Wiki/WikiPdf.php:167
+msgid "document"
+msgstr ""
+
+#: includes/Domain/Wiki/WikiService.php:149
+msgid "Een pagina kan niet onder zichzelf of onder een eigen subpagina staan."
+msgstr ""
+
+#: includes/Domain/Wiki/WikiService.php:160
+msgid "Pagina opgeslagen."
+msgstr ""
+
+#: includes/Domain/Wiki/WikiService.php:188
+msgid "Deze pagina heeft subpagina's. Verplaats of verwijder die eerst."
+msgstr ""
+
+#: includes/Domain/Wiki/WikiService.php:221 assets/app/app.js:1352
+#, php-format, js-format
+msgid "Tag: %s"
+msgstr ""
+
+#: includes/Domain/Wiki/WikiService.php:237
+msgid "Kies een afbeelding als png of jpg."
+msgstr ""
+
+#: includes/Domain/Wiki/WikiService.php:265
+msgid "Er is al een pagina met deze titel."
+msgstr ""
+
+#: includes/Frontend/App.php:69
+msgid "Online Basketball Coach wordt geladen…"
+msgstr ""
+
+#: includes/Frontend/App.php:75 includes/Frontend/App.php:118
+msgid "Inloggen"
+msgstr ""
+
+#: includes/Frontend/App.php:75
+msgid ""
+"Log in om je opleidingsplan, vaardigheden, oefeningen, trainingen en "
+"playbooks te gebruiken."
+msgstr ""
+
+#: includes/Frontend/App.php:77 assets/app/app.js:4690
+msgid "Wachtwoord vergeten?"
+msgstr ""
+
+#: includes/Frontend/App.php:78
+msgid "Coach je bij een vereniging? Gebruik dan TC Portaal van je club:"
+msgstr ""
+
+#: includes/Frontend/App.php:83
+msgid "Nog geen account?"
+msgstr ""
+
+#: includes/Frontend/App.php:83 includes/Frontend/App.php:105
+#: includes/Frontend/App.php:150
+msgid "Aanmelden"
+msgstr ""
+
+#: includes/Frontend/App.php:86
+msgid "Nog geen account? Registreer je hier."
+msgstr ""
+
+#: includes/Frontend/App.php:96 assets/app/app.js:4766
+msgid "per jaar, inclusief btw"
+msgstr ""
+
+#: includes/Frontend/App.php:97
+msgid "Opleidingsplan, planbord, vaardigheden en oefeningenbank"
+msgstr ""
+
+#: includes/Frontend/App.php:97 assets/app/app.js:4767
+msgid "Trainingen voorbereiden en in de zaal gebruiken"
+msgstr ""
+
+#: includes/Frontend/App.php:97
+msgid "Playbooks met getekende plays"
+msgstr ""
+
+#: includes/Frontend/App.php:111
+#, php-format
+msgid "Je bent ingelogd als %s"
+msgstr ""
+
+#: includes/Frontend/App.php:112
+msgid "Sluit je jaarabonnement af om verder te gaan."
+msgstr ""
+
+#: includes/Frontend/App.php:112
+msgid "Je account is klaar."
+msgstr ""
+
+#: includes/Frontend/App.php:113
+msgid "Naar betalen"
+msgstr ""
+
+#: includes/Frontend/App.php:113
+msgid "Naar de app"
+msgstr ""
+
+#: includes/Frontend/App.php:116 includes/Frontend/App.php:135
+msgid "Aanmelden is op dit moment niet mogelijk."
+msgstr ""
+
+#: includes/Frontend/App.php:118
+msgid "Heb je al een account?"
+msgstr ""
+
+#: includes/Frontend/App.php:128
+msgid "Vul je naam en een geldig e-mailadres in."
+msgstr ""
+
+#: includes/Frontend/App.php:130
+msgid "Ga akkoord met de voorwaarden om verder te gaan."
+msgstr ""
+
+#: includes/Frontend/App.php:131
+msgid ""
+"Geef aan dat je direct wilt beginnen; anders kunnen we je account niet "
+"openen."
+msgstr ""
+
+#: includes/Frontend/App.php:132
+msgid ""
+"Er is al een account met dit e-mailadres. Log in, of vraag een nieuw "
+"wachtwoord aan."
+msgstr ""
+
+#: includes/Frontend/App.php:133
+msgid "Te veel pogingen. Probeer het over een uur opnieuw."
+msgstr ""
+
+#: includes/Frontend/App.php:134
+msgid "Het formulier was verlopen. Probeer het opnieuw."
+msgstr ""
+
+#: includes/Frontend/App.php:136
+msgid ""
+"Je account is gemaakt, maar de betaling kon niet worden gestart. Log in en "
+"probeer het opnieuw onder Abonnement."
+msgstr ""
+
+#. translators: 1: link terms, 2: link privacy
+#: includes/Frontend/App.php:147
+#, php-format
+msgid "Ik ga akkoord met de %1$s en heb de %2$s gelezen."
+msgstr ""
+
+#. translators: 1: link terms, 2: link privacy
+#: includes/Frontend/App.php:147 includes/Frontend/App.php:148
+msgid "algemene voorwaarden"
+msgstr ""
+
+#. translators: 1: link terms, 2: link privacy
+#: includes/Frontend/App.php:147
+msgid "privacyverklaring"
+msgstr ""
+
+#: includes/Frontend/App.php:148
+#, php-format
+msgid "Ik ga akkoord met de %s."
+msgstr ""
+
+#: includes/Frontend/App.php:153
+msgid ""
+"Je betaalt direct via Mollie (iDEAL, creditcard of Bancontact). Het "
+"abonnement loopt door tot je opzegt; opzeggen kan altijd in de app."
+msgstr ""
+
+#: includes/Frontend/App.php:163 assets/app/app.js:4644
+msgid "E-mailadres"
+msgstr ""
+
+#: includes/Frontend/App.php:164 assets/app/app.js:4646
+msgid "Wachtwoord"
+msgstr ""
+
+#: includes/Frontend/App.php:164
+msgid "Minstens 10 tekens."
+msgstr ""
+
+#: includes/Frontend/App.php:166
+msgid ""
+"Ik wil direct beginnen. Herroep ik binnen de bedenktijd van 14 dagen, dan "
+"betaal ik alleen voor de dagen dat ik de app kon gebruiken."
+msgstr ""
+
+#: includes/Frontend/App.php:167
+#, php-format
+msgid "Aanmelden en %s betalen"
+msgstr ""
+
+#: includes/Frontend/App.php:167
+msgid "Account maken"
+msgstr ""
+
+#: includes/Infrastructure/ApiException.php:21
+msgid "Je hebt geen rechten voor deze handeling."
+msgstr ""
+
+#: includes/Infrastructure/ApiException.php:25
+msgid "Niet gevonden."
+msgstr ""
+
+#. translators: %s: maximum size, e.g. 8 MB
+#: includes/Infrastructure/AttachmentStore.php:56
+#, php-format
+msgid "Het bestand is te groot voor deze server (maximaal %s)."
+msgstr ""
+
+#: includes/Infrastructure/AttachmentStore.php:62
+msgid "Een bestand mag maximaal 10 MB zijn."
+msgstr ""
+
+#: includes/Infrastructure/AttachmentStore.php:67
+msgid ""
+"Dit bestandstype is niet toegestaan. Gebruik pdf, Office, OpenDocument, txt,"
+" csv of een afbeelding."
+msgstr ""
+
+#: includes/Infrastructure/AttachmentStore.php:71
+#: includes/Infrastructure/AttachmentStore.php:80
+msgid "Het bestand kon niet worden opgeslagen."
+msgstr ""
+
+#: includes/Infrastructure/Authorization/Policy.php:31
+msgid "Trainer/coach"
+msgstr ""
+
+#. translators: %s: field name
+#: includes/Infrastructure/Input.php:40
+#, php-format
+msgid "Ongeldige datum voor %s."
+msgstr ""
+
+#. translators: %s: field name
+#: includes/Infrastructure/Input.php:52
+#, php-format
+msgid "Ongeldige waarde voor %s."
+msgstr ""
+
+#. translators: %s: field name
+#: includes/Infrastructure/Input.php:60
+#, php-format
+msgid "Veld \"%s\" is verplicht."
+msgstr ""
+
+#: assets/app/app.js:22 assets/app/app.js:4751 assets/app/app.js:4760
+msgid "Actief"
+msgstr ""
+
+#: assets/app/app.js:22
+msgid "Gesloten"
+msgstr ""
+
+#: assets/app/app.js:117 assets/app/app.js:2916
+msgid "Laden…"
+msgstr ""
+
+#: assets/app/app.js:123 assets/app/app.js:545 assets/app/app.js:630
+#: assets/app/app.js:1647 assets/app/app.js:2070 assets/app/app.js:2369
+#: assets/app/app.js:2595 assets/app/app.js:2632 assets/app/app.js:3280
+#: assets/app/app.js:3449 assets/app/app.js:3547 assets/app/app.js:3571
+#: assets/app/app.js:3593 assets/app/app.js:3746 assets/app/app.js:4441
+msgid "Sluiten"
+msgstr ""
+
+#: assets/app/app.js:129
+msgid "Er ging iets mis."
+msgstr ""
+
+#: assets/app/app.js:152
+msgid "Geen resultaten."
+msgstr ""
+
+#: assets/app/app.js:156
+msgid "Sorteren"
+msgstr ""
+
+#: assets/app/app.js:179
+msgid "Paginering"
+msgstr ""
+
+#: assets/app/app.js:180 assets/app/app.js:2370 assets/app/app.js:3458
+msgid "Vorige"
+msgstr ""
+
+#: assets/app/app.js:182 assets/app/app.js:2371 assets/app/app.js:3460
+#: assets/app/app.js:4123
+msgid "Volgende"
+msgstr ""
+
+#: assets/app/app.js:192 assets/app/app.js:717 assets/app/app.js:757
+#: assets/app/app.js:764 assets/app/app.js:906 assets/app/app.js:1131
+#: assets/app/app.js:1174 assets/app/app.js:1472 assets/app/app.js:1668
+#: assets/app/app.js:2288 assets/app/app.js:2550 assets/app/app.js:2687
+#: assets/app/app.js:2838 assets/app/app.js:3200 assets/app/app.js:3285
+#: assets/app/app.js:3346 assets/app/app.js:3493 assets/app/app.js:3550
+#: assets/app/app.js:3686 assets/app/app.js:3707 assets/app/app.js:4581
+#: assets/app/app.js:4636
+msgid "Annuleren"
+msgstr ""
+
+#: assets/app/app.js:220 assets/app/app.js:231 assets/app/app.js:673
+#: assets/app/app.js:822
+msgid "Vaardigheidscategorie"
+msgstr ""
+
+#: assets/app/app.js:221 assets/app/app.js:674 assets/app/app.js:1398
+#: assets/app/app.js:1455 assets/app/app.js:2694
+msgid "Tags"
+msgstr ""
+
+#: assets/app/app.js:222 assets/app/app.js:675 assets/app/app.js:2403
+#: assets/app/app.js:2608 assets/app/app.js:2642 assets/app/app.js:2709
+#: assets/app/app.js:3228
+msgid "Beschrijving"
+msgstr ""
+
+#: assets/app/app.js:223 assets/app/app.js:676
+msgid "Leerpunten"
+msgstr ""
+
+#: assets/app/app.js:224
+msgid "Video’s (https)"
+msgstr ""
+
+#: assets/app/app.js:225
+msgid "Leeftijdscategorie (begint in)"
+msgstr ""
+
+#: assets/app/app.js:226 assets/app/app.js:732 assets/app/app.js:1189
+msgid "Herhalen in"
+msgstr ""
+
+#: assets/app/app.js:229 assets/app/app.js:2737 assets/app/app.js:2832
+#: assets/app/app.js:3368 assets/app/app.js:3518 assets/app/app.js:4176
+#: assets/app/app.js:4265 assets/app/app.js:4487 assets/app/app.js:4532
+msgid "Nieuw"
+msgstr ""
+
+#: assets/app/app.js:229
+msgid "Bijwerken"
+msgstr ""
+
+#: assets/app/app.js:229
+msgid "Ongewijzigd"
+msgstr ""
+
+#: assets/app/app.js:229
+msgid "Overgeslagen"
+msgstr ""
+
+#: assets/app/app.js:229
+msgid "Fout"
+msgstr ""
+
+#: assets/app/app.js:261
+#, js-format
+msgid "Kolom %d"
+msgstr ""
+
+#: assets/app/app.js:297
+msgid "Geen rijen gevonden. Is dit een CSV-bestand met een kopregel?"
+msgstr ""
+
+#: assets/app/app.js:325
+msgid "Import voltooid."
+msgstr ""
+
+#: assets/app/app.js:326
+#, js-format
+msgid ""
+"%1$d nieuw, %2$d bijgewerkt, %3$d ongewijzigd, %4$d overgeslagen, %5$d "
+"fouten."
+msgstr ""
+
+#: assets/app/app.js:327
+msgid "Bestand"
+msgstr ""
+
+#: assets/app/app.js:328
+msgid ""
+"Eén regel per vaardigheid. Uit Excel: Opslaan als, CSV (puntkomma "
+"gescheiden). Bestaande vaardigheden worden herkend op naam; een onbekende "
+"vaardigheidscategorie wordt aangemaakt. Met een concept koppel je meteen de "
+"leeftijdscategorie waar de vaardigheid begint en waar ze herhaald wordt."
+msgstr ""
+
+#: assets/app/app.js:330
+msgid "CSV-bestand"
+msgstr ""
+
+#: assets/app/app.js:331
+#, js-format
+msgid "%1$s · %2$d rijen · scheidingsteken %3$s"
+msgstr ""
+
+#: assets/app/app.js:332
+msgid "Kolommen koppelen"
+msgstr ""
+
+#: assets/app/app.js:336
+msgid "— niet gebruiken —"
+msgstr ""
+
+#: assets/app/app.js:339
+msgid "Koppel de kolom met de naam van de vaardigheid."
+msgstr ""
+
+#: assets/app/app.js:341
+msgid "Koppelen in concept"
+msgstr ""
+
+#: assets/app/app.js:342
+msgid "Niet koppelen, alleen de bibliotheek"
+msgstr ""
+
+#: assets/app/app.js:343
+msgid ""
+"Gebruikt de kolommen Leeftijdscategorie en Herhalen in. Er gaat niets uit "
+"het plan."
+msgstr ""
+
+#: assets/app/app.js:343
+msgid ""
+"Er is geen concept. Maak eerst een nieuwe versie van het plan om "
+"leeftijdscategorieën te koppelen."
+msgstr ""
+
+#: assets/app/app.js:345
+msgid "Bestaande vaardigheden bijwerken (lege cellen overschrijven niets)"
+msgstr ""
+
+#: assets/app/app.js:347
+msgid "Controleren…"
+msgstr ""
+
+#: assets/app/app.js:347 assets/app/app.js:1129
+msgid "Controleren"
+msgstr ""
+
+#: assets/app/app.js:348
+msgid "Ander bestand"
+msgstr ""
+
+#: assets/app/app.js:349
+msgid "Controle"
+msgstr ""
+
+#: assets/app/app.js:349
+msgid "Er is nog niets opgeslagen."
+msgstr ""
+
+#: assets/app/app.js:355
+msgid "Geen regels in deze selectie."
+msgstr ""
+
+#: assets/app/app.js:357
+msgid "Regel"
+msgstr ""
+
+#: assets/app/app.js:359 assets/app/app.js:1122
+msgid "Actie"
+msgstr ""
+
+#: assets/app/app.js:360
+msgid "Details"
+msgstr ""
+
+#: assets/app/app.js:362
+#, js-format
+msgid "Wijzigt: %s"
+msgstr ""
+
+#: assets/app/app.js:367
+#, js-format
+msgid "Eerste 300 van %d regels getoond."
+msgstr ""
+
+#: assets/app/app.js:369
+msgid "Importeren…"
+msgstr ""
+
+#: assets/app/app.js:369
+#, js-format
+msgid "Importeren (%1$d nieuw, %2$d bijwerken)"
+msgstr ""
+
+#: assets/app/app.js:370
+msgid "Regels met een fout worden overgeslagen."
+msgstr ""
+
+#: assets/app/app.js:375
+msgid "Vastgesteld"
+msgstr ""
+
+#: assets/app/app.js:375
+msgid "Gearchiveerd"
+msgstr ""
+
+#: assets/app/app.js:385 assets/app/app.js:4047 assets/app/app.js:4092
+#: assets/app/app.js:4143 assets/app/app.js:4167
+msgid "Opleidingsplan"
+msgstr ""
+
+#: assets/app/app.js:393
+#, js-format
+msgid ""
+"Een nieuw concept maken op basis van %1$s?\n"
+"\n"
+"%2$s\n"
+"\n"
+"Vaardigheden die je al hebt, blijven zoals ze zijn. Daarna pas je alles aan en stel je het plan vast."
+msgstr ""
+
+#: assets/app/app.js:398
+msgid "Importeren uit Word"
+msgstr ""
+
+#: assets/app/app.js:399
+#, js-format
+msgid "Concept uit %s"
+msgstr ""
+
+#: assets/app/app.js:400
+msgid "Nieuwe versie"
+msgstr ""
+
+#: assets/app/app.js:400
+msgid "Nieuw plan"
+msgstr ""
+
+#: assets/app/app.js:403
+msgid "Plan"
+msgstr ""
+
+#: assets/app/app.js:403
+msgid "Vaardigheden in het plan"
+msgstr ""
+
+#: assets/app/app.js:403 assets/app/app.js:1170
+msgid "Vaardighedenbibliotheek"
+msgstr ""
+
+#: assets/app/app.js:413
+msgid "Versie"
+msgstr ""
+
+#: assets/app/app.js:415
+msgid ""
+"Nog geen opleidingsplan. Begin met een leeg plan, een concept uit het "
+"Masterplan of een eigen plan uit Word. Een concept uit het Masterplan pas je"
+" daarna aan aan je eigen manier van coachen."
+msgstr ""
+
+#: assets/app/app.js:415
+msgid ""
+"Nog geen opleidingsplan. Begin met een nieuw plan of importeer een bestaand "
+"plan uit Word."
+msgstr ""
+
+#: assets/app/app.js:415 assets/app/app.js:4171
+msgid "Er is nog geen opleidingsplan."
+msgstr ""
+
+#: assets/app/app.js:432 assets/app/app.js:1579 assets/app/app.js:3611
+#: assets/app/app.js:4154 assets/app/app.js:4294
+#, js-format
+msgid "Seizoen %s"
+msgstr ""
+
+#: assets/app/app.js:432
+#, js-format
+msgid "vastgesteld op %s"
+msgstr ""
+
+#: assets/app/app.js:433 assets/app/app.js:460 assets/app/app.js:763
+#: assets/app/app.js:1451 assets/app/app.js:4577
+msgid "Titel"
+msgstr ""
+
+#: assets/app/app.js:435 assets/app/app.js:1394 assets/app/app.js:1755
+#: assets/app/app.js:1847
+msgid "Pdf"
+msgstr ""
+
+#: assets/app/app.js:436
+msgid ""
+"Dit plan vaststellen? De vorige vastgestelde versie wordt gearchiveerd. Een "
+"vastgesteld plan wijzig je niet meer; voor het volgende seizoen maak je een "
+"nieuwe versie."
+msgstr ""
+
+#: assets/app/app.js:436
+msgid "Vaststellen"
+msgstr ""
+
+#: assets/app/app.js:437
+msgid ""
+"Dit concept verwijderen?\n"
+"\n"
+"Vaardigheden die een sjabloon (zoals het Masterplan) met dit concept in je bibliotheek heeft gezet, gaan ook weg, tenzij je ze hebt aangepast of gebruikt in een oefening, play of planning."
+msgstr ""
+
+#: assets/app/app.js:437
+msgid "Concept verwijderen"
+msgstr ""
+
+#: assets/app/app.js:441
+msgid "Hoofdstukken"
+msgstr ""
+
+#: assets/app/app.js:444 assets/app/app.js:1395 assets/app/app.js:3509
+#: assets/app/app.js:3926 assets/app/app.js:3946 assets/app/app.js:3954
+msgid "Omhoog"
+msgstr ""
+
+#: assets/app/app.js:444 assets/app/app.js:1396 assets/app/app.js:3510
+#: assets/app/app.js:3926 assets/app/app.js:3946 assets/app/app.js:3954
+msgid "Omlaag"
+msgstr ""
+
+#: assets/app/app.js:445
+msgid "Titel van het nieuwe hoofdstuk"
+msgstr ""
+
+#: assets/app/app.js:445
+msgid "+ Hoofdstuk"
+msgstr ""
+
+#: assets/app/app.js:448
+#, js-format
+msgid "Hoofdstuk \"%s\" verwijderen?"
+msgstr ""
+
+#: assets/app/app.js:456
+msgid "Dit hoofdstuk is nog leeg."
+msgstr ""
+
+#: assets/app/app.js:458
+msgid "Hoofdstuk bewerken"
+msgstr ""
+
+#: assets/app/app.js:458 assets/app/app.js:590 assets/app/app.js:940
+#: assets/app/app.js:1172 assets/app/app.js:1229 assets/app/app.js:1397
+#: assets/app/app.js:2306 assets/app/app.js:2333 assets/app/app.js:2555
+#: assets/app/app.js:2566 assets/app/app.js:2594 assets/app/app.js:2685
+#: assets/app/app.js:2737 assets/app/app.js:2742 assets/app/app.js:3491
+#: assets/app/app.js:3511 assets/app/app.js:3946 assets/app/app.js:3955
+#: assets/app/app.js:4357 assets/app/app.js:4378 assets/app/app.js:4583
+msgid "Verwijderen"
+msgstr ""
+
+#: assets/app/app.js:463
+msgid "Tekst van het hoofdstuk"
+msgstr ""
+
+#: assets/app/app.js:465 assets/app/app.js:1471 assets/app/app.js:1779
+#: assets/app/app.js:2077 assets/app/app.js:3835 assets/app/app.js:4580
+#: assets/app/app.js:4604
+msgid "Opslaan…"
+msgstr ""
+
+#: assets/app/app.js:479 assets/app/app.js:809
+msgid "Herhaling"
+msgstr ""
+
+#: assets/app/app.js:484 assets/app/app.js:857 assets/app/app.js:945
+#: assets/app/app.js:4238
+#, js-format
+msgid "%d leerpunt"
+msgstr ""
+
+#: assets/app/app.js:484 assets/app/app.js:857 assets/app/app.js:945
+#: assets/app/app.js:4238
+#, js-format
+msgid "%d leerpunten"
+msgstr ""
+
+#: assets/app/app.js:488
+msgid "Weergave"
+msgstr ""
+
+#: assets/app/app.js:488
+msgid "Per leeftijd"
+msgstr ""
+
+#: assets/app/app.js:488
+msgid "Matrix"
+msgstr ""
+
+#: assets/app/app.js:490
+msgid "Er staan nog geen vaardigheden in de opleidingslijn."
+msgstr ""
+
+#: assets/app/app.js:497 assets/app/app.js:932 assets/app/app.js:1630
+msgid "+ Vaardigheid"
+msgstr ""
+
+#: assets/app/app.js:499
+msgid "Herhaling bewerken"
+msgstr ""
+
+#: assets/app/app.js:499 assets/app/app.js:630 assets/app/app.js:1228
+#: assets/app/app.js:1392 assets/app/app.js:2589 assets/app/app.js:3462
+#: assets/app/app.js:3833 assets/app/app.js:4377 assets/app/app.js:4527
+#: assets/app/app.js:4558
+msgid "Bewerken"
+msgstr ""
+
+#: assets/app/app.js:510 assets/app/app.js:1188
+#, js-format
+msgid "Begint in %s"
+msgstr ""
+
+#: assets/app/app.js:510
+#, js-format
+msgid "herhaald in %s"
+msgstr ""
+
+#: assets/app/app.js:570
+msgid "Sleep om de volgorde te wijzigen. De eerste staat bovenaan."
+msgstr ""
+
+#: assets/app/app.js:574 assets/app/app.js:2365 assets/app/app.js:2647
+#: assets/app/app.js:2736
+#, js-format
+msgid "Afbeelding %d"
+msgstr ""
+
+#: assets/app/app.js:574 assets/app/app.js:2614
+#, js-format
+msgid "Afbeelding %d vergroten"
+msgstr ""
+
+#: assets/app/app.js:576
+#, js-format
+msgid "Video %d"
+msgstr ""
+
+#: assets/app/app.js:578
+#, js-format
+msgid "Video %d afspelen"
+msgstr ""
+
+#: assets/app/app.js:584
+msgid "Video openen"
+msgstr ""
+
+#: assets/app/app.js:586
+msgid "Slepen"
+msgstr ""
+
+#: assets/app/app.js:587
+msgid "Naar voren"
+msgstr ""
+
+#: assets/app/app.js:588
+msgid "Naar achteren"
+msgstr ""
+
+#: assets/app/app.js:589
+msgid "Diagram bewerken"
+msgstr ""
+
+#: assets/app/app.js:590 assets/app/app.js:2737
+msgid "Deze afbeelding verwijderen?"
+msgstr ""
+
+#: assets/app/app.js:590
+msgid "Deze video verwijderen?"
+msgstr ""
+
+#: assets/app/app.js:592
+msgid "Afbeelding uploaden (png of jpg)"
+msgstr ""
+
+#: assets/app/app.js:593 assets/app/app.js:595 assets/app/app.js:2744
+msgid "Videolink"
+msgstr ""
+
+#: assets/app/app.js:596 assets/app/app.js:718 assets/app/app.js:1175
+#: assets/app/app.js:1239 assets/app/app.js:1271 assets/app/app.js:2688
+#: assets/app/app.js:2745 assets/app/app.js:3285 assets/app/app.js:3494
+#: assets/app/app.js:3550 assets/app/app.js:3677 assets/app/app.js:4320
+#: assets/app/app.js:4360 assets/app/app.js:4428
+msgid "Toevoegen"
+msgstr ""
+
+#: assets/app/app.js:597
+msgid ""
+"YouTube en Vimeo spelen in de app af; andere links openen in een nieuw "
+"tabblad."
+msgstr ""
+
+#: assets/app/app.js:627 assets/app/app.js:855 assets/app/app.js:946
+#, js-format
+msgid "Alle vaardigheden in %s"
+msgstr ""
+
+#: assets/app/app.js:630
+msgid ""
+"Uit de centrale bank: alleen de sitebeheerder past deze vaardigheid aan."
+msgstr ""
+
+#: assets/app/app.js:636
+#, js-format
+msgid "Leerpunten (%d)"
+msgstr ""
+
+#: assets/app/app.js:636 assets/app/app.js:2856 assets/app/app.js:3242
+#: assets/app/app.js:4042 assets/app/app.js:4050 assets/app/app.js:4145
+msgid "Oefeningen"
+msgstr ""
+
+#: assets/app/app.js:636
+#, js-format
+msgid "Gerelateerd (%d)"
+msgstr ""
+
+#: assets/app/app.js:640
+msgid "Accent in deze leeftijdscategorie"
+msgstr ""
+
+#: assets/app/app.js:642
+msgid "Geen uitleg; zie de leerpunten."
+msgstr ""
+
+#: assets/app/app.js:642
+msgid "Nog geen beschrijving of leerpunten."
+msgstr ""
+
+#: assets/app/app.js:644
+#, js-format
+msgid "Alle vaardigheden met #%s"
+msgstr ""
+
+#: assets/app/app.js:649
+msgid "niet in dit plan"
+msgstr ""
+
+#: assets/app/app.js:658
+msgid "Gerelateerde vaardigheden"
+msgstr ""
+
+#: assets/app/app.js:661 assets/app/app.js:1267 assets/app/app.js:2066
+#, js-format
+msgid "%s verwijderen"
+msgstr ""
+
+#: assets/app/app.js:662
+msgid "Gerelateerde vaardigheid toevoegen"
+msgstr ""
+
+#: assets/app/app.js:662
+msgid "+ Vaardigheid koppelen…"
+msgstr ""
+
+#: assets/app/app.js:663
+msgid "Er zijn nog geen andere vaardigheden in de bibliotheek."
+msgstr ""
+
+#: assets/app/app.js:664
+msgid ""
+"De koppeling geldt twee kanten op. In het plan klik je door naar de "
+"gekoppelde vaardigheid."
+msgstr ""
+
+#: assets/app/app.js:671
+msgid "Bijv. Lay-up vanaf beide kanten"
+msgstr ""
+
+#: assets/app/app.js:674
+msgid "aanval, samenspel"
+msgstr ""
+
+#: assets/app/app.js:674
+msgid "Scheid tags met een komma."
+msgstr ""
+
+#: assets/app/app.js:675
+msgid "Wat leert de speler en hoe ziet het eruit?"
+msgstr ""
+
+#: assets/app/app.js:676
+msgid "Eén leerpunt per regel"
+msgstr ""
+
+#: assets/app/app.js:676
+msgid "Eén per regel. Ze staan als genummerde lijst bij de vaardigheid."
+msgstr ""
+
+#: assets/app/app.js:680
+msgid "optioneel"
+msgstr ""
+
+#: assets/app/app.js:705 assets/app/app.js:1159
+msgid ""
+"De vaardigheid is opgeslagen, maar niet alle afbeeldingen en video’s konden "
+"worden toegevoegd."
+msgstr ""
+
+#: assets/app/app.js:711
+#, js-format
+msgid "Herhaling van %s"
+msgstr ""
+
+#: assets/app/app.js:711 assets/app/app.js:1170
+msgid "Vaardigheid bewerken"
+msgstr ""
+
+#: assets/app/app.js:711 assets/app/app.js:1170
+msgid "Nieuwe vaardigheid"
+msgstr ""
+
+#: assets/app/app.js:715
+msgid "Deze herhaling verwijderen?"
+msgstr ""
+
+#: assets/app/app.js:715
+msgid ""
+"Deze vaardigheid en haar herhalingen uit het plan halen? In de bibliotheek "
+"blijft ze staan."
+msgstr ""
+
+#: assets/app/app.js:715
+msgid "Herhaling verwijderen"
+msgstr ""
+
+#: assets/app/app.js:715
+msgid "Uit het plan halen"
+msgstr ""
+
+#: assets/app/app.js:718 assets/app/app.js:757 assets/app/app.js:940
+#: assets/app/app.js:1129 assets/app/app.js:1130 assets/app/app.js:1175
+#: assets/app/app.js:2289 assets/app/app.js:2688 assets/app/app.js:3202
+#: assets/app/app.js:3285 assets/app/app.js:3346 assets/app/app.js:3494
+#: assets/app/app.js:3550 assets/app/app.js:3686 assets/app/app.js:3707
+#: assets/app/app.js:4029 assets/app/app.js:4084 assets/app/app.js:4779
+msgid "Bezig…"
+msgstr ""
+
+#: assets/app/app.js:724
+msgid ""
+"Een herhaling toont altijd de actuele inhoud van de vaardigheid. Geef aan "
+"waar in deze leeftijdscategorie de nadruk ligt."
+msgstr ""
+
+#: assets/app/app.js:724
+msgid "Accent"
+msgstr ""
+
+#: assets/app/app.js:724
+msgid "Bijv. onder druk, met de zwakke hand"
+msgstr ""
+
+#: assets/app/app.js:726
+msgid "Uit de bibliotheek"
+msgstr ""
+
+#: assets/app/app.js:726
+msgid "— nieuwe vaardigheid —"
+msgstr ""
+
+#: assets/app/app.js:727
+msgid "De inhoud, afbeeldingen en video’s komen uit de bibliotheek."
+msgstr ""
+
+#: assets/app/app.js:728
+msgid ""
+"Wijzigingen gelden ook in de bibliotheek en in andere concepten. Een "
+"vastgesteld plan verandert niet."
+msgstr ""
+
+#: assets/app/app.js:730 assets/app/app.js:731 assets/app/app.js:1185
+#: assets/app/app.js:1750 assets/app/app.js:2725 assets/app/app.js:4251
+#: assets/app/app.js:4322
+msgid "Leeftijdscategorie"
+msgstr ""
+
+#: assets/app/app.js:734
+msgid ""
+"Een accent per herhaling zet je door de herhaling in het overzicht aan te "
+"klikken."
+msgstr ""
+
+#: assets/app/app.js:735 assets/app/app.js:1195
+msgid "Afbeeldingen en video’s"
+msgstr ""
+
+#: assets/app/app.js:739 assets/app/app.js:1200
+msgid "Afbeeldingen en video’s worden direct opgeslagen."
+msgstr ""
+
+#: assets/app/app.js:739 assets/app/app.js:1200
+msgid ""
+"Je kunt ook zonder opslaan; ze worden toegevoegd zodra je de vaardigheid "
+"opslaat."
+msgstr ""
+
+#: assets/app/app.js:740
+msgid "uit de vaardigheid zelf"
+msgstr ""
+
+#: assets/app/app.js:753
+msgid "Plan importeren uit Word"
+msgstr ""
+
+#: assets/app/app.js:756
+msgid ""
+"Kies een .docx-bestand. Het wordt verdeeld bij de kopjes (Kop 1, of Kop 2). "
+"Opsommingen en tabellen gaan mee, afbeeldingen niet. Er verandert nog niets."
+msgstr ""
+
+#: assets/app/app.js:757
+msgid "Word-bestand"
+msgstr ""
+
+#: assets/app/app.js:757 assets/app/app.js:3220 assets/app/app.js:3578
+msgid "Bekijken"
+msgstr ""
+
+#: assets/app/app.js:759
+#, js-format
+msgid ""
+"%1$s · %2$d onderdelen herkend. Kies wat je overneemt en geef het onderdeel "
+"eventueel een andere titel."
+msgstr ""
+
+#: assets/app/app.js:764
+msgid "Importeren als concept"
+msgstr ""
+
+#: assets/app/app.js:783
+#, js-format
+msgid "%s begint hier. Klik om uit het plan te halen."
+msgstr ""
+
+#: assets/app/app.js:783
+#, js-format
+msgid "Herhaling in %s. Klik om te verwijderen."
+msgstr ""
+
+#: assets/app/app.js:783
+#, js-format
+msgid "Laten beginnen in %s"
+msgstr ""
+
+#: assets/app/app.js:783
+#, js-format
+msgid "Herhalen in %s"
+msgstr ""
+
+#: assets/app/app.js:783
+#, js-format
+msgid "Verplaatsen naar %s"
+msgstr ""
+
+#: assets/app/app.js:785
+#, js-format
+msgid "\"%s\" met de herhalingen uit het plan halen?"
+msgstr ""
+
+#: assets/app/app.js:793 assets/app/app.js:1736
+msgid "Zoek een vaardigheid"
+msgstr ""
+
+#: assets/app/app.js:793 assets/app/app.js:821 assets/app/app.js:2815
+#: assets/app/app.js:2880 assets/app/app.js:3667 assets/app/app.js:4249
+msgid "Zoeken"
+msgstr ""
+
+#: assets/app/app.js:794
+msgid "Alleen wat in het plan staat"
+msgstr ""
+
+#: assets/app/app.js:795
+msgid ""
+"● begint hier · ↻ herhaling. Klik een cel om te koppelen; een cel vóór het "
+"begin verplaatst de vaardigheid."
+msgstr ""
+
+#: assets/app/app.js:795
+msgid "● begint hier · ↻ herhaling"
+msgstr ""
+
+#: assets/app/app.js:797
+msgid ""
+"De bibliotheek is nog leeg. Voeg vaardigheden toe of importeer ze uit Excel "
+"onder Vaardighedenbibliotheek."
+msgstr ""
+
+#: assets/app/app.js:797 assets/app/app.js:942 assets/app/app.js:1744
+#: assets/app/app.js:4254
+msgid "Geen vaardigheden gevonden."
+msgstr ""
+
+#: assets/app/app.js:809
+msgid "Begint hier"
+msgstr ""
+
+#: assets/app/app.js:821
+msgid "Zoek op naam, tag, beschrijving of leerpunt"
+msgstr ""
+
+#: assets/app/app.js:822 assets/app/app.js:4250
+msgid "Alle categorieën"
+msgstr ""
+
+#: assets/app/app.js:822 assets/app/app.js:2679 assets/app/app.js:2871
+msgid "Zonder categorie"
+msgstr ""
+
+#: assets/app/app.js:823
+msgid "Tagfilter verwijderen"
+msgstr ""
+
+#: assets/app/app.js:829 assets/app/app.js:909
+msgid "Masterplan"
+msgstr ""
+
+#: assets/app/app.js:829 assets/app/app.js:909
+msgid "Vaardighedenbank"
+msgstr ""
+
+#: assets/app/app.js:829 assets/app/app.js:909 assets/app/app.js:1226
+msgid "Eigen"
+msgstr ""
+
+#: assets/app/app.js:829 assets/app/app.js:909
+msgid "Import"
+msgstr ""
+
+#: assets/app/app.js:831 assets/app/app.js:909 assets/app/app.js:4190
+msgid "Centrale bank"
+msgstr ""
+
+#: assets/app/app.js:833
+msgid "Bron van deze vaardigheid"
+msgstr ""
+
+#: assets/app/app.js:849
+#, js-format
+msgid ""
+"De vaardigheden uit %s, van jong naar oud. Klik op een tag of categorie om "
+"te filteren."
+msgstr ""
+
+#: assets/app/app.js:852
+msgid "Geen vaardigheden met dit filter."
+msgstr ""
+
+#: assets/app/app.js:852
+msgid "Dit plan heeft nog geen vaardigheden."
+msgstr ""
+
+#: assets/app/app.js:856 assets/app/app.js:1122 assets/app/app.js:1224
+#: assets/app/app.js:2902 assets/app/app.js:4263
+msgid "Leeftijd"
+msgstr ""
+
+#: assets/app/app.js:887 assets/app/app.js:904 assets/app/app.js:1081
+msgid "Terug naar de bibliotheek"
+msgstr ""
+
+#: assets/app/app.js:896
+msgid ""
+"Dit is een Excel-bestand. Sla het in Excel op als CSV (UTF-8) en kies dat "
+"bestand."
+msgstr ""
+
+#: assets/app/app.js:901 assets/app/app.js:1051
+msgid "Het bestand kon niet worden gelezen."
+msgstr ""
+
+#: assets/app/app.js:916
+#, js-format
+msgid ""
+"%d vaardigheid uit de bibliotheek en uit concepten verwijderen? Een "
+"vastgesteld plan houdt haar."
+msgstr ""
+
+#: assets/app/app.js:916
+#, js-format
+msgid ""
+"%d vaardigheden uit de bibliotheek en uit concepten verwijderen? Een "
+"vastgesteld plan houdt ze."
+msgstr ""
+
+#: assets/app/app.js:921
+#, js-format
+msgid "Concept: %s"
+msgstr ""
+
+#: assets/app/app.js:921
+#, js-format
+msgid "Vastgesteld: %s"
+msgstr ""
+
+#: assets/app/app.js:921
+msgid "Nog in geen plan"
+msgstr ""
+
+#: assets/app/app.js:924
+msgid ""
+"Elke vaardigheid staat één keer in de bibliotheek. In het plan koppel je "
+"haar aan leeftijdscategorieën, per vaardigheid of in de matrix. Een "
+"wijziging hier geldt voor elk concept; een vastgesteld plan verandert niet."
+msgstr ""
+
+#: assets/app/app.js:924
+msgid ""
+"Je vaardighedenbibliotheek. Een vaardigheid staat er één keer in; in het "
+"opleidingsplan zet je haar in een leeftijdscategorie en herhaal je haar in "
+"latere categorieën."
+msgstr ""
+
+#: assets/app/app.js:926 assets/app/app.js:1226
+msgid "Bron"
+msgstr ""
+
+#: assets/app/app.js:926 assets/app/app.js:2885
+msgid "Alle bronnen"
+msgstr ""
+
+#: assets/app/app.js:928
+msgid "Masterplan-technieken toevoegen"
+msgstr ""
+
+#: assets/app/app.js:929
+msgid "Vaardighedenbank toevoegen"
+msgstr ""
+
+#: assets/app/app.js:930
+msgid "Uit de centrale bank"
+msgstr ""
+
+#: assets/app/app.js:931
+msgid ""
+"Een lijst uit Excel (opgeslagen als csv) of een WordPress-export (.xml): de "
+"app herkent het bestand zelf."
+msgstr ""
+
+#: assets/app/app.js:931
+msgid "Importeren"
+msgstr ""
+
+#: assets/app/app.js:936 assets/app/app.js:2323
+msgid "Selectie"
+msgstr ""
+
+#: assets/app/app.js:937
+#, js-format
+msgid "%d vaardigheid geselecteerd"
+msgstr ""
+
+#: assets/app/app.js:937
+#, js-format
+msgid "%d vaardigheden geselecteerd"
+msgstr ""
+
+#: assets/app/app.js:939
+msgid "Selectie wissen"
+msgstr ""
+
+#: assets/app/app.js:942
+msgid ""
+"De bibliotheek is nog leeg. Voeg een vaardigheid toe of importeer een lijst "
+"uit Excel."
+msgstr ""
+
+#: assets/app/app.js:944
+msgid "Alle gefilterde vaardigheden selecteren"
+msgstr ""
+
+#: assets/app/app.js:944
+msgid "Alle vaardigheden selecteren"
+msgstr ""
+
+#: assets/app/app.js:944
+#, js-format
+msgid "%s selecteren"
+msgstr ""
+
+#: assets/app/app.js:945
+#, js-format
+msgid "%d gerelateerd"
+msgstr ""
+
+#: assets/app/app.js:947
+msgid "In het concept"
+msgstr ""
+
+#: assets/app/app.js:948
+msgid "Vastgesteld plan"
+msgstr ""
+
+#: assets/app/app.js:1000
+msgid "Dit is geen geldige WordPress-export (.xml)."
+msgstr ""
+
+#: assets/app/app.js:1040
+msgid "Er staan geen berichten in deze export."
+msgstr ""
+
+#: assets/app/app.js:1085
+msgid "Import uit WordPress"
+msgstr ""
+
+#: assets/app/app.js:1089
+#, js-format
+msgid "Afbeeldingen ophalen: %1$d van %2$d"
+msgstr ""
+
+#: assets/app/app.js:1089
+#, js-format
+msgid "Afbeeldingen: %1$d opgehaald, %2$d stonden er al, %3$d mislukt."
+msgstr ""
+
+#: assets/app/app.js:1091
+msgid "Laat dit scherm open tot alle afbeeldingen binnen zijn."
+msgstr ""
+
+#: assets/app/app.js:1092
+msgid "Mislukte afbeeldingen"
+msgstr ""
+
+#: assets/app/app.js:1093
+msgid "Naar de bibliotheek"
+msgstr ""
+
+#: assets/app/app.js:1096
+msgid "Importeren uit WordPress"
+msgstr ""
+
+#: assets/app/app.js:1098
+msgid ""
+"Maak in WordPress een export via Gereedschap → Exporteren, met alleen het "
+"berichttype van de vaardigheden. Kies hier het .xml-bestand. Er verandert "
+"nog niets tot je op Importeren klikt."
+msgstr ""
+
+#: assets/app/app.js:1099
+msgid "WordPress-export"
+msgstr ""
+
+#: assets/app/app.js:1100
+#, js-format
+msgid "%1$s · %2$d vaardigheden · %3$d met afbeeldingen · %4$d met video’s"
+msgstr ""
+
+#: assets/app/app.js:1101
+msgid "Termen"
+msgstr ""
+
+#: assets/app/app.js:1102
+msgid ""
+"Termen uit de vaardigheidscategorieën van WordPress staan op Categorie. Een "
+"vaardigheid heeft één categorie: bij meer telt de term die het vaakst "
+"voorkomt, de andere worden tags. Categorieën die nog niet bestaan, worden "
+"aangemaakt."
+msgstr ""
+
+#: assets/app/app.js:1104
+msgid "Alles categorie"
+msgstr ""
+
+#: assets/app/app.js:1104
+msgid "Alles tag"
+msgstr ""
+
+#: assets/app/app.js:1105
+#, js-format
+msgid "Nieuwe vaardigheidscategorieën (%1$d): %2$s"
+msgstr ""
+
+#: assets/app/app.js:1105
+msgid "Er worden geen nieuwe vaardigheidscategorieën aangemaakt."
+msgstr ""
+
+#: assets/app/app.js:1108
+msgid "Tag"
+msgstr ""
+
+#: assets/app/app.js:1108
+msgid "Negeren"
+msgstr ""
+
+#: assets/app/app.js:1109 assets/app/app.js:4384
+msgid "Leeftijdscategorieën"
+msgstr ""
+
+#: assets/app/app.js:1110
+msgid ""
+"Er zijn nog geen leeftijdscategorieën. Voeg ze toe onder Instellingen → "
+"Leeftijdscategorieën en kies het bestand daarna opnieuw."
+msgstr ""
+
+#: assets/app/app.js:1110
+#, js-format
+msgid ""
+"De vaardigheid begint in de jongste gekoppelde categorie en wordt in de "
+"oudere herhaald, in %s."
+msgstr ""
+
+#: assets/app/app.js:1110
+msgid ""
+"De vaardigheid begint in de jongste gekoppelde categorie en wordt in de "
+"oudere herhaald. Er is nog geen concept van het opleidingsplan; bij het "
+"importeren wordt er een gemaakt."
+msgstr ""
+
+#: assets/app/app.js:1112
+msgid "Niet koppelen"
+msgstr ""
+
+#: assets/app/app.js:1113
+msgid "Controleren en importeren"
+msgstr ""
+
+#: assets/app/app.js:1115
+msgid ""
+"Bestaande vaardigheden met dezelfde naam bijwerken (lege velden "
+"overschrijven niets)"
+msgstr ""
+
+#: assets/app/app.js:1116
+#, js-format
+msgid "Leeftijdscategorieën koppelen in %s"
+msgstr ""
+
+#: assets/app/app.js:1116
+msgid ""
+"Leeftijdscategorieën koppelen in een nieuw concept van het opleidingsplan"
+msgstr ""
+
+#: assets/app/app.js:1117
+#, js-format
+msgid "Afbeeldingen ophalen van %s (%d)"
+msgstr ""
+
+#: assets/app/app.js:1122
+msgid "Opmerkingen"
+msgstr ""
+
+#: assets/app/app.js:1130
+#, js-format
+msgid "Importeren (%d)"
+msgstr ""
+
+#: assets/app/app.js:1172
+msgid ""
+"Deze vaardigheid uit de bibliotheek en uit concepten verwijderen? Een "
+"vastgesteld plan houdt haar."
+msgstr ""
+
+#: assets/app/app.js:1181
+msgid ""
+"Wijzigingen gelden voor concepten; een vastgesteld plan verandert niet."
+msgstr ""
+
+#: assets/app/app.js:1187
+msgid "Begint in"
+msgstr ""
+
+#: assets/app/app.js:1188
+msgid "Niet in het concept"
+msgstr ""
+
+#: assets/app/app.js:1191
+#, js-format
+msgid "Geldt voor %s. Een vastgesteld plan verandert niet."
+msgstr ""
+
+#: assets/app/app.js:1192
+msgid ""
+"Er is nog geen concept van het opleidingsplan. Maak er een onder Plan; "
+"daarna kies je hier de leeftijdscategorie."
+msgstr ""
+
+#: assets/app/app.js:1193
+#, js-format
+msgid "In het vastgestelde plan: %s."
+msgstr ""
+
+#: assets/app/app.js:1199 assets/app/app.js:2731
+msgid "+ Diagram tekenen"
+msgstr ""
+
+#: assets/app/app.js:1203
+msgid "Gemengd"
+msgstr ""
+
+#: assets/app/app.js:1203
+msgid "Jongens/heren"
+msgstr ""
+
+#: assets/app/app.js:1203
+msgid "Meisjes/dames"
+msgstr ""
+
+#: assets/app/app.js:1204
+#, js-format
+msgid "%d jaar en ouder"
+msgstr ""
+
+#: assets/app/app.js:1204
+#, js-format
+msgid "%d jaar"
+msgstr ""
+
+#: assets/app/app.js:1204
+#, js-format
+msgid "%1$d–%2$d jaar"
+msgstr ""
+
+#: assets/app/app.js:1215
+msgid ""
+"De NBB-leeftijdscategorieën (U10 t/m senioren) staan er al. Voeg eigen "
+"groepen toe, zoals een G-team, recreanten of een talentgroep, met eigen "
+"leeftijdsgrenzen. Het opleidingsplan gebruikt ze als kolommen, van jong naar"
+" oud."
+msgstr ""
+
+#: assets/app/app.js:1218
+msgid "+ Leeftijdscategorie"
+msgstr ""
+
+#: assets/app/app.js:1218
+msgid "Standaardcategorieën van de sport toevoegen"
+msgstr ""
+
+#: assets/app/app.js:1220
+msgid "Nog geen leeftijdscategorieën."
+msgstr ""
+
+#: assets/app/app.js:1223 assets/app/app.js:1241
+msgid "Code"
+msgstr ""
+
+#: assets/app/app.js:1225 assets/app/app.js:1244 assets/app/app.js:4056
+#: assets/app/app.js:4294
+msgid "Teams"
+msgstr ""
+
+#: assets/app/app.js:1226
+msgid "NBB"
+msgstr ""
+
+#: assets/app/app.js:1229
+#, js-format
+msgid "Leeftijdscategorie \"%s\" verwijderen?"
+msgstr ""
+
+#: assets/app/app.js:1237 assets/app/app.js:4319
+#, js-format
+msgid "%s bewerken"
+msgstr ""
+
+#: assets/app/app.js:1237
+msgid "Nieuwe leeftijdscategorie"
+msgstr ""
+
+#: assets/app/app.js:1238
+msgid ""
+"Deze categorie komt uit de NBB-indeling. Je kunt de grenzen aanpassen aan je"
+" eigen groepen."
+msgstr ""
+
+#: assets/app/app.js:1240
+msgid "Bijv. G-team"
+msgstr ""
+
+#: assets/app/app.js:1241
+msgid "Leeg = uit de naam"
+msgstr ""
+
+#: assets/app/app.js:1242
+msgid "Vanaf leeftijd"
+msgstr ""
+
+#: assets/app/app.js:1243
+msgid "Tot en met leeftijd"
+msgstr ""
+
+#: assets/app/app.js:1243
+msgid "99 = geen bovengrens"
+msgstr ""
+
+#: assets/app/app.js:1260 assets/app/app.js:4384
+msgid "Vaardigheidscategorieën"
+msgstr ""
+
+#: assets/app/app.js:1261
+msgid ""
+"Hiermee groepeer je de vaardigheden in het opleidingsplan, bijvoorbeeld "
+"Techniek, Spelinzicht, Fysiek en Houding. De kleur staat op elke "
+"vaardigheid."
+msgstr ""
+
+#: assets/app/app.js:1264
+#, js-format
+msgid "Naam van %s"
+msgstr ""
+
+#: assets/app/app.js:1265
+#, js-format
+msgid "Kleur van %s"
+msgstr ""
+
+#: assets/app/app.js:1266 assets/app/app.js:1751 assets/app/app.js:4252
+#, js-format
+msgid "%d vaardigheid"
+msgstr ""
+
+#: assets/app/app.js:1266 assets/app/app.js:1751 assets/app/app.js:4252
+#, js-format
+msgid "%d vaardigheden"
+msgstr ""
+
+#: assets/app/app.js:1267
+#, js-format
+msgid "Categorie \"%s\" verwijderen? De vaardigheden blijven, zonder categorie."
+msgstr ""
+
+#: assets/app/app.js:1269
+msgid "Nieuwe categorie"
+msgstr ""
+
+#: assets/app/app.js:1270 assets/app/app.js:2325 assets/app/app.js:2330
+msgid "Kleur"
+msgstr ""
+
+#: assets/app/app.js:1288
+msgid "Deze pagina bestaat nog niet"
+msgstr ""
+
+#: assets/app/app.js:1309
+msgid "Wiki voor alle coaches"
+msgstr ""
+
+#: assets/app/app.js:1309
+msgid ""
+"Pagina's die je hier maakt, zien alle coaches in hun wiki onder Voor alle "
+"coaches. Zij kunnen ze lezen, doorzoeken en ernaar linken, maar niet "
+"aanpassen."
+msgstr ""
+
+#: assets/app/app.js:1310
+msgid "De hele wiki met inhoudsopgave in één pdf"
+msgstr ""
+
+#: assets/app/app.js:1310
+msgid "Hele wiki als pdf"
+msgstr ""
+
+#: assets/app/app.js:1320
+msgid "Titel van de subpagina"
+msgstr ""
+
+#: assets/app/app.js:1320
+msgid "Titel van de nieuwe pagina"
+msgstr ""
+
+#: assets/app/app.js:1334
+#, js-format
+msgid "%s inklappen"
+msgstr ""
+
+#: assets/app/app.js:1334
+#, js-format
+msgid "%s uitklappen"
+msgstr ""
+
+#: assets/app/app.js:1349 assets/app/app.js:2472
+msgid "Niets gevonden."
+msgstr ""
+
+#: assets/app/app.js:1352
+msgid "Alle pagina's"
+msgstr ""
+
+#: assets/app/app.js:1353
+#, js-format
+msgid "Pdf van %s"
+msgstr ""
+
+#: assets/app/app.js:1356
+msgid "Nog geen pagina's."
+msgstr ""
+
+#: assets/app/app.js:1356
+msgid "Nog geen eigen pagina's."
+msgstr ""
+
+#: assets/app/app.js:1357 assets/app/app.js:1389 assets/app/app.js:2083
+#: assets/app/app.js:2084 assets/app/app.js:4042
+msgid "Voor alle coaches"
+msgstr ""
+
+#: assets/app/app.js:1363
+msgid "Zoek in de wiki"
+msgstr ""
+
+#: assets/app/app.js:1363
+msgid "Zoeken in de wiki"
+msgstr ""
+
+#: assets/app/app.js:1364
+msgid "Filter op tag"
+msgstr ""
+
+#: assets/app/app.js:1368
+msgid ""
+"Je wiki is nog leeg. Leg hier je kennis vast, bijvoorbeeld je "
+"coachingsvisie, spelregels voor je team of aantekeningen van clinics."
+msgstr ""
+
+#: assets/app/app.js:1368
+msgid "De wiki is nog leeg."
+msgstr ""
+
+#: assets/app/app.js:1369
+msgid "+ Pagina"
+msgstr ""
+
+#: assets/app/app.js:1384
+#, js-format
+msgid "Pagina \"%s\" verwijderen?"
+msgstr ""
+
+#: assets/app/app.js:1390
+msgid "Pdf met subpagina's"
+msgstr ""
+
+#: assets/app/app.js:1393
+msgid "+ Subpagina"
+msgstr ""
+
+#: assets/app/app.js:1394
+msgid "Deze pagina met alle subpagina's als pdf"
+msgstr ""
+
+#: assets/app/app.js:1395 assets/app/app.js:4573
+msgid "Eén plek omhoog"
+msgstr ""
+
+#: assets/app/app.js:1396 assets/app/app.js:4574
+msgid "Eén plek omlaag"
+msgstr ""
+
+#: assets/app/app.js:1398
+msgid "Toon alle pagina's met deze tag"
+msgstr ""
+
+#: assets/app/app.js:1399
+#, js-format
+msgid "Laatst gewijzigd door %1$s op %2$s"
+msgstr ""
+
+#: assets/app/app.js:1399
+#, js-format
+msgid "Laatst gewijzigd op %s"
+msgstr ""
+
+#: assets/app/app.js:1402
+msgid "Deze pagina is nog leeg. Klik op Bewerken om tekst toe te voegen."
+msgstr ""
+
+#: assets/app/app.js:1402
+msgid "Deze pagina is nog leeg."
+msgstr ""
+
+#: assets/app/app.js:1404
+msgid "Subpagina's"
+msgstr ""
+
+#: assets/app/app.js:1435
+msgid "Wikipagina"
+msgstr ""
+
+#: assets/app/app.js:1435
+msgid "Titel van de wikipagina"
+msgstr ""
+
+#: assets/app/app.js:1436
+msgid "Naam van de vaardigheid"
+msgstr ""
+
+#: assets/app/app.js:1438
+msgid "Afbeelding"
+msgstr ""
+
+#: assets/app/app.js:1439
+msgid "Video"
+msgstr ""
+
+#: assets/app/app.js:1439
+msgid "Link naar YouTube of Vimeo"
+msgstr ""
+
+#: assets/app/app.js:1439
+msgid "Alleen links van YouTube of Vimeo."
+msgstr ""
+
+#: assets/app/app.js:1448
+msgid "Pagina bewerken"
+msgstr ""
+
+#: assets/app/app.js:1452
+msgid "Staat onder"
+msgstr ""
+
+#: assets/app/app.js:1453
+msgid "— bovenaan —"
+msgstr ""
+
+#: assets/app/app.js:1457
+#, js-format
+msgid "Tag %s verwijderen"
+msgstr ""
+
+#: assets/app/app.js:1458
+msgid "Nog een tag"
+msgstr ""
+
+#: assets/app/app.js:1458
+msgid "Bijv. Jeugd, Spelregels"
+msgstr ""
+
+#: assets/app/app.js:1458
+msgid "Tag toevoegen"
+msgstr ""
+
+#: assets/app/app.js:1463
+msgid ""
+"Typ een tag en druk op Enter of komma. Een pagina kan meerdere tags hebben."
+msgstr ""
+
+#: assets/app/app.js:1468
+msgid "Tekst van de pagina"
+msgstr ""
+
+#: assets/app/app.js:1469
+msgid ""
+"Link naar een andere pagina met [[Titel]] en naar een vaardigheid met "
+"[[vaardigheid:Naam]]. Een YouTube- of Vimeo-link op een eigen regel wordt "
+"een video."
+msgstr ""
+
+#: assets/app/app.js:1518
+msgid "Hele tabel verwijderen?"
+msgstr ""
+
+#: assets/app/app.js:1538
+msgid "Kop"
+msgstr ""
+
+#: assets/app/app.js:1539 assets/app/app.js:2438
+msgid "Subkop"
+msgstr ""
+
+#: assets/app/app.js:1540 assets/app/app.js:1874 assets/app/app.js:2121
+#: assets/app/app.js:2242 assets/app/app.js:2328 assets/app/app.js:4578
+msgid "Tekst"
+msgstr ""
+
+#: assets/app/app.js:1543 assets/app/app.js:2438
+msgid "• Lijst"
+msgstr ""
+
+#: assets/app/app.js:1544 assets/app/app.js:2438
+msgid "1. Lijst"
+msgstr ""
+
+#: assets/app/app.js:1545
+msgid "Citaat"
+msgstr ""
+
+#: assets/app/app.js:1546 assets/app/app.js:2438
+msgid "Link"
+msgstr ""
+
+#: assets/app/app.js:1546
+msgid "Adres van de link (https://…)"
+msgstr ""
+
+#: assets/app/app.js:1548 assets/app/app.js:1555 assets/app/app.js:1556
+msgid "Tabel"
+msgstr ""
+
+#: assets/app/app.js:1548
+msgid "Kolom 1"
+msgstr ""
+
+#: assets/app/app.js:1548
+msgid "Kolom 2"
+msgstr ""
+
+#: assets/app/app.js:1548
+msgid "Kolom 3"
+msgstr ""
+
+#: assets/app/app.js:1553
+msgid "Opmaak"
+msgstr ""
+
+#: assets/app/app.js:1557
+msgid "+ Rij eronder"
+msgstr ""
+
+#: assets/app/app.js:1557
+msgid "+ Kolom rechts"
+msgstr ""
+
+#: assets/app/app.js:1557
+msgid "Rij weg"
+msgstr ""
+
+#: assets/app/app.js:1557
+msgid "Kolom weg"
+msgstr ""
+
+#: assets/app/app.js:1557
+msgid "Tabel weg"
+msgstr ""
+
+#: assets/app/app.js:1559
+msgid "Tab gaat naar de volgende cel; in de laatste cel komt er een rij bij."
+msgstr ""
+
+#: assets/app/app.js:1570
+msgid "geen weken"
+msgstr ""
+
+#: assets/app/app.js:1572
+#, js-format
+msgid "Week %1$d · %2$s"
+msgstr ""
+
+#: assets/app/app.js:1577
+msgid "Per team"
+msgstr ""
+
+#: assets/app/app.js:1577
+msgid "Planning per leeftijd"
+msgstr ""
+
+#: assets/app/app.js:1579 assets/app/app.js:4048
+msgid "Planbord"
+msgstr ""
+
+#: assets/app/app.js:1594
+msgid "Trainingsweken"
+msgstr ""
+
+#: assets/app/app.js:1594
+#, js-format
+msgid "%1$d trainingsweken · %2$d vakantieweken"
+msgstr ""
+
+#: assets/app/app.js:1594
+msgid "klik op een week om hem als vakantie aan of uit te zetten"
+msgstr ""
+
+#: assets/app/app.js:1599
+msgid "vakantie"
+msgstr ""
+
+#: assets/app/app.js:1599
+#, js-format
+msgid "blok %1$d, week %2$d"
+msgstr ""
+
+#: assets/app/app.js:1599
+msgid "na het laatste blok"
+msgstr ""
+
+#: assets/app/app.js:1605
+msgid "Vakantie"
+msgstr ""
+
+#: assets/app/app.js:1606 assets/app/app.js:1820
+msgid "Deze week"
+msgstr ""
+
+#: assets/app/app.js:1615
+msgid "Instellingen voor dit seizoen"
+msgstr ""
+
+#: assets/app/app.js:1615
+msgid "Blokken uit het sjabloon overnemen"
+msgstr ""
+
+#: assets/app/app.js:1615
+msgid ""
+"Standaardblokken komen alleen uit een opleidingsplan dat op een sjabloon met"
+" blokindeling is gebaseerd (zoals het NBB Masterplan)."
+msgstr ""
+
+#: assets/app/app.js:1617
+msgid "Eerste trainingsweek"
+msgstr ""
+
+#: assets/app/app.js:1618
+msgid "Weken per blok"
+msgstr ""
+
+#: assets/app/app.js:1619
+msgid "Aantal blokken"
+msgstr ""
+
+#: assets/app/app.js:1621
+#, js-format
+msgid "Blok %d: thema"
+msgstr ""
+
+#: assets/app/app.js:1622
+msgid "Leeraccent"
+msgstr ""
+
+#: assets/app/app.js:1623
+msgid ""
+"Vakantieweken zet je aan of uit door in de weekstrook op een week te "
+"klikken. Ze tellen niet mee; de blokken schuiven door."
+msgstr ""
+
+#: assets/app/app.js:1629
+msgid "Vaardigheid toevoegen"
+msgstr ""
+
+#: assets/app/app.js:1647 assets/app/app.js:1756
+msgid "Basisplanning per leeftijd"
+msgstr ""
+
+#: assets/app/app.js:1649
+msgid ""
+"Per leeftijdscategorie de vaardigheden van onlinebasketballcoach.nl die in "
+"die leeftijd beginnen, verdeeld over de vier blokken; in U20, U22 en "
+"Senioren een herhaling van belangrijke vaardigheden. Heb je het Masterplan "
+"geladen, dan komen de spelprincipes en technieken van het Masterplan erbij. "
+"Een nieuwe omgeving krijgt deze planning al; je past hem op het planbord "
+"aan. Vaardigheden die al op het planbord van die leeftijd staan, blijven "
+"waar ze staan; wat nog niet in je bibliotheek staat, wordt eerst toegevoegd."
+msgstr ""
+
+#: assets/app/app.js:1652 assets/app/app.js:2810 assets/app/app.js:4241
+#, js-format
+msgid "%d nieuw"
+msgstr ""
+
+#: assets/app/app.js:1652
+msgid "alles staat er al"
+msgstr ""
+
+#: assets/app/app.js:1652
+#, js-format
+msgid "%d al gepland"
+msgstr ""
+
+#: assets/app/app.js:1653
+msgid "Bekijk:"
+msgstr ""
+
+#: assets/app/app.js:1661
+msgid "staat er al"
+msgstr ""
+
+#: assets/app/app.js:1661
+msgid "+ bibliotheek"
+msgstr ""
+
+#: assets/app/app.js:1662
+msgid "Niets nieuws: verdiepen en herhalen."
+msgstr ""
+
+#: assets/app/app.js:1664
+msgid ""
+"Vet: spelprincipes en technieken uit het Masterplan. Normaal: uit de "
+"vaardighedenbank."
+msgstr ""
+
+#: assets/app/app.js:1667
+msgid "Invullen…"
+msgstr ""
+
+#: assets/app/app.js:1667
+msgid "Invullen voor 1 leeftijdscategorie"
+msgstr ""
+
+#: assets/app/app.js:1667
+#, js-format
+msgid "Invullen voor %d leeftijdscategorieën"
+msgstr ""
+
+#: assets/app/app.js:1711
+#, js-format
+msgid "ook in blok %s"
+msgstr ""
+
+#: assets/app/app.js:1712
+#, js-format
+msgid "%1$s uit blok %2$d halen"
+msgstr ""
+
+#: assets/app/app.js:1726
+#, js-format
+msgid "%d weken: het seizoen eindigt eerder"
+msgstr ""
+
+#: assets/app/app.js:1726
+msgid "Valt na het einde van het seizoen"
+msgstr ""
+
+#: assets/app/app.js:1729
+msgid "Sleep vaardigheden hierheen."
+msgstr ""
+
+#: assets/app/app.js:1729
+msgid "Nog geen vaardigheden."
+msgstr ""
+
+#: assets/app/app.js:1734
+msgid "Bibliotheek"
+msgstr ""
+
+#: assets/app/app.js:1737
+msgid "Alle"
+msgstr ""
+
+#: assets/app/app.js:1738
+msgid "Sleep naar een blok. Oranje: nog in geen enkel blok."
+msgstr ""
+
+#: assets/app/app.js:1738
+msgid "De bibliotheek is leeg. Voeg vaardigheden toe bij Opleidingsplan."
+msgstr ""
+
+#: assets/app/app.js:1743
+#, js-format
+msgid "blok %s"
+msgstr ""
+
+#: assets/app/app.js:1743
+msgid "nog niet"
+msgstr ""
+
+#: assets/app/app.js:1751 assets/app/app.js:4654
+#, js-format
+msgid "%d team"
+msgstr ""
+
+#: assets/app/app.js:1751 assets/app/app.js:4654
+#, js-format
+msgid "%d teams"
+msgstr ""
+
+#: assets/app/app.js:1752
+#, js-format
+msgid "De planning van %1$s toevoegen aan %2$s? Wat er al staat blijft staan."
+msgstr ""
+
+#: assets/app/app.js:1752
+msgid "Overnemen van"
+msgstr ""
+
+#: assets/app/app.js:1753
+msgid "Overnemen van…"
+msgstr ""
+
+#: assets/app/app.js:1757
+msgid "Instellingen sluiten"
+msgstr ""
+
+#: assets/app/app.js:1764
+msgid "Leg eerst leeftijdscategorieën vast onder Instellingen."
+msgstr ""
+
+#: assets/app/app.js:1776
+#, js-format
+msgid "Notitie bij week %d"
+msgstr ""
+
+#: assets/app/app.js:1776
+msgid "alleen voor jou"
+msgstr ""
+
+#: assets/app/app.js:1777
+msgid "Wat heb je gedaan, wat ging goed, wat neem je mee naar volgende week?"
+msgstr ""
+
+#: assets/app/app.js:1778
+msgid "Geen notitie."
+msgstr ""
+
+#: assets/app/app.js:1779
+msgid "Opgeslagen"
+msgstr ""
+
+#: assets/app/app.js:1779
+msgid "Niet opgeslagen. Probeer het opnieuw."
+msgstr ""
+
+#: assets/app/app.js:1794 assets/app/app.js:3348 assets/app/app.js:3631
+msgid "Je bent in dit seizoen nog niet als trainer aan een team gekoppeld."
+msgstr ""
+
+#: assets/app/app.js:1808
+msgid "Vorige week"
+msgstr ""
+
+#: assets/app/app.js:1808
+msgid "Volgende week"
+msgstr ""
+
+#: assets/app/app.js:1810 assets/app/app.js:1811 assets/app/app.js:3297
+#: assets/app/app.js:3350 assets/app/app.js:3395 assets/app/app.js:3414
+#: assets/app/app.js:3633 assets/app/app.js:3715
+msgid "Team"
+msgstr ""
+
+#: assets/app/app.js:1811 assets/app/app.js:3633
+msgid "mijn team"
+msgstr ""
+
+#: assets/app/app.js:1813
+#, js-format
+msgid "%s behandeld"
+msgstr ""
+
+#: assets/app/app.js:1817
+#, js-format
+msgid "behandeld %s"
+msgstr ""
+
+#: assets/app/app.js:1820
+msgid "Vandaag"
+msgstr ""
+
+#: assets/app/app.js:1821
+msgid "Dit seizoen heeft nog geen trainingsweken."
+msgstr ""
+
+#: assets/app/app.js:1822
+#, js-format
+msgid "Vakantieweek. Hieronder staat blok %d."
+msgstr ""
+
+#: assets/app/app.js:1822
+msgid "Vakantieweek."
+msgstr ""
+
+#: assets/app/app.js:1823
+msgid "Na het laatste blok van het seizoen."
+msgstr ""
+
+#: assets/app/app.js:1825
+#, js-format
+msgid "Blok %1$d · week %2$d van %3$d"
+msgstr ""
+
+#: assets/app/app.js:1830
+msgid "Voor dit blok zijn nog geen vaardigheden gepland."
+msgstr ""
+
+#: assets/app/app.js:1831
+msgid "Training maken voor deze week"
+msgstr ""
+
+#: assets/app/app.js:1834
+#, js-format
+msgid "Voortgang %s"
+msgstr ""
+
+#: assets/app/app.js:1840
+#, js-format
+msgid "Niet behandeld: %s"
+msgstr ""
+
+#: assets/app/app.js:1844
+#, js-format
+msgid "blok %d"
+msgstr ""
+
+#: assets/app/app.js:1849
+#, js-format
+msgid "Blok %d is afgelopen."
+msgstr ""
+
+#: assets/app/app.js:1849
+msgid ""
+"Vink af wat het team beheerst en neem de rest mee naar het volgende blok."
+msgstr ""
+
+#: assets/app/app.js:1866
+msgid "Recht"
+msgstr ""
+
+#: assets/app/app.js:1866
+msgid "Bocht"
+msgstr ""
+
+#: assets/app/app.js:1866
+msgid "Hoek"
+msgstr ""
+
+#: assets/app/app.js:1866
+msgid "Hoek met bocht"
+msgstr ""
+
+#: assets/app/app.js:1866
+msgid "Bocht met hoek"
+msgstr ""
+
+#: assets/app/app.js:1866
+msgid "S-bocht"
+msgstr ""
+
+#: assets/app/app.js:1866
+msgid "Hoek met S-bocht"
+msgstr ""
+
+#: assets/app/app.js:1867
+msgid "Loopactie"
+msgstr ""
+
+#: assets/app/app.js:1867
+msgid "Pass"
+msgstr ""
+
+#: assets/app/app.js:1867
+msgid "Dribbel"
+msgstr ""
+
+#: assets/app/app.js:1867
+msgid "Screen"
+msgstr ""
+
+#: assets/app/app.js:1868
+msgid "Aanvaller"
+msgstr ""
+
+#: assets/app/app.js:1868
+msgid "Met bal"
+msgstr ""
+
+#: assets/app/app.js:1868
+msgid "Gevuld"
+msgstr ""
+
+#: assets/app/app.js:1868
+msgid "Verdediger"
+msgstr ""
+
+#: assets/app/app.js:1870
+msgid "Basket"
+msgstr ""
+
+#: assets/app/app.js:1871
+msgid "Bal"
+msgstr ""
+
+#: assets/app/app.js:1872
+msgid "Paal"
+msgstr ""
+
+#: assets/app/app.js:1873
+msgid "Pion"
+msgstr ""
+
+#: assets/app/app.js:1876
+msgid "Bucket"
+msgstr ""
+
+#: assets/app/app.js:1876
+msgid "Vakmarkeringen"
+msgstr ""
+
+#: assets/app/app.js:1876
+msgid "Driepuntslijn"
+msgstr ""
+
+#: assets/app/app.js:1876
+msgid "Middencirkel"
+msgstr ""
+
+#: assets/app/app.js:1876
+msgid "No charge zone"
+msgstr ""
+
+#: assets/app/app.js:1991
+msgid "Deze afbeelding kon niet worden gelezen."
+msgstr ""
+
+#: assets/app/app.js:2006 assets/app/app.js:2011 assets/app/app.js:2613
+msgid "Diagram"
+msgstr ""
+
+#: assets/app/app.js:2050 assets/app/app.js:3920
+#, js-format
+msgid "Sjabloon \"%s\" verwijderen?"
+msgstr ""
+
+#: assets/app/app.js:2051
+msgid "Nieuwe naam"
+msgstr ""
+
+#: assets/app/app.js:2052
+msgid "Het sjabloon vervangt wat er nu op het veld staat. Doorgaan?"
+msgstr ""
+
+#: assets/app/app.js:2059
+#, js-format
+msgid "%s gebruiken"
+msgstr ""
+
+#: assets/app/app.js:2064 assets/app/app.js:3643
+msgid "Gebruiken"
+msgstr ""
+
+#: assets/app/app.js:2068 assets/app/app.js:2070 assets/app/app.js:2286
+#: assets/app/app.js:2287
+msgid "Sjablonen"
+msgstr ""
+
+#: assets/app/app.js:2075
+msgid "Huidige tekening opslaan als sjabloon"
+msgstr ""
+
+#: assets/app/app.js:2075
+msgid "Het veld is nog leeg."
+msgstr ""
+
+#: assets/app/app.js:2075
+msgid "Sjablonen die je hier opslaat, zijn er voor alle coaches."
+msgstr ""
+
+#: assets/app/app.js:2075
+msgid "Zonder onderlegger en bijschrift. Alleen jij ziet je sjablonen."
+msgstr ""
+
+#: assets/app/app.js:2076
+msgid "Bijv. Opstelling 4-out 1-in"
+msgstr ""
+
+#: assets/app/app.js:2077
+msgid "Opslaan als sjabloon"
+msgstr ""
+
+#: assets/app/app.js:2079
+msgid "Zoek een sjabloon"
+msgstr ""
+
+#: assets/app/app.js:2080
+msgid ""
+"Nog geen sjablonen. Teken een opstelling en sla hem hierboven op; dan kies "
+"je hem bij een volgende oefening of play."
+msgstr ""
+
+#: assets/app/app.js:2081
+msgid "Geen sjabloon gevonden."
+msgstr ""
+
+#: assets/app/app.js:2083 assets/app/app.js:3294 assets/app/app.js:3557
+#: assets/app/app.js:3640
+msgid "Mijn sjablonen"
+msgstr ""
+
+#: assets/app/app.js:2212
+msgid "De herkende tekening vervangt wat er nu op het veld staat. Doorgaan?"
+msgstr ""
+
+#: assets/app/app.js:2216
+msgid "Het herkennen is niet gelukt."
+msgstr ""
+
+#: assets/app/app.js:2239
+msgid "Tekenveld"
+msgstr ""
+
+#: assets/app/app.js:2256 assets/app/app.js:2310
+msgid "Spelers"
+msgstr ""
+
+#: assets/app/app.js:2256 assets/app/app.js:2311
+msgid "Lijnen"
+msgstr ""
+
+#: assets/app/app.js:2256 assets/app/app.js:2299
+msgid "Onderlegger"
+msgstr ""
+
+#: assets/app/app.js:2266
+#, js-format
+msgid "%s: volgende vrije nummer"
+msgstr ""
+
+#: assets/app/app.js:2269
+msgid "Standaard"
+msgstr ""
+
+#: assets/app/app.js:2269
+msgid "Oranje"
+msgstr ""
+
+#: assets/app/app.js:2271 assets/app/app.js:2273
+msgid "Diagram tekenen"
+msgstr ""
+
+#: assets/app/app.js:2275 assets/app/app.js:4028
+msgid "Ongedaan maken"
+msgstr ""
+
+#: assets/app/app.js:2277 assets/app/app.js:2283
+msgid "Alles wissen"
+msgstr ""
+
+#: assets/app/app.js:2281
+msgid "Meer"
+msgstr ""
+
+#: assets/app/app.js:2283
+msgid "Alles van het veld wissen?"
+msgstr ""
+
+#: assets/app/app.js:2284
+msgid "Downloaden als PNG"
+msgstr ""
+
+#: assets/app/app.js:2285
+msgid "Downloaden als SVG"
+msgstr ""
+
+#: assets/app/app.js:2296
+msgid "Heel veld"
+msgstr ""
+
+#: assets/app/app.js:2296
+msgid "Halve veld"
+msgstr ""
+
+#: assets/app/app.js:2297
+msgid "Out of bounds"
+msgstr ""
+
+#: assets/app/app.js:2301 assets/app/app.js:3639
+msgid "Tonen"
+msgstr ""
+
+#: assets/app/app.js:2302
+msgid "Zichtbaarheid"
+msgstr ""
+
+#: assets/app/app.js:2302
+msgid "Grootte"
+msgstr ""
+
+#: assets/app/app.js:2302
+msgid "Links/rechts"
+msgstr ""
+
+#: assets/app/app.js:2302
+msgid "Omhoog/omlaag"
+msgstr ""
+
+#: assets/app/app.js:2304
+msgid "Bezig met herkennen…"
+msgstr ""
+
+#: assets/app/app.js:2304
+msgid "Spelers en lijnen herkennen"
+msgstr ""
+
+#: assets/app/app.js:2305
+msgid ""
+"Claude zet de tekening om naar spelers en lijnen. Controleer het resultaat "
+"met de onderlegger."
+msgstr ""
+
+#: assets/app/app.js:2306
+msgid "Vervangen"
+msgstr ""
+
+#: assets/app/app.js:2306
+msgid "De onderlegger verwijderen? Doe dit als je klaar bent met overtrekken."
+msgstr ""
+
+#: assets/app/app.js:2308
+msgid "Afbeelding kiezen"
+msgstr ""
+
+#: assets/app/app.js:2309
+msgid ""
+"Een afbeelding van een bestaande tekening, doorzichtig achter het veld, om "
+"over te trekken."
+msgstr ""
+
+#: assets/app/app.js:2317
+msgid ""
+"Sleep een element naar het veld, of klik erop om het in het midden te "
+"plaatsen."
+msgstr ""
+
+#: assets/app/app.js:2320
+msgid "Bijschrift"
+msgstr ""
+
+#: assets/app/app.js:2321
+msgid "Bijv. 1 drijft naar binnen en passt naar de hoek"
+msgstr ""
+
+#: assets/app/app.js:2324
+msgid ""
+"Klik op een element om het te selecteren. Versleep het om het te "
+"verplaatsen. Bij een lijn versleep je de oranje punten om de vorm aan te "
+"passen."
+msgstr ""
+
+#: assets/app/app.js:2325
+#, js-format
+msgid "%d elementen geselecteerd"
+msgstr ""
+
+#: assets/app/app.js:2325
+msgid "Versleep een van de elementen om ze samen te verplaatsen."
+msgstr ""
+
+#: assets/app/app.js:2332
+msgid "Draaien"
+msgstr ""
+
+#: assets/app/app.js:2335
+msgid "verwijdert de selectie"
+msgstr ""
+
+#: assets/app/app.js:2336
+msgid "maakt ongedaan"
+msgstr ""
+
+#: assets/app/app.js:2337
+msgid "Ctrl+klik"
+msgstr ""
+
+#: assets/app/app.js:2337
+msgid "selecteert meerdere elementen"
+msgstr ""
+
+#: assets/app/app.js:2338
+msgid "Dubbelklik"
+msgstr ""
+
+#: assets/app/app.js:2338
+msgid ""
+"op een speler of tekst om te typen, op een leeg stuk veld voor nieuwe tekst"
+msgstr ""
+
+#: assets/app/app.js:2346
+#, js-format
+msgid "Alle oefeningen met spelmoment %s"
+msgstr ""
+
+#: assets/app/app.js:2377
+#, js-format
+msgid "min. %d spelers"
+msgstr ""
+
+#: assets/app/app.js:2377
+#, js-format
+msgid "intensiteit %d/10"
+msgstr ""
+
+#: assets/app/app.js:2396 assets/app/app.js:2792 assets/app/app.js:3817
+#: assets/app/app.js:3936
+#, js-format
+msgid "%d diagram"
+msgstr ""
+
+#: assets/app/app.js:2396 assets/app/app.js:2792 assets/app/app.js:3817
+#: assets/app/app.js:3936
+#, js-format
+msgid "%d diagrammen"
+msgstr ""
+
+#: assets/app/app.js:2396 assets/app/app.js:2792 assets/app/app.js:4238
+#, js-format
+msgid "%d afbeelding"
+msgstr ""
+
+#: assets/app/app.js:2396 assets/app/app.js:2792 assets/app/app.js:4238
+#, js-format
+msgid "%d afbeeldingen"
+msgstr ""
+
+#: assets/app/app.js:2396 assets/app/app.js:2792 assets/app/app.js:4238
+#, js-format
+msgid "%d video"
+msgstr ""
+
+#: assets/app/app.js:2396 assets/app/app.js:2792 assets/app/app.js:4238
+#, js-format
+msgid "%d video’s"
+msgstr ""
+
+#: assets/app/app.js:2397
+#, js-format
+msgid "Oefeningen bij %s"
+msgstr ""
+
+#: assets/app/app.js:2400 assets/app/app.js:2608 assets/app/app.js:2641
+#: assets/app/app.js:2701 assets/app/app.js:3228
+msgid "Doel"
+msgstr ""
+
+#: assets/app/app.js:2400 assets/app/app.js:2701
+msgid "Wat moet de speler leren?"
+msgstr ""
+
+#: assets/app/app.js:2401 assets/app/app.js:2702 assets/app/app.js:2816
+#: assets/app/app.js:2829 assets/app/app.js:2903 assets/app/app.js:3219
+msgid "Spelmoment"
+msgstr ""
+
+#: assets/app/app.js:2401
+msgid "Welk spelmoment staat centraal?"
+msgstr ""
+
+#: assets/app/app.js:2402 assets/app/app.js:2715
+msgid "Gekoppelde vaardigheden"
+msgstr ""
+
+#: assets/app/app.js:2402
+msgid "Welke spelprincipes uit het opleidingsplan worden getraind?"
+msgstr ""
+
+#: assets/app/app.js:2403 assets/app/app.js:2709
+msgid "Aantal spelers, veldgrootte en scoreregels"
+msgstr ""
+
+#: assets/app/app.js:2404 assets/app/app.js:2608 assets/app/app.js:2643
+#: assets/app/app.js:2710 assets/app/app.js:3228 assets/app/app.js:3822
+msgid "Variatie"
+msgstr ""
+
+#: assets/app/app.js:2404 assets/app/app.js:2710
+msgid "Hoe maak je de oefening lastiger of makkelijker?"
+msgstr ""
+
+#: assets/app/app.js:2405 assets/app/app.js:2608 assets/app/app.js:2644
+#: assets/app/app.js:2711 assets/app/app.js:3228
+msgid "Decision-making-accent"
+msgstr ""
+
+#: assets/app/app.js:2405 assets/app/app.js:2711
+msgid "Welke vraag stel je als coach tijdens de oefening?"
+msgstr ""
+
+#: assets/app/app.js:2418
+msgid "Niet ingevuld."
+msgstr ""
+
+#: assets/app/app.js:2472
+msgid "Alles is al gekoppeld."
+msgstr ""
+
+#: assets/app/app.js:2473
+msgid "Typ verder om te zoeken."
+msgstr ""
+
+#: assets/app/app.js:2483 assets/app/app.js:3385 assets/app/app.js:4181
+#: assets/app/app.js:4375
+msgid "Playbook"
+msgstr ""
+
+#: assets/app/app.js:2484
+msgid "Nog niet gekoppeld aan een play."
+msgstr ""
+
+#: assets/app/app.js:2485 assets/app/app.js:2496
+msgid "Aan playbook koppelen"
+msgstr ""
+
+#: assets/app/app.js:2497 assets/app/app.js:2538 assets/app/app.js:3664
+#: assets/app/app.js:4092
+msgid "Klaar"
+msgstr ""
+
+#: assets/app/app.js:2499
+msgid ""
+"Vink de plays aan die je met deze oefening inoefent. Bij Aan training "
+"toevoegen van een play komt de oefening mee."
+msgstr ""
+
+#: assets/app/app.js:2501
+msgid "Zoek een play"
+msgstr ""
+
+#: assets/app/app.js:2506
+msgid "Nog geen plays. Maak ze onder Playbooks."
+msgstr ""
+
+#: assets/app/app.js:2506
+msgid "Naar Playbooks →"
+msgstr ""
+
+#: assets/app/app.js:2507
+msgid "Geen play gevonden."
+msgstr ""
+
+#: assets/app/app.js:2511 assets/app/app.js:2553 assets/app/app.js:2818
+#: assets/app/app.js:2913 assets/app/app.js:3373
+#, js-format
+msgid "%d oefening"
+msgstr ""
+
+#: assets/app/app.js:2511 assets/app/app.js:2553 assets/app/app.js:2818
+#: assets/app/app.js:2913 assets/app/app.js:3373
+#, js-format
+msgid "%d oefeningen"
+msgstr ""
+
+#: assets/app/app.js:2531
+#, js-format
+msgid "De tag \"%1$s\" bestaat al. \"%2$s\" samenvoegen met \"%1$s\"?"
+msgstr ""
+
+#: assets/app/app.js:2534
+#, js-format
+msgid "Tag \"%1$s\" verwijderen bij %2$d oefeningen? De oefeningen blijven."
+msgstr ""
+
+#: assets/app/app.js:2537 assets/app/app.js:2922
+msgid "Tags beheren"
+msgstr ""
+
+#: assets/app/app.js:2537 assets/app/app.js:2748 assets/app/app.js:2751
+#: assets/app/app.js:2856 assets/app/app.js:2877
+msgid "Oefeningenbank"
+msgstr ""
+
+#: assets/app/app.js:2540
+msgid ""
+"Tags gelden voor de oefeningen in de bank. Hernoem een tag naar een "
+"bestaande tag om ze samen te voegen. Coaches zien de wijziging direct."
+msgstr ""
+
+#: assets/app/app.js:2544
+#, js-format
+msgid "Zoek in %d tags"
+msgstr ""
+
+#: assets/app/app.js:2544
+msgid "Zoek een tag"
+msgstr ""
+
+#: assets/app/app.js:2548
+#, js-format
+msgid "Nieuwe naam voor %s"
+msgstr ""
+
+#: assets/app/app.js:2554
+msgid "Hernoemen"
+msgstr ""
+
+#: assets/app/app.js:2556
+msgid "Geen tag gevonden."
+msgstr ""
+
+#: assets/app/app.js:2556
+msgid "De oefeningen in de bank hebben nog geen tags."
+msgstr ""
+
+#: assets/app/app.js:2562
+#, js-format
+msgid "Diagram %d vergroten"
+msgstr ""
+
+#: assets/app/app.js:2564
+msgid "Zonder bijschrift"
+msgstr ""
+
+#: assets/app/app.js:2565 assets/app/app.js:3503 assets/app/app.js:3508
+msgid "Tekenen"
+msgstr ""
+
+#: assets/app/app.js:2566
+msgid "Dit diagram verwijderen?"
+msgstr ""
+
+#: assets/app/app.js:2587
+msgid "Uitleg bij dit spelmoment"
+msgstr ""
+
+#: assets/app/app.js:2587
+#, js-format
+msgid "door %s"
+msgstr ""
+
+#: assets/app/app.js:2587
+msgid "Niet gedeeld"
+msgstr ""
+
+#: assets/app/app.js:2590 assets/app/app.js:3284 assets/app/app.js:3463
+#: assets/app/app.js:3549
+msgid "Aan training toevoegen"
+msgstr ""
+
+#: assets/app/app.js:2591
+msgid ""
+"Deze oefening beheert de sitebeheerder. Maak een kopie als je een eigen "
+"versie wilt."
+msgstr ""
+
+#: assets/app/app.js:2591
+msgid ""
+"Een oefening van een ander pas je niet aan. Maak een kopie en pas die aan."
+msgstr ""
+
+#: assets/app/app.js:2591
+msgid "Opnemen in centrale bank"
+msgstr ""
+
+#: assets/app/app.js:2591 assets/app/app.js:3576 assets/app/app.js:3707
+#: assets/app/app.js:4024
+msgid "Kopiëren"
+msgstr ""
+
+#: assets/app/app.js:2592
+msgid "PDF / afdrukken"
+msgstr ""
+
+#: assets/app/app.js:2598
+#, js-format
+msgid "Uitleg spelmoment %s"
+msgstr ""
+
+#: assets/app/app.js:2599
+msgid "Uitleg sluiten"
+msgstr ""
+
+#: assets/app/app.js:2600
+msgid "Kern van het moment"
+msgstr ""
+
+#: assets/app/app.js:2601
+msgid "Spelprincipes"
+msgstr ""
+
+#: assets/app/app.js:2603
+msgid "Bron: Masterplan Spelersontwikkeling Basketbal Nederland, hoofdstuk 2."
+msgstr ""
+
+#: assets/app/app.js:2608 assets/app/app.js:2645 assets/app/app.js:3228
+msgid "Beoogd leereffect"
+msgstr ""
+
+#: assets/app/app.js:2609
+msgid "Nog geen beschrijving."
+msgstr ""
+
+#: assets/app/app.js:2610
+#, js-format
+msgid "Oefeningen met tag %s"
+msgstr ""
+
+#: assets/app/app.js:2613 assets/app/app.js:2646 assets/app/app.js:2729
+msgid "Diagrammen"
+msgstr ""
+
+#: assets/app/app.js:2614 assets/app/app.js:2647 assets/app/app.js:2734
+msgid "Afbeeldingen"
+msgstr ""
+
+#: assets/app/app.js:2616 assets/app/app.js:2741
+msgid "Video’s"
+msgstr ""
+
+#: assets/app/app.js:2631 assets/app/app.js:3593 assets/app/app.js:3746
+msgid "Afdrukvoorbeeld"
+msgstr ""
+
+#: assets/app/app.js:2633 assets/app/app.js:3593 assets/app/app.js:3746
+msgid "Afdrukken of PDF opslaan"
+msgstr ""
+
+#: assets/app/app.js:2638 assets/app/app.js:2823 assets/app/app.js:2896
+msgid "Oefening"
+msgstr ""
+
+#: assets/app/app.js:2638
+#, js-format
+msgid "Spelmoment: %s"
+msgstr ""
+
+#: assets/app/app.js:2638
+#, js-format
+msgid "Leeftijd: %s"
+msgstr ""
+
+#: assets/app/app.js:2638
+#, js-format
+msgid "Minimaal %d spelers"
+msgstr ""
+
+#: assets/app/app.js:2638
+#, js-format
+msgid "Intensiteit: %d/10"
+msgstr ""
+
+#: assets/app/app.js:2655
+#, js-format
+msgid "%s (kopie)"
+msgstr ""
+
+#: assets/app/app.js:2681
+#, js-format
+msgid "Oefening \"%s\" verwijderen?"
+msgstr ""
+
+#: assets/app/app.js:2683
+msgid "Oefening bewerken"
+msgstr ""
+
+#: assets/app/app.js:2683
+msgid "Oefening kopiëren"
+msgstr ""
+
+#: assets/app/app.js:2683
+msgid "Nieuwe oefening"
+msgstr ""
+
+#: assets/app/app.js:2683
+msgid "Sjabloon uit het opleidingsplan"
+msgstr ""
+
+#: assets/app/app.js:2694
+msgid "Bijv. pick and roll, warming-up, small sided game"
+msgstr ""
+
+#: assets/app/app.js:2694
+msgid "Scheid tags met een komma. Coaches vinden oefeningen ook via hun tags."
+msgstr ""
+
+#: assets/app/app.js:2696
+#, js-format
+msgid ""
+"Kopie van \"%1$s\" van %2$s. Je maakt een eigen oefening; het origineel "
+"blijft ongewijzigd."
+msgstr ""
+
+#: assets/app/app.js:2696
+#, js-format
+msgid "Kopie van \"%s\". Het origineel blijft ongewijzigd."
+msgstr ""
+
+#: assets/app/app.js:2697
+msgid ""
+"Deze oefening staat in de oefeningenbank: alle coaches zien haar en kunnen "
+"haar in hun trainingen gebruiken of kopiëren."
+msgstr ""
+
+#: assets/app/app.js:2699
+msgid "Delen met andere coaches"
+msgstr ""
+
+#: assets/app/app.js:2700
+msgid ""
+"Alle coaches zien deze oefening, met jouw naam erbij, en kunnen haar "
+"gebruiken of kopiëren. Alleen jij past haar aan."
+msgstr ""
+
+#: assets/app/app.js:2700
+msgid "Alleen jij ziet deze oefening (en de beheerder van de site)."
+msgstr ""
+
+#: assets/app/app.js:2704
+msgid "Minimaal aantal spelers"
+msgstr ""
+
+#: assets/app/app.js:2706
+msgid "Intensiteit"
+msgstr ""
+
+#: assets/app/app.js:2707
+#, js-format
+msgid "%d van 10"
+msgstr ""
+
+#: assets/app/app.js:2708
+msgid "1 licht"
+msgstr ""
+
+#: assets/app/app.js:2708
+msgid "10 maximaal"
+msgstr ""
+
+#: assets/app/app.js:2712
+msgid "Beoogd leereffect (optioneel)"
+msgstr ""
+
+#: assets/app/app.js:2718
+msgid "Vaardigheid zoeken"
+msgstr ""
+
+#: assets/app/app.js:2722
+msgid ""
+"De koppeling geldt twee kanten op: de oefening staat ook bij de vaardigheid."
+msgstr ""
+
+#: assets/app/app.js:2723
+msgid ""
+"De vaardighedenbibliotheek is nog leeg. Voeg vaardigheden toe onder "
+"Opleidingsplan."
+msgstr ""
+
+#: assets/app/app.js:2727
+msgid "Nog geen leeftijdscategorieën. Voeg ze toe onder Instellingen."
+msgstr ""
+
+#: assets/app/app.js:2732
+msgid ""
+"Een nieuw diagram begint met de inhoud van het vorige, zodat je de volgende "
+"stap van de oefening tekent. Met Alles wissen begin je leeg. Diagrammen "
+"worden opgeslagen met de oefening."
+msgstr ""
+
+#: assets/app/app.js:2738
+msgid "Png of jpg, bijvoorbeeld een foto van de opstelling."
+msgstr ""
+
+#: assets/app/app.js:2739
+msgid "Nieuwe afbeeldingen worden geüpload bij Opslaan."
+msgstr ""
+
+#: assets/app/app.js:2748
+msgid "Mijn oefeningen"
+msgstr ""
+
+#: assets/app/app.js:2748
+msgid "Gedeeld door coaches"
+msgstr ""
+
+#: assets/app/app.js:2748
+msgid "Van coaches, niet gedeeld"
+msgstr ""
+
+#: assets/app/app.js:2750
+msgid "Gedeeld"
+msgstr ""
+
+#: assets/app/app.js:2752
+#, js-format
+msgid "Gedeeld door %s"
+msgstr ""
+
+#: assets/app/app.js:2752
+#, js-format
+msgid "Van %s, niet gedeeld"
+msgstr ""
+
+#: assets/app/app.js:2752
+msgid "een coach"
+msgstr ""
+
+#: assets/app/app.js:2789
+msgid "mislukt"
+msgstr ""
+
+#: assets/app/app.js:2792 assets/app/app.js:3226
+#, js-format
+msgid "vanaf %d spelers"
+msgstr ""
+
+#: assets/app/app.js:2792
+#, js-format
+msgid "intensiteit %d"
+msgstr ""
+
+#: assets/app/app.js:2793
+msgid "Terug naar de oefeningenbank"
+msgstr ""
+
+#: assets/app/app.js:2796
+msgid "Import klaar"
+msgstr ""
+
+#: assets/app/app.js:2796
+msgid "Bezig met importeren…"
+msgstr ""
+
+#: assets/app/app.js:2799
+#, js-format
+msgid ""
+"%1$d van %2$d verwerkt: %3$d geïmporteerd, %4$d stonden er al, %5$d mislukt."
+msgstr ""
+
+#: assets/app/app.js:2800
+msgid ""
+"Laat dit scherm open tot de import klaar is. Stop je eerder, dan start je "
+"later gewoon opnieuw: wat al binnen is, wordt overgeslagen."
+msgstr ""
+
+#: assets/app/app.js:2801
+msgid "Niet geïmporteerd"
+msgstr ""
+
+#: assets/app/app.js:2802
+#, js-format
+msgid "Afbeeldingen die niet konden worden opgehaald (%d)"
+msgstr ""
+
+#: assets/app/app.js:2803
+msgid "Naar de oefeningenbank"
+msgstr ""
+
+#: assets/app/app.js:2803
+msgid "Terug naar het overzicht"
+msgstr ""
+
+#: assets/app/app.js:2806 assets/app/app.js:2922
+msgid "Oefeningen van onlinebasketballcoach.nl"
+msgstr ""
+
+#: assets/app/app.js:2807
+msgid ""
+"De oefeningen van de oude site, met doel, organisatie, uitvoering per stap, "
+"variatie en progressie. De diagrammen zijn omgezet naar bewerkbare "
+"diagrammen; waar dat niet lukte, komt het plaatje mee. Ze komen in de "
+"oefeningenbank en zijn dus voor alle coaches zichtbaar."
+msgstr ""
+
+#: assets/app/app.js:2808
+msgid "Afbeeldingen worden gekopieerd uit de uploads-map van deze site."
+msgstr ""
+
+#: assets/app/app.js:2808
+msgid ""
+"Afbeeldingen worden gedownload van onlinebasketballcoach.nl; die site moet "
+"bereikbaar zijn."
+msgstr ""
+
+#: assets/app/app.js:2811
+#, js-format
+msgid "%d al geïmporteerd"
+msgstr ""
+
+#: assets/app/app.js:2812
+#, js-format
+msgid "%d met diagram"
+msgstr ""
+
+#: assets/app/app.js:2812
+#, js-format
+msgid "%d met diagrammen"
+msgstr ""
+
+#: assets/app/app.js:2813
+#, js-format
+msgid "%d gekoppeld aan een vaardigheid"
+msgstr ""
+
+#: assets/app/app.js:2815
+msgid "Zoek op naam, tag of vaardigheid"
+msgstr ""
+
+#: assets/app/app.js:2817
+msgid "Alleen nog niet geïmporteerd"
+msgstr ""
+
+#: assets/app/app.js:2820 assets/app/app.js:3151
+msgid "Geen oefeningen gevonden."
+msgstr ""
+
+#: assets/app/app.js:2822
+msgid "Alle nieuwe oefeningen kiezen"
+msgstr ""
+
+#: assets/app/app.js:2828
+msgid "Op de oude site →"
+msgstr ""
+
+#: assets/app/app.js:2830 assets/app/app.js:2901 assets/app/app.js:4042
+#: assets/app/app.js:4049 assets/app/app.js:4144 assets/app/app.js:4278
+msgid "Vaardigheden"
+msgstr ""
+
+#: assets/app/app.js:2832 assets/app/app.js:3518 assets/app/app.js:4265
+#: assets/app/app.js:4438
+msgid "Status"
+msgstr ""
+
+#: assets/app/app.js:2832
+msgid "Al geïmporteerd"
+msgstr ""
+
+#: assets/app/app.js:2835
+#, js-format
+msgid "Meer tonen (%d van %d)"
+msgstr ""
+
+#: assets/app/app.js:2837
+#, js-format
+msgid "%d oefeningen importeren"
+msgstr ""
+
+#: assets/app/app.js:2866
+#, js-format
+msgid "Oefening \"%s\" van %s verwijderen uit de oefeningenbank?"
+msgstr ""
+
+#: assets/app/app.js:2866
+msgid "een ander"
+msgstr ""
+
+#: assets/app/app.js:2866
+msgid "Verwijderen lukte niet."
+msgstr ""
+
+#: assets/app/app.js:2875
+msgid ""
+"Oefeningen die je hier maakt, ziet elke coach. Je ziet ook alle oefeningen "
+"van coaches, gedeeld of niet; met Kopiëren neem je er een op in de "
+"oefeningenbank."
+msgstr ""
+
+#: assets/app/app.js:2876
+msgid ""
+"Je eigen oefeningen, de oefeningenbank en wat andere coaches delen. Elke "
+"oefening hangt aan vaardigheden uit je bibliotheek. Een oefening van een "
+"ander gebruik je direct in een training, of je maakt er met Kopiëren je "
+"eigen versie van. Zet een eigen oefening op Delen om haar met alle coaches "
+"te delen."
+msgstr ""
+
+#: assets/app/app.js:2877
+msgid "Per vaardigheid"
+msgstr ""
+
+#: assets/app/app.js:2882 assets/app/app.js:3669
+msgid "Alle vaardigheden"
+msgstr ""
+
+#: assets/app/app.js:2883 assets/app/app.js:4251
+msgid "Alle leeftijden"
+msgstr ""
+
+#: assets/app/app.js:2884
+msgid "Alle tags"
+msgstr ""
+
+#: assets/app/app.js:2886
+msgid "Filters wissen"
+msgstr ""
+
+#: assets/app/app.js:2888
+#, js-format
+msgid "%d oefeningen in de bank"
+msgstr ""
+
+#: assets/app/app.js:2889
+msgid ""
+"Zoek op naam of kies een spelmoment, vaardigheid, leeftijd, tag of bron om "
+"oefeningen te zien."
+msgstr ""
+
+#: assets/app/app.js:2891
+msgid "Mijn eigen oefeningen"
+msgstr ""
+
+#: assets/app/app.js:2894 assets/app/app.js:3671
+msgid "Geen oefeningen met dit filter."
+msgstr ""
+
+#: assets/app/app.js:2894
+msgid "Nog geen oefeningen. Voeg de eerste toe met + Oefening."
+msgstr ""
+
+#: assets/app/app.js:2894
+msgid "Nog geen oefeningen."
+msgstr ""
+
+#: assets/app/app.js:2906
+msgid "Meer tonen"
+msgstr ""
+
+#: assets/app/app.js:2906
+#, js-format
+msgid "%1$d van %2$d oefeningen"
+msgstr ""
+
+#: assets/app/app.js:2908
+msgid ""
+"Alle vaardigheden uit de bibliotheek met het aantal oefeningen. Zo zie je "
+"welke vaardigheden nog geen oefenstof hebben."
+msgstr ""
+
+#: assets/app/app.js:2914
+msgid "Nog geen oefening"
+msgstr ""
+
+#: assets/app/app.js:2915
+msgid "Bekijk de oefeningen →"
+msgstr ""
+
+#: assets/app/app.js:2915
+msgid "De vaardighedenbibliotheek is nog leeg."
+msgstr ""
+
+#: assets/app/app.js:2922
+msgid "Importeren uit pdf"
+msgstr ""
+
+#: assets/app/app.js:2922
+msgid "+ Oefening"
+msgstr ""
+
+#: assets/app/app.js:3143
+#, js-format
+msgid "%1$s: pagina %2$d–%3$d van %4$d lezen…"
+msgstr ""
+
+#: assets/app/app.js:3143
+#, js-format
+msgid "%s lezen…"
+msgstr ""
+
+#: assets/app/app.js:3173
+#, js-format
+msgid "Gelezen zonder Claude (%s); kijk de indeling na."
+msgstr ""
+
+#: assets/app/app.js:3173
+msgid "fout"
+msgstr ""
+
+#: assets/app/app.js:3176
+#, js-format
+msgid "%1$s lezen (%2$d van %3$d)…"
+msgstr ""
+
+#: assets/app/app.js:3177
+msgid "De pdf-lezer kon niet worden geladen."
+msgstr ""
+
+#: assets/app/app.js:3188
+#, js-format
+msgid "Tekening %1$d van %2$d herkennen…"
+msgstr ""
+
+#: assets/app/app.js:3194
+#, js-format
+msgid "%s opslaan…"
+msgstr ""
+
+#: assets/app/app.js:3195
+#, js-format
+msgid ""
+"%1$d tekening(en) niet herkend; die staan als onderlegger klaar om over te "
+"trekken. %2$s"
+msgstr ""
+
+#: assets/app/app.js:3195
+#, js-format
+msgid ""
+"%1$d toegevoegd. Niet gelukt:\n"
+"%2$s"
+msgstr ""
+
+#: assets/app/app.js:3197
+msgid "Leeg"
+msgstr ""
+
+#: assets/app/app.js:3199
+msgid "Oefeningen importeren uit pdf"
+msgstr ""
+
+#: assets/app/app.js:3202
+#, js-format
+msgid "%d oefening toevoegen"
+msgstr ""
+
+#: assets/app/app.js:3202
+#, js-format
+msgid "%d oefeningen toevoegen"
+msgstr ""
+
+#: assets/app/app.js:3207
+msgid ""
+"Kies een of meer pdf’s met oefeningen, in elke opmaak en taal; ook gescande "
+"bladen en pdf’s met meerdere oefeningen. Claude leest de pdf en zet elke "
+"oefening klaar in het Nederlands: doel, beschrijving, variatie, "
+"aandachtspunten, spelmoment en een voorstel voor vaardigheden en leeftijd."
+msgstr ""
+
+#: assets/app/app.js:3208
+msgid ""
+"Kies een of meer pdf’s met oefeningen. De tekst wordt per kop overgenomen "
+"(Doel, Organisatie, Uitvoering, Aandachtspunten, Variatie, ook de Engelse "
+"koppen); een nieuwe oefening begint bij Organisatie, de Uitvoering-blokken "
+"daarna zijn de volgende stappen van dezelfde oefening. Gescande pdf’s "
+"(zonder tekst) kunnen alleen worden gelezen als de platformbeheerder Claude "
+"heeft ingesteld."
+msgstr ""
+
+#: assets/app/app.js:3209
+msgid ""
+"Tekeningen worden herkend en nagemaakt als bewerkbaar diagram; de afbeelding"
+" blijft als onderlegger staan zodat je het kunt controleren."
+msgstr ""
+
+#: assets/app/app.js:3209
+msgid ""
+"Tekeningen komen als diagram met de afbeelding als onderlegger; open het "
+"diagram en trek de afbeelding over, dan is hij bewerkbaar."
+msgstr ""
+
+#: assets/app/app.js:3209
+msgid "Tekeningen worden niet overgenomen."
+msgstr ""
+
+#: assets/app/app.js:3209
+msgid "Kijk alles na voordat je toevoegt."
+msgstr ""
+
+#: assets/app/app.js:3211
+msgid "Pdf-bestanden"
+msgstr ""
+
+#: assets/app/app.js:3212
+msgid "Claude leest elke pdf; dat duurt per pdf een halve tot enkele minuten."
+msgstr ""
+
+#: assets/app/app.js:3214
+msgid "Niet gelezen"
+msgstr ""
+
+#: assets/app/app.js:3214
+msgid "Geen oefeningen gevonden in deze pdf."
+msgstr ""
+
+#: assets/app/app.js:3214
+msgid "Geen tekst gevonden in deze pdf (gescand?)."
+msgstr ""
+
+#: assets/app/app.js:3217
+#, js-format
+msgid "%s importeren"
+msgstr ""
+
+#: assets/app/app.js:3220 assets/app/app.js:3639
+msgid "Verbergen"
+msgstr ""
+
+#: assets/app/app.js:3221
+#, js-format
+msgid "pagina %d"
+msgstr ""
+
+#: assets/app/app.js:3221
+#, js-format
+msgid "pagina %1$d–%2$d"
+msgstr ""
+
+#: assets/app/app.js:3221
+#, js-format
+msgid "%d tekening"
+msgstr ""
+
+#: assets/app/app.js:3221
+#, js-format
+msgid "%d tekeningen"
+msgstr ""
+
+#: assets/app/app.js:3221
+msgid "Bestaat al"
+msgstr ""
+
+#: assets/app/app.js:3245
+msgid "Nog geen oefening bij deze vaardigheid."
+msgstr ""
+
+#: assets/app/app.js:3245
+msgid "Naar Oefeningen"
+msgstr ""
+
+#: assets/app/app.js:3246
+#, js-format
+msgid "Uit oefening: %s"
+msgstr ""
+
+#: assets/app/app.js:3279 assets/app/app.js:3547
+msgid "Toegevoegd aan training"
+msgstr ""
+
+#: assets/app/app.js:3280 assets/app/app.js:3547
+msgid "Training openen"
+msgstr ""
+
+#: assets/app/app.js:3281
+#, js-format
+msgid "\"%1$s\" staat nu in %2$s, blok %3$s."
+msgstr ""
+
+#: assets/app/app.js:3290
+msgid ""
+"Je traint in dit seizoen geen team en hebt geen eigen sjablonen, dus er is "
+"geen training om de oefening aan toe te voegen."
+msgstr ""
+
+#: assets/app/app.js:3292 assets/app/app.js:3555 assets/app/app.js:3751
+#: assets/app/app.js:3752 assets/app/app.js:3877 assets/app/app.js:3878
+msgid "Training"
+msgstr ""
+
+#: assets/app/app.js:3293 assets/app/app.js:3556 assets/app/app.js:4162
+msgid "Komende trainingen"
+msgstr ""
+
+#: assets/app/app.js:3295
+msgid "Nieuwe training…"
+msgstr ""
+
+#: assets/app/app.js:3298 assets/app/app.js:3355 assets/app/app.js:3718
+#: assets/app/app.js:3975
+msgid "Datum"
+msgstr ""
+
+#: assets/app/app.js:3302 assets/app/app.js:3559
+msgid "Blok"
+msgstr ""
+
+#: assets/app/app.js:3303
+msgid "Minuten (optioneel)"
+msgstr ""
+
+#: assets/app/app.js:3304
+msgid ""
+"Deze oefening staat al in deze training. Je voegt hem nog een keer toe."
+msgstr ""
+
+#: assets/app/app.js:3305
+msgid ""
+"De oefening komt onderaan het blok. Volgorde, minuten en notities pas je aan"
+" in de training."
+msgstr ""
+
+#: assets/app/app.js:3323
+msgid "Gegeven"
+msgstr ""
+
+#: assets/app/app.js:3331 assets/app/app.js:3642 assets/app/app.js:3737
+#: assets/app/app.js:3757 assets/app/app.js:3814 assets/app/app.js:3849
+#: assets/app/app.js:3947 assets/app/app.js:3956
+#, js-format
+msgid "%d min"
+msgstr ""
+
+#: assets/app/app.js:3331 assets/app/app.js:3642
+#, js-format
+msgid "%d onderdeel"
+msgstr ""
+
+#: assets/app/app.js:3331 assets/app/app.js:3642
+#, js-format
+msgid "%d onderdelen"
+msgstr ""
+
+#: assets/app/app.js:3345
+msgid "Nieuwe training"
+msgstr ""
+
+#: assets/app/app.js:3346 assets/app/app.js:3627
+msgid "Training maken"
+msgstr ""
+
+#: assets/app/app.js:3352
+msgid "Volgende trainingen volgens het rooster"
+msgstr ""
+
+#: assets/app/app.js:3356 assets/app/app.js:3719 assets/app/app.js:3977
+#: assets/app/app.js:4329
+msgid "Van"
+msgstr ""
+
+#: assets/app/app.js:3357 assets/app/app.js:3720 assets/app/app.js:3978
+#: assets/app/app.js:4331
+msgid "Tot"
+msgstr ""
+
+#: assets/app/app.js:3358 assets/app/app.js:3979 assets/app/app.js:4332
+msgid "Locatie"
+msgstr ""
+
+#: assets/app/app.js:3359 assets/app/app.js:3980 assets/app/app.js:4333
+msgid "Geen locatie"
+msgstr ""
+
+#: assets/app/app.js:3359 assets/app/app.js:3980
+msgid "Nog geen locaties (voeg ze toe bij Teams)"
+msgstr ""
+
+#: assets/app/app.js:3361
+msgid "Opbouw"
+msgstr ""
+
+#: assets/app/app.js:3362
+msgid "Standaard: warming-up, kern, partijvorm, afsluiting"
+msgstr ""
+
+#: assets/app/app.js:3363
+#, js-format
+msgid "Sjabloon: %s"
+msgstr ""
+
+#: assets/app/app.js:3368 assets/app/app.js:3518
+msgid "Geoefend"
+msgstr ""
+
+#: assets/app/app.js:3369
+msgid "tegen man"
+msgstr ""
+
+#: assets/app/app.js:3369
+msgid "tegen zone"
+msgstr ""
+
+#: assets/app/app.js:3369
+msgid "tegen man en zone"
+msgstr ""
+
+#: assets/app/app.js:3373
+#, js-format
+msgid "%d stap"
+msgstr ""
+
+#: assets/app/app.js:3373
+#, js-format
+msgid "%d stappen"
+msgstr ""
+
+#: assets/app/app.js:3388
+msgid ""
+"Je hebt dit seizoen nog geen team. Een playbook hoort bij een team: maak er "
+"een aan onder Teams."
+msgstr ""
+
+#: assets/app/app.js:3396 assets/app/app.js:3571
+msgid "Spelers lezen mee"
+msgstr ""
+
+#: assets/app/app.js:3396 assets/app/app.js:3576
+msgid "Spelerslink"
+msgstr ""
+
+#: assets/app/app.js:3397
+msgid "Spelerskaarten"
+msgstr ""
+
+#: assets/app/app.js:3398
+msgid "+ Play"
+msgstr ""
+
+#: assets/app/app.js:3400
+msgid ""
+"Plays van het team, stap voor stap: elke stap is een diagram dat verdergaat "
+"waar de vorige stopte, met een korte uitleg."
+msgstr ""
+
+#: assets/app/app.js:3403
+msgid "Kies een eigen team om plays te maken."
+msgstr ""
+
+#: assets/app/app.js:3403
+msgid "Maak eerst een team aan onder Teams om plays te maken."
+msgstr ""
+
+#: assets/app/app.js:3406
+msgid "Nog geen diagram"
+msgstr ""
+
+#: assets/app/app.js:3411
+#, js-format
+msgid "Nog geen plays in %s. Voeg de eerste toe met + Play."
+msgstr ""
+
+#: assets/app/app.js:3411
+#, js-format
+msgid "Nog geen plays in %s."
+msgstr ""
+
+#: assets/app/app.js:3412
+msgid "Plays overnemen"
+msgstr ""
+
+#: assets/app/app.js:3413
+msgid ""
+"Neem de plays over van een ander team dat je traint, bijvoorbeeld van vorig "
+"seizoen. Ze krijgen de status Nieuw."
+msgstr ""
+
+#: assets/app/app.js:3414
+msgid "Kies een team"
+msgstr ""
+
+#: assets/app/app.js:3414
+msgid "Overnemen"
+msgstr ""
+
+#: assets/app/app.js:3448
+#, js-format
+msgid "Stap %1$d van %2$d"
+msgstr ""
+
+#: assets/app/app.js:3451
+msgid "Geen diagram bij deze stap."
+msgstr ""
+
+#: assets/app/app.js:3453 assets/app/app.js:3456
+#, js-format
+msgid "Stap %d"
+msgstr ""
+
+#: assets/app/app.js:3456
+msgid "Deze play heeft nog geen stappen."
+msgstr ""
+
+#: assets/app/app.js:3459
+msgid "Pauze"
+msgstr ""
+
+#: assets/app/app.js:3459
+msgid "Afspelen"
+msgstr ""
+
+#: assets/app/app.js:3464 assets/app/app.js:4012
+msgid "Afdrukken"
+msgstr ""
+
+#: assets/app/app.js:3481
+#, js-format
+msgid "Play \"%s\" verwijderen?"
+msgstr ""
+
+#: assets/app/app.js:3489
+msgid "Play bewerken"
+msgstr ""
+
+#: assets/app/app.js:3489
+msgid "Nieuwe play"
+msgstr ""
+
+#: assets/app/app.js:3499
+msgid "Bijv. Horns Flare"
+msgstr ""
+
+#: assets/app/app.js:3501
+msgid "Stappen"
+msgstr ""
+
+#: assets/app/app.js:3505
+msgid "Titel, bijv. Entry"
+msgstr ""
+
+#: assets/app/app.js:3505
+#, js-format
+msgid "Titel stap %d"
+msgstr ""
+
+#: assets/app/app.js:3506
+msgid "Wat gebeurt er in deze stap?"
+msgstr ""
+
+#: assets/app/app.js:3506
+#, js-format
+msgid "Uitleg stap %d"
+msgstr ""
+
+#: assets/app/app.js:3511
+msgid "Deze stap verwijderen?"
+msgstr ""
+
+#: assets/app/app.js:3512
+msgid "+ Stap tekenen"
+msgstr ""
+
+#: assets/app/app.js:3513
+msgid ""
+"Een nieuwe stap begint met de spelers en lijnen van de vorige stap. "
+"Verplaats de spelers en teken de volgende acties."
+msgstr ""
+
+#: assets/app/app.js:3516
+msgid "Roepnaam of signaal (optioneel)"
+msgstr ""
+
+#: assets/app/app.js:3516
+msgid "Bijv. Horns – vuist omhoog"
+msgstr ""
+
+#: assets/app/app.js:3517
+msgid "Tegen"
+msgstr ""
+
+#: assets/app/app.js:3517
+msgid "Man"
+msgstr ""
+
+#: assets/app/app.js:3517
+msgid "Zone"
+msgstr ""
+
+#: assets/app/app.js:3517
+msgid "Beide"
+msgstr ""
+
+#: assets/app/app.js:3518
+msgid "Op de spelerslink staan alleen geoefende plays."
+msgstr ""
+
+#: assets/app/app.js:3520
+msgid "Spelprincipes en vaardigheden"
+msgstr ""
+
+#: assets/app/app.js:3522
+msgid "+ Vaardigheid zoeken en koppelen"
+msgstr ""
+
+#: assets/app/app.js:3524
+msgid "Inoefenen met"
+msgstr ""
+
+#: assets/app/app.js:3526
+msgid "+ Oefening zoeken en koppelen"
+msgstr ""
+
+#: assets/app/app.js:3527
+msgid "Bij Aan training toevoegen komen de gekoppelde oefeningen mee."
+msgstr ""
+
+#: assets/app/app.js:3548
+#, js-format
+msgid "\"%1$s\" staat nu in %2$s, blok %3$s, met de gekoppelde oefeningen."
+msgstr ""
+
+#: assets/app/app.js:3553
+msgid ""
+"Er is nog geen komende training van dit team. Maak eerst een training onder "
+"Trainingen."
+msgstr ""
+
+#: assets/app/app.js:3560
+msgid ""
+"De play komt als onderdeel met de stappen en diagrammen onderaan het blok, "
+"gevolgd door de gekoppelde oefeningen."
+msgstr ""
+
+#: assets/app/app.js:3570
+msgid "Kopieer de link"
+msgstr ""
+
+#: assets/app/app.js:3574
+msgid ""
+"Spelers hebben geen account. Met deze link zien ze de geoefende plays van "
+"het team, stap voor stap, ook op hun telefoon. Deel de link alleen in de "
+"groep van het team."
+msgstr ""
+
+#: assets/app/app.js:3576
+msgid "Gekopieerd"
+msgstr ""
+
+#: assets/app/app.js:3579
+msgid "Een nieuwe link maken? De oude link werkt dan niet meer."
+msgstr ""
+
+#: assets/app/app.js:3579
+msgid "Nieuwe link"
+msgstr ""
+
+#: assets/app/app.js:3580
+msgid "Link uitzetten"
+msgstr ""
+
+#: assets/app/app.js:3581
+msgid "Link aanmaken"
+msgstr ""
+
+#: assets/app/app.js:3611 assets/app/app.js:3876 assets/app/app.js:4051
+#: assets/app/app.js:4146 assets/app/app.js:4181 assets/app/app.js:4374
+msgid "Trainingen"
+msgstr ""
+
+#: assets/app/app.js:3611
+msgid "+ Training"
+msgstr ""
+
+#: assets/app/app.js:3625
+msgid "Geen trainingstijden in het rooster"
+msgstr ""
+
+#: assets/app/app.js:3626 assets/app/app.js:4655
+msgid "Openen"
+msgstr ""
+
+#: assets/app/app.js:3630
+msgid "Volgende training"
+msgstr ""
+
+#: assets/app/app.js:3633
+msgid "Alle teams"
+msgstr ""
+
+#: assets/app/app.js:3634
+msgid ""
+"Je hebt in dit seizoen nog geen team. Maak een team aan onder Teams om "
+"trainingen te plannen."
+msgstr ""
+
+#: assets/app/app.js:3636
+#, js-format
+msgid "Training maken voor %s"
+msgstr ""
+
+#: assets/app/app.js:3637
+#, js-format
+msgid "Je bent geen trainer van %s."
+msgstr ""
+
+#: assets/app/app.js:3638
+#, js-format
+msgid "Komend · %s"
+msgstr ""
+
+#: assets/app/app.js:3638
+msgid "Komend"
+msgstr ""
+
+#: assets/app/app.js:3638
+#, js-format
+msgid "Nog geen trainingen gepland voor %s."
+msgstr ""
+
+#: assets/app/app.js:3638
+msgid "Nog geen trainingen gepland. Maak er een met + Training."
+msgstr ""
+
+#: assets/app/app.js:3638
+msgid "Nog geen trainingen gepland."
+msgstr ""
+
+#: assets/app/app.js:3639
+#, js-format
+msgid "Geweest (%d)"
+msgstr ""
+
+#: assets/app/app.js:3644
+msgid ""
+"Een vaste opbouw bewaar je vanuit een training met Kopiëren → Als sjabloon."
+msgstr ""
+
+#: assets/app/app.js:3663
+#, js-format
+msgid "Oefening toevoegen aan %s"
+msgstr ""
+
+#: assets/app/app.js:3664
+#, js-format
+msgid "%d oefening toegevoegd"
+msgstr ""
+
+#: assets/app/app.js:3664
+#, js-format
+msgid "%d oefeningen toegevoegd"
+msgstr ""
+
+#: assets/app/app.js:3670
+msgid "Oefeningen bij de vaardigheden van deze week staan bovenaan."
+msgstr ""
+
+#: assets/app/app.js:3671
+msgid "De oefeningenbank is nog leeg."
+msgstr ""
+
+#: assets/app/app.js:3677
+msgid "Nog een keer"
+msgstr ""
+
+#: assets/app/app.js:3685 assets/app/app.js:3858 assets/app/app.js:4013
+msgid "Training gegeven"
+msgstr ""
+
+#: assets/app/app.js:3690
+msgid ""
+"Welke vaardigheden van het planbord heb je behandeld? Die staan daarna als "
+"behandeld bij het team."
+msgstr ""
+
+#: assets/app/app.js:3694
+msgid "al behandeld"
+msgstr ""
+
+#: assets/app/app.js:3694 assets/app/app.js:3970
+msgid "in deze training"
+msgstr ""
+
+#: assets/app/app.js:3695
+msgid ""
+"Voor deze week staan geen vaardigheden op het planbord. De training wordt "
+"als gegeven gemarkeerd."
+msgstr ""
+
+#: assets/app/app.js:3706
+msgid "Training kopiëren"
+msgstr ""
+
+#: assets/app/app.js:3710
+msgid "Kopiëren naar"
+msgstr ""
+
+#: assets/app/app.js:3710
+msgid "Andere datum of team"
+msgstr ""
+
+#: assets/app/app.js:3710
+msgid "Als sjabloon"
+msgstr ""
+
+#: assets/app/app.js:3712
+msgid "Naam van het sjabloon"
+msgstr ""
+
+#: assets/app/app.js:3712
+msgid "Bijvoorbeeld: Standaardtraining U14"
+msgstr ""
+
+#: assets/app/app.js:3713
+msgid ""
+"Een sjabloon is van jou. Je kiest het bij een nieuwe training onder Opbouw."
+msgstr ""
+
+#: assets/app/app.js:3737 assets/app/app.js:3813 assets/app/app.js:3934
+msgid "Verwijderde oefening"
+msgstr ""
+
+#: assets/app/app.js:3742 assets/app/app.js:3821
+msgid "Coachvraag: "
+msgstr ""
+
+#: assets/app/app.js:3751 assets/app/app.js:3972 assets/app/app.js:4008
+msgid "Sjabloon"
+msgstr ""
+
+#: assets/app/app.js:3753 assets/app/app.js:3837
+#, js-format
+msgid "Week %1$d · blok %2$d"
+msgstr ""
+
+#: assets/app/app.js:3755 assets/app/app.js:3799 assets/app/app.js:3904
+msgid "Mededelingen"
+msgstr ""
+
+#: assets/app/app.js:3755 assets/app/app.js:3799 assets/app/app.js:3905
+msgid "Afwezig"
+msgstr ""
+
+#: assets/app/app.js:3755 assets/app/app.js:3799 assets/app/app.js:3911
+msgid "Aandachtspunten"
+msgstr ""
+
+#: assets/app/app.js:3810
+msgid "Niet afgevinkt"
+msgstr ""
+
+#: assets/app/app.js:3810
+msgid "Afvinken"
+msgstr ""
+
+#: assets/app/app.js:3813
+msgid "Onderdeel"
+msgstr ""
+
+#: assets/app/app.js:3817
+msgid "Minder"
+msgstr ""
+
+#: assets/app/app.js:3817
+#, js-format
+msgid "Uitleg en %s"
+msgstr ""
+
+#: assets/app/app.js:3826 assets/app/app.js:4011
+msgid "Zaalversie"
+msgstr ""
+
+#: assets/app/app.js:3828
+msgid "Naar trainingen"
+msgstr ""
+
+#: assets/app/app.js:3832
+#, js-format
+msgid "%1$d/%2$d"
+msgstr ""
+
+#: assets/app/app.js:3835
+msgid "Je hebt wijzigingen die nog niet zijn opgeslagen. "
+msgstr ""
+
+#: assets/app/app.js:3835
+msgid "Nu opslaan"
+msgstr ""
+
+#: assets/app/app.js:3840
+msgid "Kon beter vorige keer"
+msgstr ""
+
+#: assets/app/app.js:3848
+msgid "Nu"
+msgstr ""
+
+#: assets/app/app.js:3851 assets/app/app.js:3958
+msgid "Geen oefeningen."
+msgstr ""
+
+#: assets/app/app.js:3854
+#, js-format
+msgid "%d minuten"
+msgstr ""
+
+#: assets/app/app.js:3854
+msgid "Scherm blijft aan"
+msgstr ""
+
+#: assets/app/app.js:3854
+msgid "Scherm kan uitgaan"
+msgstr ""
+
+#: assets/app/app.js:3855
+msgid "Uitzetten"
+msgstr ""
+
+#: assets/app/app.js:3855
+msgid "Aan houden"
+msgstr ""
+
+#: assets/app/app.js:3856
+msgid "Vinkjes wissen"
+msgstr ""
+
+#: assets/app/app.js:3859
+msgid "Reflectie invullen"
+msgstr ""
+
+#: assets/app/app.js:3902 assets/app/app.js:3988
+msgid "Voor de training"
+msgstr ""
+
+#: assets/app/app.js:3904
+msgid ""
+"Wat je de spelers vertelt, bijvoorbeeld over een wedstrijd, kleding of een "
+"afwijkende tijd."
+msgstr ""
+
+#: assets/app/app.js:3905
+msgid "Eén speler per regel, eventueel met reden."
+msgstr ""
+
+#: assets/app/app.js:3907
+msgid "Vorige training"
+msgstr ""
+
+#: assets/app/app.js:3908
+msgid "Wat kan beter: "
+msgstr ""
+
+#: assets/app/app.js:3909
+msgid "Aandachtspunten: "
+msgstr ""
+
+#: assets/app/app.js:3910
+msgid "Overnemen als aandachtspunt"
+msgstr ""
+
+#: assets/app/app.js:3911
+msgid "Waar let je deze training op? Neem over wat de vorige keer beter kon."
+msgstr ""
+
+#: assets/app/app.js:3912
+msgid "Niets ingevuld."
+msgstr ""
+
+#: assets/app/app.js:3913 assets/app/app.js:3988
+msgid "Reflectie"
+msgstr ""
+
+#: assets/app/app.js:3915
+msgid ""
+"Kijk terug op de training. Wat kan beter, zie je bij de volgende training "
+"terug."
+msgstr ""
+
+#: assets/app/app.js:3915
+msgid ""
+"Vul dit in na de training. Wat kan beter, zie je bij de volgende training "
+"terug."
+msgstr ""
+
+#: assets/app/app.js:3916
+msgid "Wat heb ik geleerd?"
+msgstr ""
+
+#: assets/app/app.js:3917
+msgid "Wat ging goed?"
+msgstr ""
+
+#: assets/app/app.js:3918
+msgid "Wat kan beter?"
+msgstr ""
+
+#: assets/app/app.js:3919
+msgid "Nog geen reflectie."
+msgstr ""
+
+#: assets/app/app.js:3920
+msgid "Deze training verwijderen?"
+msgstr ""
+
+#: assets/app/app.js:3938
+msgid "Naam, bijvoorbeeld 5 tegen 5"
+msgstr ""
+
+#: assets/app/app.js:3938
+msgid "Naam van het onderdeel"
+msgstr ""
+
+#: assets/app/app.js:3939
+msgid "Korte uitleg (optioneel)"
+msgstr ""
+
+#: assets/app/app.js:3942
+msgid "Notitie, bijvoorbeeld: drie tegen twee in plaats van drie tegen drie"
+msgstr ""
+
+#: assets/app/app.js:3942
+msgid "Notitie"
+msgstr ""
+
+#: assets/app/app.js:3945 assets/app/app.js:3953
+msgid "Minuten"
+msgstr ""
+
+#: assets/app/app.js:3945 assets/app/app.js:3953
+msgid "min"
+msgstr ""
+
+#: assets/app/app.js:3952
+msgid "Naam van het blok"
+msgstr ""
+
+#: assets/app/app.js:3955
+#, js-format
+msgid "Blok \"%s\" met de oefeningen verwijderen?"
+msgstr ""
+
+#: assets/app/app.js:3960
+msgid "+ Oefening uit de bank"
+msgstr ""
+
+#: assets/app/app.js:3961
+msgid "+ Vrij onderdeel"
+msgstr ""
+
+#: assets/app/app.js:3962
+#, js-format
+msgid "Week %d op het planbord"
+msgstr ""
+
+#: assets/app/app.js:3964
+#, js-format
+msgid "Blok %1$d · week %2$d"
+msgstr ""
+
+#: assets/app/app.js:3967
+msgid "Dit is een vakantieweek."
+msgstr ""
+
+#: assets/app/app.js:3970
+msgid "behandeld"
+msgstr ""
+
+#: assets/app/app.js:3971
+msgid "Geen vaardigheden gepland voor dit blok."
+msgstr ""
+
+#: assets/app/app.js:3972 assets/app/app.js:3987 assets/app/app.js:3988
+#: assets/app/app.js:4641
+msgid "Gegevens"
+msgstr ""
+
+#: assets/app/app.js:3974
+msgid "Onderwerp (optioneel)"
+msgstr ""
+
+#: assets/app/app.js:3974
+msgid "Bijvoorbeeld: Help & recover"
+msgstr ""
+
+#: assets/app/app.js:3983
+#, js-format
+msgid "%1$d van %2$d minuten ingedeeld"
+msgstr ""
+
+#: assets/app/app.js:3983
+#, js-format
+msgid "%d minuten ingedeeld"
+msgstr ""
+
+#: assets/app/app.js:3984
+#, js-format
+msgid "Laatst bewerkt door %s"
+msgstr ""
+
+#: assets/app/app.js:3987 assets/app/app.js:3988
+msgid "Programma"
+msgstr ""
+
+#: assets/app/app.js:3990
+#, js-format
+msgid "%1$d van %2$d min ingedeeld"
+msgstr ""
+
+#: assets/app/app.js:3990
+#, js-format
+msgid "%d min ingedeeld"
+msgstr ""
+
+#: assets/app/app.js:3994
+msgid "+ Blok"
+msgstr ""
+
+#: assets/app/app.js:4013
+msgid "Toch niet gegeven"
+msgstr ""
+
+#: assets/app/app.js:4013
+msgid "Sla eerst je wijzigingen op."
+msgstr ""
+
+#: assets/app/app.js:4016
+msgid "Je bekijkt deze training."
+msgstr ""
+
+#: assets/app/app.js:4024
+msgid "Training maken met dit sjabloon"
+msgstr ""
+
+#: assets/app/app.js:4025
+msgid "Sjabloon verwijderen"
+msgstr ""
+
+#: assets/app/app.js:4025
+msgid "Training verwijderen"
+msgstr ""
+
+#: assets/app/app.js:4026
+msgid "Wijzigingen"
+msgstr ""
+
+#: assets/app/app.js:4027
+msgid "Niet opgeslagen wijzigingen"
+msgstr ""
+
+#: assets/app/app.js:4042 assets/app/app.js:4058 assets/app/app.js:4486
+#: assets/app/app.js:4488 assets/app/app.js:4489 assets/app/app.js:4516
+msgid "Help"
+msgstr ""
+
+#: assets/app/app.js:4045
+msgid "Dashboard"
+msgstr ""
+
+#: assets/app/app.js:4046
+msgid "Coachen"
+msgstr ""
+
+#: assets/app/app.js:4052 assets/app/app.js:4147
+msgid "Playbooks"
+msgstr ""
+
+#: assets/app/app.js:4055
+msgid "Mijn omgeving"
+msgstr ""
+
+#: assets/app/app.js:4074
+msgid ""
+"Coach je bij een vereniging? Clubcoaches werken met het opleidingsplan van "
+"hun vereniging in TC Portaal."
+msgstr ""
+
+#: assets/app/app.js:4074
+msgid "Naar tcportaal.nl →"
+msgstr ""
+
+#: assets/app/app.js:4076
+msgid "Nog geen toegang"
+msgstr ""
+
+#: assets/app/app.js:4076
+msgid ""
+"Je hebt nog geen coachomgeving en zelf aanmelden staat uit. Neem contact op "
+"met de beheerder van deze site."
+msgstr ""
+
+#: assets/app/app.js:4081
+msgid "Welkom bij Online Basketball Coach"
+msgstr ""
+
+#: assets/app/app.js:4082
+msgid ""
+"Jouw eigen plek als zelfstandige coach: opleidingsplan, vaardigheden, "
+"oefeningen, trainingen en playbooks voor de teams die jij traint."
+msgstr ""
+
+#: assets/app/app.js:4083
+msgid "Je coachomgeving aanmaken"
+msgstr ""
+
+#: assets/app/app.js:4084
+msgid "Aan de slag"
+msgstr ""
+
+#: assets/app/app.js:4085
+msgid "Bijv. Coach Sanne"
+msgstr ""
+
+#: assets/app/app.js:4086
+msgid ""
+"We zetten de NBB-leeftijdscategorieën (U10 t/m senioren), de "
+"vaardigheidscategorieën en het huidige seizoen alvast klaar. Daarna richt je"
+" in een paar stappen je opleidingsplan en vaardighedenbibliotheek in."
+msgstr ""
+
+#: assets/app/app.js:4114
+msgid "Start je opleidingsplan"
+msgstr ""
+
+#: assets/app/app.js:4116
+msgid ""
+"Je hebt al een opleidingsplan. Je kunt het aanpassen onder Opleidingsplan."
+msgstr ""
+
+#: assets/app/app.js:4117
+msgid ""
+"Begin met een concept vanuit het Masterplan Spelersontwikkeling Basketbal "
+"Nederland. Je krijgt dan 27 spelprincipes en 25 technieken, elk in de "
+"leeftijdscategorie waarin ze worden aangeleerd (13 technieken heb je al als "
+"vaardigheid van onlinebasketballcoach.nl, zoals Cross over dribbel; die "
+"worden gebruikt, niet dubbel toegevoegd), plus de Masterplan-oefeningen "
+"(zoals Box-Out & Positioning). Dit is een keuze: zonder Masterplan werk je "
+"met de vaardigheden en oefeningen van onlinebasketballcoach.nl en het "
+"planbord. Alles kun je daarna aanpassen; het concept geldt pas als je het "
+"vaststelt."
+msgstr ""
+
+#: assets/app/app.js:4117
+msgid ""
+"Er is geen Masterplan-sjabloon beschikbaar. Je kunt je opleidingsplan later "
+"zelf opbouwen."
+msgstr ""
+
+#: assets/app/app.js:4118
+msgid "Verberg de vaardigheden"
+msgstr ""
+
+#: assets/app/app.js:4118
+msgid "Bekijk de vaardigheden die erin komen"
+msgstr ""
+
+#: assets/app/app.js:4122
+msgid "Concept maken…"
+msgstr ""
+
+#: assets/app/app.js:4122
+msgid "Concept maken uit het Masterplan"
+msgstr ""
+
+#: assets/app/app.js:4123
+msgid "Overslaan"
+msgstr ""
+
+#: assets/app/app.js:4125
+msgid "Je omgeving is klaar"
+msgstr ""
+
+#: assets/app/app.js:4128
+msgid ""
+"Je hebt direct de leeftijdscategorieën en de vaardigheden en oefeningen van "
+"onlinebasketballcoach.nl uit de centrale bank, aan elkaar gekoppeld. Bij "
+"elke vaardigheid zie je waar hij vandaan komt. Het planbord kun je altijd "
+"gebruiken, ook zonder Masterplan."
+msgstr ""
+
+#: assets/app/app.js:4129
+msgid "Zo ga je verder:"
+msgstr ""
+
+#: assets/app/app.js:4131
+msgid "Maak je eerste team aan"
+msgstr ""
+
+#: assets/app/app.js:4131
+msgid ""
+"met trainingstijden en locatie; trainingen en playbooks horen bij een team."
+msgstr ""
+
+#: assets/app/app.js:4132
+msgid "Bekijk je opleidingsplan"
+msgstr ""
+
+#: assets/app/app.js:4132
+msgid "zet vaardigheden in of uit per leeftijdscategorie en stel het vast."
+msgstr ""
+
+#: assets/app/app.js:4133
+msgid "Ga naar de vaardigheden"
+msgstr ""
+
+#: assets/app/app.js:4133
+msgid ""
+"vul aan met eigen vaardigheden, of importeer een lijst (Excel/csv of "
+"WordPress-export)."
+msgstr ""
+
+#: assets/app/app.js:4135
+msgid "Naar het dashboard"
+msgstr ""
+
+#: assets/app/app.js:4137
+msgid "Inrichten"
+msgstr ""
+
+#: assets/app/app.js:4137
+msgid "Je omgeving inrichten"
+msgstr ""
+
+#: assets/app/app.js:4143
+msgid ""
+"Je visie, leerlijnen en vaardigheden per leeftijdscategorie, in versies per "
+"seizoen."
+msgstr ""
+
+#: assets/app/app.js:4144
+msgid ""
+"De bibliotheek: techniek, spelinzicht, fysiek en houding, met leerpunten, "
+"video en diagrammen."
+msgstr ""
+
+#: assets/app/app.js:4145
+msgid ""
+"Oefenstof per spelmoment met de tekentool, gekoppeld aan vaardigheden en "
+"leeftijden."
+msgstr ""
+
+#: assets/app/app.js:4146
+msgid ""
+"Stel een training samen in blokken, print hem of gebruik hem op je tablet in"
+" de zaal."
+msgstr ""
+
+#: assets/app/app.js:4147
+msgid ""
+"Plays per team, stap voor stap getekend en met een link te delen met je "
+"spelers."
+msgstr ""
+
+#: assets/app/app.js:4154
+#, js-format
+msgid "Hoi %s"
+msgstr ""
+
+#: assets/app/app.js:4157
+msgid "vaardigheden"
+msgstr ""
+
+#: assets/app/app.js:4157
+msgid "oefeningen"
+msgstr ""
+
+#: assets/app/app.js:4157
+msgid "trainingen"
+msgstr ""
+
+#: assets/app/app.js:4157
+msgid "plays"
+msgstr ""
+
+#: assets/app/app.js:4157
+msgid "teams"
+msgstr ""
+
+#: assets/app/app.js:4159
+msgid "Begin met je opleidingsplan."
+msgstr ""
+
+#: assets/app/app.js:4159
+msgid ""
+"Richt je omgeving in: start een concept uit het Masterplan "
+"Spelersontwikkeling."
+msgstr ""
+
+#: assets/app/app.js:4159
+msgid "Omgeving inrichten →"
+msgstr ""
+
+#: assets/app/app.js:4160
+msgid "Maak je eerste team aan."
+msgstr ""
+
+#: assets/app/app.js:4160
+msgid "Trainingen en playbooks horen bij een team dat jij traint."
+msgstr ""
+
+#: assets/app/app.js:4160
+msgid "Naar teams →"
+msgstr ""
+
+#: assets/app/app.js:4162
+msgid "Alle trainingen"
+msgstr ""
+
+#: assets/app/app.js:4166
+msgid "Nog geen trainingen gepland. Maak er een onder Trainingen."
+msgstr ""
+
+#: assets/app/app.js:4166
+msgid "Je hebt nog geen team."
+msgstr ""
+
+#: assets/app/app.js:4170
+msgid "Openen →"
+msgstr ""
+
+#: assets/app/app.js:4172
+msgid "Nieuwe wiki’s"
+msgstr ""
+
+#: assets/app/app.js:4172
+msgid "Naar de wiki"
+msgstr ""
+
+#: assets/app/app.js:4176
+msgid "Bijgewerkt"
+msgstr ""
+
+#: assets/app/app.js:4179
+msgid "Mijn teams"
+msgstr ""
+
+#: assets/app/app.js:4188
+msgid "Masterplan Spelersontwikkeling"
+msgstr ""
+
+#: assets/app/app.js:4188
+msgid ""
+"De 27 spelprincipes en 25 technieken uit het Masterplan Spelersontwikkeling "
+"Basketbal Nederland, elk in de leeftijdscategorie waarin ze worden "
+"aangeleerd en herhaald in de oudere categorieën."
+msgstr ""
+
+#: assets/app/app.js:4189
+msgid "Masterplan-technieken"
+msgstr ""
+
+#: assets/app/app.js:4189
+msgid ""
+"De 25 technische vaardigheden uit het Masterplan (dribbelen, passen, "
+"afronden, schieten, zonder bal, verdedigen, rebounden), met de leeftijd "
+"waarin ze worden aangeleerd en wat per leeftijd de bedoeling is."
+msgstr ""
+
+#: assets/app/app.js:4190
+msgid ""
+"Vaardigheden uit de centrale bank van de site: de vaardigheden van "
+"onlinebasketballcoach.nl en wat de sitebeheerder zelf toevoegt (met het "
+"Masterplan geladen ook de Masterplan-vaardigheden). Wijzigt de sitebeheerder"
+" een vaardigheid, dan volgt jouw kopie zolang je die zelf niet aanpast."
+msgstr ""
+
+#: assets/app/app.js:4191
+msgid "Vaardighedenbank onlinebasketballcoach.nl"
+msgstr ""
+
+#: assets/app/app.js:4191
+msgid ""
+"Vaardigheden van onlinebasketballcoach.nl met uitleg, leerpunten, video’s en"
+" afbeeldingen, per leeftijdscategorie en gekoppeld aan de spelprincipes en "
+"technieken van het Masterplan."
+msgstr ""
+
+#: assets/app/app.js:4234
+#, js-format
+msgid ""
+"%1$d van %2$d afbeeldingen konden niet worden opgehaald; voeg ze zo nodig "
+"zelf toe."
+msgstr ""
+
+#: assets/app/app.js:4242
+#, js-format
+msgid "%d staat al in je bibliotheek"
+msgstr ""
+
+#: assets/app/app.js:4242
+#, js-format
+msgid "%d staan al in je bibliotheek"
+msgstr ""
+
+#: assets/app/app.js:4243
+#, js-format
+msgid "%d met video"
+msgstr ""
+
+#: assets/app/app.js:4244
+#, js-format
+msgid "%d met afbeeldingen"
+msgstr ""
+
+#: assets/app/app.js:4245
+#, js-format
+msgid ""
+"Nieuwe vaardigheden komen ook in je concept “%s”, in de leeftijdscategorie "
+"die erbij staat."
+msgstr ""
+
+#: assets/app/app.js:4245
+msgid ""
+"Er is nog geen concept-opleidingsplan: de vaardigheden komen alleen in je "
+"bibliotheek. Start eerst een concept als je ze meteen per leeftijdscategorie"
+" wilt inplannen."
+msgstr ""
+
+#: assets/app/app.js:4246
+msgid "Vaardigheden die al in je bibliotheek staan, blijven zoals ze zijn."
+msgstr ""
+
+#: assets/app/app.js:4247
+#, js-format
+msgid "Nieuwe vaardigheidscategorie: %s."
+msgstr ""
+
+#: assets/app/app.js:4249
+msgid "Zoek op naam, tag of tekst"
+msgstr ""
+
+#: assets/app/app.js:4252
+#, js-format
+msgid "%1$d van %2$d"
+msgstr ""
+
+#: assets/app/app.js:4256
+msgid "Alle nieuwe vaardigheden kiezen"
+msgstr ""
+
+#: assets/app/app.js:4261
+#, js-format
+msgid "Hoort bij: %s"
+msgstr ""
+
+#: assets/app/app.js:4263
+#, js-format
+msgid "Begint in %1$s, herhaald in %2$d oudere categorieën"
+msgstr ""
+
+#: assets/app/app.js:4265
+msgid "Staat er al"
+msgstr ""
+
+#: assets/app/app.js:4270
+#, js-format
+msgid "Afbeeldingen ophalen: %1$d van %2$d…"
+msgstr ""
+
+#: assets/app/app.js:4270
+msgid "Toevoegen…"
+msgstr ""
+
+#: assets/app/app.js:4270
+#, js-format
+msgid "%d vaardigheden toevoegen"
+msgstr ""
+
+#: assets/app/app.js:4284
+msgid ""
+"Er zijn nog geen vaardigheden. Ze verschijnen zodra het opleidingsplan is "
+"vastgesteld."
+msgstr ""
+
+#: assets/app/app.js:4294
+msgid "+ Team"
+msgstr ""
+
+#: assets/app/app.js:4301
+msgid ""
+"Nog geen teams in dit seizoen. Maak een team aan voor elke groep die je "
+"traint."
+msgstr ""
+
+#: assets/app/app.js:4305
+msgid "Maandag"
+msgstr ""
+
+#: assets/app/app.js:4305
+msgid "Dinsdag"
+msgstr ""
+
+#: assets/app/app.js:4305
+msgid "Woensdag"
+msgstr ""
+
+#: assets/app/app.js:4305
+msgid "Donderdag"
+msgstr ""
+
+#: assets/app/app.js:4305
+msgid "Vrijdag"
+msgstr ""
+
+#: assets/app/app.js:4305
+msgid "Zaterdag"
+msgstr ""
+
+#: assets/app/app.js:4305
+msgid "Zondag"
+msgstr ""
+
+#: assets/app/app.js:4306
+msgid "ma"
+msgstr ""
+
+#: assets/app/app.js:4306
+msgid "di"
+msgstr ""
+
+#: assets/app/app.js:4306
+msgid "wo"
+msgstr ""
+
+#: assets/app/app.js:4306
+msgid "do"
+msgstr ""
+
+#: assets/app/app.js:4306
+msgid "vr"
+msgstr ""
+
+#: assets/app/app.js:4306
+msgid "za"
+msgstr ""
+
+#: assets/app/app.js:4306
+msgid "zo"
+msgstr ""
+
+#: assets/app/app.js:4319
+msgid "Nieuw team"
+msgstr ""
+
+#: assets/app/app.js:4321
+msgid "Bijv. U14-1"
+msgstr ""
+
+#: assets/app/app.js:4323
+msgid "Niveau (optioneel)"
+msgstr ""
+
+#: assets/app/app.js:4323
+msgid "Bijv. 2e divisie"
+msgstr ""
+
+#: assets/app/app.js:4325
+msgid "Trainingstijden en locatie"
+msgstr ""
+
+#: assets/app/app.js:4328
+msgid "Dag"
+msgstr ""
+
+#: assets/app/app.js:4333
+msgid "+ Nieuwe locatie…"
+msgstr ""
+
+#: assets/app/app.js:4334
+msgid "Naam, bijv. Sporthal De Brug"
+msgstr ""
+
+#: assets/app/app.js:4334
+msgid "Nieuwe locatie"
+msgstr ""
+
+#: assets/app/app.js:4335
+#, js-format
+msgid "Trainingstijd %d verwijderen"
+msgstr ""
+
+#: assets/app/app.js:4336
+msgid "+ Trainingstijd"
+msgstr ""
+
+#: assets/app/app.js:4337
+msgid ""
+"Met de trainingstijden stelt Trainingen de volgende datums en tijden voor."
+msgstr ""
+
+#: assets/app/app.js:4349
+msgid ""
+"Sporthallen en velden waar je traint. Je kiest ze bij de trainingstijden van"
+" een team; een nieuwe locatie kun je ook direct daar toevoegen."
+msgstr ""
+
+#: assets/app/app.js:4352
+msgid "Nog geen locaties."
+msgstr ""
+
+#: assets/app/app.js:4355
+msgid "Adres"
+msgstr ""
+
+#: assets/app/app.js:4356
+msgid "Trainingstijden"
+msgstr ""
+
+#: assets/app/app.js:4357
+#, js-format
+msgid ""
+"Locatie \"%s\" verwijderen? %d trainingstijden houden hun tijd, zonder "
+"locatie."
+msgstr ""
+
+#: assets/app/app.js:4357
+#, js-format
+msgid "Locatie \"%s\" verwijderen?"
+msgstr ""
+
+#: assets/app/app.js:4360
+msgid "Locatie toevoegen"
+msgstr ""
+
+#: assets/app/app.js:4361
+msgid "Bijv. Sporthal De Brug"
+msgstr ""
+
+#: assets/app/app.js:4362
+msgid "Adres (optioneel)"
+msgstr ""
+
+#: assets/app/app.js:4368
+msgid "Geen leeftijdscategorie"
+msgstr ""
+
+#: assets/app/app.js:4371
+msgid "Nog geen trainingstijden."
+msgstr ""
+
+#: assets/app/app.js:4372
+#, js-format
+msgid "%1$d trainingen · %2$d plays"
+msgstr ""
+
+#: assets/app/app.js:4378
+#, js-format
+msgid ""
+"Team \"%s\" verwijderen? De trainingen en het playbook van dit team gaan ook"
+" weg."
+msgstr ""
+
+#: assets/app/app.js:4384
+msgid "Profiel"
+msgstr ""
+
+#: assets/app/app.js:4384
+msgid "Seizoenen"
+msgstr ""
+
+#: assets/app/app.js:4384
+msgid "Locaties"
+msgstr ""
+
+#: assets/app/app.js:4403
+msgid "Je gegevens"
+msgstr ""
+
+#: assets/app/app.js:4406
+msgid "Plaats"
+msgstr ""
+
+#: assets/app/app.js:4410
+msgid "Nog geen logo."
+msgstr ""
+
+#: assets/app/app.js:4411
+msgid "Logo kiezen…"
+msgstr ""
+
+#: assets/app/app.js:4412
+msgid ""
+"Je eigen logo of beeldmerk staat in het menu en op geprinte oefeningen, "
+"trainingen en playbooks."
+msgstr ""
+
+#: assets/app/app.js:4426
+msgid ""
+"Teams, trainingen en playbooks horen bij een seizoen. Een gesloten seizoen "
+"is alleen-lezen."
+msgstr ""
+
+#: assets/app/app.js:4428
+msgid "Nieuw seizoen"
+msgstr ""
+
+#: assets/app/app.js:4430
+msgid "Start"
+msgstr ""
+
+#: assets/app/app.js:4431
+msgid "Einde"
+msgstr ""
+
+#: assets/app/app.js:4432
+msgid "+ Seizoen"
+msgstr ""
+
+#: assets/app/app.js:4436 assets/app/app.js:4899
+msgid "Seizoen"
+msgstr ""
+
+#: assets/app/app.js:4437
+msgid "Periode"
+msgstr ""
+
+#: assets/app/app.js:4440
+msgid "Actief maken"
+msgstr ""
+
+#: assets/app/app.js:4441
+msgid "Seizoen sluiten? Het wordt alleen-lezen."
+msgstr ""
+
+#: assets/app/app.js:4491
+msgid "Kies hieronder een handleiding of stel een vraag."
+msgstr ""
+
+#: assets/app/app.js:4492
+#, js-format
+msgid "Handleiding: %s"
+msgstr ""
+
+#: assets/app/app.js:4496 assets/app/app.js:4514
+msgid "Wat is nieuw"
+msgstr ""
+
+#: assets/app/app.js:4497 assets/app/app.js:4514
+msgid "Contact"
+msgstr ""
+
+#: assets/app/app.js:4498
+msgid "Tekst aanpassen"
+msgstr ""
+
+#: assets/app/app.js:4515
+msgid "Beheer in WordPress"
+msgstr ""
+
+#: assets/app/app.js:4523
+msgid "+ Vraag"
+msgstr ""
+
+#: assets/app/app.js:4532
+msgid "Beter"
+msgstr ""
+
+#: assets/app/app.js:4532
+msgid "Opgelost"
+msgstr ""
+
+#: assets/app/app.js:4537
+msgid "Jouw versie"
+msgstr ""
+
+#: assets/app/app.js:4537
+msgid "Nieuwste"
+msgstr ""
+
+#: assets/app/app.js:4545
+#, js-format
+msgid "Je werkt met versie %s."
+msgstr ""
+
+#: assets/app/app.js:4552
+msgid "+ Handleiding"
+msgstr ""
+
+#: assets/app/app.js:4555
+msgid "Er zijn nog geen handleidingen."
+msgstr ""
+
+#: assets/app/app.js:4570
+msgid "Deze vraag verwijderen?"
+msgstr ""
+
+#: assets/app/app.js:4570
+#, js-format
+msgid "Handleiding \"%s\" verwijderen?"
+msgstr ""
+
+#: assets/app/app.js:4573
+msgid "Eerder"
+msgstr ""
+
+#: assets/app/app.js:4574
+msgid "Later"
+msgstr ""
+
+#: assets/app/app.js:4578
+msgid "Antwoord"
+msgstr ""
+
+#: assets/app/app.js:4578
+msgid "Het antwoord, kort en concreet."
+msgstr ""
+
+#: assets/app/app.js:4578
+msgid "Gebruik Subkop voor tussenkoppen en lijsten voor stappen."
+msgstr ""
+
+#: assets/app/app.js:4584
+msgid "Uitgebreider bewerken in WordPress (revisies, concept)"
+msgstr ""
+
+#: assets/app/app.js:4595
+msgid ""
+"Elk scherm heeft rechtsboven een vraagteken met een korte uitleg en een link"
+" naar een handleiding. Maak een veld leeg om de standaardtekst terug te "
+"zetten."
+msgstr ""
+
+#: assets/app/app.js:4599
+msgid "Standaardtekst"
+msgstr ""
+
+#: assets/app/app.js:4600
+#, js-format
+msgid "Uitleg bij %s"
+msgstr ""
+
+#: assets/app/app.js:4601
+#, js-format
+msgid "Handleiding bij %s"
+msgstr ""
+
+#: assets/app/app.js:4602
+msgid "Geen handleiding"
+msgstr ""
+
+#: assets/app/app.js:4604
+msgid "Schermteksten opslaan"
+msgstr ""
+
+#: assets/app/app.js:4613 assets/app/app.js:4660
+msgid "Stel een vraag"
+msgstr ""
+
+#: assets/app/app.js:4614
+#, js-format
+msgid ""
+"Je vraag gaat per e-mail naar de beheerder van Online Basketball Coach, met "
+"je naam, je e-mailadres en het scherm waar je was. Het antwoord komt op %s."
+msgstr ""
+
+#: assets/app/app.js:4615
+msgid "Versturen"
+msgstr ""
+
+#: assets/app/app.js:4616
+msgid "Onderwerp"
+msgstr ""
+
+#: assets/app/app.js:4617
+msgid "Je vraag"
+msgstr ""
+
+#: assets/app/app.js:4617
+msgid ""
+"Beschrijf wat je deed en wat je zag. Zet geen gegevens van spelers in je "
+"bericht."
+msgstr ""
+
+#: assets/app/app.js:4618
+msgid "Kijk ook even bij "
+msgstr ""
+
+#: assets/app/app.js:4626
+msgid "Je nieuwe e-mailadres is bevestigd."
+msgstr ""
+
+#: assets/app/app.js:4630 assets/app/app.js:4631 assets/app/app.js:4637
+#: assets/app/app.js:4904
+msgid "Mijn account"
+msgstr ""
+
+#: assets/app/app.js:4640
+msgid ""
+"Deze bevestigingslink werkt niet (meer). Vraag de wijziging opnieuw aan."
+msgstr ""
+
+#: assets/app/app.js:4642 assets/app/app.js:4644 assets/app/app.js:4646
+msgid "Wijzigen"
+msgstr ""
+
+#: assets/app/app.js:4644
+#, js-format
+msgid "Wacht op bevestiging: %s"
+msgstr ""
+
+#: assets/app/app.js:4644
+msgid "Intrekken"
+msgstr ""
+
+#: assets/app/app.js:4648
+msgid "Gebruikersnaam"
+msgstr ""
+
+#: assets/app/app.js:4649
+msgid "Lid sinds"
+msgstr ""
+
+#: assets/app/app.js:4650
+msgid "Mijn coachomgeving"
+msgstr ""
+
+#: assets/app/app.js:4652
+msgid "Eigen omgeving"
+msgstr ""
+
+#: assets/app/app.js:4654
+#, js-format
+msgid "%d training"
+msgstr ""
+
+#: assets/app/app.js:4654
+#, js-format
+msgid "%d trainingen"
+msgstr ""
+
+#: assets/app/app.js:4654
+#, js-format
+msgid "%d eigen oefening"
+msgstr ""
+
+#: assets/app/app.js:4654
+#, js-format
+msgid "%d eigen oefeningen"
+msgstr ""
+
+#: assets/app/app.js:4656
+msgid "Je hebt nog geen eigen coachomgeving."
+msgstr ""
+
+#: assets/app/app.js:4657
+msgid "Betalingen →"
+msgstr ""
+
+#: assets/app/app.js:4658
+msgid "Hulp"
+msgstr ""
+
+#: assets/app/app.js:4659
+msgid ""
+"Handleidingen, veelgestelde vragen en een formulier voor je vraag vind je "
+"onder Help."
+msgstr ""
+
+#: assets/app/app.js:4660
+msgid "Naar Help →"
+msgstr ""
+
+#: assets/app/app.js:4661 assets/app/app.js:4699
+msgid "Account verwijderen"
+msgstr ""
+
+#: assets/app/app.js:4661
+msgid ""
+"Je bent sitebeheerder. Een beheerdersaccount verwijder je in WordPress onder"
+" Gebruikers."
+msgstr ""
+
+#: assets/app/app.js:4668
+msgid "Voornaam"
+msgstr ""
+
+#: assets/app/app.js:4669
+msgid "Achternaam"
+msgstr ""
+
+#: assets/app/app.js:4670
+msgid "Naam in de app"
+msgstr ""
+
+#: assets/app/app.js:4670
+msgid "Zo zien andere coaches je, bijvoorbeeld bij een gedeelde oefening."
+msgstr ""
+
+#: assets/app/app.js:4676
+msgid "Bevestigingslink sturen"
+msgstr ""
+
+#: assets/app/app.js:4677
+msgid "Nieuw e-mailadres"
+msgstr ""
+
+#: assets/app/app.js:4677
+msgid ""
+"Je e-mailadres verandert pas als je op de link in de bevestigingsmail klikt."
+msgstr ""
+
+#: assets/app/app.js:4678 assets/app/app.js:4690 assets/app/app.js:4703
+msgid "Huidig wachtwoord"
+msgstr ""
+
+#: assets/app/app.js:4685
+msgid "De twee nieuwe wachtwoorden zijn niet gelijk."
+msgstr ""
+
+#: assets/app/app.js:4689
+msgid "Wachtwoord wijzigen"
+msgstr ""
+
+#: assets/app/app.js:4691
+msgid "Nieuw wachtwoord"
+msgstr ""
+
+#: assets/app/app.js:4691
+msgid "Minstens 10 tekens. Een zin van een paar woorden werkt goed."
+msgstr ""
+
+#: assets/app/app.js:4692
+msgid "Nieuw wachtwoord herhalen"
+msgstr ""
+
+#: assets/app/app.js:4700
+msgid ""
+"Je account en je coachomgeving worden definitief verwijderd: teams, "
+"trainingen, playbooks, wiki, planbord, eigen vaardigheden en bestanden. "
+"Oefeningen die je met andere coaches hebt gedeeld, blijven in de "
+"Oefeningenbank. Een lopend abonnement wordt gestopt; betaalde maanden worden"
+" niet terugbetaald. Dit kan niet ongedaan worden gemaakt."
+msgstr ""
+
+#: assets/app/app.js:4701
+msgid "Account verwijderen…"
+msgstr ""
+
+#: assets/app/app.js:4702
+msgid "Definitief verwijderen"
+msgstr ""
+
+#: assets/app/app.js:4704
+msgid "Typ VERWIJDER ter bevestiging"
+msgstr ""
+
+#: assets/app/app.js:4709
+msgid "Terugbetaald"
+msgstr ""
+
+#: assets/app/app.js:4709
+msgid "Wordt terugbetaald"
+msgstr ""
+
+#: assets/app/app.js:4709
+msgid "Betaald"
+msgstr ""
+
+#: assets/app/app.js:4709
+msgid "Open"
+msgstr ""
+
+#: assets/app/app.js:4709
+msgid "In behandeling"
+msgstr ""
+
+#: assets/app/app.js:4709
+msgid "Geautoriseerd"
+msgstr ""
+
+#: assets/app/app.js:4709
+msgid "Mislukt"
+msgstr ""
+
+#: assets/app/app.js:4709 assets/app/app.js:4764
+msgid "Verlopen"
+msgstr ""
+
+#: assets/app/app.js:4709
+msgid "Geannuleerd"
+msgstr ""
+
+#: assets/app/app.js:4728
+msgid "Je betaling is binnen. Bedankt!"
+msgstr ""
+
+#: assets/app/app.js:4745
+msgid "Even geduld…"
+msgstr ""
+
+#: assets/app/app.js:4745
+#, js-format
+msgid "Betalen: %s per jaar"
+msgstr ""
+
+#: assets/app/app.js:4747
+msgid "Je hebt gratis toegang. Je hoeft niet te betalen."
+msgstr ""
+
+#: assets/app/app.js:4749
+msgid "We wachten op de bevestiging van je betaling…"
+msgstr ""
+
+#: assets/app/app.js:4751
+#, js-format
+msgid "Je abonnement wordt op %1$s automatisch verlengd voor %2$s."
+msgstr ""
+
+#: assets/app/app.js:4753
+#, js-format
+msgid ""
+"Abonnement opzeggen? Je kunt de app gebruiken tot %1$s en krijgt %2$s terug "
+"voor %3$d maanden. Daarna wordt je omgeving alleen-lezen."
+msgstr ""
+
+#: assets/app/app.js:4754
+#, js-format
+msgid ""
+"Abonnement opzeggen? Je kunt de app gebruiken tot %s; daarna wordt je "
+"omgeving alleen-lezen."
+msgstr ""
+
+#: assets/app/app.js:4754
+msgid "Opzeggen"
+msgstr ""
+
+#: assets/app/app.js:4755
+#, js-format
+msgid ""
+"Na het eerste jaar kun je altijd opzeggen met een maand opzegtermijn. Zeg je"
+" nu op, dan stopt het op %1$s en krijg je %2$s terug."
+msgstr ""
+
+#: assets/app/app.js:4757
+msgid "Opgezegd"
+msgstr ""
+
+#: assets/app/app.js:4757
+#, js-format
+msgid ""
+"Je kunt de app gebruiken tot %s. Daarna wordt je omgeving alleen-lezen."
+msgstr ""
+
+#: assets/app/app.js:4758
+msgid "Toch verlengen"
+msgstr ""
+
+#: assets/app/app.js:4760
+msgid "De automatische verlenging is niet gelukt. Betaal om door te gaan."
+msgstr ""
+
+#: assets/app/app.js:4760
+#, js-format
+msgid "Betaald tot %s. Je abonnement wordt niet automatisch verlengd."
+msgstr ""
+
+#: assets/app/app.js:4761 assets/app/app.js:4910
+msgid "Nu betalen"
+msgstr ""
+
+#: assets/app/app.js:4763
+msgid "Herroepen"
+msgstr ""
+
+#: assets/app/app.js:4763
+msgid ""
+"Je hebt je abonnement herroepen. Je kunt alles bekijken, maar niets "
+"wijzigen. Sluit opnieuw een abonnement af om verder te gaan."
+msgstr ""
+
+#: assets/app/app.js:4764
+#, js-format
+msgid ""
+"Je abonnement liep tot %s. Je kunt alles bekijken, maar niets wijzigen."
+msgstr ""
+
+#: assets/app/app.js:4767
+msgid "Opleidingsplan, planbord en vaardighedenbank"
+msgstr ""
+
+#: assets/app/app.js:4767
+msgid "Oefeningenbank met tekentool en sjablonen"
+msgstr ""
+
+#: assets/app/app.js:4767
+msgid "Playbooks om met je team te delen"
+msgstr ""
+
+#: assets/app/app.js:4769
+msgid ""
+"Je betaalt direct via Mollie met iDEAL, creditcard of Bancontact. Het "
+"abonnement loopt door tot je opzegt; opzeggen kan altijd in Mijn account. "
+"Binnen 14 dagen kun je herroepen."
+msgstr ""
+
+#: assets/app/app.js:4770
+msgid "Voorwaarden"
+msgstr ""
+
+#: assets/app/app.js:4773
+msgid "Herroepen binnen de bedenktijd"
+msgstr ""
+
+#: assets/app/app.js:4774
+#, js-format
+msgid ""
+"Tot en met %s kun je je abonnement zonder opgave van reden herroepen. Je "
+"betaalt alleen voor de dagen dat je de app kon gebruiken."
+msgstr ""
+
+#: assets/app/app.js:4775
+msgid "Abonnement herroepen"
+msgstr ""
+
+#: assets/app/app.js:4776 assets/app/app.js:4779
+msgid "Herroeping bevestigen"
+msgstr ""
+
+#: assets/app/app.js:4777
+#, js-format
+msgid ""
+"Je hebt de app %1$s kunnen gebruiken. Daarvoor betaal je %2$s; je krijgt "
+"%3$s terug. Je omgeving wordt direct alleen-lezen."
+msgstr ""
+
+#: assets/app/app.js:4777
+#, js-format
+msgid "%d dag"
+msgstr ""
+
+#: assets/app/app.js:4777
+#, js-format
+msgid "%d dagen"
+msgstr ""
+
+#: assets/app/app.js:4780
+msgid "Niet herroepen"
+msgstr ""
+
+#: assets/app/app.js:4783
+msgid "Testmodus: er wordt niet echt betaald"
+msgstr ""
+
+#: assets/app/app.js:4789
+msgid "Betalingen"
+msgstr ""
+
+#: assets/app/app.js:4792
+msgid "Verlenging"
+msgstr ""
+
+#: assets/app/app.js:4792
+msgid "Terugbetaling"
+msgstr ""
+
+#: assets/app/app.js:4792
+msgid "Eerste jaar"
+msgstr ""
+
+#: assets/app/app.js:4802
+#, js-format
+msgid "Welkom, %s"
+msgstr ""
+
+#: assets/app/app.js:4803
+msgid "Sluit je jaarabonnement af om je coachomgeving te maken."
+msgstr ""
+
+#: assets/app/app.js:4805 assets/app/app.js:4891
+msgid "Uitloggen"
+msgstr ""
+
+#: assets/app/app.js:4885
+msgid "Hoofdmenu"
+msgstr ""
+
+#: assets/app/app.js:4890
+msgid "Coach je bij een club? TC Portaal"
+msgstr ""
+
+#: assets/app/app.js:4894
+msgid "Menu"
+msgstr ""
+
+#: assets/app/app.js:4896
+msgid "Coachomgeving"
+msgstr ""
+
+#: assets/app/app.js:4906
+msgid "Je abonnement is verlopen."
+msgstr ""
+
+#: assets/app/app.js:4906
+msgid "Je hebt nog geen abonnement."
+msgstr ""
+
+#: assets/app/app.js:4906
+msgid "Je kunt alles bekijken, maar niets wijzigen."
+msgstr ""
+
+#: assets/app/app.js:4907
+#, js-format
+msgid "Betalen (%s per jaar)"
+msgstr ""
+
+#: assets/app/app.js:4909
+msgid "De verlenging van je abonnement is niet gelukt."
+msgstr ""
+
+#: assets/app/app.js:4909
+msgid "Betaal binnenkort om door te kunnen gaan."
+msgstr ""
+
+#: assets/app/app.js
+msgid ""
+"De standaard leeftijdscategorieën (U10 t/m senioren) staan er al. Voeg eigen"
+" groepen toe, zoals een G-team, recreanten of een talentgroep, met eigen "
+"leeftijdsgrenzen. Het opleidingsplan gebruikt ze als kolommen, van jong naar"
+" oud."
+msgstr ""
+
+#: assets/app/app.js
+msgid ""
+"Dit is een standaardcategorie. Je kunt de grenzen aanpassen aan je eigen "
+"groepen."
+msgstr ""
+
+#: assets/app/app.js
+msgid ""
+"We zetten de leeftijdscategorieën (U10 t/m senioren), de "
+"vaardigheidscategorieën en het huidige seizoen alvast klaar. Daarna richt je"
+" in een paar stappen je opleidingsplan en vaardighedenbibliotheek in."
+msgstr ""
+
+#: assets/app/app.js
+msgid "Richt je omgeving in en begin met je opleidingsplan."
+msgstr ""
+
+#: assets/app/app.js
+msgid ""
+"Je hebt direct de leeftijdscategorieën en de vaardigheden en oefeningen van "
+"onlinebasketballcoach.nl uit de centrale bank, aan elkaar gekoppeld. Bij "
+"elke vaardigheid zie je waar hij vandaan komt."
+msgstr ""
+
+msgid ""
+"Je kunt je eigen oefeningen exporteren. Kies Mijn eigen oefeningen of filter"
+" op je eigen oefeningen."
+msgstr ""
+
+msgid "Je kunt %d oefeningen tegelijk exporteren. Gebruik een filter."
+msgstr ""
+
+msgid ""
+"%d oefening exporteren naar een bestand? Het bestand kun je importeren in "
+"Online Basketball Coach of TC Portaal."
+msgstr ""
+
+msgid ""
+"%d oefeningen exporteren naar een bestand? Het bestand kun je importeren in "
+"Online Basketball Coach of TC Portaal."
+msgstr ""
+
+msgid "Exporteren"
+msgstr ""
+
+msgid "%d play geïmporteerd, met status Nieuw."
+msgstr ""
+
+msgid "%d plays geïmporteerd, met status Nieuw."
+msgstr ""
+
+msgid "Dit is geen exportbestand van oefeningen of plays."
+msgstr ""
+
+msgid ""
+"Kies een exportbestand (.json) van Online Basketball Coach of TC Portaal. "
+"Oefeningen komen bij je eigen oefeningen, plays bij het team dat je kiest. "
+"Vaardigheden worden op naam gekoppeld, leeftijdscategorieën op code."
+msgstr ""
+
+msgid "Exportbestand"
+msgstr ""
+
+msgid "%d oefening toegevoegd."
+msgstr ""
+
+msgid "%d oefeningen toegevoegd."
+msgstr ""
+
+msgid "%1$s in %2$s, waarvan %3$d nieuw."
+msgstr ""
+
+msgid ""
+"%d oefening staat er al onder dezelfde naam en wordt niet dubbel toegevoegd."
+msgstr ""
+
+msgid ""
+"%d oefeningen staan er al onder dezelfde naam en worden niet dubbel "
+"toegevoegd."
+msgstr ""
+
+msgid "%d play toegevoegd, met status Nieuw."
+msgstr ""
+
+msgid "%d plays toegevoegd, met status Nieuw."
+msgstr ""
+
+msgid "%d play"
+msgstr ""
+
+msgid "%d plays"
+msgstr ""
+
+msgid ""
+"Deze vaardigheden staan niet in je bibliotheek en worden niet gekoppeld:"
+msgstr ""
+
+msgid "Plays toevoegen aan team"
+msgstr ""
+
+msgid ""
+"Het bestand bevat plays. Die kun je alleen importeren bij een team dat je "
+"traint; importeer ze vanuit het Playbook. Nu worden alleen de oefeningen "
+"toegevoegd."
+msgstr ""
+
+msgid "Niet gelukt:"
+msgstr ""
+
+msgid ""
+"Er is niets om te exporteren: kies eigen oefeningen of een team met plays."
+msgstr ""
+
+msgid ""
+"Dit bestand is gemaakt met een nieuwere versie. Werk de plugin bij en "
+"probeer het opnieuw."
+msgstr ""
+
+msgid "Een bestand mag hoogstens %1$d oefeningen en %2$d plays bevatten."
+msgstr ""
+
+msgid "Kies het team waar de plays bij komen."
+msgstr ""
+
+msgid "Valuta"
+msgstr ""
+
+msgid ""
+"In dollars of ponden betalen coaches met creditcard of PayPal; iDEAL, "
+"Bancontact en SEPA-incasso werken alleen in euro’s. Zet in Mollie creditcard"
+" (met terugkerende betalingen) en PayPal aan voor deze valuta."
+msgstr ""
+
+msgid "Coachingspunten"
+msgstr ""
+
+msgid "Waar let je op en wat verbeter je? Eén punt per regel."
+msgstr ""
+
+msgid "Toegevoegd: altijd"
+msgstr ""
+
+msgid "Toegevoegd: afgelopen week"
+msgstr ""
+
+msgid "Toegevoegd: afgelopen maand"
+msgstr ""
+
+msgid "Toegevoegd: afgelopen 3 maanden"
+msgstr ""
+
+msgid "Toegevoegd: afgelopen jaar"
+msgstr ""
+
+msgid "Toegevoegd vanaf datum…"
+msgstr ""
+
+msgid "Toegevoegd vanaf"
+msgstr ""
+
+msgid "Op naam"
+msgstr ""
+
+msgid "Nieuwste eerst"
+msgstr ""
+
+msgid "Laatst toegevoegd"
+msgstr ""
+
+msgid "Alles van de afgelopen maand →"
+msgstr ""
+
+msgid "Toegevoegd"
+msgstr ""
+
+msgid "Uitvoering"
+msgstr ""
+
+msgid "Coachvraag"
+msgstr ""
+
+msgid "Afdrukvoorbeeld (A4)"
+msgstr ""
+
+msgid "Schema"
+msgstr ""
+
+msgid "Geen onderdelen."
+msgstr ""
+
+#, php-format
+msgid "De training duurt %1$d minuten, de blokken samen %2$d."
+msgstr ""
+
+#, php-format
+msgid "Tijden verdelen over %d minuten"
+msgstr ""
+
+msgid "Leerlijn per leeftijd"
+msgstr ""
+
+msgid "Plan en visie"
+msgstr ""
+
+msgid "geen trainingsdoel"
+msgstr ""
+
+msgid "Leerdoel"
+msgstr ""
+
+msgid "volgt U20"
+msgstr ""
+
+#, php-format
+msgid "%d doel"
+msgstr ""
+
+#, php-format
+msgid "%d doelen"
+msgstr ""
+
+#, php-format
+msgid ""
+"%1$s: %2$d leerdoelen in %3$d thema's. Per leeftijd zie je of je een "
+"leerdoel aanleert, toepast of verbetert; een leeg vak betekent nog geen "
+"trainingsdoel. Klik op een fase voor de oefeningen."
+msgstr ""
+
+msgid "Spelprincipes in coachtaal"
+msgstr ""
+
+msgid "Spelprincipe"
+msgstr ""
+
+msgid "Overkoepelend"
+msgstr ""
+
+msgid "Leerdoelen in dit blok"
+msgstr ""
+
+msgid "Oefeningen →"
+msgstr ""
+
+msgid "Leerdoel toevoegen"
+msgstr ""
+
+msgid "+ Leerdoel"
+msgstr ""
+
+msgid "Oefeningen bij dit leerdoel"
+msgstr ""
+
+msgid "Sleep leerdoelen hierheen."
+msgstr ""
+
+msgid "Nog geen leerdoelen."
+msgstr ""
+
+#, php-format
+msgid "Leerdoelen %s"
+msgstr ""
+
+msgid "Leerdoelen"
+msgstr ""
+
+msgid "Zoek een leerdoel"
+msgstr ""
+
+msgid ""
+"Deze leeftijdscategorie hoort niet bij de leerlijn (U10 tot en met U20, U22 "
+"en senioren volgen U20)."
+msgstr ""
+
+#, php-format
+msgid "%d leerdoel"
+msgstr ""
+
+#, php-format
+msgid "%d leerdoelen"
+msgstr ""
+
+msgid "Leerdoelen inplannen"
+msgstr ""
+
+msgid "Leerlijn"
+msgstr ""
+
+msgid ""
+"Automatisch voorstel op basis van de gekoppelde vaardigheden en leeftijden. "
+"Pas het aan om het vast te zetten."
+msgstr ""
+
+msgid ""
+"Handmatig ingedeeld: blijft staan, ook als vaardigheden of leeftijden "
+"veranderen."
+msgstr ""
+
+#, php-format
+msgid "%s weghalen"
+msgstr ""
+
+msgid "Nog geen leerdoel."
+msgstr ""
+
+#, php-format
+msgid "Fase bij %s"
+msgstr ""
+
+msgid "niet"
+msgstr ""
+
+msgid "Automatisch voorstel gebruiken"
+msgstr ""
+
+msgid "Aanleren"
+msgstr ""
+
+msgid "Toepassen"
+msgstr ""
+
+msgid "Verbeteren"
+msgstr ""
+
+msgid "Nieuwe techniek oefenen in eenvoudige situaties."
+msgstr ""
+
+msgid "Gebruik de vaardigheid in spelvormen."
+msgstr ""
+
+msgid "Sneller en effectiever uitvoeren onder weerstand."
+msgstr ""
+
+msgid ""
+"Kies je team, een thema en een leerdoel. Je ziet oefeningen die passen bij "
+"de leeftijd en de fase van het leerdoel."
+msgstr ""
+
+msgid "Je teams: "
+msgstr ""
+
+msgid "Thema's"
+msgstr ""
+
+#, php-format
+msgid "Thema's voor %s"
+msgstr ""
+
+#, php-format
+msgid ""
+"%1$d thema's hebben bij %2$s nog geen leerdoelen en staan daarom niet in de "
+"lijst."
+msgstr ""
+
+msgid "nog geen oefeningen"
+msgstr ""
+
+msgid "Kies een thema."
+msgstr ""
+
+msgid "Nog geen oefeningen voor dit leerdoel"
+msgstr ""
+
+#, php-format
+msgid ""
+"Er is nog geen oefening ingedeeld die bij %s past. Kies een ander leerdoel "
+"uit dit thema."
+msgstr ""
+
+msgid "Terug naar de leerdoelen"
+msgstr ""
+
+msgid "Meer oefeningen"
+msgstr ""
+
+#, php-format
+msgid "Meer oefeningen (%d, andere fase)"
+msgstr ""
+
+msgid "Kies een leerdoel."
+msgstr ""
+
+msgid "Kies eerst een thema."
+msgstr ""
+
+msgid "leerdoelen"
+msgstr ""
+
+msgid ""
+"Kies per leeftijd een thema en leerdoel en vind passende oefeningen, van "
+"aanleren tot verbeteren."
+msgstr ""
+
+msgid "Vaardigheden (intern)"
+msgstr ""
+
+msgid "Spelprincipes (intern)"
+msgstr ""
+
+#, php-format
+msgid ""
+"%1$d thema's, %2$d leerdoelen, %3$d vaardigheden, %4$d spelprincipes, %5$d "
+"overkoepelende principes."
+msgstr ""
+
+msgid "Gepubliceerd"
+msgstr ""
+
+msgid "Vorige versie"
+msgstr ""
+
+msgid ""
+"De leerlijn bepaalt wat coaches onder Leerlijn zien: thema's, leerdoelen en "
+"per leeftijd de fase (A aanleren, T toepassen, V verbeteren). Je importeert "
+"een nieuwe versie van het Excel-bestand, controleert de voorvertoning en "
+"publiceert hem in één keer. Een eerdere versie zet je terug met één klik. "
+"Bestaande trainingen en plannen veranderen niet."
+msgstr ""
+
+msgid "Deze site is niet Nederlandstalig: coaches zien de leerlijn hier niet."
+msgstr ""
+
+msgid ""
+"De versie is gepubliceerd en de voorstellen voor oefeningen zijn bijgewerkt."
+msgstr ""
+
+#, php-format
+msgid "Voorstellen opnieuw berekend; %d oefeningen gewijzigd."
+msgstr ""
+
+msgid "Kies een Excel-bestand (.xlsx)."
+msgstr ""
+
+msgid "Concept verwijderd."
+msgstr ""
+
+#, php-format
+msgid "Voorvertoning: %s"
+msgstr ""
+
+msgid "Fouten: deze versie kan niet worden gepubliceerd."
+msgstr ""
+
+msgid ""
+"Geen fouten gevonden: werkbladen, codes, verwijzingen en fasen kloppen, en "
+"de brede en lange tabellen zijn gelijk."
+msgstr ""
+
+msgid "Wat verandert ten opzichte van de gepubliceerde versie"
+msgstr ""
+
+msgid "wijzigingen"
+msgstr ""
+
+msgid "nieuw"
+msgstr ""
+
+msgid "vervalt"
+msgstr ""
+
+#, php-format
+msgid "was: %s"
+msgstr ""
+
+msgid "Deze versie terugzetten"
+msgstr ""
+
+msgid "Publiceren"
+msgstr ""
+
+msgid "Coaches zien deze versie direct. Doorgaan?"
+msgstr ""
+
+msgid "Gepubliceerde versie"
+msgstr ""
+
+#, php-format
+msgid "gepubliceerd op %s"
+msgstr ""
+
+msgid "Nog geen leerlijn gepubliceerd."
+msgstr ""
+
+msgid ""
+"Een oefening verschijnt bij een leerdoel als ze een vaardigheid van dat "
+"leerdoel traint en geschikt is voor de leeftijd. De plugin stelt dat voor op"
+" basis van de gekoppelde vaardigheden en leeftijdscategorieën; coaches zien "
+"dat voorstel direct. Een auteur past het aan in de oefening (Leerlijn); dan "
+"blijft zijn keuze staan."
+msgstr ""
+
+#, php-format
+msgid "%d met een automatisch voorstel"
+msgstr ""
+
+#, php-format
+msgid "%d handmatig ingedeeld"
+msgstr ""
+
+#, php-format
+msgid "%d nog niet ingedeeld (geen passende vaardigheid of leeftijd)"
+msgstr ""
+
+msgid "Voorstellen opnieuw berekenen"
+msgstr ""
+
+msgid "Nieuwe versie importeren"
+msgstr ""
+
+msgid ""
+"Excel-bestand met de werkbladen Themas, Leerdoelen, Vaardigheden, "
+"Spelprincipes, Skill_age, Goal_age, Principle_age, Leeftijden en "
+"Overkoepelend. Er wordt nog niets gepubliceerd."
+msgstr ""
+
+msgid "Versies"
+msgstr ""
+
+msgid "Geïmporteerd"
+msgstr ""
+
+msgid "fouten"
+msgstr ""
+
+msgid "Bekijken of terugzetten"
+msgstr ""
+
+#, php-format
+msgid "Werkblad \"%s\" ontbreekt."
+msgstr ""
+
+#, php-format
+msgid "Kolom \"%1$s\" ontbreekt in werkblad \"%2$s\"."
+msgstr ""
+
+#, php-format
+msgid "Onbekende fase \"%1$s\" bij %2$s (alleen A, T, V of leeg)."
+msgstr ""
+
+#, php-format
+msgid "Ongeldige of dubbele thema-code \"%1$s\" (Themas, rij %2$d)."
+msgstr ""
+
+#, php-format
+msgid "Ongeldige of dubbele leerdoel-code \"%1$s\" (Leerdoelen, rij %2$d)."
+msgstr ""
+
+#, php-format
+msgid "Leerdoel %1$s verwijst naar onbekend thema %2$s."
+msgstr ""
+
+#, php-format
+msgid "Ongeldige of dubbele vaardigheid-ID \"%1$s\" (Vaardigheden, rij %2$d)."
+msgstr ""
+
+#, php-format
+msgid "Vaardigheid %1$s verwijst naar onbekend leerdoel %2$s."
+msgstr ""
+
+#, php-format
+msgid "Vaardigheid %1$s heeft een ander thema dan leerdoel %2$s."
+msgstr ""
+
+#, php-format
+msgid "Ongeldig of dubbel principe-ID (Spelprincipes, rij %d)."
+msgstr ""
+
+#, php-format
+msgid ""
+"Werkblad %1$s wijkt af van de brede tabel (%2$d verschillen). Pas de lange "
+"tabel aan en maak de brede opnieuw."
+msgstr ""
+
+#, php-format
+msgid ""
+"Leerdoel %1$s %2$s: fase %3$s in het bestand, maar uit de vaardigheden volgt"
+" %4$s."
+msgstr ""
+
+#, php-format
+msgid "Thema %s heeft geen leerdoelen."
+msgstr ""
+
+#, php-format
+msgid "%1$d %2$s gevonden; versie 3.0 had er %3$d."
+msgstr ""
+
+msgid "Deze versie heeft fouten en kan niet worden gepubliceerd."
+msgstr ""
+
+msgid "De server kan geen Excel-bestanden lezen (ZipArchive ontbreekt)."
+msgstr ""
+
+msgid "Kies een Excel-bestand (.xlsx) van maximaal 5 MB."
+msgstr ""
+
+msgid "Dit is geen geldig Excel-bestand (.xlsx)."
+msgstr ""
+
+msgid "Dit leerdoel staat al in dat blok."
+msgstr ""
+
+#, php-format
+msgid "%d leerdoelen ingepland."
+msgstr ""
+
+msgid ""
+"Er stonden al leerdoelen in deze leeftijdscategorie; er is niets veranderd."
+msgstr ""
+
+msgid "en %d meer"
+msgstr ""
+
+msgid "Wat je bij %s traint"
+msgstr ""
+
+msgid "Toon alle oefeningen"
+msgstr ""
+
+msgid "Toon alleen oefeningen voor deze vaardigheid"
+msgstr ""
+
+msgid "Later: "
+msgstr ""
+
+msgid "Wat is getraind"
+msgstr ""
+
+msgid "Nog niet getraind"
+msgstr ""
+
+msgid "Lang niet herhaald"
+msgstr ""
+
+msgid "Getraind"
+msgstr ""
+
+msgid "Al begonnen"
+msgstr ""
+
+msgid "Later gepland"
+msgstr ""
+
+msgid "Niet gepland"
+msgstr ""
+
+msgid "Clubbreed"
+msgstr ""
+
+msgid ""
+"Uit je gegeven trainingen: welke leerdoelen getraind zijn, hoe vaak en "
+"wanneer. Dat komt uit de oefeningen en wat je bevestigt bij “Training "
+"gegeven”."
+msgstr ""
+
+msgid "Dit team heeft geen leeftijd uit de leerlijn (U10 tot en met U20)."
+msgstr ""
+
+#, php-format
+msgid "%d× getraind"
+msgstr ""
+
+msgid "gepland"
+msgstr ""
+
+msgid "zelf toegevoegd"
+msgstr ""
+
+msgid "Nog in geen enkele gegeven training."
+msgstr ""
+
+msgid "Oefeningen voor dit leerdoel"
+msgstr ""
+
+#, php-format
+msgid "Gepland in blok %s"
+msgstr ""
+
+msgid "Gepland tot nu toe"
+msgstr ""
+
+msgid "Aandacht nodig"
+msgstr ""
+
+msgid "nog niet of lang niet getraind"
+msgstr ""
+
+msgid "Trainingen gegeven"
+msgstr ""
+
+msgid "Buiten de planning"
+msgstr ""
+
+msgid "getraind, maar later of niet gepland"
+msgstr ""
+
+msgid ""
+"Voor deze leeftijd staan nog geen leerdoelen op het planbord. Je ziet wel "
+"wat er getraind is."
+msgstr ""
+
+msgid "getraind"
+msgstr ""
+
+msgid "gepland blok"
+msgstr ""
+
+msgid "deze week"
+msgstr ""
+
+msgid "Gepland"
+msgstr ""
+
+msgid "Weken van het seizoen"
+msgstr ""
+
+msgid "Keer"
+msgstr ""
+
+msgid "Laatst"
+msgstr ""
+
+msgid "Geen leerdoelen in deze selectie."
+msgstr ""
+
+msgid ""
+"Er zijn in dit seizoen nog geen teams met een leeftijd uit de leerlijn."
+msgstr ""
+
+msgid "nog niet gepland"
+msgstr ""
+
+#, php-format
+msgid "%1$d van %2$d geplande leerdoelen getraind"
+msgstr ""
+
+#, php-format
+msgid ""
+"Per team: hoeveel van de leerdoelen uit blok %s al getraind zijn, in totaal "
+"en per thema."
+msgstr ""
+
+msgid "Het eerste blok is nog niet begonnen."
+msgstr ""
+
+msgid "Gepland → getraind"
+msgstr ""
+
+msgid "nog niets gepland tot nu"
+msgstr ""
+
+msgid "geen leerdoelen gepland"
+msgstr ""
+
+msgid "alles getraind"
+msgstr ""
+
+msgid "deels"
+msgstr ""
+
+msgid "gepland, niet getraind"
+msgstr ""
+
+msgid "Getraind in deze training"
+msgstr ""
+
+msgid "Geen leerdoelen bevestigd."
+msgstr ""
+
+#, php-format
+msgid "uit: %s"
+msgstr ""
+
+#, php-format
+msgid "Leerdoelen voor %s"
+msgstr ""
+
+msgid ""
+"Deze leerdoelen herkennen we uit je oefeningen. Vink uit wat je niet hebt "
+"gedaan."
+msgstr ""
+
+msgid ""
+"In de oefeningen van deze training herkennen we geen leerdoel. Kies zelf wat"
+" je hebt getraind."
+msgstr ""
+
+#, php-format
+msgid "Zonder leerdoel: %s"
+msgstr ""
+
+msgid "+ Ander leerdoel toevoegen"
+msgstr ""
+
+msgid "Vaardigheden van het planbord"
+msgstr ""
+
+msgid "Min. spelers"
+msgstr ""
+
+msgid "Vaardigheid niet gevonden in de vaardighedenbank: %s"
+msgstr ""

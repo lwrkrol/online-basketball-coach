@@ -1,0 +1,709 @@
+{
+ "note": "Taalronde Masterplan-oefeningen (november 2026): zinnen die in bestaande kopieën worden vervangen, alleen als ze nog ongewijzigd zijn.",
+ "exercises": {
+  "Bal van de ring": [
+   [
+    "goal",
+    "een gemiste shot een nieuwe kans",
+    "een gemist schot een nieuwe kans"
+   ],
+   [
+    "description",
+    "Spelers in tweetallen naast elkaar op de vrijeworplijn, coach onder de basket met bal.",
+    "De spelers staan in tweetallen naast elkaar op de vrijeworplijn. De coach staat onder de basket met een bal."
+   ],
+   [
+    "description",
+    "een lay-up of een shot dichtbij",
+    "een lay-up of een schot dichtbij"
+   ],
+   [
+    "description",
+    "De ander speelt verdediger.",
+    "De ander verdedigt."
+   ],
+   [
+    "effect",
+    "bal vast (chin it)",
+    "bal stevig vast tegen je borst"
+   ]
+  ],
+  "Houd hem buiten de cirkel": [
+   [
+    "description",
+    "In tweetallen in een cirkel (de middencirkel of een hoepel).",
+    "De spelers staan in tweetallen bij een cirkel (de middencirkel of een hoepel)."
+   ],
+   [
+    "description",
+    "armen breed, door zijn knieën.",
+    "met zijn armen breed en door zijn knieën."
+   ]
+  ],
+  "Eerst je man, dan de bal": [
+   [
+    "description",
+    "2-on-2 in de paint, coach op de top met bal.",
+    "2-tegen-2 in de bucket. De coach staat op de top met een bal."
+   ],
+   [
+    "description",
+    "De coach neemt een shot.",
+    "De coach schiet."
+   ],
+   [
+    "description",
+    "Pakt de defense de bal, dan dribbelt die speler",
+    "Pakt een verdediger de bal, dan dribbelt hij"
+   ],
+   [
+    "description",
+    "Pakt de offense de bal, dan mogen ze meteen scoren.",
+    "Pakken de aanvallers de bal, dan mogen ze meteen scoren."
+   ],
+   [
+    "variation",
+    "Coach roept &quot;Man!&quot; als hij schiet, als geheugensteuntje.",
+    "De coach roept &quot;Man!&quot; als hij schiet, zodat de spelers het onthouden."
+   ],
+   [
+    "variation",
+    "een outlet naar de coach in plaats van zelf dribbelen.",
+    "een outlet pass naar de coach in plaats van zelf dribbelen."
+   ]
+  ],
+  "Zoek je man, maak contact": [
+   [
+    "description",
+    "Tweetallen op de vrijeworplijn: aanvaller op de lijn, verdediger een stap ervoor met het gezicht naar de aanvaller. Coach op de wing met bal.",
+    "Tweetallen bij de vrijeworplijn: de aanvaller staat op de lijn, de verdediger een stap ervoor met zijn gezicht naar de aanvaller. De coach staat op de wing met een bal."
+   ],
+   [
+    "variation",
+    "Zonder shot: de coach geeft",
+    "Zonder schot: de coach geeft"
+   ]
+  ],
+  "3-on-3 Shell Rebound": [
+   [
+    "goal",
+    "Box-out vanuit een echte verdedigingspositie, ook als je in de help side staat.",
+    "Box-out vanuit een echte verdedigingspositie, ook als je aan de helpside staat."
+   ],
+   [
+    "description",
+    "3-on-3 in een driehoek: top en beide wings.",
+    "3-tegen-3 in een driehoek: top en beide wings."
+   ],
+   [
+    "description",
+    "De offense passt rond, de defense verdedigt met help side.",
+    "De aanval passt de bal rond, de verdediging speelt met help vanaf de helpside."
+   ],
+   [
+    "description",
+    "1 punt voor de defense en een outlet naar de wing.",
+    "1 punt voor de verdediging en een outlet pass naar de wing."
+   ],
+   [
+    "description",
+    "2 punten voor de offense en doorspelen.",
+    "2 punten voor de aanval en doorspelen."
+   ],
+   [
+    "variation",
+    "de shooter gaat ook agressief rebounden.",
+    "de schutter gaat ook agressief rebounden."
+   ],
+   [
+    "question",
+    "toen de shot ging?",
+    "toen het schot ging?"
+   ]
+  ],
+  "Rebound & Outlet": [
+   [
+    "description",
+    "Twee rijen in de paint, één rij outlet-spelers op de wing aan elke kant. Coach op de top.",
+    "Twee rijen in de bucket en aan elke kant een rij outletspelers op de wing. De coach staat op de top."
+   ],
+   [
+    "question",
+    "Kijk je eerst naar buiten voordat je passt?",
+    "Kijk je eerst naar buiten voordat je de bal afspeelt?"
+   ],
+   [
+    "goal",
+    "de stap van rebound naar omschakelen.",
+    "de stap van rebound naar transitie."
+   ]
+  ],
+  "Help side box-out": [
+   [
+    "goal",
+    "Box-out vanuit de help side:",
+    "Box-out vanuit de helpside:"
+   ],
+   [
+    "description",
+    "2-on-2: aanvaller 1 met bal op de wing, aanvaller 2 op de andere wing. X2 staat op de help side.",
+    "2-tegen-2: aanvaller 1 met bal op de wing, aanvaller 2 op de andere wing. X2 staat aan de helpside."
+   ],
+   [
+    "description",
+    "Bij een shot van de wing valt de bal vaak aan de andere kant.",
+    "Bij een schot vanaf de wing valt de bal vaak aan de andere kant."
+   ],
+   [
+    "description",
+    "terwijl die van de weak side agressief komt rebounden. X1 boxt de shooter uit. Daarna 2-on-2 uitspelen tot de defense de bal heeft.",
+    "terwijl die vanaf de weakside agressief komt rebounden. X1 boxt de schutter uit. Speel daarna 2-tegen-2 uit tot de verdediging de bal heeft."
+   ],
+   [
+    "variation",
+    "voordat de shot valt.",
+    "voordat het schot valt."
+   ],
+   [
+    "question",
+    "bij een shot van de wing?",
+    "bij een schot vanaf de wing?"
+   ],
+   [
+    "effect",
+    "vaak van de weak side komt.",
+    "vaak vanaf de weakside komt."
+   ]
+  ],
+  "Closeout + box-out": [
+   [
+    "goal",
+    "Na een closeout niet blijven kijken naar de bal, maar meteen de shooter uitboxen.",
+    "Na een close-out niet naar de bal blijven kijken, maar meteen de schutter uitboxen."
+   ],
+   [
+    "description",
+    "1-on-1. Verdediger onder de basket met bal, aanvaller op de wing of in de corner.",
+    "1-tegen-1. De verdediger staat onder de basket met de bal, de aanvaller op de wing of in de corner."
+   ],
+   [
+    "description",
+    "De verdediger passt naar de aanvaller en maakt een closeout.",
+    "De verdediger speelt de bal naar de aanvaller en maakt een close-out."
+   ],
+   [
+    "description",
+    "Bij een shot boxt de verdediger de shooter uit, die altijd agressief gaat rebounden. Bij een drive verdedigt hij en boxt uit na de shot.",
+    "Bij een schot boxt de verdediger de schutter uit, die altijd agressief gaat rebounden. Bij een drive verdedigt hij en boxt hij uit na het schot."
+   ],
+   [
+    "question",
+    "Kijk je na de closeout naar de bal of naar de shooter? Waar gaat de shooter heen?",
+    "Kijk je na de close-out naar de bal of naar de schutter? Waar gaat de schutter heen?"
+   ],
+   [
+    "effect",
+    "dat de shooter ook rebounder is, en dat de closeout pas klaar is na de box-out.",
+    "dat de schutter ook rebounder is, en dat de close-out pas klaar is na de box-out."
+   ]
+  ],
+  "4-on-4: rebound wint": [
+   [
+    "description",
+    "4-on-4 op een halfveld.",
+    "4-tegen-4 op het halve veld."
+   ],
+   [
+    "description",
+    "Speel 4-on-4.",
+    "Speel 4-tegen-4."
+   ],
+   [
+    "description",
+    "1 punt voor de defense.",
+    "1 punt voor de verdediging."
+   ],
+   [
+    "description",
+    "na een shot van de 3-puntslijn boxen de guards uit",
+    "na een schot van achter de driepuntslijn boxen de guards uit"
+   ],
+   [
+    "description",
+    "Blokken van 3 minuten.",
+    "Speel rondes van 3 minuten."
+   ],
+   [
+    "variation",
+    "wanneer het rebound-moment komt.",
+    "wanneer het reboundmoment komt."
+   ],
+   [
+    "variation",
+    "volgt een fast break naar de andere kant.",
+    "volgt een fastbreak naar de andere kant."
+   ],
+   [
+    "effect",
+    "teniet doet.",
+    "tenietdoet."
+   ]
+  ],
+  "3-on-3 circle box-out": [
+   [
+    "description",
+    "dan 1 punt voor de defense. Pakt een aanvaller de bal, dan 1 punt voor de offense.",
+    "dan krijgt de verdediging 1 punt. Pakt een aanvaller de bal, dan krijgt de aanval 1 punt."
+   ],
+   [
+    "variation",
+    "3 seconden, of 2-on-2.",
+    "3 seconden, of 2-tegen-2."
+   ]
+  ],
+  "Agressief rebounden vs. box-out": [
+   [
+    "description",
+    "3-on-3 op een halfveld. De offense heeft de opdracht om bij elke shot met alle drie agressief te rebounden.",
+    "3-tegen-3 op het halve veld. De aanval heeft de opdracht om bij elk schot met alle drie agressief te rebounden."
+   ],
+   [
+    "description",
+    "Speel 3-on-3. Elke aanvaller gaat na elke shot agressief rebounden;",
+    "Speel 3-tegen-3. Elke aanvaller gaat na elk schot agressief rebounden;"
+   ],
+   [
+    "description",
+    "De defense moet alle drie uitboxen",
+    "De verdedigers moeten alle drie uitboxen"
+   ],
+   [
+    "description",
+    "Na een verdedigende rebound maakt de defense een outlet en wordt het offense aan de andere kant.",
+    "Na een verdedigende rebound geeft de verdediging een outlet pass en valt ze aan op de andere basket."
+   ],
+   [
+    "variation",
+    "Alleen de shooter mag agressief rebounden.",
+    "Alleen de schutter mag agressief rebounden."
+   ],
+   [
+    "variation",
+    "Een grotere speler in de offense, zodat de defense leert uitboxen tegen lengte.",
+    "Zet een grotere speler in de aanval, zodat de verdediging leert uitboxen tegen lengte."
+   ],
+   [
+    "effect",
+    "de defense houdt vast, de offense zoekt de vrije kant.",
+    "de verdediging houdt vast, de aanval zoekt de vrije kant."
+   ]
+  ],
+  "5-on-5 rebound & run": [
+   [
+    "goal",
+    "De box-out als begin van de fast break:",
+    "De box-out als begin van de fastbreak:"
+   ],
+   [
+    "goal",
+    "dan meteen omschakelen.",
+    "dan meteen de transitie in."
+   ],
+   [
+    "description",
+    "5-on-5 op een halfveld met één extra aanvaller op de middenlijn.",
+    "5-tegen-5 op het halve veld, met één extra aanvaller op de middenlijn."
+   ],
+   [
+    "description",
+    "Speel 5-on-5 op een halfveld. Na een verdedigende rebound maakt de defense een outlet en gaat in transitie naar de andere kant: 5-on-4, want één aanvaller moet eerst de baseline aantikken. De extra speler op de middenlijn komt erbij als trailer in de defense. Na een score of turnover start je opnieuw.",
+    "Speel 5-tegen-5 op het halve veld. Na een verdedigende rebound geeft de verdediging een outlet pass en gaat ze in transitie naar de andere kant: 5-tegen-4, want één aanvaller moet eerst de achterlijn aantikken. De extra aanvaller op de middenlijn sluit later aan als trailer bij de ploeg die terugverdedigt. Na een score of balverlies begin je opnieuw."
+   ],
+   [
+    "variation",
+    "mag de defense 3 seconden opzetten voordat de offense terug mag.",
+    "mag de verdediging 3 seconden opzetten voordat de aanval terug mag."
+   ],
+   [
+    "variation",
+    "Twee aanvallers moeten de baseline aantikken, maar de transitie moet binnen 6 seconden scoren.",
+    "Twee aanvallers moeten de achterlijn aantikken, maar de transitie moet binnen 6 seconden tot een score leiden."
+   ],
+   [
+    "question",
+    "Wie maakt de outlet en wie loopt de wings vol?",
+    "Wie geeft de outlet pass en wie vult de wings?"
+   ],
+   [
+    "description",
+    "en schakelt ze om naar de andere kant:",
+    "en gaat ze in transitie naar de andere kant:"
+   ],
+   [
+    "variation",
+    "maar de omschakeling moet binnen 6 seconden",
+    "maar de transitie moet binnen 6 seconden"
+   ],
+   [
+    "effect",
+    "dat rebounden en omschakelen één beweging zijn.",
+    "dat rebounden en transitie één beweging zijn."
+   ]
+  ],
+  "Post seal & box-out": [
+   [
+    "goal",
+    "Positie winnen in de post vóór de shot,",
+    "Positie winnen in de post vóór het schot,"
+   ],
+   [
+    "description",
+    "1-on-1 in de post: aanvaller op het block, verdediger achter of naast hem.",
+    "1-tegen-1 in de post: de aanvaller op het low block, de verdediger achter of naast hem."
+   ],
+   [
+    "description",
+    "Bij de shot boxt de verdediger uit;",
+    "Bij het schot boxt de verdediger uit;"
+   ],
+   [
+    "variation",
+    "Een tweede post aan de andere kant: post-to-post entry en box-out van wie het dichtstbij is.",
+    "Een tweede post aan de andere kant: een pass van post naar post, en een box-out door wie het dichtstbij staat."
+   ],
+   [
+    "question",
+    "als de shot gaat:",
+    "als het schot gaat:"
+   ]
+  ],
+  "Box-out bij vrije worpen": [
+   [
+    "goal",
+    "Vaste box-out assignments bij vrije worpen, en niemand vergeet de shooter.",
+    "Vaste box-out-taken bij vrije worpen, en niemand vergeet de schutter."
+   ],
+   [
+    "description",
+    "met spelers op de lane spaces volgens de regels: defense op de onderste plekken, offense erboven.",
+    "met spelers in de vakken langs de bucket volgens de regels: de verdediging op de onderste plekken, de aanval erboven."
+   ],
+   [
+    "description",
+    "Bij een miss boxt de defense uit: de spelers op de lane boxen hun directe tegenstander, en de shooter wordt uitgeboxt door de speler op de bovenste plek.",
+    "Bij een misser boxt de verdediging uit: de spelers langs de bucket boxen hun directe tegenstander uit, en de speler op de bovenste plek boxt de schutter uit."
+   ],
+   [
+    "description",
+    "Wie de rebound pakt, maakt de outlet. Wissel shooter en posities na elke beurt.",
+    "Wie de rebound pakt, geeft de outlet pass. Wissel na elke beurt van schutter en posities."
+   ],
+   [
+    "variation",
+    "De shooter mist expres,",
+    "De schutter mist expres,"
+   ],
+   [
+    "variation",
+    "De offense mag kiezen wie agressief gaat rebounden; de defense moet communiceren wie wie neemt.",
+    "De aanval mag kiezen wie agressief gaat rebounden; de verdedigers roepen naar elkaar wie wie neemt."
+   ],
+   [
+    "question",
+    "Wie boxt de shooter uit? Stap je in de lane zodra de bal de ring raakt, of wacht je?",
+    "Wie boxt de schutter uit? Stap je de bucket in zodra de bal de ring raakt, of wacht je?"
+   ]
+  ],
+  "Box-out na een switch": [
+   [
+    "goal",
+    "Als team mismatches in de box-out oplossen met communicatie en een scram.",
+    "Als team mismatches in de box-out oplossen met communicatie en een scram switch."
+   ],
+   [
+    "description",
+    "3-on-3 op een halfveld. De offense speelt pick-and-roll of off-ball screens om switches af te dwingen.",
+    "3-tegen-3 op het halve veld. De aanval speelt pick-and-roll of screens zonder bal om switches af te dwingen."
+   ],
+   [
+    "description",
+    "Speel 3-on-3 en switch alle screens.",
+    "Speel 3-tegen-3 en switch alle screens."
+   ],
+   [
+    "description",
+    "Bij een shot moet de help-verdediger die mismatch oplossen: hij scramt naar de grote speler en boxt hem uit,",
+    "Bij een schot lost de helpverdediger die mismatch op: hij maakt een scram switch naar de grote speler en boxt hem uit,"
+   ],
+   [
+    "variation",
+    "De coach roept wie er moet scrammen.",
+    "De coach roept wie de scram switch maakt."
+   ],
+   [
+    "variation",
+    "4-on-4 met twee screens per aanval.",
+    "4-tegen-4 met twee screens per aanval."
+   ],
+   [
+    "question",
+    "Wie roept de scram, en wanneer?",
+    "Wie roept de scram switch, en wanneer?"
+   ],
+   [
+    "effect",
+    "dat box-out assignments kunnen wisselen tijdens de aanval.",
+    "dat box-out-taken tijdens de aanval kunnen wisselen."
+   ]
+  ],
+  "Tough rebound 3-on-3": [
+   [
+    "description",
+    "3-on-3 in de paint. Coach schiet vanaf verschillende plekken. Bewust veel contact (binnen de regels).",
+    "3-tegen-3 in de bucket. De coach schiet vanaf verschillende plekken. Er is bewust veel contact, binnen de regels."
+   ],
+   [
+    "variation",
+    "2-on-2, of de coach schiet",
+    "2-tegen-2, of de coach schiet"
+   ],
+   [
+    "variation",
+    "Twee aanvallers tegen één box-out op de grootste speler, zodat de anderen moeten helpen.",
+    "Twee aanvallers tegen de box-out van de grootste speler, zodat de anderen moeten helpen."
+   ]
+  ],
+  "Rebound na pick-and-roll": [
+   [
+    "goal",
+    "Box-out afspraken na rotaties:",
+    "Box-out-afspraken na rotaties:"
+   ],
+   [
+    "description",
+    "5-on-5 op een halfveld. De offense speelt pick-and-roll aan de zijkant; de defense hanteert de teamafspraken voor de PnR.",
+    "5-tegen-5 op het halve veld. De aanval speelt pick-and-roll aan de zijkant; de verdediging speelt volgens de teamafspraken voor de pick-and-roll."
+   ],
+   [
+    "description",
+    "Na de pick-and-roll is de defense uit positie door de help op de roller. Bij de shot geldt",
+    "Na de pick-and-roll is de verdediging uit positie door de help op de roller. Bij het schot geldt"
+   ],
+   [
+    "description",
+    "de laatste help-verdediger boxt de roller uit,",
+    "de laatste helpverdediger boxt de roller uit,"
+   ],
+   [
+    "description",
+    "feedback op de box-out, niet op de shot.",
+    "feedback op de box-out, niet op het schot."
+   ],
+   [
+    "variation",
+    "de coach speelt de roller aan en de shot volgt vanuit de corner.",
+    "de coach speelt de roller aan en het schot volgt vanuit de corner."
+   ],
+   [
+    "variation",
+    "De offense speelt short roll en kick-out naar de corner,",
+    "De aanval speelt een short roll met een kick-out pass naar de corner,"
+   ],
+   [
+    "question",
+    "toen de shot ging?",
+    "toen het schot ging?"
+   ],
+   [
+    "effect",
+    "Het team kent de box-out afspraken",
+    "Het team kent de box-out-afspraken"
+   ],
+   [
+    "goal",
+    "wie neemt de weak side.",
+    "wie neemt de weakside."
+   ]
+  ],
+  "End of game rebound": [
+   [
+    "goal",
+    "Box-out en ball security in de beslissende seconden",
+    "Box-out en de bal veilig houden in de beslissende seconden"
+   ],
+   [
+    "description",
+    "5-on-5, laatste 20 seconden. Defense staat 2 punten voor, offense heeft de bal.",
+    "5-tegen-5 in de laatste 20 seconden. De verdediging staat 2 punten voor, de aanval heeft de bal."
+   ],
+   [
+    "description",
+    "De offense moet scoren en gaat met drie spelers agressief rebounden. De defense mag geen foul maken en moet de rebound zeker stellen. Na een verdedigende rebound wordt de defense direct gefoult (zoals in een echte end of game) en schiet twee vrije worpen.",
+    "De aanval moet scoren en gaat met drie spelers agressief rebounden. De verdediging mag geen fout maken en moet de rebound zeker stellen. Na een verdedigende rebound maakt de aanval direct een fout (zoals in een echte slotfase) en schiet de verdediging twee vrije worpen."
+   ],
+   [
+    "variation",
+    "De offense mag maar met twee spelers",
+    "De aanval mag maar met twee spelers"
+   ],
+   [
+    "variation",
+    "De defense staat maar 1 punt voor, en een aanvallende rebound geeft een nieuwe shot clock van 14 seconden.",
+    "De verdediging staat maar 1 punt voor, en een aanvallende rebound geeft een nieuwe schotklok van 14 seconden."
+   ]
+  ],
+  "1-on-1: lees de help": [
+   [
+    "description",
+    "halfveld, twee rijen. 1 met bal op de rechter wing, X1 op hem. 2 staat op de linker wing, X2 op de help side met een voet in de paint.",
+    "halve veld, twee rijen. 1 met bal op de rechterwing, X1 verdedigt hem. 2 staat op de linkerwing, X2 aan de helpside met een voet in de bucket."
+   ],
+   [
+    "description",
+    "1 speelt 1-on-1 naar de basket. Zodra hij de paint in dribbelt,",
+    "1 speelt 1-tegen-1 naar de basket. Zodra hij de bucket in dribbelt,"
+   ],
+   [
+    "description",
+    "dan geeft 1 de kick-out of de dish pass naar 2,",
+    "dan geeft 1 een kick-out pass of een korte pass naar binnen naar 2,"
+   ],
+   [
+    "description",
+    "Daarna doordraaien: offense wordt defense,",
+    "Daarna doordraaien: de aanvaller wordt verdediger,"
+   ],
+   [
+    "variation",
+    "speel met een shot clock van 6 seconden,",
+    "speel met een schotklok van 6 seconden,"
+   ],
+   [
+    "question",
+    "Waar kijk je naar tijdens je drive: naar de ring of naar de help?",
+    "Waar kijk je naar tijdens je drive: naar de ring of naar de helpverdediger?"
+   ],
+   [
+    "effect",
+    "wat de defense ze geeft,",
+    "wat de verdediging ze geeft,"
+   ],
+   [
+    "caption",
+    "X2 op de help side.",
+    "X2 aan de helpside."
+   ]
+  ],
+  "3-on-2 met 4 seconden": [
+   [
+    "description",
+    "op het fluitje heeft de offense vanaf de middenlijn 4 seconden om te scoren.",
+    "op het fluitje heeft de aanval vanaf de middenlijn 4 seconden om te scoren."
+   ],
+   [
+    "description",
+    "Geen shot binnen 4 seconden? Dan is het een turnover en speelt de defense met twee aanvallers 2-on-1 terug.",
+    "Geen schot binnen 4 seconden? Dan is het balverlies en spelen de twee verdedigers 2-tegen-1 terug."
+   ],
+   [
+    "variation",
+    "een trailer in de defense die vanaf de middenlijn meeloopt (3-on-2+1),",
+    "een extra verdediger die vanaf de middenlijn meeloopt (3-tegen-2+1),"
+   ],
+   [
+    "question",
+    "Is dit het beste shot, of krijg je met één extra pass een beter?",
+    "Is dit het beste schot, of krijg je met één extra pass een beter?"
+   ],
+   [
+    "caption",
+    "3-on-2 vanaf de middenlijn, 4 seconden om te scoren.",
+    "3-tegen-2 vanaf de middenlijn, 4 seconden om te scoren."
+   ],
+   [
+    "goal",
+    "Een overtal na balwinst snel afmaken",
+    "Een man-meer-situatie na balwinst snel afmaken"
+   ]
+  ],
+  "Closeout lezen: shot of drive": [
+   [
+    "goal",
+    "Al bij de catch zien wat voor closeout je man maakt.",
+    "Al bij het vangen zien wat voor close-out je man maakt."
+   ],
+   [
+    "description",
+    "2-on-2 aan één kant. 1 met bal op de top, 2 op de wing, X2 start in de paint. Met een handgebaar dat 2 niet ziet, geef jij X2 de opdracht: een harde closeout, een korte closeout of een late closeout.",
+    "2-tegen-2 aan één kant. 1 met bal op de top, 2 op de wing, X2 start in de bucket. Met een handgebaar dat 2 niet ziet, geef jij X2 de opdracht: een harde close-out, een korte close-out of een late close-out."
+   ],
+   [
+    "description",
+    "1 speelt 2 aan en X2 maakt de closeout die jij hebt aangegeven.",
+    "1 speelt 2 aan en X2 maakt de close-out die jij hebt aangegeven."
+   ],
+   [
+    "description",
+    "Daarna speel je het 2-on-2 uit tot een score of turnover.",
+    "Daarna speel je het 2-tegen-2 uit tot een score of balverlies."
+   ],
+   [
+    "variation",
+    "kiezen tussen helpen en een closeout maken,",
+    "kiezen tussen helpen en een close-out maken,"
+   ],
+   [
+    "question",
+    "op het moment van de catch?",
+    "op het moment dat je vangt?"
+   ],
+   [
+    "effect",
+    "Spelers beslissen al bij de catch en niet pas erna, en dat is precies wat een closeout in de wedstrijd van je vraagt. De verdediger traint ondertussen zijn closeout.",
+    "Spelers beslissen al bij het vangen en niet pas erna, en dat is precies wat een close-out in de wedstrijd van je vraagt. De verdediger traint ondertussen zijn close-out."
+   ],
+   [
+    "description",
+    "X2 maakt de closeout die jij hebt aangegeven.",
+    "X2 maakt de close-out die jij hebt aangegeven."
+   ]
+  ],
+  "4-on-4: voordeel in 2 passes": [
+   [
+    "description",
+    "4-on-4 op een halfveld, aanvallers op de twee toposities en de twee wings. Drie verdedigers staan bij hun man, de vierde (X4) start op de baseline.",
+    "4-tegen-4 op het halve veld, de aanvallers op de twee topposities en de twee wings. Drie verdedigers staan bij hun man, de vierde (X4) start op de achterlijn."
+   ],
+   [
+    "description",
+    "sprint X4 vanaf de baseline naar zijn man. De offense heeft dus een voordeel",
+    "sprint X4 vanaf de achterlijn naar zijn man. De aanval heeft dus een voordeel"
+   ],
+   [
+    "description",
+    "dan speel je gewoon 4-on-4 door,",
+    "dan speel je gewoon 4-tegen-4 door,"
+   ],
+   [
+    "description",
+    "Speel blokken van 45 seconden",
+    "Speel rondes van 45 seconden"
+   ],
+   [
+    "variation",
+    "of de offense heeft maar één pass",
+    "of de aanval heeft maar één pass"
+   ],
+   [
+    "caption",
+    "X4 start op de baseline: de offense heeft 2 passes",
+    "X4 start op de achterlijn: de aanval heeft 2 passes"
+   ],
+   [
+    "variation",
+    "X4 start onder de basket op de help side.",
+    "X4 start onder de basket aan de helpside."
+   ]
+  ]
+ }
+}

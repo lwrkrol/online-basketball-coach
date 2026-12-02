@@ -1,0 +1,35 @@
+=== Online Basketball Coach ===
+Contributors: denak
+Tags: basketball, coach, training, opleidingsplan, playbook
+Requires at least: 6.5
+Tested up to: 6.8
+Requires PHP: 8.1
+Stable tag: 1.0.0
+License: GPLv2 or later
+
+Remake van onlinebasketballcoach.nl als WordPress-plugin, gebouwd op de modules van TC Manager.
+
+== Description ==
+
+Online Basketball Coach is voor **zelfstandige coaches**: één eigen omgeving per coach voor:
+
+* **Opleidingsplan** – hoofdstukken (visie, leerlijnen, trainers …), opleidingslijn per leeftijdscategorie (per leeftijd of als matrix), concept → vaststellen → nieuwe versie, import uit Word, start vanuit het Masterplan Spelersontwikkeling Basketbal Nederland (27 spelprincipes), pdf (met mPDF).
+* **Planbord** – seizoensplanning: vaardigheden uit het plan per blok en week, afvinken per team.
+* **Vaardigheden** – bibliotheek met categorie, tags, beschrijving, leerpunten, afbeeldingen, video's en diagrammen; import uit Excel/csv en uit een WordPress-export.
+* **Oefeningen** – centrale oefeningenbank van de site voor alle coaches, eigen (privé) oefeningen en oefeningen die coaches met elkaar delen; per spelmoment met de basketbal-tekentool (heel/half veld, spelers, loop-, pass-, dribbel- en screenlijnen), afbeeldingen, video's, filters, afdrukken, import uit pdf-oefenbladen (ook die van onlinebasketballcoach.nl).
+* **Trainingen** – per team op een datum, in blokken met oefeningen uit de bank, vrije onderdelen of plays; kopiëren, sjablonen, afdrukken, "training gegeven".
+* **Wiki** – eigen kennisbank met pagina's, subpagina's, tags, zoeken, afbeeldingen, video's en pdf.
+* **Playbooks** – plays per team (aanval, verdediging, inbounds, special situations, fastbreak), stap voor stap getekend, afspelen, spelerskaarten, geheime spelerslink.
+
+Elke coach maakt na het inloggen zijn eigen omgeving aan, met teams per seizoen. Coaches die bij een vereniging trainen, werken met het opleidingsplan van hun club in TC Portaal (https://tcportaal.nl).
+
+== Installation ==
+
+1. Upload de zip via Plugins → Nieuwe plugin → Plugin uploaden en activeer.
+2. Er wordt een pagina "Coach" gemaakt met de shortcode [online_basketball_coach]; die toont de app op volledig scherm.
+3. Ga naar Basketball Coach in wp-admin voor de instellingen en het overzicht van coaches.
+
+== Changelog ==
+
+= 1.0.0 =
+* Eerste versie.

@@ -1,0 +1,697 @@
+{
+ "screens": {
+  "dashboard": {
+   "title": "Dashboard",
+   "intro": "Your starting point: your upcoming practices, your development plan, your teams and the latest pages from the wiki for all coaches. Click a practice to open it.",
+   "guide": "aan-de-slag"
+  },
+  "start": {
+   "title": "Set up your workspace",
+   "intro": "Set up your coaching workspace in four steps: see what's already there, choose your development plan (the basic plan, an empty plan or later), fill the planning board with the basic planning, and done. You can change everything afterwards.",
+   "guide": "aan-de-slag"
+  },
+  "opleidingsplan": {
+   "title": "Development plan",
+   "intro": "Your vision and learning track per age group, in versions per season.",
+   "guide": "opleidingsplan-masterplan"
+  },
+  "planbord": {
+   "title": "Planning board",
+   "intro": "Which skills you train per age group in which block of the season. You start with a basic planning that you adjust yourself: drag skills from the library to a block. The orange outline marks this week.",
+   "guide": "planbord"
+  },
+  "vaardigheden": {
+   "title": "Skills",
+   "intro": "All skills with explanation, teaching points, images, videos and linked drills. The site administrator manages the skills from the skills library; you create your own skills yourself.",
+   "guide": "vaardigheden"
+  },
+  "oefeningen": {
+   "title": "Drills",
+   "intro": "The drill library and your own drills. Filter by skill, game phase, age or date added; the most recently added drills are at the top. Add a drill to a practice with one click. Export puts your own drills in a file; Import brings in a file from Online Basketball Coach.",
+   "guide": "oefeningen"
+  },
+  "trainingen": {
+   "title": "Practices",
+   "intro": "Your practices per team. On a computer you build a practice; in the gym you use the court view with large text, start times and tick-offs. On a phone or tablet a practice always opens in the court view.",
+   "guide": "trainingen"
+  },
+  "playbook": {
+   "title": "Playbooks",
+   "intro": "Your plays per team, drawn step by step. Share a playbook with your players through a link. With Export and Import you take plays (with their drills) to another team or another site.",
+   "guide": "playbooks"
+  },
+  "wiki": {
+   "title": "Wiki",
+   "intro": "Your own reference: rules, agreements, team rules. Pages link to each other and you download the whole wiki as a PDF.",
+   "guide": "wiki"
+  },
+  "teams": {
+   "title": "Teams",
+   "intro": "Your teams per season with age group, players and practice times. With the practice times, Practices suggests the next dates and times.",
+   "guide": "teams-instellingen"
+  },
+  "beheer": {
+   "title": "Settings",
+   "intro": "Your seasons, age groups, locations and logo.",
+   "guide": "teams-instellingen"
+  },
+  "account": {
+   "title": "My account",
+   "intro": "Your name, email address and password. You can also delete your account here.",
+   "guide": "account"
+  },
+  "help": {
+   "title": "Help",
+   "intro": "Guides, frequently asked questions, what's new, and a form to ask a question.",
+   "guide": "aan-de-slag"
+  },
+  "abonnement": {
+   "title": "Subscription",
+   "intro": "Your yearly subscription: until when it runs, when it renews automatically, your payments, and cancelling or turning renewal back on.",
+   "guide": "abonnement"
+  }
+ },
+ "guides": [
+  {
+   "key": "aan-de-slag",
+   "title": "Getting started",
+   "blocks": [
+    {
+     "p": "Online Basketball Coach is your own coaching workspace: you plan your season, prepare practices with drills from the library and keep track of your plays and agreements. Everything is in one place, also on your phone on the sideline."
+    },
+    {
+     "h": "What you have right away"
+    },
+    {
+     "ul": [
+      "The age groups from U8 to seniors.",
+      "The skills library: more than 120 skills from onlinebasketballcoach.nl with explanation, teaching points and videos.",
+      "The drill library: drills linked to those skills.",
+      "The planning board with a basic planning per age group, which you adjust yourself."
+     ]
+    },
+    {
+     "h": "Ready in five steps"
+    },
+    {
+     "ol": [
+      "Go through Set up your workspace.",
+      "Create your team under Teams, with age group and practice times.",
+      "Look on the Planning board at what's planned for this block and adjust it where you like.",
+      "Create your first practice under Practices. Add drills from the library or from the planning board.",
+      "After practice, fill in the reflection. You'll see your focus points again at the next practice."
+     ]
+    },
+    {
+     "h": "Need help?"
+    },
+    {
+     "p": "At the top right of every screen there's a question mark with an explanation of that screen. You'll find all guides in the menu under My workspace → Help. If you're stuck, ask your question through Help → Contact."
+    }
+   ]
+  },
+  {
+   "key": "opleidingsplan-masterplan",
+   "title": "Development plan",
+   "blocks": [
+    {
+     "p": "The development plan describes your vision and what players learn per age group. You build it yourself: start with an empty plan or import your own plan from Word."
+    },
+    {
+     "p": "Switch skills on or off per age group. The skills from the skills library already come with the age at which they start, and the planning board gives you a basic planning for every age group."
+    },
+    {
+     "h": "Draft and adopted plan"
+    },
+    {
+     "p": "You work in a draft. When you're happy with it, adopt it. An adopted plan doesn't change anymore; for changes you create a new draft, for example for next season."
+    }
+   ]
+  },
+  {
+   "key": "planbord",
+   "title": "Planning board and basic planning",
+   "blocks": [
+    {
+     "p": "The planning board shows per age group which skills you train in which block of the season. The season is divided into blocks of a few weeks; the current week has an orange outline."
+    },
+    {
+     "h": "Two views"
+    },
+    {
+     "ul": [
+      "By team: what your team trains in the current week and block. Tick off what the team masters and take the rest to the next block. Use the arrows to go to the previous or next week, and Create practice for this week to start a practice right away.",
+      "Planning by age: the blocks of one age group side by side, with the library with all skills on the right."
+     ]
+    },
+    {
+     "h": "The basic planning"
+    },
+    {
+     "p": "You start with a basic planning from the skills library: four blocks per age group, from basics to depth. In U20, U22 and Seniors, important skills come back as a repetition. It's your planning: move, delete and add whatever you want. With the Basic planning by age button you later add missing skills; what's already there stays."
+    },
+    {
+     "h": "Adjusting the planning"
+    },
+    {
+     "ul": [
+      "Drag a skill from the library to a block. Orange in the library: not in any block yet.",
+      "Use the cross to remove a skill from a block.",
+      "Click a skill for the explanation and the linked drills. With Add to practice you put it in an upcoming practice with those drills.",
+      "With Copy from… you take over the planning of another age group.",
+      "Click a week in the week strip to make it a holiday week. Holiday weeks don't count; the blocks move on.",
+      "Under Settings you choose the number of blocks, the first practice week and a theme per block."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "vaardigheden",
+   "title": "Skills",
+   "blocks": [
+    {
+     "p": "A skill is something a player learns: a technique such as a lay-up or crossover, or a principle such as help defense or a close-out. Every skill has an explanation, teaching points, images, videos, linked drills and related skills."
+    },
+    {
+     "h": "Where a skill comes from"
+    },
+    {
+     "ul": [
+      "Skills library: the skills from onlinebasketballcoach.nl. Every coach has them.",
+      "Own: what you created or imported yourself."
+     ]
+    },
+    {
+     "p": "The site administrator manages the skills from the skills library centrally, so you see improvements automatically. You can't edit them yourself; if you want your own variant, create your own skill."
+    },
+    {
+     "h": "Search and filter"
+    },
+    {
+     "p": "Filter by age group, category, source or tag. Click a tag on a skill to see all skills with that tag."
+    },
+    {
+     "h": "Creating your own skill"
+    },
+    {
+     "ol": [
+      "Click + Skill.",
+      "Enter the name, category and the age group where it starts.",
+      "Write a short explanation and the teaching points, one per line.",
+      "Add images or a link to YouTube or Vimeo.",
+      "Link drills. The link works both ways."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "oefeningen",
+   "title": "Drills and the drawing tool",
+   "blocks": [
+    {
+     "p": "Under Drills you'll find the drill library and your own drills. A drill has a description, setup, coaching points, coaching questions, variations, diagrams and linked skills."
+    },
+    {
+     "h": "Drill library"
+    },
+    {
+     "p": "The site administrator manages the drills in the drill library. They are linked to the skills from the skills library. If you want to change a drill, make a copy: that one is yours."
+    },
+    {
+     "h": "Finding new drills"
+    },
+    {
+     "p": "At the top of the list is Recently added: the newest drills with their date. With Everything from the past month or the Added filter (past week, month or three months) you only see what's new, newest first. The Added column shows when a drill was added."
+    },
+    {
+     "h": "Creating your own drill"
+    },
+    {
+     "ol": [
+      "Click + Drill.",
+      "Give the drill a name and choose a game phase, age and minimum number of players.",
+      "Describe the setup and how it runs. Under Coaching points you note what you watch for and what you call out; coaching questions and variations make the drill harder or easier.",
+      "Draw one or more diagrams.",
+      "Link the skills you train with it."
+     ]
+    },
+    {
+     "h": "The drawing tool"
+    },
+    {
+     "ul": [
+      "Choose half court or full court.",
+      "Drag offensive players, defenders, the ball, cones and the coach onto the court, or click them to place them in the middle.",
+      "Draw a pass, a dribble, a cut or a screen with the lines. Make a curve by dragging the orange points of a line.",
+      "Select several elements to move them together.",
+      "Download a diagram as PNG or SVG."
+     ]
+    },
+    {
+     "h": "Diagram templates"
+    },
+    {
+     "p": "If you often draw the same setup, save it as a template. That works in drills and in the steps of a play."
+    },
+    {
+     "ol": [
+      "Draw the setup in the drawing tool.",
+      "Click Templates, give the template a name and click Save as template.",
+      "For your next drill or play, open the drawing tool, click Templates and choose Use. The template appears on the court; then you keep drawing."
+     ]
+    },
+    {
+     "p": "You see your own templates and the templates the site administrator made for all coaches. An underlay and a caption are not part of a template."
+    },
+    {
+     "h": "Sharing"
+    },
+    {
+     "p": "Only you see your own drill. Turn on Share with other coaches to make it visible to everyone. Others can copy it, but not change your version."
+    },
+    {
+     "h": "Tags"
+    },
+    {
+     "p": "With tags (such as #rebound or #1 on 1) you find drills quickly: click a tag on a drill or choose it in the filter. The site administrator manages the tags of the drill library; for your own drills you choose them yourself."
+    }
+   ]
+  },
+  {
+   "key": "trainingen",
+   "title": "Preparing and reviewing practices",
+   "blocks": [
+    {
+     "p": "A practice has two views. In the edit view you build it, with the tabs Program, Before practice, Reflection and Details. You use the court view during practice. On a phone or tablet a practice always opens in the court view."
+    },
+    {
+     "h": "Creating a practice"
+    },
+    {
+     "ol": [
+      "Click + Practice and choose the team.",
+      "Date, time and location come from the team's practice times; change them if needed.",
+      "Choose a structure: empty, or a template you saved earlier."
+     ]
+    },
+    {
+     "h": "Program"
+    },
+    {
+     "p": "The program consists of blocks, such as warm-up, main part and cool-down. Add drills from the library or a free item. Set the minutes for each item; at the top you see how many minutes you've planned."
+    },
+    {
+     "p": "If you change the start or end time, for example from 90 to 75 minutes, the minutes of the blocks and items are scaled to match. If the total doesn't match the practice time, a notice appears with a button to spread the times over the practice."
+    },
+    {
+     "h": "Preparation"
+    },
+    {
+     "ul": [
+      "Announcements for your players.",
+      "Absence: one player per line, with a reason if you like.",
+      "Focus points: what you want to see this practice. What was under What could be better at the previous practice shows up here again."
+     ]
+    },
+    {
+     "h": "The court view"
+    },
+    {
+     "ul": [
+      "Large text and the start time per block, so you see at a glance where you are. During practice the current block shows Now.",
+      "The announcements, who's absent and your focus points are at the top.",
+      "Tap Explanation for the description, the coaching question and the diagrams. Tap a diagram to enlarge it.",
+      "Tick off a drill when you've done it. At the top right you see how many you've done.",
+      "The screen stays on while the court view is open (in browsers that support it).",
+      "On a computer you open the court view with the Court view button; with Edit you go back."
+     ]
+    },
+    {
+     "h": "Reflection"
+    },
+    {
+     "p": "Look back after practice: what did I learn, what went well, what could be better. It takes two minutes and your next practice will be better for it."
+    },
+    {
+     "h": "Printing and templates"
+    },
+    {
+     "p": "With Print you get the practice on A4, on paper or as a PDF. The title runs across the full width, followed by an overview of the blocks with their times, and then per block the items with goal, description, coaching points and diagrams. One diagram sits next to the text; two or three diagrams sit in a row below it, so an item fits on a page. Tags are left off. Save a fixed structure with Copy → As template."
+    }
+   ]
+  },
+  {
+   "key": "playbooks",
+   "title": "Playbooks",
+   "blocks": [
+    {
+     "p": "In a playbook you draw your team's plays, step by step. Think of a set against man-to-man, an inbound or a press break."
+    },
+    {
+     "h": "Drawing a play"
+    },
+    {
+     "ol": [
+      "Choose the team and click + Play.",
+      "Give the play a name and, if you like, a call or signal, for example Horns – fist up.",
+      "Draw the starting setup and add each next step with + Draw step. A new step starts with the players of the previous step.",
+      "For each step, write what happens, for example 1 drives inside and makes a dish pass to the corner."
+     ]
+    },
+    {
+     "h": "Linking drills and skills"
+    },
+    {
+     "ul": [
+      "Open a play with Edit. Under Practice with, type a few letters of a drill, a tag or a skill and choose the drill from the list.",
+      "You link game principles and skills the same way.",
+      "You can also do it from a drill: open the drill and under Playbook choose Link to playbook. Tick the plays the drill belongs to.",
+      "When you add a play to a practice, the linked drills come along."
+     ]
+    },
+    {
+     "h": "Sharing with your players"
+    },
+    {
+     "p": "With Create link you get a link to put in the team app. Players see the playbook without logging in. With Turn off link the link stops working."
+    }
+   ]
+  },
+  {
+   "key": "wiki",
+   "title": "Wiki",
+   "blocks": [
+    {
+     "p": "The wiki is your own reference: team rules, agreements with parents, game rules, your own notes. Pages are organised in chapters."
+    },
+    {
+     "p": "Besides your own pages you see the wiki for all coaches, which the site administrator maintains. Its latest pages also appear on your dashboard."
+    },
+    {
+     "ul": [
+      "Click Edit to write a page. You can use headings, lists, tables, images and links.",
+      "Link to another page with [[Title]] and to a skill with [[vaardigheid:Name]]. A YouTube or Vimeo link on a line of its own becomes a video.",
+      "With Whole wiki as PDF you download everything with a table of contents.",
+      "Import from Word or WordPress moves existing texts over in one go."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "teams-instellingen",
+   "title": "Teams, seasons and settings",
+   "blocks": [
+    {
+     "h": "Teams"
+    },
+    {
+     "p": "A team belongs to a season and an age group. The age group determines what you see on the planning board for this team. Add practice times with day, time and location; with them, Practices suggests the next dates."
+    },
+    {
+     "h": "Seasons"
+    },
+    {
+     "p": "Under Settings → Seasons you create a new season and make it active. A closed season is read-only: your practices and plays are kept."
+    },
+    {
+     "h": "Age groups and locations"
+    },
+    {
+     "p": "The age groups are ready; you can change the ages or add a group, for example an adaptive team. Locations are your gyms; you choose them for practice times and practices."
+    },
+    {
+     "h": "Logo"
+    },
+    {
+     "p": "With a logo you see your own emblem at the top left of the app."
+    }
+   ]
+  },
+  {
+   "key": "abonnement",
+   "title": "Subscription and payment",
+   "blocks": [
+    {
+     "p": "Online Basketball Coach is a yearly subscription. You pay right away through Mollie when you sign up, with iDEAL, credit card or Bancontact. Then you create your coaching workspace."
+    },
+    {
+     "h": "Withdrawing within 14 days"
+    },
+    {
+     "p": "You have a 14-day cooling-off period. Go to My account → Subscription, click Withdraw from subscription, then Confirm withdrawal. You only pay for the days you could use the app; you get the rest back within 14 days. You get a confirmation by email right away."
+    },
+    {
+     "h": "Renewal"
+    },
+    {
+     "p": "After a year the subscription continues automatically and Mollie charges the yearly amount. You get an email about it 30 days in advance."
+    },
+    {
+     "h": "Cancelling"
+    },
+    {
+     "ul": [
+      "In the first year: click Cancel subscription. You can use the app until the end of the year; after that it is not renewed.",
+      "After the first year: you can always cancel with one month's notice. You get the full months after that back. When you cancel, you see beforehand until when it runs and what you get back.",
+      "Changed your mind? Click Renew after all."
+     ]
+    },
+    {
+     "h": "When the subscription ends"
+    },
+    {
+     "p": "Without a paid year everything is kept and you can view everything, but not change anything. A bar at the top has a button to pay."
+    },
+    {
+     "h": "Renewal failed"
+    },
+    {
+     "p": "If the automatic payment fails, you get an email and can keep using the app for 14 days. Pay during that time under Subscription with the Pay now button."
+    }
+   ]
+  },
+  {
+   "key": "account",
+   "title": "Your account",
+   "blocks": [
+    {
+     "p": "Under My account (click your initials at the top right) you manage your own details."
+    },
+    {
+     "ul": [
+      "Name: this is how other coaches see you, for example with a shared drill.",
+      "Email address: your new address only applies once you click the confirmation link we send to it. So a typo never locks you out.",
+      "Password: at least 10 characters. After changing it you need to log in again on your other devices.",
+      "Delete account: your account and your coaching workspace are deleted permanently. Drills you shared stay in the drill library for other coaches."
+     ]
+    },
+    {
+     "p": "Forgot your password? Use Forgot your password? on the login screen."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Why can't I edit a skill or drill?",
+   "a": "The site administrator manages the skills from the skills library, and the drills from the drill library, centrally. That way everyone gets improvements automatically. Make a copy or your own skill if you want your own version."
+  },
+  {
+   "q": "Can I restore my basic planning?",
+   "a": "On the planning board, choose the Basic planning by age button and tick the age groups. What's already there stays; only missing skills are added."
+  },
+  {
+   "q": "How do I put drills from the planning board in a practice?",
+   "a": "Click a skill on the planning board and choose Add to practice. The linked drills come along into the practice you choose. In the By team view you can also create a practice for this week right away."
+  },
+  {
+   "q": "I don't see an upcoming practice under Add to practice.",
+   "a": "This team has no upcoming practice yet. Create a practice under Practices first."
+  },
+  {
+   "q": "Where do the date, time and location of a new practice come from?",
+   "a": "From the team's practice times, under Teams. If they're not there, you fill them in yourself."
+  },
+  {
+   "q": "Do other coaches see my drills?",
+   "a": "Only if you turn on Share with other coaches. Otherwise only you see them, and the site administrator."
+  },
+  {
+   "q": "Can I import drills from a PDF?",
+   "a": "No, the site administrator does that for the drill library. You can create drills yourself, or copy a drill from the library and change it."
+  },
+  {
+   "q": "How do I share a playbook with my players?",
+   "a": "Open the playbook and choose Create link. Put the link in the team app. Players don't need to log in."
+  },
+  {
+   "q": "How do I link a drill to a play?",
+   "a": "Open the drill and under Playbook choose Link to playbook, or open the play with Edit and search for the drill under Practice with. When you add the play to a practice, the drill comes along."
+  },
+  {
+   "q": "Can I reuse a setup I drew?",
+   "a": "Yes. In the drawing tool, click Templates and save the drawing as a template. For your next drill or play, choose it under Templates → Use."
+  },
+  {
+   "q": "Can I print a practice?",
+   "a": "Yes. Open the practice and choose Print. You get the practice on A4 with an overview of the times and, per item, the description, the coaching points and the diagrams. You can also save it as a PDF. Tags are left off."
+  },
+  {
+   "q": "My practice is shorter than planned. Do I have to change all the times?",
+   "a": "No. Change the start or end time; the minutes of the blocks and items are scaled to match. If the total doesn't match, a button appears to spread the times over the practice."
+  },
+  {
+   "q": "How do I see which drills are new?",
+   "a": "Recently added is at the top of the drill list. With the Added filter you only see the drills of the past week, month or three months, newest first."
+  },
+  {
+   "q": "Can I edit a practice on my phone?",
+   "a": "Yes. Open the practice and tap Edit at the top right. With the Court view button you go back to the reading view."
+  },
+  {
+   "q": "Does it work on my phone?",
+   "a": "Yes. On a phone or tablet a practice opens in the court view: large text, start times per block, tick-offs, and the screen stays on. With Edit you change the practice."
+  },
+  {
+   "q": "How do I change my email address?",
+   "a": "Click your initials at the top right and choose Change next to Email address. We send a confirmation link to your new address; it only changes after you click it."
+  },
+  {
+   "q": "What happens if I delete my account?",
+   "a": "Your account and your coaching workspace with teams, practices, playbooks, wiki and your own skills are deleted permanently. Drills you shared stay in the drill library for other coaches."
+  },
+  {
+   "q": "How do I pay for my subscription?",
+   "a": "When you sign up you pay right away through Mollie with iDEAL, credit card or Bancontact. After that the subscription renews automatically every year."
+  },
+  {
+   "q": "How do I cancel my subscription?",
+   "a": "Go to My account → Subscription and click Cancel subscription. In the first year the subscription runs until the end of that year. After that the notice period is one month and you get the full months after that back."
+  },
+  {
+   "q": "Why can't I change anything anymore?",
+   "a": "Your subscription has expired or hasn't been paid yet. Your data is kept. Click Pay in the bar at the top to continue."
+  },
+  {
+   "q": "Can I undo my subscription?",
+   "a": "Yes, within 14 days of your first payment. Go to My account → Subscription → Withdraw from subscription. You only pay for the days you could use the app."
+  }
+ ],
+ "changelog": [
+  {
+   "version": "1.0.0",
+   "date": "November 2026",
+   "title": "Help, your account and the court view",
+   "items": [
+    {
+     "type": "nieuw",
+     "text": "Coaching points on a drill: what you watch for and what you call out. They also appear in the court view and on the printout."
+    },
+    {
+     "type": "nieuw",
+     "text": "Drills: Recently added at the top of the list and a filter by date added."
+    },
+    {
+     "type": "beter",
+     "text": "If you change the start or end time of a practice, the times of the blocks and items are scaled to match."
+    },
+    {
+     "type": "beter",
+     "text": "Printing a practice: on A4, with the title across the full width, an overview of the times and the diagrams next to or below the text. No tags."
+    },
+    {
+     "type": "opgelost",
+     "text": "Price and currency: the yearly price is saved correctly also when entered as 89,00, and you choose the currency (euro, dollar or pound)."
+    },
+    {
+     "type": "nieuw",
+     "text": "Export and import drills and plays: one file with diagrams, images and videos, which you can import into another site."
+    },
+    {
+     "type": "nieuw",
+     "text": "The app is available in English. It follows the language of the site. On an English site, the skills and the imported drills are in English too."
+    },
+    {
+     "type": "nieuw",
+     "text": "Outside the Netherlands the app has nothing of the Dutch federation: no Masterplan, no NBB age groups, and the central library holds the onlinebasketballcoach.nl skills only."
+    },
+    {
+     "type": "opgelost",
+     "text": "A site that was filled in Dutch and now runs in English is converted once: Dutch and English copies of the same skill are merged, and the skills, categories and imported drills switch to English. Text you changed yourself stays as it is."
+    },
+    {
+     "type": "opgelost",
+     "text": "Deleting your account on an English site: typing DELETE now works (VERWIJDER still does too). When a coach is deleted, their team assignments and plan confirmations in a club they were a member of are removed as well."
+    },
+    {
+     "type": "nieuw",
+     "text": "Sign up with a yearly subscription: pay right away through Mollie, then automatic renewal. You can cancel in My account."
+    },
+    {
+     "type": "nieuw",
+     "text": "Withdraw within 14 days with one button, cancel after the first year with one month's notice and a refund, and a reminder 30 days before every renewal."
+    },
+    {
+     "type": "nieuw",
+     "text": "Court view of a practice: large text, start time per block, tick off drills and the screen stays on. On a phone or tablet a practice opens like this; with Edit you change it."
+    },
+    {
+     "type": "nieuw",
+     "text": "Help in the app: a question mark with an explanation on every screen, guides, FAQ and a contact form."
+    },
+    {
+     "type": "nieuw",
+     "text": "My account: change your name, email address and password, and delete your account."
+    },
+    {
+     "type": "nieuw",
+     "text": "On the dashboard: the latest pages from the wiki for all coaches."
+    },
+    {
+     "type": "nieuw",
+     "text": "For practices: location, announcements, absence, focus points from the previous practice and reflection."
+    },
+    {
+     "type": "nieuw",
+     "text": "Link drills to a play from the drill, and search when linking drills and skills in a play."
+    },
+    {
+     "type": "nieuw",
+     "text": "Diagram templates: save a setup you drew and reuse it in a drill or play."
+    },
+    {
+     "type": "beter",
+     "text": "Headings in drills and skills are bold and larger."
+    },
+    {
+     "type": "nieuw",
+     "text": "Basic planning on the planning board from the skills library."
+    },
+    {
+     "type": "beter",
+     "text": "Help is in the menu under My workspace; you open your account at the top right with your initials."
+    },
+    {
+     "type": "beter",
+     "text": "Practices with the tabs Program, Before practice, Reflection and Details."
+    },
+    {
+     "type": "beter",
+     "text": "Skills and drills in a clearer layout, also on phone and tablet."
+    },
+    {
+     "type": "beter",
+     "text": "New house style."
+    },
+    {
+     "type": "opgelost",
+     "text": "The outline around the current week on the planning board is equally thick everywhere and no longer disappears."
+    },
+    {
+     "type": "opgelost",
+     "text": "Buttons such as Cancel got a black bar on hover in some themes."
+    }
+   ]
+  }
+ ]
+}
