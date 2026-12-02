@@ -4,7 +4,7 @@ Tags: basketball, coach, training, opleidingsplan, playbook
 Requires at least: 6.5
 Tested up to: 6.8
 Requires PHP: 8.1
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 
 Remake van onlinebasketballcoach.nl als WordPress-plugin, gebouwd op de modules van TC Manager.
@@ -30,6 +30,10 @@ Elke coach maakt na het inloggen zijn eigen omgeving aan, met teams per seizoen.
 3. Ga naar Basketball Coach in wp-admin voor de instellingen en het overzicht van coaches.
 
 == Changelog ==
+
+= 1.2.1 =
+* Oefening bekijken: het beoogd leereffect staat nu onder het doel in plaats van ernaast.
+* Diagrammen beter leesbaar: tekst in een diagram en de nummers van spelers zijn groter, met een witte rand zodat ze ook op lijnen goed te lezen zijn. Het bijschrift onder een diagram is groter en donkerder.
 
 = 1.2.0 =
 * Nieuw: Video's (menu Coachen). Coaches plaatsen video's van YouTube of Vimeo per onderwerp, met leeftijden, een vaardigheid, waar je op let en hoofdstukken met tijden. Je kiest of alle coaches de video zien of alleen jij.

@@ -584,6 +584,13 @@
  ],
  "changelog": [
   {
+   "version": "1.2.1",
+   "items": [
+    "Viewing a drill: the intended learning effect now appears below the goal instead of next to it.",
+    "Diagrams are easier to read: text in a diagram and player numbers are larger, with a white edge so they stay readable on lines. The caption below a diagram is larger and darker."
+   ]
+  },
+  {
    "version": "1.2.0",
    "items": [
     "New: Videos (menu Coaching). Coaches post videos from YouTube or Vimeo by topic, with ages, a skill, what to look for and chapters with times. You choose whether all coaches see the video or only you.",

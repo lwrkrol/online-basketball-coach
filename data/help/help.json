@@ -757,6 +757,13 @@
  ],
  "changelog": [
   {
+   "version": "1.2.1",
+   "items": [
+    "Oefening bekijken: het beoogd leereffect staat nu onder het doel in plaats van ernaast.",
+    "Diagrammen beter leesbaar: tekst in een diagram en de nummers van spelers zijn groter, met een witte rand zodat ze ook op lijnen goed te lezen zijn. Het bijschrift onder een diagram is groter en donkerder."
+   ]
+  },
+  {
    "version": "1.2.0",
    "items": [
     "Nieuw: Video's (menu Coachen). Coaches plaatsen video's van YouTube of Vimeo per onderwerp, met leeftijden, een vaardigheid, waar je op let en hoofdstukken met tijden. Je kiest of alle coaches de video zien of alleen jij.",
