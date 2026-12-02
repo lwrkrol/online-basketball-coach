@@ -1,5 +1,10 @@
 {
  "screens": {
+  "videos": {
+   "title": "Video’s",
+   "intro": "Video's van YouTube of Vimeo per onderwerp, van coaches en van de redactie. Bovenaan staat wat de redactie uitlicht. Filter op onderwerp, leeftijd of wie hem plaatste. Bij een video zie je waar je op let en de hoofdstukken (klik om naar dat moment te springen), stel je een vraag en zet je hem met Toevoegen aan training in een training. Bij het plaatsen kies je of alle coaches hem zien of alleen jij.",
+   "guide": "oefeningen"
+  },
   "dashboard": {
    "title": "Dashboard",
    "intro": "Je startpunt: je komende trainingen, je opleidingsplan, je teams en de nieuwste pagina’s uit de wiki voor alle coaches. Klik op een training om hem te openen.",

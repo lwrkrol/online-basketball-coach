@@ -9666,3 +9666,219 @@ msgstr "Translating is only available on a Dutch site."
 
 msgid "Vertalen is niet gelukt. Probeer het opnieuw."
 msgstr "Translating failed. Please try again."
+
+msgid "%d reactie"
+msgstr "%d reply"
+
+msgid "%d reacties"
+msgstr "%d replies"
+
+msgid "Alle coaches"
+msgstr "All coaches"
+
+msgid "Alle onderwerpen"
+msgstr "All topics"
+
+msgid "Alleen ik"
+msgstr "Only me"
+
+msgid "Andere coaches"
+msgstr "Other coaches"
+
+msgid "Bekijk: %s"
+msgstr "Watch: %s"
+
+msgid "Bijvoorbeeld: hoe pak jij dit aan bij een jonger team?"
+msgstr "For example: how do you approach this with a younger team?"
+
+msgid "De redactie"
+msgstr "The editors"
+
+msgid "Deze reactie verwijderen?"
+msgstr "Delete this reply?"
+
+msgid "Deze video verwijderen? De reacties gaan ook weg."
+msgstr "Delete this video? The replies will be deleted too."
+
+msgid "Geen video’s gevonden."
+msgstr "No videos found."
+
+msgid "Geplaatst door"
+msgstr "Posted by"
+
+msgid "Handig voor beelden van je eigen team of als geheugensteun."
+msgstr "Useful for footage of your own team or as a reminder."
+
+msgid "Hij staat bij de video’s van alle coaches, met jouw naam erbij."
+msgstr "It appears among the videos of all coaches, with your name."
+
+msgid "Hoofdstuk"
+msgstr "Chapter"
+
+msgid "Hoofdstuk weghalen"
+msgstr "Remove chapter"
+
+msgid "Hoofdstukken (optioneel)"
+msgstr "Chapters (optional)"
+
+msgid "Hoort bij"
+msgstr "Belongs to"
+
+msgid "Iedereen"
+msgstr "Everyone"
+
+msgid "Jouw vraag of reactie"
+msgstr "Your question or reply"
+
+msgid "Kort: wat zie je, en waarom laat je dit zien?"
+msgstr "Briefly: what do you see, and why are you showing this?"
+
+msgid "Link van de video"
+msgstr "Link to the video"
+
+msgid "Meer over %s"
+msgstr "More about %s"
+
+msgid "Mijzelf"
+msgstr "Me"
+
+msgid "Niet meer uitlichten"
+msgstr "Stop featuring"
+
+msgid "Nog geen video’s."
+msgstr "No videos yet."
+
+msgid "Nog geen video’s. Plaats de eerste met Video plaatsen."
+msgstr "No videos yet. Post the first one with Post video."
+
+msgid "OBC"
+msgstr "OBC"
+
+msgid "Plaatsen"
+msgstr "Post"
+
+msgid "Plak een link van YouTube of Vimeo."
+msgstr "Paste a link from YouTube or Vimeo."
+
+msgid "Redactie"
+msgstr "Editors"
+
+msgid "Tijd"
+msgstr "Time"
+
+msgid "Titel, vaardigheid of coach"
+msgstr "Title, skill or coach"
+
+msgid "Toevoegen aan training"
+msgstr "Add to practice"
+
+msgid "Uitgelicht"
+msgstr "Featured"
+
+msgid "Uitgelicht door de redactie"
+msgstr "Featured by the editors"
+
+msgid "Uitlichten"
+msgstr "Feature"
+
+msgid "Uitlichten: groot bovenaan bij de video’s van alle coaches"
+msgstr "Feature: large at the top of the videos for all coaches"
+
+msgid "Video afspelen"
+msgstr "Play video"
+
+msgid "Video bewerken"
+msgstr "Edit video"
+
+msgid "Video plaatsen"
+msgstr "Post video"
+
+msgid ""
+"Video’s van coaches en de redactie, per onderwerp. Kijk hoe anderen het "
+"aanpakken, stel een vraag en zet een video direct in je training."
+msgstr ""
+"Videos from coaches and the editors, by topic. See how others do it, ask a "
+"question and put a video straight into your practice."
+
+msgid "Voor welke leeftijden"
+msgstr "For which ages"
+
+msgid "Vragen en reacties"
+msgstr "Questions and replies"
+
+msgid "Waar let je op"
+msgstr "What to look for"
+
+msgid "Wat er dan te zien is"
+msgstr "What you see then"
+
+msgid "Wie mag hem zien"
+msgstr "Who can see it"
+
+msgid ""
+"Zet een video op YouTube of Vimeo op niet openbaar, dan zien alleen mensen "
+"met de link hem."
+msgstr ""
+"Set a video on YouTube or Vimeo to unlisted, then only people with the link "
+"can see it."
+
+msgid "alle coaches"
+msgstr "all coaches"
+
+msgid "alleen jij"
+msgstr "only you"
+
+msgid "— Geen"
+msgstr "— None"
+
+msgid "1-tegen-1"
+msgstr "1-on-1"
+
+msgid "Balvaardigheid"
+msgstr "Ball handling"
+
+msgid "Dribbelen"
+msgstr "Dribbling"
+
+msgid "Lay-ups en finishen"
+msgstr "Lay-ups and finishing"
+
+msgid "Onbekend"
+msgstr "Unknown"
+
+msgid "Passen en vangen"
+msgstr "Passing and catching"
+
+msgid "Rebounden"
+msgstr "Rebounding"
+
+msgid "Samenspelen"
+msgstr "Team play"
+
+msgid "Schieten"
+msgstr "Shooting"
+
+msgid "Schrijf een vraag of reactie."
+msgstr "Write a question or reply."
+
+msgid "Teamafspraken"
+msgstr "Team agreements"
+
+msgid "Transitie"
+msgstr "Transition"
+
+msgid "Veelzijdig bewegen"
+msgstr "All-round movement"
+
+msgid "Verdedigen"
+msgstr "Defending"
+
+msgid "Voetenwerk"
+msgstr "Footwork"
+
+msgid ""
+"Je traint in dit seizoen geen team en hebt geen eigen sjablonen, dus er is "
+"geen training om de video aan toe te voegen."
+msgstr ""
+"You don't coach a team this season and have no templates of your own, so "
+"there is no practice to add the video to."

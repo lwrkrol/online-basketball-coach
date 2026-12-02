@@ -1,5 +1,10 @@
 {
  "screens": {
+  "videos": {
+   "title": "Videos",
+   "intro": "Videos from YouTube or Vimeo per topic, from coaches and the editors. At the top is what the editors feature. Filter by topic, age or who posted it. With a video you see what to look for and the chapters (click to jump to that moment), ask a question and use Add to practice to put it in a practice. When posting you choose whether all coaches see it or only you.",
+   "guide": "oefeningen"
+  },
   "dashboard": {
    "title": "Dashboard",
    "intro": "Your starting point: your upcoming practices, your development plan, your teams and the latest pages from the wiki for all coaches. Click a practice to open it.",

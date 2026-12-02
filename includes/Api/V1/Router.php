@@ -94,6 +94,15 @@ final class Router {
 		self::route( "$c/season-plan/skills/$i", 'GET', static fn( $r, $x ) => $sp( $x )->skill( (int) $r['id'] ) );
 		self::route( "$c/season-plan/skills/$i/media/(?P<n>\d+)", 'GET', static fn( $r, $x ) => $sp( $x )->media( (int) $r['id'], (int) $r['n'] ) );
 
+		$vw = static fn( $x ) => new \OBC\Domain\Videos\VideoService( $x );
+		self::route( "$c/videos", 'GET', static fn( $r, $x ) => $vw( $x )->list( $q( $r ) ) );
+		self::route( "$c/videos", 'POST', static fn( $r, $x ) => self::created( $vw( $x )->create( $b( $r ) ) ) );
+		self::route( "$c/videos/$i", 'GET', static fn( $r, $x ) => $vw( $x )->get( (int) $r['id'] ) );
+		self::route( "$c/videos/$i", 'PATCH', static fn( $r, $x ) => $vw( $x )->update( (int) $r['id'], $b( $r ) ) );
+		self::route( "$c/videos/$i", 'DELETE', static fn( $r, $x ) => $vw( $x )->delete( (int) $r['id'] ) );
+		self::route( "$c/videos/$i/comments", 'POST', static fn( $r, $x ) => $vw( $x )->comment( (int) $r['id'], $b( $r ) ) );
+		self::route( "$c/videos/$i/comments/(?P<n>\d+)", 'DELETE', static fn( $r, $x ) => $vw( $x )->uncomment( (int) $r['id'], (int) $r['n'] ) );
+		self::route( "$c/videos/$i/training", 'POST', static fn( $r, $x ) => $vw( $x )->to_training( (int) $r['id'], $b( $r ) ) );
 		$wk = static fn( $x ) => new \OBC\Domain\Wiki\WikiService( $x );
 		self::route( "$c/wiki", 'GET', static fn( $r, $x ) => $wk( $x )->tree() );
 		self::route( "$c/wiki", 'POST', static fn( $r, $x ) => self::created( $wk( $x )->create( $b( $r ) ) ) );

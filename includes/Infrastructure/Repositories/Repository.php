@@ -144,6 +144,18 @@ final class Repository {
 			'sort'     => [ 'title', 'id' ],
 			'ts'       => [ 'created_at', 'updated_at' ],
 		],
+		'videos'               => [
+			'writable' => [ 'topic', 'title', 'url', 'notes', 'chapters', 'skill_id', 'skill_title', 'category_codes', 'visibility', 'pinned', 'created_by' ],
+			'filters'  => [ 'topic', 'created_by' ],
+			'sort'     => [ 'id' ],
+			'ts'       => [ 'created_at', 'updated_at' ],
+		],
+		'video_comments'       => [
+			'writable' => [ 'video_id', 'user_id', 'body' ],
+			'filters'  => [ 'video_id' ],
+			'sort'     => [ 'id' ],
+			'ts'       => [ 'created_at' ],
+		],
 		'wiki_pages'           => [
 			'writable' => [ 'parent_id', 'title', 'tags', 'body', 'images', 'sort', 'created_by', 'updated_by' ],
 			'filters'  => [ 'parent_id' ],

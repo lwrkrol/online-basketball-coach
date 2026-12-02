@@ -26,8 +26,14 @@ Communiceer in het **Nederlands**. Code-commentaar Engels; teksten in de app Ned
 | Tests | PHPUnit | geen testsuite: controleer met PHP-lint en in de browser |
 | Inloggen | wp-login.php | eigen loginpagina in de app (`?obc_auth=…`); voor Playwright cookies via `tools/browser.sh` |
 
-Dingen die alleen in TC Portaal horen (niet overnemen): videowall / video's, demovereniging, menu per rol, TC-rollen,
-vergaderingen, teamindeling, Moneybird.
+Dingen die alleen in TC Portaal horen (niet overnemen): demovereniging, menu per rol, TC-rollen, vergaderingen,
+teamindeling, Moneybird.
+
+**Video's** (sinds 1.2.0) is de videowall van TC Portaal, aangepast voor coaches: `includes/Domain/Videos/VideoService.php`.
+Zichtbaarheid `mine` (alleen de coach) of `all` (alle coaches); video's uit de centrale omgeving zijn altijd voor
+iedereen. De sitebeheerder ("redactie") licht uit en mag alles bewerken. Een video bewaart de naam van zijn
+vaardigheid en de codes van zijn leeftijden, zodat andere coaches ze in hun eigen bibliotheek terugzien. Reacties
+staan in de omgeving van de video. Wijzigingen aan de videowall in TC Portaal dus met de hand overnemen.
 
 ## Afspraken
 
@@ -38,7 +44,7 @@ vergaderingen, teamindeling, Moneybird.
 - **Nieuwe teksten** altijd vertalen (en_US en en_GB): `languages/*.po` + `.mo` en de JS-json
   `languages/online-basketball-coach-<locale>-<md5 van assets/app/app.js>.json`. Hulpmiddel in de TC-repo:
   `python3 tools/port-to-obc/missing_strings.py <deze repo>`, dan `en.json` invullen en `--apply en.json`.
-- **Migraties**: eigen nummering (`Migrator::VERSION`, nu 23). Een migratie uit TC Portaal schrijf je hier opnieuw met
+- **Migraties**: eigen nummering (`Migrator::VERSION`, nu 24). Een migratie uit TC Portaal schrijf je hier opnieuw met
   het volgende nummer. Let bij het wijzigen van teksten op `origin_hash`/`central_hash` (zie `v23_terms`), anders
   lijkt een kopie "door de coach aangepast" en volgt hij de bank niet meer.
 - **Claude in de plugin** (pdf lezen, tekeningen herkennen, vertalen): sleutel in wp-admin onder Basketball Coach
@@ -63,7 +69,7 @@ Test als sitebeheerder (centrale bank) én als coach: maak een coach met `wp_cre
 python3 tools/release.py 1.2.0 nl.txt en.txt     # één changelogregel per regel, NL en EN in dezelfde volgorde
 ```
 
-Maakt de commit, tag `v1.2.0`, en in `dist/` de zip en een patch. Versies in deze repo: v1.0.0 (start), v1.1.0.
+Maakt de commit, tag `v1.2.0`, en in `dist/` de zip en een patch. Versies in deze repo: v1.0.0 (start), v1.1.0, v1.2.0 (video's).
 
 ## Gelijktrekken met TC Portaal
 

@@ -3796,6 +3796,159 @@
 			cur && h(ExerciseView, { ctx, d, item: cur, addable: true, onClose: () => setOpen(null) }));
 	}
 
+	/* ---------------- Video's: videos of coaches and the editors per topic ---------------- */
+
+	const VW_TONES = { samenspelen: '#2b2148', verdedigen: '#0f3550', transitie: '#3b2a12', passen: '#163a3a', schieten: '#173a2e', eentegeneen: '#3a1f24', dribbelen: '#24304a', afwerken: '#3a2a3a', rebounden: '#26361e', voetenwerk: '#33302a', balvaardigheid: '#2a3340', bewegen: '#1f3a33', teamafspraken: '#3a1f24', overig: '#2a2f36' };
+	const vwTime = (s) => { s = Math.max(0, +s || 0); const m = Math.floor(s / 60), r = s % 60; return (m >= 60 ? Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0') : m) + ':' + String(r).padStart(2, '0'); };
+	/** The court drawing behind a video that has not started yet: nothing is loaded from YouTube or Vimeo before a click. */
+	const vwCourt = (big) => h('svg', { viewBox: '0 0 320 180', preserveAspectRatio: 'xMidYMid slice', 'aria-hidden': 'true', className: 'obc-vw__court' },
+		h('g', { fill: 'none', stroke: 'rgba(255,255,255,.17)', strokeWidth: 2 }, h('rect', { x: 10, y: 10, width: 300, height: 160 }), h('path', { d: 'M125 10v62h70V10' }), h('circle', { cx: 160, cy: 72, r: 34 }), h('path', { d: 'M55 10v34a105 105 0 0 0 210 0V10' })),
+		big && h('g', null, h('circle', { cx: 160, cy: 125, r: 6, fill: '#fc6719' }), h('circle', { cx: 85, cy: 100, r: 6, fill: '#fc6719' }), h('circle', { cx: 235, cy: 100, r: 6, fill: '#fc6719' }), h('circle', { cx: 150, cy: 90, r: 5, fill: '#fff' }), h('circle', { cx: 115, cy: 65, r: 5, fill: '#fff' }), h('circle', { cx: 210, cy: 70, r: 5, fill: '#fff' })));
+	const vwPlayIcon = (n) => h('span', { className: 'obc-vw__play', style: { width: n + 'px', height: n + 'px' } }, h('svg', { width: n * 0.42, height: n * 0.42, viewBox: '0 0 24 24', 'aria-hidden': 'true' }, h('path', { d: 'M8 5v14l11-7z', fill: 'currentColor' })));
+	const vwWho = (v) => h('span', { className: 'obc-vw__who' }, h('span', { className: cx('obc-vw__role', v.by_tc && 'is-tc') }, v.by_tc ? __('Redactie', 'online-basketball-coach') : __('Coach', 'online-basketball-coach')), h('span', { className: 'obc-vw__name' }, v.author));
+
+	function VideoCard({ v, onOpen }) {
+		return h('article', { className: 'obc-vw__card' },
+			h('button', { type: 'button', className: 'obc-vw__thumb', style: { background: VW_TONES[v.topic] || VW_TONES.overig }, onClick: onOpen, 'aria-label': sprintf(__('Bekijk: %s', 'online-basketball-coach'), v.title) },
+				vwCourt(false), vwPlayIcon(52), v.pinned && h('span', { className: 'obc-vw__pin' }, __('Uitgelicht', 'online-basketball-coach'))),
+			h('div', { className: 'obc-vw__body' },
+				h('button', { type: 'button', className: 'obc-vw__title', onClick: onOpen }, v.title),
+				(v.skill || v.categories.length > 0) && h('div', { className: 'obc-vw__chips' }, v.skill && h('span', { className: 'obc-vw__chip' }, v.skill.title), v.categories.length > 0 && h('span', { className: 'obc-vw__chip' }, v.categories.map((c) => c.name).join(' · '))),
+				h('div', { className: 'obc-vw__meta' }, vwWho(v), h('span', { className: 'obc-vw__count', 'aria-label': plural(v.comment_count, __('%d reactie', 'online-basketball-coach'), __('%d reacties', 'online-basketball-coach')) }, h('svg', { width: 15, height: 15, viewBox: '0 0 24 24', 'aria-hidden': 'true', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinejoin: 'round' }, h('path', { d: 'M4 5h16v11H9l-5 4z' })), v.comment_count))));
+	}
+
+	function VideoWall({ ctx, openId }) {
+		const [s, reload] = useLoad(() => api(ctx.base + '/videos'), [ctx.clubId]);
+		const [topic, setTopic] = useState('');
+		const [q, setQ] = useState('');
+		const [age, setAge] = useState('');
+		const [by, setBy] = useState('');
+		const [form, setForm] = useState(null);
+		const go = (id) => { window.location.hash = '#/videos' + (id ? '/' + id : ''); };
+		const d = s.data;
+		if (!d) return h(Page, { title: __('Video’s', 'online-basketball-coach') }, h(ErrorNote, { error: s.error }), !s.error && h(Loading));
+		const term = q.trim().toLowerCase();
+		const match = (v) => (!term || [v.title, v.author, v.skill ? v.skill.title : ''].join(' ').toLowerCase().indexOf(term) >= 0)
+			&& (!age || v.categories.some((c) => String(c.id) === age))
+			&& (!by || (by === 'tc' ? v.by_tc : by === 'trainers' ? !v.by_tc && !v.mine : v.mine));
+		const found = d.items.filter(match);
+		const pinned = found.filter((v) => v.pinned);
+		const featured = !topic && pinned[0];
+		const sections = d.topics.map((t) => ({ t, list: found.filter((v) => v.topic === t.key) })).filter((x) => x.list.length && (!topic || x.t.key === topic));
+		const count = (key) => found.filter((v) => v.topic === key).length;
+		return h(Page, {
+			title: __('Video’s', 'online-basketball-coach'),
+			actions: d.can_post && h(Btn, { kind: 'primary', onClick: () => setForm({}) }, '+ ' + __('Video plaatsen', 'online-basketball-coach')),
+		},
+			h('p', { className: 'obc-vw__lead' }, __('Video’s van coaches en de redactie, per onderwerp. Kijk hoe anderen het aanpakken, stel een vraag en zet een video direct in je training.', 'online-basketball-coach')),
+			featured && h('section', { className: 'obc-vw__hero', 'aria-label': __('Uitgelicht door de redactie', 'online-basketball-coach') },
+				h('button', { type: 'button', className: 'obc-vw__heroimg', style: { background: VW_TONES[featured.topic] || VW_TONES.overig }, onClick: () => go(featured.id), 'aria-label': sprintf(__('Bekijk: %s', 'online-basketball-coach'), featured.title) }, vwCourt(true), vwPlayIcon(76)),
+				h('div', { className: 'obc-vw__herotext' },
+					h('span', { className: 'obc-vw__flag' }, __('Uitgelicht door de redactie', 'online-basketball-coach')),
+					h('h2', { className: 'obc-vw__herotitle' }, h('button', { type: 'button', onClick: () => go(featured.id) }, featured.title)),
+					h('div', { className: 'obc-vw__chips' }, h('span', { className: 'obc-vw__chip is-topic' }, featured.topic_name), featured.skill && h('span', { className: 'obc-vw__chip' }, featured.skill.title), featured.categories.length > 0 && h('span', { className: 'obc-vw__chip' }, featured.categories.map((c) => c.name).join(' · '))),
+					h('div', { className: 'obc-vw__meta' }, vwWho(featured), h('span', { className: 'obc-muted' }, plural(featured.comment_count, __('%d reactie', 'online-basketball-coach'), __('%d reacties', 'online-basketball-coach')))))),
+			h('div', { className: 'obc-vw__filters' },
+				h('div', { className: 'obc-vw__row' },
+					h(Field, { label: __('Zoeken', 'online-basketball-coach') }, h('input', { className: 'obc-input', type: 'search', value: q, placeholder: __('Titel, vaardigheid of coach', 'online-basketball-coach'), onChange: (e) => setQ(e.target.value) })),
+					h(Field, { label: __('Leeftijd', 'online-basketball-coach') }, h('select', { className: 'obc-input', value: age, onChange: (e) => setAge(e.target.value) }, h('option', { value: '' }, __('Alle leeftijden', 'online-basketball-coach')), d.categories.map((c) => h('option', { key: c.id, value: c.id }, c.name)))),
+					h(Field, { label: __('Geplaatst door', 'online-basketball-coach') }, h('select', { className: 'obc-input', value: by, onChange: (e) => setBy(e.target.value) }, h('option', { value: '' }, __('Iedereen', 'online-basketball-coach')), h('option', { value: 'tc' }, __('De redactie', 'online-basketball-coach')), h('option', { value: 'trainers' }, __('Andere coaches', 'online-basketball-coach')), h('option', { value: 'mine' }, __('Mijzelf', 'online-basketball-coach'))))),
+				h('div', { className: 'obc-vw__topics', role: 'group', 'aria-label': __('Onderwerp', 'online-basketball-coach') },
+					h('button', { type: 'button', className: cx('obc-vw__topic', !topic && 'is-on'), 'aria-pressed': !topic, onClick: () => setTopic('') }, __('Alle onderwerpen', 'online-basketball-coach'), ' ', h('span', null, found.length)),
+					d.topics.filter((t) => count(t.key) > 0 || topic === t.key).map((t) => h('button', { key: t.key, type: 'button', className: cx('obc-vw__topic', topic === t.key && 'is-on'), 'aria-pressed': topic === t.key, onClick: () => setTopic(topic === t.key ? '' : t.key) }, t.label, ' ', h('span', null, count(t.key)))))),
+			!d.items.length ? h(Empty, null, d.can_post ? __('Nog geen video’s. Plaats de eerste met Video plaatsen.', 'online-basketball-coach') : __('Nog geen video’s.', 'online-basketball-coach'))
+				: !sections.length ? h(Empty, null, __('Geen video’s gevonden.', 'online-basketball-coach'))
+				: sections.map(({ t, list }) => h('section', { key: t.key, className: 'obc-vw__section' },
+					h('h2', { className: 'obc-vw__sectitle' }, t.label, ' ', h('span', null, plural(list.length, __('%d video', 'online-basketball-coach'), __('%d video’s', 'online-basketball-coach')))),
+					h('div', { className: 'obc-vw__grid' }, list.map((v) => h(VideoCard, { key: v.id, v, onOpen: () => go(v.id) }))))),
+			openId && h(VideoView, { key: openId, ctx, id: openId, wall: d, onClose: () => go(null), onEdit: (item) => setForm(item), onChanged: reload }),
+			form && h(VideoForm, { ctx, wall: d, item: form.id ? form : null, onClose: () => setForm(null), onSaved: (id) => { setForm(null); reload(); go(id); } }));
+	}
+
+	function VideoView({ ctx, id, wall, onClose, onEdit, onChanged }) {
+		const [s, reload] = useLoad(() => api(ctx.base + '/videos/' + id), [id]);
+		const [start, setStart] = useState(null);
+		const [text, setText] = useState('');
+		const [adding, setAdding] = useState(false);
+		const [busy, setBusy] = useState(false);
+		const [err, setErr] = useState(null);
+		const v = s.data && s.data.item;
+		const act = (p) => { setBusy(true); setErr(null); return p.then(() => { reload(); onChanged(); }, setErr).finally(() => setBusy(false)); };
+		if (!v) return h(Dialog, { title: __('Video', 'online-basketball-coach'), onClose }, h('div', { className: 'obc-dialog__body obc-dialog__body--single' }, h(ErrorNote, { error: s.error }), !s.error && h(Loading)));
+		if (adding) return h(ExerciseToTraining, { ctx, item: v, onClose: () => setAdding(false), post: (tid, block, minutes) => api(ctx.base + '/videos/' + v.id + '/training', { method: 'POST', data: { training_id: tid, block, minutes } }) });
+		const embed = videoEmbed(v.url);
+		const src = embed && start != null ? embed + (embed.indexOf('?') >= 0 ? '&' : '?') + (v.provider === 'vimeo' ? 'autoplay=1#t=' + start + 's' : 'autoplay=1&start=' + start) : null;
+		const more = wall.items.filter((x) => x.topic === v.topic && x.id !== v.id).slice(0, 3);
+		return h(Dialog, {
+			title: v.title, onClose,
+			eyebrow: h('span', { className: 'obc-vw__chips' }, v.pinned && h('span', { className: 'obc-vw__flag' }, __('Uitgelicht door de redactie', 'online-basketball-coach')), h('span', { className: 'obc-vw__chip is-topic' }, v.topic_name), v.categories.length > 0 && h('span', { className: 'obc-vw__chip' }, v.categories.map((c) => c.name).join(' · '))),
+			foot: h(Fragment, null,
+				h(Btn, { kind: 'primary', onClick: () => setAdding(true) }, __('Toevoegen aan training', 'online-basketball-coach')),
+				wall.can_pin && h(Btn, { disabled: busy, onClick: () => act(api(ctx.base + '/videos/' + v.id, { method: 'PATCH', data: { pinned: !v.pinned } })) }, v.pinned ? __('Niet meer uitlichten', 'online-basketball-coach') : __('Uitlichten', 'online-basketball-coach')),
+				h('span', { style: { flex: 1 } }),
+				v.can_edit && h(Btn, { kind: 'ghost', onClick: () => onEdit(v) }, __('Bewerken', 'online-basketball-coach')),
+				v.can_edit && h(Btn, { kind: 'ghost', disabled: busy, onClick: () => window.confirm(__('Deze video verwijderen? De reacties gaan ook weg.', 'online-basketball-coach')) && api(ctx.base + '/videos/' + v.id, { method: 'DELETE' }).then(() => { onChanged(); onClose(); }, setErr) }, __('Verwijderen', 'online-basketball-coach'))),
+		},
+			h('div', { className: 'obc-dialog__body obc-vw__view' },
+				h('div', { className: 'obc-vw__main' },
+					h(ErrorNote, { error: err }),
+					h('div', { className: 'obc-vw__player', style: { background: VW_TONES[v.topic] || VW_TONES.overig } },
+						src ? h('iframe', { src, title: v.title, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowFullScreen: true })
+							: embed ? h('button', { type: 'button', className: 'obc-vw__start', onClick: () => setStart(0), 'aria-label': __('Video afspelen', 'online-basketball-coach') }, vwCourt(true), vwPlayIcon(84))
+							: h('a', { className: 'obc-vw__start', href: v.url, target: '_blank', rel: 'noopener noreferrer' }, vwCourt(true), vwPlayIcon(84))),
+					h('div', { className: 'obc-vw__meta' }, vwWho(v), h('span', { className: 'obc-muted obc-small' }, trDate(v.created_at.slice(0, 10)) + ' · ' + (v.visibility === 'mine' ? __('alleen jij', 'online-basketball-coach') : __('alle coaches', 'online-basketball-coach')))),
+					(v.notes || v.chapters.length > 0) && h('section', { className: 'obc-vw__box' },
+						h('h3', null, __('Waar let je op', 'online-basketball-coach')),
+						v.notes && h('p', { className: 'obc-vw__notes' }, v.notes),
+						v.chapters.length > 0 && h('ol', { className: 'obc-vw__chapters' }, v.chapters.map((c, i) => h('li', { key: i }, h('button', { type: 'button', disabled: !embed, onClick: () => setStart(c.at) }, h('strong', null, vwTime(c.at)), ' ', c.label))))),
+					h('section', { className: 'obc-vw__box' },
+						h('h3', null, __('Vragen en reacties', 'online-basketball-coach'), ' ', h('span', { className: 'obc-muted' }, v.comments.length)),
+						v.comments.map((c) => h('div', { key: c.id, className: 'obc-vw__comment' },
+							h('span', { className: cx('obc-vw__avatar', c.is_tc && 'is-tc') }, c.is_tc ? __('OBC', 'online-basketball-coach') : (c.author || '?').split(/\s+/).map((x) => x[0]).join('').slice(0, 2).toUpperCase()),
+							h('div', null, h('div', { className: 'obc-small' }, h('strong', null, c.author), ' ', h('span', { className: 'obc-muted' }, '· ' + trDate(c.at.slice(0, 10))), c.can_edit && h('button', { type: 'button', className: 'obc-linkbtn obc-small', style: { marginLeft: '8px' }, onClick: () => window.confirm(__('Deze reactie verwijderen?', 'online-basketball-coach')) && act(api(ctx.base + '/videos/' + v.id + '/comments/' + c.id, { method: 'DELETE' })) }, __('Verwijderen', 'online-basketball-coach'))), h('p', null, c.body)))),
+						h(Field, { label: __('Jouw vraag of reactie', 'online-basketball-coach') }, h('textarea', { className: 'obc-input', rows: 3, value: text, placeholder: __('Bijvoorbeeld: hoe pak jij dit aan bij een jonger team?', 'online-basketball-coach'), onChange: (e) => setText(e.target.value) })),
+						h('div', null, h(Btn, { kind: 'primary', disabled: busy || !text.trim(), onClick: () => act(api(ctx.base + '/videos/' + v.id + '/comments', { method: 'POST', data: { body: text } })).then(() => setText('')) }, __('Plaatsen', 'online-basketball-coach'))))),
+				h('aside', { className: 'obc-vw__side' },
+					v.skill && h('section', { className: 'obc-vw__box' }, h('h3', null, __('Hoort bij', 'online-basketball-coach')), h('div', { className: 'obc-vw__link' }, h('span', null, __('Vaardigheid', 'online-basketball-coach')), h('strong', null, v.skill.title))),
+					more.length > 0 && h('section', { className: 'obc-vw__box' }, h('h3', null, sprintf(__('Meer over %s', 'online-basketball-coach'), v.topic_name.toLowerCase())),
+						more.map((x) => h('a', { key: x.id, className: 'obc-vw__mini', href: '#/videos/' + x.id }, h('span', { className: 'obc-vw__minithumb', style: { background: VW_TONES[x.topic] || VW_TONES.overig } }, vwPlayIcon(22)), h('span', null, h('strong', null, x.title), h('span', { className: 'obc-muted obc-small' }, x.author))))))));
+	}
+
+	function VideoForm({ ctx, wall, item, onClose, onSaved }) {
+		const [f, bind, setF] = useForm(item ? { url: item.url, title: item.title, topic: item.topic, skill_id: item.skill ? item.skill.id : '', category_ids: item.categories.map((c) => c.id), notes: item.notes || '', chapters: (item.chapters || []).map((c) => ({ at: vwTime(c.at), label: c.label })), visibility: item.visibility, pinned: item.pinned } : { url: '', title: '', topic: 'verdedigen', skill_id: '', category_ids: [], notes: '', chapters: [], visibility: 'all', pinned: false });
+		const toggleAge = (id) => setF((o) => Object.assign({}, o, { category_ids: o.category_ids.indexOf(id) >= 0 ? o.category_ids.filter((x) => x !== id) : o.category_ids.concat([id]) }));
+		const setCh = (i, k, val) => setF((o) => Object.assign({}, o, { chapters: o.chapters.map((c, j) => (j === i ? Object.assign({}, c, { [k]: val }) : c)) }));
+		const ok = videoEmbed(f.url.trim());
+		const [submit, busy, error] = useSubmit(() => {
+			const data = Object.assign({}, f, { url: f.url.trim(), skill_id: +f.skill_id || null, chapters: f.chapters.filter((c) => c.label.trim()) });
+			if (!wall.can_pin) delete data.pinned;
+			return item ? api(ctx.base + '/videos/' + item.id, { method: 'PATCH', data }) : api(ctx.base + '/videos', { method: 'POST', data });
+		}, (r) => onSaved(item ? item.id : r.item_id));
+		const vis = wall.is_central ? [] : [['all', __('Alle coaches', 'online-basketball-coach'), __('Hij staat bij de video’s van alle coaches, met jouw naam erbij.', 'online-basketball-coach')], ['mine', __('Alleen ik', 'online-basketball-coach'), __('Handig voor beelden van je eigen team of als geheugensteun.', 'online-basketball-coach')]];
+		return h(Dialog, { title: item ? __('Video bewerken', 'online-basketball-coach') : __('Video plaatsen', 'online-basketball-coach'), onClose,
+			foot: h(Fragment, null, h('span', { style: { flex: 1 } }), h(Btn, { kind: 'ghost', onClick: onClose }, __('Annuleren', 'online-basketball-coach')), h(Btn, { kind: 'primary', disabled: busy || !f.title.trim() || !ok, onClick: submit }, busy ? __('Bezig…', 'online-basketball-coach') : item ? __('Opslaan', 'online-basketball-coach') : __('Plaatsen', 'online-basketball-coach'))) },
+			h('div', { className: 'obc-dialog__body obc-dialog__body--single obc-vw__form' },
+				h(ErrorNote, { error }),
+				h(Field, { label: __('Link van de video', 'online-basketball-coach') }, h('input', Object.assign({ className: 'obc-input', type: 'url', placeholder: 'https://youtu.be/…' }, bind('url'))),
+					h('span', { className: 'obc-muted obc-small' }, f.url.trim() && !ok ? __('Plak een link van YouTube of Vimeo.', 'online-basketball-coach') : __('Zet een video op YouTube of Vimeo op niet openbaar, dan zien alleen mensen met de link hem.', 'online-basketball-coach'))),
+				h(Field, { label: __('Titel', 'online-basketball-coach') }, h('input', Object.assign({ className: 'obc-input', maxLength: 160 }, bind('title')))),
+				h('div', { className: 'obc-exedit__grid' },
+					h(Field, { label: __('Onderwerp', 'online-basketball-coach') }, h('select', Object.assign({ className: 'obc-input' }, bind('topic')), wall.topics.map((t) => h('option', { key: t.key, value: t.key }, t.label)))),
+					h(Field, { label: __('Vaardigheid', 'online-basketball-coach') }, h('select', Object.assign({ className: 'obc-input' }, bind('skill_id')), h('option', { value: '' }, __('— Geen', 'online-basketball-coach')), wall.skills.map((x) => h('option', { key: x.id, value: x.id }, x.title))))),
+				h('div', { className: 'obc-field' }, h('span', { className: 'obc-field__label' }, __('Voor welke leeftijden', 'online-basketball-coach')),
+					h('div', { className: 'obc-vw__ages' }, wall.categories.map((c) => h('button', { key: c.id, type: 'button', className: cx('obc-exage', f.category_ids.indexOf(c.id) >= 0 && 'is-on'), 'aria-pressed': f.category_ids.indexOf(c.id) >= 0, onClick: () => toggleAge(c.id) }, c.name)))),
+				h(Field, { label: __('Waar let je op', 'online-basketball-coach') }, h('textarea', Object.assign({ className: 'obc-input', rows: 4, placeholder: __('Kort: wat zie je, en waarom laat je dit zien?', 'online-basketball-coach') }, bind('notes')))),
+				h('div', { className: 'obc-field' }, h('span', { className: 'obc-field__label' }, __('Hoofdstukken (optioneel)', 'online-basketball-coach')),
+					f.chapters.map((c, i) => h('div', { key: i, className: 'obc-vw__chrow' },
+						h('input', { className: 'obc-input', value: c.at, placeholder: '2:30', 'aria-label': __('Tijd', 'online-basketball-coach'), onChange: (e) => setCh(i, 'at', e.target.value) }),
+						h('input', { className: 'obc-input', value: c.label, placeholder: __('Wat er dan te zien is', 'online-basketball-coach'), 'aria-label': __('Omschrijving', 'online-basketball-coach'), onChange: (e) => setCh(i, 'label', e.target.value) }),
+						h(Btn, { kind: 'ghost', size: 'sm', onClick: () => setF((o) => Object.assign({}, o, { chapters: o.chapters.filter((x, j) => j !== i) })), 'aria-label': __('Hoofdstuk weghalen', 'online-basketball-coach') }, '×'))),
+					f.chapters.length < 12 && h('div', null, h(Btn, { size: 'sm', onClick: () => setF((o) => Object.assign({}, o, { chapters: o.chapters.concat([{ at: '', label: '' }]) })) }, '+ ' + __('Hoofdstuk', 'online-basketball-coach')))),
+				vis.length > 0 && h('fieldset', { className: 'obc-vw__vis' }, h('legend', { className: 'obc-field__label' }, __('Wie mag hem zien', 'online-basketball-coach')),
+					vis.map(([k, label, hint]) => h('label', { key: k, className: cx('obc-vw__visopt', f.visibility === k && 'is-on') }, h('input', { type: 'radio', name: 'obc-vw-vis', checked: f.visibility === k, onChange: () => setF((o) => Object.assign({}, o, { visibility: k })) }), h('span', null, h('strong', null, label), h('span', { className: 'obc-muted obc-small' }, hint))))),
+				wall.can_pin && h(Check, { label: __('Uitlichten: groot bovenaan bij de video’s van alle coaches', 'online-basketball-coach'), checked: !!f.pinned, onChange: (val) => setF((o) => Object.assign({}, o, { pinned: val })) })));
+	}
+
 	/** From an exercise (or a video, with post): add it to a block of a coming training, one of your templates, or a new training. */
 	function ExerciseToTraining({ ctx, item, onClose, post }) {
 		const [s] = useLoad(() => api(ctx.base + '/trainings' + qs({ season_id: ctx.seasonId || '' })), [ctx.clubId, ctx.seasonId]);
@@ -3836,7 +3989,7 @@
 				h('div', { style: { display: 'flex', flexDirection: 'column', gap: '14px' } },
 					h(ErrorNote, { error: error || s.error }),
 					!d ? (!s.error && h(Loading))
-						: !coming.length && !tpls.length && !mine.length ? h('p', { className: 'obc-muted', style: { margin: 0 } }, __('Je traint in dit seizoen geen team en hebt geen eigen sjablonen, dus er is geen training om de oefening aan toe te voegen.', 'online-basketball-coach'))
+						: !coming.length && !tpls.length && !mine.length ? h('p', { className: 'obc-muted', style: { margin: 0 } }, (post ? __('Je traint in dit seizoen geen team en hebt geen eigen sjablonen, dus er is geen training om de video aan toe te voegen.', 'online-basketball-coach') : __('Je traint in dit seizoen geen team en hebt geen eigen sjablonen, dus er is geen training om de oefening aan toe te voegen.', 'online-basketball-coach')))
 						: h(Fragment, null,
 							h(Field, { label: __('Training', 'online-basketball-coach') }, h('select', { className: 'obc-input', value: target, onChange: (e) => { setTarget(e.target.value); setBlock(null); } },
 								coming.length > 0 && h('optgroup', { label: __('Komende trainingen', 'online-basketball-coach') }, coming.map((x) => h('option', { key: x.id, value: x.id }, label(x)))),
@@ -4850,7 +5003,7 @@
 	/** Menu: [route, label, visible]. */
 	function menuGroups(club, can) {
 		if (club.kind === 'central') {
-			return [[__('Voor alle coaches', 'online-basketball-coach'), [['oefeningen', __('Oefeningen', 'online-basketball-coach'), true], ['wiki', __('Wiki', 'online-basketball-coach'), true], ['vaardigheden', __('Vaardigheden', 'online-basketball-coach'), true], ['beheer', __('Instellingen', 'online-basketball-coach'), true], ['help', __('Help', 'online-basketball-coach'), true]]]];
+			return [[__('Voor alle coaches', 'online-basketball-coach'), [['oefeningen', __('Oefeningen', 'online-basketball-coach'), true], ['videos', __('Video’s', 'online-basketball-coach'), true], ['wiki', __('Wiki', 'online-basketball-coach'), true], ['vaardigheden', __('Vaardigheden', 'online-basketball-coach'), true], ['beheer', __('Instellingen', 'online-basketball-coach'), true], ['help', __('Help', 'online-basketball-coach'), true]]]];
 		}
 		return [
 			[null, [['dashboard', __('Dashboard', 'online-basketball-coach'), true]]],
@@ -4861,6 +5014,7 @@
 				// With the leerlijn, coaches work with themes and goals; the skill library stays behind the scenes.
 				['vaardigheden', __('Vaardigheden', 'online-basketball-coach'), !CFG.leerlijn],
 				['oefeningen', __('Oefeningen', 'online-basketball-coach'), true],
+				['videos', __('Video’s', 'online-basketball-coach'), true],
 				['trainingen', __('Trainingen', 'online-basketball-coach'), true],
 				['playbook', __('Playbooks', 'online-basketball-coach'), true],
 				['wiki', __('Wiki', 'online-basketball-coach'), true],
@@ -5734,6 +5888,7 @@
 		else if (name === 'planbord') screen = h(SeasonPlan, { ctx });
 		else if (name === 'vaardigheden') screen = h(Skills, { ctx });
 		else if (name === 'leerlijn') screen = h(Leerlijn, { ctx });
+		else if (name === 'videos') screen = h(VideoWall, { ctx, openId: route.id || null });
 		else if (name === 'oefeningen') screen = h(Exercises, { ctx });
 		else if (name === 'trainingen') screen = route.id ? h(TrainingDetail, { key: route.id, ctx, id: route.id, sub: route.sub }) : h(Trainings, { ctx });
 		else if (name === 'playbook') screen = h(Playbook, { ctx });

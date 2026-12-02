@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
 final class AccountCleanup {
 
 	/** Tables with a club_id column (everything except "clubs"). */
-	private const TABLES = [ 'club_memberships', 'seasons', 'categories', 'teams', 'persons', 'trainer_assignments', 'team_sessions', 'plans', 'plan_chapters', 'plan_skill_types', 'plan_skills', 'plan_acks', 'skill_library', 'season_skills', 'season_marks', 'season_notes', 'exercises', 'trainings', 'plays', 'playbooks', 'audit_events', 'locations', 'wiki_pages', 'diagram_templates' ];
+	private const TABLES = [ 'club_memberships', 'seasons', 'categories', 'teams', 'persons', 'trainer_assignments', 'team_sessions', 'plans', 'plan_chapters', 'plan_skill_types', 'plan_skills', 'plan_acks', 'skill_library', 'season_skills', 'season_marks', 'season_notes', 'exercises', 'trainings', 'plays', 'playbooks', 'audit_events', 'locations', 'wiki_pages', 'diagram_templates', 'videos', 'video_comments' ];
 
 	public static function init(): void {
 		add_action( 'delete_user', [ self::class, 'on_delete' ], 10, 1 );
@@ -51,6 +51,8 @@ final class AccountCleanup {
 				self::remove_workspace( $club, $user_id );
 			}
 		}
+		// Questions and answers under other coaches' videos go too.
+		$wpdb->delete( Db::table( 'video_comments' ), [ 'user_id' => $user_id ] );
 		// Exercises this user made in the central bank stay there, without author.
 		if ( $central ) {
 			$wpdb->update( Db::table( 'exercises' ), [ 'created_by' => null ], [ 'club_id' => $central, 'created_by' => $user_id ] );

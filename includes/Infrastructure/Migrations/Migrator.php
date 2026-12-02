@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Migrator {
 
-	public const VERSION = 23;
+	public const VERSION = 24;
 
 	public static function maybe_migrate(): void {
 		if ( (int) get_option( 'obc_db_version', 0 ) >= self::VERSION ) {
@@ -55,6 +55,7 @@ final class Migrator {
 			21 => [ self::class, 'v21_skill_parents' ],
 			22 => [ self::class, 'v22_strip_pdf_footers' ],
 			23 => [ self::class, 'v23_terms' ],
+			24 => [ self::class, 'v24_videos' ],
 		];
 	}
 
@@ -177,6 +178,47 @@ final class Migrator {
 		}
 	}
 
+	/** v24: video's (YouTube/Vimeo per topic, for yourself or all coaches), with questions and answers. */
+	public static function v24_videos(): void {
+		global $wpdb;
+		$p = $wpdb->prefix . 'obc_';
+		$c = $wpdb->get_charset_collate();
+		dbDelta(
+			"CREATE TABLE {$p}videos (
+				id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+				club_id bigint(20) unsigned NOT NULL,
+				topic varchar(40) NOT NULL DEFAULT 'overig',
+				title varchar(190) NOT NULL,
+				url varchar(500) NOT NULL,
+				notes text DEFAULT NULL,
+				chapters text DEFAULT NULL,
+				skill_id bigint(20) unsigned DEFAULT NULL,
+				skill_title varchar(160) DEFAULT NULL,
+				category_codes varchar(255) DEFAULT NULL,
+				visibility varchar(10) NOT NULL DEFAULT 'all',
+				pinned tinyint(1) NOT NULL DEFAULT 0,
+				created_by bigint(20) unsigned DEFAULT NULL,
+				created_at datetime NOT NULL,
+				updated_at datetime NOT NULL,
+				PRIMARY KEY  (id),
+				KEY club (club_id),
+				KEY visibility (visibility)
+			) {$c};"
+		);
+		dbDelta(
+			"CREATE TABLE {$p}video_comments (
+				id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+				club_id bigint(20) unsigned NOT NULL,
+				video_id bigint(20) unsigned NOT NULL,
+				user_id bigint(20) unsigned DEFAULT NULL,
+				body text NOT NULL,
+				created_at datetime NOT NULL,
+				PRIMARY KEY  (id),
+				KEY video (video_id)
+			) {$c};"
+		);
+	}
+
 	/** All tables of the plugin, without prefix (for uninstall). */
 	/** v17: the Masterplan principles and techniques count in the leerlijn: recompute the automatic proposals. */
 	public static function v18_masterplan_taal(): void {
@@ -237,7 +279,7 @@ final class Migrator {
 	}
 
 	public static function tables(): array {
-		return [ 'clubs', 'club_memberships', 'seasons', 'categories', 'teams', 'persons', 'trainer_assignments', 'team_sessions', 'plans', 'plan_chapters', 'plan_skill_types', 'plan_skills', 'plan_acks', 'skill_library', 'season_skills', 'season_marks', 'season_notes', 'exercises', 'trainings', 'plays', 'playbooks', 'audit_events', 'locations', 'wiki_pages', 'diagram_templates', 'lrn_versions', 'season_goals' ];
+		return [ 'clubs', 'club_memberships', 'seasons', 'categories', 'teams', 'persons', 'trainer_assignments', 'team_sessions', 'plans', 'plan_chapters', 'plan_skill_types', 'plan_skills', 'plan_acks', 'skill_library', 'season_skills', 'season_marks', 'season_notes', 'exercises', 'trainings', 'plays', 'playbooks', 'audit_events', 'locations', 'wiki_pages', 'diagram_templates', 'lrn_versions', 'season_goals', 'videos', 'video_comments' ];
 	}
 
 	/**
