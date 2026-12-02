@@ -584,6 +584,12 @@
  ],
  "changelog": [
   {
+   "version": "1.2.2",
+   "items": [
+    "Enlarging a diagram (click on a diagram): the text of the diagram now appears large and easy to read next to the diagram, with which diagram it is above it. On a phone the text is below the diagram and the arrows at the bottom."
+   ]
+  },
+  {
    "version": "1.2.1",
    "items": [
     "Viewing a drill: the intended learning effect now appears below the goal instead of next to it.",

@@ -757,6 +757,12 @@
  ],
  "changelog": [
   {
+   "version": "1.2.2",
+   "items": [
+    "Diagram vergroten (klik op een diagram): de tekst bij het diagram staat nu groot en goed leesbaar naast het diagram, met erboven welk diagram het is. Op een telefoon staat de tekst onder het diagram en de pijltjes onderaan."
+   ]
+  },
+  {
    "version": "1.2.1",
    "items": [
     "Oefening bekijken: het beoogd leereffect staat nu onder het doel in plaats van ernaast.",
