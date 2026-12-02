@@ -1,0 +1,5 @@
+vendor/
+.phpunit.result.cache
+dist/
+node_modules/
+__pycache__/

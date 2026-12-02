@@ -1,0 +1,10 @@
+# Niet in de plugin-zip (git archive): alleen voor het ontwikkelen.
+tools export-ignore
+CLAUDE.md export-ignore
+.gitattributes export-ignore
+.gitignore export-ignore
+*.gz binary
+*.xlsx binary
+*.jpg binary
+*.png binary
+*.mo binary

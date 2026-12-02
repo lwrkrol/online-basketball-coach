@@ -1,0 +1,74 @@
+# Online Basketball Coach (plugin `online-basketball-coach`)
+
+WordPress-plugin achter onlinebasketballcoach.nl: een remake van die site voor **zelfstandige coaches**, gebouwd op de
+modules van TC Manager (TC Portaal). Elke coach heeft een eigen omgeving (opleidingsplan, vaardigheden, oefeningen
+met tekentool, trainingen, playbooks, wiki, planbord). De sitebeheerder beheert de **centrale oefeningenbank** en de
+centrale vaardigheden; coaches krijgen kopieën die de bank volgen zolang ze die niet zelf aanpassen. Abonnementen via
+Mollie. Eigenaar: Luit (De NAK). Clubcoaches gebruiken TC Portaal (repository `tc-manager`).
+
+Communiceer in het **Nederlands**. Code-commentaar Engels; teksten in de app Nederlands, met Engelse vertalingen.
+
+## Werken met twee Claude-accounts
+
+- Eerst `git pull`, dan een eigen branch per taak; klaar → tests/browsercontrole, push, pull request.
+- Release (versie, zip) alleen op `main` na het mergen. Niet tegelijk aan `assets/app/app.js` werken.
+- Beslissingen die het andere account moet weten: in dit bestand of in de pull request.
+
+## Verschillen met TC Portaal (belangrijk bij overnemen)
+
+| | TC Portaal | Online Basketball Coach |
+|---|---|---|
+| Namespace / prefix | `TCM`, `tcm-`, `tcm_` | `OBC`, `obc-`, `obc_` |
+| Tekstdomein | `'tc-manager'` (JS: `__('tekst')`) | `'online-basketball-coach'`, óók in de JS: `__('tekst', 'online-basketball-coach')` |
+| Gebruikers | TC + trainers van een club | zelfstandige coaches, sitebeheerder (`ExerciseService::site_admin`) |
+| Inhoud | Nederlands | Nederlandse bron + Engelse laag: `ContentI18n` (`data/i18n/content-en.json.gz`, sleutels = Nederlandse titels/teksten) |
+| Vaardigheden | bibliotheek per club | centrale bank → kopieën per coach (`CentralBank::copy_to`, `central_id`/`central_hash`) |
+| Tests | PHPUnit | geen testsuite: controleer met PHP-lint en in de browser |
+| Inloggen | wp-login.php | eigen loginpagina in de app (`?obc_auth=…`); voor Playwright cookies via `tools/browser.sh` |
+
+Dingen die alleen in TC Portaal horen (niet overnemen): videowall / video's, demovereniging, menu per rol, TC-rollen,
+vergaderingen, teamindeling, Moneybird.
+
+## Afspraken
+
+- **Termen (woordenboek)**: Dish-pass (niet dump-off pass), finishen / de finish (niet afwerken / afwerking),
+  man-meer-situatie, transitie, 3-tegen-2, het screen. `includes/Domain/Plans/Terms.php`; het woordenboek staat in de
+  TC-repo (`startpakket/oefeningen-maken/basketbalwoordenboek.json`). Engelse teksten: "drill" voor oefening, "skill",
+  "learning pathway" voor leerlijn, "learning goal" voor leerdoel.
+- **Nieuwe teksten** altijd vertalen (en_US en en_GB): `languages/*.po` + `.mo` en de JS-json
+  `languages/online-basketball-coach-<locale>-<md5 van assets/app/app.js>.json`. Hulpmiddel in de TC-repo:
+  `python3 tools/port-to-obc/missing_strings.py <deze repo>`, dan `en.json` invullen en `--apply en.json`.
+- **Migraties**: eigen nummering (`Migrator::VERSION`, nu 23). Een migratie uit TC Portaal schrijf je hier opnieuw met
+  het volgende nummer. Let bij het wijzigen van teksten op `origin_hash`/`central_hash` (zie `v23_terms`), anders
+  lijkt een kopie "door de coach aangepast" en volgt hij de bank niet meer.
+- **Claude in de plugin** (pdf lezen, tekeningen herkennen, vertalen): sleutel in wp-admin onder Basketball Coach
+  (`obc_anthropic_key`). Op een Nederlandse site worden Engelse pdf-oefeningen vertaald; op een Engelse site schrijft
+  Claude in het Engels.
+
+## Testen
+
+```bash
+tools/setup-test-env.sh                       # eenmalig: MariaDB, PHP, WordPress op :8081, plugin actief, centrale bank
+OBC_LANG=en_US tools/setup-test-env.sh        # zelfde, Engelse site (gebruik dan een nieuwe database/OBC_WORK)
+tools/browser.sh tools/examples/screenshot.py vaardigheden scherm.png 5
+for f in $(git ls-files '*.php'); do php -l $f | grep -v '^No syntax'; done; node --check assets/app/app.js
+```
+
+Test als sitebeheerder (centrale bank) én als coach: maak een coach met `wp_create_user` en
+`ClubService::create_workspace`, en zet `OBC_USER=<login>` voor `tools/browser.sh`.
+
+## Release
+
+```bash
+python3 tools/release.py 1.2.0 nl.txt en.txt     # één changelogregel per regel, NL en EN in dezelfde volgorde
+```
+
+Maakt de commit, tag `v1.2.0`, en in `dist/` de zip en een patch. Versies in deze repo: v1.0.0 (start), v1.1.0.
+
+## Gelijktrekken met TC Portaal
+
+- **Laatst gelijkgetrokken**: TC Portaal `v0.68.0` ↔ OBC `1.1.0` (diagramkleuren, vaardigheden als onderdeel,
+  oefening in tabbladen + slider + selectie-export, live leerlijnvoorstel, pdf-indeling/voetteksten/vertalen,
+  termen, opmaak vaardigheidsbeschrijving).
+- De gereedschappen staan in de TC-repo (`tools/port-to-obc/`, zie de CLAUDE.md daar). Werk na afloop de regel
+  hierboven en die in de TC-repo bij.
