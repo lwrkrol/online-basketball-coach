@@ -584,6 +584,14 @@
  ],
  "changelog": [
   {
+   "version": "1.2.0",
+   "items": [
+    "New: Videos (menu Coaching). Coaches post videos from YouTube or Vimeo by topic, with ages, a skill, what to look for and chapters with times. You choose whether all coaches see the video or only you.",
+    "With a video you ask questions and reply; with Add to practice you put the video with its link and points of attention into one of your practices. The video only plays when you click play (YouTube without cookies).",
+    "The editors (site administrator) post videos for all coaches and feature videos; those appear large at the top."
+   ]
+  },
+  {
    "version": "1.1.0",
    "items": [
     "Diagrams in colour: give players, lines, text, cones and other objects a colour (blue, red, orange, green, purple or grey). Colours by type colours everything in one click; Remove colours resets it.",

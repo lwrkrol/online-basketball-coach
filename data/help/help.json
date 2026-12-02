@@ -757,6 +757,14 @@
  ],
  "changelog": [
   {
+   "version": "1.2.0",
+   "items": [
+    "Nieuw: Video's (menu Coachen). Coaches plaatsen video's van YouTube of Vimeo per onderwerp, met leeftijden, een vaardigheid, waar je op let en hoofdstukken met tijden. Je kiest of alle coaches de video zien of alleen jij.",
+    "Bij een video stel je vragen en reageer je; met Toevoegen aan training zet je de video met link en aandachtspunten in een van je trainingen. De video speelt pas af als je op afspelen klikt (YouTube zonder cookies).",
+    "De redactie (sitebeheerder) plaatst video's voor alle coaches en licht video's uit; die staan groot bovenaan."
+   ]
+  },
+  {
    "version": "1.1.0",
    "items": [
     "Diagrammen in kleur: geef spelers, lijnen, tekst, pionnen en andere objecten een kleur (blauw, rood, oranje, groen, paars of grijs). Kleuren per soort kleurt alles in één klik; Kleuren weghalen zet het terug.",
