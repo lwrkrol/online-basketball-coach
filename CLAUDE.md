@@ -69,11 +69,11 @@ Test als sitebeheerder (centrale bank) én als coach: maak een coach met `wp_cre
 python3 tools/release.py 1.2.0 nl.txt en.txt     # één changelogregel per regel, NL en EN in dezelfde volgorde
 ```
 
-Maakt de commit, tag `v1.2.0`, en in `dist/` de zip en een patch. Versies in deze repo: v1.0.0 (start), v1.1.0, v1.2.0 (video's).
+Maakt de commit, tag `v1.2.0`, en in `dist/` de zip en een patch. Versies in deze repo: v1.0.0 (start), v1.1.0, v1.2.0 (video's), v1.2.1.
 
 ## Gelijktrekken met TC Portaal
 
-- **Laatst gelijkgetrokken**: TC Portaal `v0.68.0` ↔ OBC `1.1.0` (diagramkleuren, vaardigheden als onderdeel,
+- **Laatst gelijkgetrokken**: TC Portaal `v0.69.0` ↔ OBC `1.2.1` (diagramkleuren, vaardigheden als onderdeel,
   oefening in tabbladen + slider + selectie-export, live leerlijnvoorstel, pdf-indeling/voetteksten/vertalen,
   termen, opmaak vaardigheidsbeschrijving).
 - De gereedschappen staan in de TC-repo (`tools/port-to-obc/`, zie de CLAUDE.md daar). Werk na afloop de regel

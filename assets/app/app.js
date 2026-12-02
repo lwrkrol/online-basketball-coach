@@ -2194,6 +2194,8 @@
 	}
 	const dgBox = (f) => { const m = f.margin ? 12 : 3; return [-m, -m, DG.W + 2 * m, (f.size === 'full' ? DG.H : DG.HALF) + 2 * m]; };
 	const DG_FONT = "'Instrument Sans', Arial, sans-serif";
+	/** Size of a text in a diagram (field units): readable on a phone and in print. */
+	const DG_TEXT = 6.5;
 	function dgLine(o, ev, sel) {
 		if (!o.nodes || o.nodes.length < 2) return null;
 		const pts = dgSample(o.nodes), d = dgPath(o.nodes), end = pts[pts.length - 1], dir = dgEndDir(o.nodes), nx = -dir.y, ny = dir.x, col = dgHex(o.color) || DG.INK, k = [];
@@ -2211,7 +2213,9 @@
 		if (o.style === 'ball') k.push(h('circle', { key: 'c', r: 4.3, fill: '#fff', stroke: c, strokeWidth: 0.55 }));
 		else if (o.style === 'alt') k.push(h('circle', { key: 'c', r: 4.3, fill: c }));
 		else k.push(h('circle', { key: 'c', r: 4.3, fill: 'transparent', 'data-ui': '1' }));
-		k.push(h('text', { key: 't', textAnchor: 'middle', dominantBaseline: 'central', y: 0.2, fontSize: o.style === 'defense' ? 5 : 6, fontWeight: 600, fontFamily: DG_FONT, fill: o.style === 'alt' ? '#fff' : c, style: { userSelect: 'none' } }, o.label));
+		// Larger, with a white edge, so numbers stay readable on lines and in print; inside a circle it has to fit.
+		const ring = o.style === 'ball' || o.style === 'alt';
+		k.push(h('text', { key: 't', textAnchor: 'middle', dominantBaseline: 'central', y: 0.2, fontSize: ring ? 6.2 : o.style === 'defense' ? 6.5 : 7.5, fontWeight: 700, fontFamily: DG_FONT, fill: o.style === 'alt' ? '#fff' : c, stroke: o.style === 'alt' ? undefined : '#fff', strokeWidth: o.style === 'alt' ? undefined : 1.3, paintOrder: 'stroke', style: { userSelect: 'none' } }, o.label));
 		if (sel) k.push(h('circle', { key: 's', r: 6.2, fill: 'none', stroke: c === DG.ACC ? DG.INK : DG.ACC, strokeWidth: 0.45, strokeDasharray: '1.4 1', 'data-ui': '1' }));
 		return h('g', Object.assign({ key: o.id, transform: 'translate(' + dgR(o.x) + ' ' + dgR(o.y) + ')' }, ev), k);
 	}
@@ -2221,10 +2225,10 @@
 		if (o.what === 'ball') k.push(h('circle', Object.assign({ key: 'b', r: 1.9, fill: col || DG.ACC }, st)));
 		if (o.what === 'pole') k.push(h('path', Object.assign({ key: 'b', d: 'M0 -5 L3.75 -3.75 L0 -3.75 L0 5 Z', fill: col || DG.INK }, st)));
 		if (o.what === 'pylon') k.push(h('path', Object.assign({ key: 'b', d: 'M-1.1 -3 L-3.2 3 Q0 4.2 3.2 3 L1.1 -3 Q0 -3.6 -1.1 -3 Z', fill: col || DG.ACC }, st)));
-		if (o.what === 'text') k.push(h('text', { key: 'b', textAnchor: 'middle', dominantBaseline: 'central', fontSize: 5, fontWeight: 500, fontFamily: DG_FONT, fill: col || DG.INK, stroke: '#fff', strokeWidth: 1.4, paintOrder: 'stroke', style: { userSelect: 'none' } }, o.label));
+		if (o.what === 'text') k.push(h('text', { key: 'b', textAnchor: 'middle', dominantBaseline: 'central', fontSize: DG_TEXT, fontWeight: 600, fontFamily: DG_FONT, fill: col || DG.INK, stroke: '#fff', strokeWidth: 1.8, paintOrder: 'stroke', style: { userSelect: 'none' } }, o.label));
 		if (ev.onPointerDown) k.push(h('circle', { key: 'hit', r: 5, fill: 'transparent', 'data-ui': '1' }));
 		if (sel) {
-			const w = o.what === 'text' ? Math.max(10, (o.label || '').length * 2.7 + 4) : o.what === 'basket' ? 21 : 12;
+			const w = o.what === 'text' ? Math.max(12, (o.label || '').length * DG_TEXT * 0.56 + 4) : o.what === 'basket' ? 21 : 12;
 			k.push(h('rect', { key: 's', x: -w / 2, y: -6, width: w, height: 12, rx: 1.5, fill: 'none', stroke: DG.ACC, strokeWidth: 0.45, strokeDasharray: '1.4 1', 'data-ui': '1' }));
 			if (o.what !== 'ball' && onRot) {
 				k.push(h('line', { key: 'rl', x1: 0, y1: -6, x2: 0, y2: -10, stroke: DG.ACC, strokeWidth: 0.4, 'data-ui': '1' }));
@@ -2517,7 +2521,7 @@
 					onChange: (e) => { const rec = this.lastEdit !== eo.id; this.lastEdit = eo.id; this.update(eo.id, { label: e.target.value.slice(0, eo.kind === 'misc' ? 80 : 12) }, rec); },
 					onKeyDown: (e) => { if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); this.endEdit(); } },
 					onBlur: () => this.endEdit(),
-					style: { left: ep.left, top: ep.top, width: eo.kind === 'misc' ? Math.max(160, (eo.label || '').length * 9 + 30) : 64, fontSize: Math.max(14, (eo.kind === 'misc' ? 5 : 6) * ep.scale) },
+					style: { left: ep.left, top: ep.top, width: eo.kind === 'misc' ? Math.max(160, (eo.label || '').length * 9 + 30) : 64, fontSize: Math.max(14, (eo.kind === 'misc' ? DG_TEXT : 6) * ep.scale) },
 				}));
 		}
 		render() {
@@ -4397,7 +4401,7 @@
 					p.call_name && h('p', { style: { margin: 0, fontFamily: 'monospace' } }, '“' + p.call_name + '”')),
 				h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '12px 16px' } }, p.steps.map((x, i) => h('figure', { key: i, style: { margin: 0, display: 'flex', flexDirection: 'column', gap: '4px', breakInside: 'avoid' } },
 					x.diagram && h('div', { style: { border: '1px solid #d3d7de' } }, h(DiagramSvg, { value: x.diagram, maxHeight: 260 })),
-					h('figcaption', { style: { fontSize: '11.5px', lineHeight: 1.4 } }, h('strong', null, (i + 1) + '. ' + (x.title ? x.title + '. ' : '')), x.text)))))));
+					h('figcaption', { style: { fontSize: '12.5px', lineHeight: 1.45 } }, h('strong', null, (i + 1) + '. ' + (x.title ? x.title + '. ' : '')), x.text)))))));
 		return el;
 	}
 

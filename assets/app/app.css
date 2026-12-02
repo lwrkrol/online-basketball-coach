@@ -743,7 +743,7 @@ button.obc-kanban__title:hover { color: var(--obc-accent-text); }
 .obc-exedit__head > div { display: flex; flex-direction: column; gap: 2px; }
 .obc-exedit__title { margin: 0; font-size: 18px; font-weight: 800; color: var(--obc-ink); }
 .obc-exedit__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; align-items: start; }
-.obc-exview__why { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; background: var(--obc-tint); border-radius: 12px; padding: 16px 18px; }
+.obc-exview__why { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; background: var(--obc-tint); border-radius: 12px; padding: 16px 18px; }
 .obc-exview__why > .obc-exview__sec:only-child { grid-column: 1 / -1; }
 @media (max-width: 720px) { .obc-exedit__grid, .obc-exview__why { grid-template-columns: minmax(0, 1fr); } }
 .obc-dialog__label { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--obc-muted); }
@@ -835,7 +835,7 @@ button.obc-exchip:hover { border-color: var(--obc-ink); }
 .obc-exquestion { background: var(--obc-accent-soft); border-radius: 10px; padding: 12px 14px; font-size: 16px; }
 .obc-exdiagrams { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
 .obc-exdiagram { margin: 0; border: 1px solid var(--obc-line); border-radius: 10px; overflow: hidden; background: var(--obc-hover, #f7f8fa); display: flex; flex-direction: column; break-inside: avoid; }
-.obc-exdiagram figcaption { display: flex; align-items: flex-start; gap: 10px; padding: 8px 12px; font-size: 13px; border-top: 1px solid var(--obc-line); background: var(--obc-surface); }
+.obc-exdiagram figcaption { display: flex; align-items: flex-start; gap: 10px; padding: 10px 14px; font-size: 15px; line-height: 1.5; color: var(--obc-ink); border-top: 1px solid var(--obc-line); background: var(--obc-surface); }
 .obc-exdiagram figcaption.has-acts { flex: 1; flex-direction: column; gap: 8px; }
 .obc-exdiagram figcaption.has-acts > span:first-child { width: 100%; }
 .obc-exdiagram__acts { display: flex; gap: 16px; justify-content: flex-end; width: 100%; padding-top: 6px; margin-top: auto; border-top: 1px dashed var(--obc-line); }
@@ -848,7 +848,7 @@ button.obc-exchip:hover { border-color: var(--obc-ink); }
 .obc-dgslider__nav.is-next { right: 8px; }
 .obc-dgslider__nav:disabled { opacity: .3; cursor: default; }
 .obc-dgslider__nav:focus-visible, .obc-dgslider__dot:focus-visible { outline: 2px solid var(--obc-accent); outline-offset: 2px; }
-.obc-dgslider__foot { display: flex; gap: 12px; align-items: baseline; font-size: 14px; line-height: 1.5; padding: 0 4px; }
+.obc-dgslider__foot { display: flex; gap: 12px; align-items: baseline; font-size: 16px; line-height: 1.55; padding: 2px 6px; color: var(--obc-ink); }
 .obc-dgslider__count { flex: none; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--obc-muted); }
 .obc-dgslider__cap { flex: 1; min-width: 0; }
 .obc-dgslider__dots { display: flex; justify-content: center; gap: 2px; }
