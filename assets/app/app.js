@@ -2646,15 +2646,18 @@
 			return () => window.removeEventListener('keydown', key, true);
 		}, [n]);
 		const btn = { position: 'absolute', top: '50%', transform: 'translateY(-50%)', width: '48px', height: '48px', borderRadius: '50%', border: 0, background: 'rgba(255,255,255,.92)', color: '#111', fontSize: '22px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' };
-		const el = h('div', { role: 'dialog', 'aria-modal': 'true', 'aria-label': (i + 1) + ' / ' + n, onClick: (e) => { if (e.target === e.currentTarget) onClose(); }, style: { position: 'fixed', inset: 0, zIndex: 100000, background: 'rgba(10,12,14,.88)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '56px 72px' } },
+		const el = h('div', { role: 'dialog', 'aria-modal': 'true', 'aria-label': (i + 1) + ' / ' + n, onClick: (e) => { if (e.target === e.currentTarget) onClose(); }, style: { position: 'fixed', inset: 0, zIndex: 100000, background: 'rgba(10,12,14,.88)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '56px clamp(10px, 5vw, 72px)' }, className: 'obc-zoombg' },
 			typeof list[i] === 'string'
 				? h('img', { src: list[i], alt: sprintf(__('Afbeelding %d', 'online-basketball-coach'), i + 1), style: { maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', borderRadius: '6px', background: '#fff', boxShadow: '0 12px 40px rgba(0,0,0,.45)' } })
-				: h('div', { style: { background: '#fff', borderRadius: '6px', padding: '12px', width: 'min(1100px, 100%)', maxHeight: '100%', overflow: 'auto', boxShadow: '0 12px 40px rgba(0,0,0,.45)' } },
-					h(DiagramSvg, { value: list[i].diagram, maxHeight: 'calc(100vh - 160px)' }),
-					list[i].diagram.caption && h('p', { style: { margin: '8px 0 0', fontSize: '14px', color: '#222' } }, list[i].diagram.caption)),
+				// A diagram with its text next to it (below it on a small screen), in a large, calm letter.
+				: h('div', { className: cx('obc-zoom', list[i].diagram.caption && 'has-cap') },
+					h('div', { className: 'obc-zoom__dg' }, h(DiagramSvg, { value: list[i].diagram, maxHeight: 'var(--obc-zoom-h)' })),
+					list[i].diagram.caption && h('div', { className: 'obc-zoom__cap' },
+						n > 1 && h('span', { className: 'obc-zoom__n' }, sprintf(__('Diagram %1$d van %2$d', 'online-basketball-coach'), i + 1, n)),
+						h('div', { className: 'obc-wiki', dangerouslySetInnerHTML: { __html: richHtml(list[i].diagram.caption) } }))),
 			h('button', { type: 'button', onClick: onClose, 'aria-label': __('Sluiten', 'online-basketball-coach'), style: Object.assign({}, btn, { top: '16px', right: '16px', transform: 'none', width: '40px', height: '40px', fontSize: '20px' }) }, '×'),
-			n > 1 && h('button', { type: 'button', onClick: () => go(-1), 'aria-label': __('Vorige', 'online-basketball-coach'), style: Object.assign({}, btn, { left: '12px' }) }, '‹'),
-			n > 1 && h('button', { type: 'button', onClick: () => go(1), 'aria-label': __('Volgende', 'online-basketball-coach'), style: Object.assign({}, btn, { right: '12px' }) }, '›'),
+			n > 1 && h('button', { type: 'button', className: 'obc-zoomnav', onClick: () => go(-1), 'aria-label': __('Vorige', 'online-basketball-coach'), style: Object.assign({}, btn, { left: '12px' }) }, '‹'),
+			n > 1 && h('button', { type: 'button', className: 'obc-zoomnav', onClick: () => go(1), 'aria-label': __('Volgende', 'online-basketball-coach'), style: Object.assign({}, btn, { right: '12px' }) }, '›'),
 			n > 1 && h('span', { style: { position: 'absolute', bottom: '18px', left: 0, right: 0, textAlign: 'center', color: '#fff', fontSize: '13px' } }, (i + 1) + ' / ' + n));
 		return wp.element.createPortal ? wp.element.createPortal(el, document.body) : el;
 	}

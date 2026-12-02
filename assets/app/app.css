@@ -1600,3 +1600,22 @@ body.obc-court-open { overflow: hidden; }
 @media (pointer: coarse) { .obc-vw__topic { min-height: 44px; } }
 .obc-app .obc-vw__mini, .obc-app .obc-vw__mini strong, .obc-app .obc-vw__link { color: var(--obc-ink); }
 .obc-vw__mini:hover strong { text-decoration: underline; }
+
+/* Diagram enlarged (click on a diagram): the text next to the diagram, large and easy to read. */
+.obc-zoom { --obc-zoom-h: calc(100vh - 150px); background: #fff; border-radius: 10px; padding: 14px; width: min(1100px, 100%); max-height: 100%; overflow: auto; box-shadow: 0 12px 40px rgba(0, 0, 0, .45); display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.obc-zoom.has-cap { width: min(1320px, 100%); grid-template-columns: minmax(0, 1fr) minmax(280px, 380px); align-items: start; }
+.obc-zoom__dg { min-width: 0; }
+.obc-zoom__cap { max-height: var(--obc-zoom-h); overflow: auto; padding: 18px 20px; border-radius: 8px; background: var(--obc-tint, #f3f6f8); color: var(--obc-ink, #12293b); font-size: 19px; line-height: 1.6; }
+.obc-zoom__cap .obc-wiki { font-size: inherit; line-height: inherit; color: inherit; font-weight: 450; }
+.obc-zoom__cap .obc-wiki p { margin: 0 0 .7em; }
+.obc-zoom__cap .obc-wiki p:last-child { margin-bottom: 0; }
+.obc-zoom__cap .obc-wiki strong { font-weight: 700; }
+.obc-zoom__n { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--obc-muted, #5b6b78); }
+@media (max-width: 600px) {
+.obc-zoombg { padding-bottom: 84px !important; }
+.obc-app .obc-zoomnav, .obc-zoomnav { top: auto !important; bottom: 16px; transform: none !important; }
+}
+@media (max-width: 900px) {
+.obc-zoom, .obc-zoom.has-cap { --obc-zoom-h: 58vh; grid-template-columns: minmax(0, 1fr); padding: 10px; }
+.obc-zoom__cap { max-height: none; font-size: 17px; padding: 14px 16px; }
+}
