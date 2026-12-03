@@ -72,7 +72,7 @@ final class PlaybookService {
 		if ( ! is_string( $svg ) || '' === trim( $svg ) || strlen( $svg ) > self::MAX_SVG ) {
 			return null;
 		}
-		$attrs = array_fill_keys( [ 'viewbox', 'xmlns', 'd', 'x', 'y', 'x1', 'y1', 'x2', 'y2', 'cx', 'cy', 'r', 'rx', 'ry', 'width', 'height', 'fill', 'fill-opacity', 'stroke', 'stroke-width', 'stroke-dasharray', 'stroke-linecap', 'stroke-linejoin', 'stroke-opacity', 'opacity', 'marker-end', 'marker-start', 'transform', 'text-anchor', 'dominant-baseline', 'font-size', 'font-weight', 'font-family', 'points', 'id', 'refx', 'refy', 'markerwidth', 'markerheight', 'markerunits', 'orient', 'href', 'preserveaspectratio', 'role', 'aria-label' ], true );
+		$attrs = array_fill_keys( [ 'viewbox', 'xmlns', 'd', 'x', 'y', 'x1', 'y1', 'x2', 'y2', 'cx', 'cy', 'r', 'rx', 'ry', 'width', 'height', 'fill', 'fill-opacity', 'stroke', 'stroke-width', 'stroke-dasharray', 'stroke-linecap', 'stroke-linejoin', 'stroke-opacity', 'opacity', 'paint-order', 'marker-end', 'marker-start', 'transform', 'text-anchor', 'dominant-baseline', 'font-size', 'font-weight', 'font-family', 'points', 'id', 'refx', 'refy', 'markerwidth', 'markerheight', 'markerunits', 'orient', 'href', 'preserveaspectratio', 'role', 'aria-label' ], true );
 		$tags  = array_fill_keys( [ 'svg', 'g', 'path', 'rect', 'circle', 'ellipse', 'line', 'polyline', 'polygon', 'text', 'tspan', 'defs', 'marker', 'image', 'title' ], $attrs );
 		$out   = wp_kses( $svg, $tags, [ 'data' ] );
 		// An image may only be an embedded png or jpeg (the underlay to trace).
@@ -93,7 +93,7 @@ final class PlaybookService {
 			}
 			$out[] = [
 				'title'   => Input::str( $s, 'title', 80 ),
-				'text'    => Input::text( $s, 'text', 1000 ),
+				'text'    => Input::text( [ 'text' => self::plain( $s['text'] ?? '' ) ], 'text', 1000 ),
 				'diagram' => is_array( $s['diagram'] ?? null ) ? ExerciseService::diagram( $s['diagram'] ) : null,
 				'svg'     => self::clean_svg( $s['svg'] ?? null ),
 			];
@@ -162,8 +162,56 @@ final class PlaybookService {
 			'steps'        => self::steps_out( $r['steps'] ),
 			'skill_ids'    => SkillLibrary::ids( $r['skill_ids'] ),
 			'exercise_ids' => array_values( array_intersect( SkillLibrary::ids( $r['exercise_ids'] ), $visible ) ),
+			'svg_missing'  => self::svg_missing( $r['steps'] ),
 			'updated_at'   => $r['updated_at'],
 		];
+	}
+
+	/** Formatted text (for example a play from TC Portaal) as plain lines: paragraphs and list items each on a line. */
+	private static function plain( $v ): string {
+		$t = is_scalar( $v ) ? (string) $v : '';
+		if ( ! preg_match( '/<[a-z]/i', $t ) ) {
+			return $t;
+		}
+		$t = preg_replace( '#<li[^>]*>#i', '• ', $t );
+		$t = preg_replace( '#</(p|li|ul|ol|h[1-6]|div)>|<br\s*/?>#i', "\n", $t );
+		$t = html_entity_decode( wp_strip_all_tags( $t ), ENT_QUOTES, 'UTF-8' );
+		return trim( preg_replace( "/\n{3,}/", "\n\n", preg_replace( "/[ \t]*\n[ \t]*/", "\n", $t ) ) );
+	}
+
+	/** Whether a step with a drawing has no svg yet (an imported or older play): the app then draws them. */
+	private static function svg_missing( $json ): bool {
+		foreach ( self::steps_out( $json, true ) as $s ) {
+			if ( ! empty( $s['diagram']['objects'] ) && '' === $s['svg'] ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * POST playbook/plays/{id}/svgs {svgs}: the drawings of the steps for the players' link, made by the app for a
+	 * play that has none yet. Only fills steps without one; changes nothing else and leaves no trace in the log.
+	 */
+	public function svgs( int $id, array $in ): array {
+		$this->need_available();
+		$repo = $this->ctx->repo( 'plays' );
+		$row  = $repo->get( $id );
+		$this->team( (int) $row['team_id'], true );
+		$list = json_decode( (string) $row['steps'], true );
+		$new  = is_array( $in['svgs'] ?? null ) ? array_values( $in['svgs'] ) : [];
+		$n    = 0;
+		foreach ( is_array( $list ) ? $list : [] as $k => $s ) {
+			if ( is_array( $s ) && ! empty( $s['diagram']['objects'] ) && '' === (string) ( $s['svg'] ?? '' ) && ( $svg = self::clean_svg( $new[ $k ] ?? null ) ) ) {
+				$list[ $k ]['svg'] = $svg;
+				++$n;
+			}
+		}
+		if ( $n ) {
+			global $wpdb;
+			$wpdb->update( Db::table( 'plays' ), [ 'steps' => wp_json_encode( $list ) ], [ 'id' => $id, 'club_id' => (int) $this->ctx->club ] ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		}
+		return [ 'updated' => $n ];
 	}
 
 	private function share_url( string $token ): string {
@@ -394,7 +442,7 @@ final class PlaybookService {
 		$plays = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM ' . Db::table( 'plays' ) . " WHERE club_id = %d AND team_id = %d AND status = 'practiced' ORDER BY sort, title", $club, (int) $row['team_id'] ), ARRAY_A ) ?: []; // phpcs:ignore
 		$labels = self::category_labels();
 		$h      = '<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' . $e( sprintf( /* translators: %s: team */ __( 'Playbook %s', 'online-basketball-coach' ), $team['name'] ?? '' ) ) . '</title>'
-			. '<style>body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#12293b;background:#f5f5f5;line-height:1.45}header{background:#015c8c;color:#fff;padding:18px 18px 16px}header small{display:block;opacity:.8}h1{margin:2px 0 0;font-size:24px}main{max-width:760px;margin:0 auto;padding:12px}nav{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}nav a{background:#fff;border:1px solid #d3d7de;border-radius:999px;padding:8px 13px;color:#12293b;text-decoration:none;font-weight:600;font-size:14px}h2{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:#b44a0f;margin:22px 4px 8px}details{background:#fff;border:1px solid #e4e6ea;border-radius:12px;margin-bottom:10px;overflow:hidden}summary{padding:14px 16px;cursor:pointer;font-weight:700;font-size:17px;list-style:none;min-height:24px}summary span{display:block;font-weight:500;font-size:13px;color:#b44a0f;font-family:ui-monospace,monospace}.step{padding:0 16px 16px}.step svg{width:100%;height:auto;display:block;border-radius:8px;background:#fff;border:1px solid #eef1f4}.step p{margin:8px 0 0;font-size:16px}.step b{color:#b44a0f}.empty{padding:20px;color:#5b6b78}</style></head><body>'
+			. '<style>body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#12293b;background:#f5f5f5;line-height:1.45}header{background:#015c8c;color:#fff;padding:18px 18px 16px}header small{display:block;opacity:.8}h1{margin:2px 0 0;font-size:24px}main{max-width:760px;margin:0 auto;padding:12px}nav{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}nav a{background:#fff;border:1px solid #d3d7de;border-radius:999px;padding:8px 13px;color:#12293b;text-decoration:none;font-weight:600;font-size:14px}h2{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:#b44a0f;margin:22px 4px 8px}details{background:#fff;border:1px solid #e4e6ea;border-radius:12px;margin-bottom:10px;overflow:hidden}summary{padding:14px 16px;cursor:pointer;font-weight:700;font-size:17px;list-style:none;min-height:24px}summary span{display:block;font-weight:500;font-size:13px;color:#b44a0f;font-family:ui-monospace,monospace}.step{padding:0 16px 16px}.step svg{width:100%;height:auto;display:block;border-radius:8px;background:#fff;border:1px solid #eef1f4}.step svg text{paint-order:stroke}.step p{margin:8px 0 0;font-size:16px}.step b{color:#b44a0f}.empty{padding:20px;color:#5b6b78}</style></head><body>'
 			. '<header><small>' . $e( $cname ) . '</small><h1>' . $e( sprintf( /* translators: %s: team */ __( 'Playbook %s', 'online-basketball-coach' ), $team['name'] ?? '' ) ) . '</h1></header><main>';
 		if ( ! $plays ) {
 			$h .= '<p class="empty">' . $e( __( 'Er staan nog geen geoefende plays in het playbook.', 'online-basketball-coach' ) ) . '</p>';

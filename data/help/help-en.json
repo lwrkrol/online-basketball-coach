@@ -2,7 +2,7 @@
  "screens": {
   "videos": {
    "title": "Videos",
-   "intro": "Videos from YouTube or Vimeo per topic, from coaches and the editors. At the top is what the editors feature. Filter by topic, age or who posted it. With a video you see what to look for and the chapters (click to jump to that moment), ask a question and use Add to practice to put it in a practice. When posting you choose whether all coaches see it or only you.",
+   "intro": "Videos from YouTube or Vimeo per topic, from coaches and the editors. At the top is what the editors feature. Filter by topic, skill, age or who posted it. The topics are fixed (the themes of the learning pathway, plus Team agreements and Other); a video belongs to one topic and to one or more skills from your library. With a video you see what to look for (with formatting) and the chapters (click to jump to that moment), ask a question and use Add to practice to put it in a practice, optionally from a certain moment (for example 2:30, or pick a chapter); in the court view the video then starts at that moment. When posting you choose whether all coaches see it or only you.",
    "guide": "oefeningen"
   },
   "dashboard": {
@@ -249,6 +249,9 @@
       "Drag offensive players, defenders, the ball, cones and the coach onto the court, or click them to place them in the middle.",
       "Draw a pass, a dribble, a cut or a screen with the lines. Make a curve by dragging the orange points of a line.",
       "Select several elements to move them together.",
+      "With Play below a diagram you see the drill move: the lines appear one by one, in the order in which they were drawn, the players move along and the ball follows passes and dribbles. So draw the lines in the order in which things happen. A line that does not start at a player simply appears.",
+      "Defenders without a line of their own play along automatically: between the ball and the basket, a step towards the ball when their player is one pass away, on the help side when the ball is far away, a close-out while the pass to their player is on its way, helping on a drive that has beaten its defender (the attacker who gets open as a result is then open), around a screen on the ball side, contesting a shot and then boxing out. X1 guards 1, X2 guards 2, and so on. Where you draw a defender (for example denying) stays his starting point. If you want him to do something else, draw his line yourself. A defender without a player of his own (outnumbered) protects the basket and steps in when the ball comes close.",
+      "Attackers without a further line play along too: on a drive they leave the bucket for an open corner or wing (ready for the kick-out), and after a shot the two closest to the basket go for the rebound and the one furthest away gets back. They only react once they can see it: the drive or the shot.",
       "Download a diagram as PNG or SVG."
      ]
     },

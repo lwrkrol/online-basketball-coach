@@ -145,7 +145,7 @@ final class Repository {
 			'ts'       => [ 'created_at', 'updated_at' ],
 		],
 		'videos'               => [
-			'writable' => [ 'topic', 'title', 'url', 'notes', 'chapters', 'skill_id', 'skill_title', 'category_codes', 'visibility', 'pinned', 'created_by' ],
+			'writable' => [ 'topic', 'title', 'url', 'notes', 'chapters', 'skill_id', 'skill_title', 'skill_ids', 'skill_titles', 'category_codes', 'visibility', 'pinned', 'created_by' ],
 			'filters'  => [ 'topic', 'created_by' ],
 			'sort'     => [ 'id' ],
 			'ts'       => [ 'created_at', 'updated_at' ],

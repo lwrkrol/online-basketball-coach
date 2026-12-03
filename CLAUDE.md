@@ -31,8 +31,8 @@ teamindeling, Moneybird.
 
 **Video's** (sinds 1.2.0) is de videowall van TC Portaal, aangepast voor coaches: `includes/Domain/Videos/VideoService.php`.
 Zichtbaarheid `mine` (alleen de coach) of `all` (alle coaches); video's uit de centrale omgeving zijn altijd voor
-iedereen. De sitebeheerder ("redactie") licht uit en mag alles bewerken. Een video bewaart de naam van zijn
-vaardigheid en de codes van zijn leeftijden, zodat andere coaches ze in hun eigen bibliotheek terugzien. Reacties
+iedereen. De sitebeheerder ("redactie") licht uit en mag alles bewerken. Een video bewaart de namen van zijn
+vaardigheden en de codes van zijn leeftijden, zodat andere coaches ze in hun eigen bibliotheek terugzien. Reacties
 staan in de omgeving van de video. Wijzigingen aan de videowall in TC Portaal dus met de hand overnemen.
 
 ## Afspraken
@@ -44,7 +44,7 @@ staan in de omgeving van de video. Wijzigingen aan de videowall in TC Portaal du
 - **Nieuwe teksten** altijd vertalen (en_US en en_GB): `languages/*.po` + `.mo` en de JS-json
   `languages/online-basketball-coach-<locale>-<md5 van assets/app/app.js>.json`. Hulpmiddel in de TC-repo:
   `python3 tools/port-to-obc/missing_strings.py <deze repo>`, dan `en.json` invullen en `--apply en.json`.
-- **Migraties**: eigen nummering (`Migrator::VERSION`, nu 24). Een migratie uit TC Portaal schrijf je hier opnieuw met
+- **Migraties**: eigen nummering (`Migrator::VERSION`, nu 26). Een migratie uit TC Portaal schrijf je hier opnieuw met
   het volgende nummer. Let bij het wijzigen van teksten op `origin_hash`/`central_hash` (zie `v23_terms`), anders
   lijkt een kopie "door de coach aangepast" en volgt hij de bank niet meer.
 - **Claude in de plugin** (pdf lezen, tekeningen herkennen, vertalen): sleutel in wp-admin onder Basketball Coach
@@ -73,8 +73,10 @@ Maakt de commit, tag `v1.2.0`, en in `dist/` de zip en een patch. Versies in dez
 
 ## Gelijktrekken met TC Portaal
 
-- **Laatst gelijkgetrokken**: TC Portaal `v0.69.1` ↔ OBC `1.2.2` (diagramkleuren, vaardigheden als onderdeel,
-  oefening in tabbladen + slider + selectie-export, live leerlijnvoorstel, pdf-indeling/voetteksten/vertalen,
-  termen, opmaak vaardigheidsbeschrijving).
+- **Laatst gelijkgetrokken**: TC Portaal `v0.72.1` ↔ OBC branch `claude/sync-tc-0.72.1` (na 1.2.2): Leerdoel,
+  diagram afspelen (verdediging en aanval spelen mee), termen "maakt een drive", video's met meerdere vaardigheden
+  (`skill_ids` + `skill_titles`, migratie v26), opmaak bij "Waar let je op", video vanaf een startmoment in de
+  training, klikbare links in trainingen, tekeningen in de spelerslink van het playbook. Daarvoor: TC `v0.69.1` ↔
+  OBC `1.2.2`.
 - De gereedschappen staan in de TC-repo (`tools/port-to-obc/`, zie de CLAUDE.md daar). Werk na afloop de regel
   hierboven en die in de TC-repo bij.

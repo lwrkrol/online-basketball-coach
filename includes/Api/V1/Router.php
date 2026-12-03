@@ -200,6 +200,7 @@ final class Router {
 		self::route( "$c/exchange/export", 'POST', static fn( $r, $x ) => ( new \OBC\Domain\Plans\Exchange( $x ) )->export( $b( $r ) ) );
 		self::route( "$c/exchange/import", 'POST', static fn( $r, $x ) => ( new \OBC\Domain\Plans\Exchange( $x ) )->import( $b( $r ) ) );
 		self::route( "$c/playbook/copy", 'POST', static fn( $r, $x ) => $pb( $x )->copy( $b( $r ) ) );
+		self::route( "$c/playbook/plays/$i/svgs", 'POST', static fn( $r, $x ) => $pb( $x )->svgs( (int) $r['id'], $b( $r ) ) );
 		self::route( "$c/playbook/share", 'POST', static fn( $r, $x ) => $pb( $x )->share( $b( $r ) ) );
 		\OBC\Domain\Plans\PlaybookService::register_public();
 		$tr = static fn( $x ) => new \OBC\Domain\Plans\TrainingService( $x );

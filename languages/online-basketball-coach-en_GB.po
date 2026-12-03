@@ -9882,3 +9882,57 @@ msgid ""
 msgstr ""
 "You don't coach a team this season and have no templates of your own, so "
 "there is no practice to add the video to."
+
+msgid "Bekijken vanaf (optioneel)"
+msgstr "Watch from (optional)"
+
+msgid "Bijv. 1 maakt een drive naar binnen en passt naar de hoek"
+msgstr "E.g. 1 drives to the basket and passes to the corner"
+
+msgid "Bijvoorbeeld 2:30"
+msgstr "For example 2:30"
+
+msgid "Diagram afspelen"
+msgstr "Play diagram"
+
+msgid "Leerdoel (optioneel)"
+msgstr "Learning goal (optional)"
+
+msgid ""
+"Minuten en seconden. De link in de training start de video op dat moment."
+msgstr ""
+"Minutes and seconds. The link in the practice starts the video at that "
+"moment."
+
+msgid "Opnieuw"
+msgstr "Again"
+
+msgid "Opnieuw afspelen"
+msgstr "Play again"
+
+msgid "Stop"
+msgstr "Stop"
+
+msgid "Stoppen"
+msgstr "Stop"
+
+msgid "Vaardigheden (een of meer)"
+msgstr "Skills (one or more)"
+
+msgid "Video bekijken"
+msgstr "Watch video"
+
+msgid "Video bekijken vanaf %s"
+msgstr "Watch video from %s"
+
+msgid "vrij"
+msgstr "open"
+
+msgid "De tekst is te lang."
+msgstr "The text is too long."
+
+msgid "Video vanaf %s:"
+msgstr "Video from %s:"
+
+msgid "Vul het startmoment in als minuten:seconden, bijvoorbeeld 2:30."
+msgstr "Enter the start moment as minutes:seconds, for example 2:30."

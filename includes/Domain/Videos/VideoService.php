@@ -120,9 +120,11 @@ final class VideoService {
 		foreach ( $this->ctx->repo( 'categories' )->all() as $c ) {
 			$cats[] = [ 'id' => (int) $c['id'], 'name' => (string) $c['name'] ];
 		}
+		$tmap   = array_column( \OBC\Domain\Plans\PlanService::types_for( $this->ctx ), null, 'id' );
 		$skills = [];
 		foreach ( SkillLibrary::visible_rows( $this->ctx ) as $s ) {
-			$skills[] = [ 'id' => (int) $s['id'], 'title' => (string) $s['title'] ];
+			$t        = ! empty( $s['type_id'] ) ? ( $tmap[ (int) $s['type_id'] ] ?? null ) : null;
+			$skills[] = [ 'id' => (int) $s['id'], 'title' => (string) $s['title'], 'type' => $t ? [ 'id' => (int) $t['id'], 'name' => (string) $t['name'], 'color' => (string) ( $t['color'] ?? '' ) ] : null ];
 		}
 		usort( $skills, static fn( $a, $b ) => strcasecmp( $a['title'], $b['title'] ) );
 		return [
@@ -224,12 +226,21 @@ final class VideoService {
 	}
 
 	/**
-	 * POST videos/{id}/training {training_id, block, minutes?}: the video as a part of one of the coach's trainings
+	 * POST videos/{id}/training {training_id, block, minutes?, start?}: the video as a part of one of the coach's trainings
 	 * (title, link and what to look for).
 	 */
 	public function to_training( int $id, array $in ): array {
-		$r    = $this->row( $id );
-		$text = trim( __( 'Video:', 'online-basketball-coach' ) . ' ' . $r['url'] . "\n\n" . wp_strip_all_tags( (string) $r['notes'] ) );
+		$r     = $this->row( $id );
+		$start = null;
+		if ( '' !== trim( (string) ( $in['start'] ?? '' ) ) ) {
+			$start = self::seconds( is_scalar( $in['start'] ) ? trim( (string) $in['start'] ) : '' );
+			if ( null === $start ) {
+				throw ApiException::invalid( 'invalid_start', __( 'Vul het startmoment in als minuten:seconden, bijvoorbeeld 2:30.', 'online-basketball-coach' ), [ 'field' => 'start' ] );
+			}
+		}
+		$notes = trim( html_entity_decode( wp_strip_all_tags( str_replace( [ '</p>', '<br>', '<br />', '</li>' ], "\n", (string) $r['notes'] ) ), ENT_QUOTES, 'UTF-8' ) );
+		$head  = $start ? sprintf( /* translators: %s: time like 2:30 */ __( 'Video vanaf %s:', 'online-basketball-coach' ), self::clock( $start ) ) : __( 'Video:', 'online-basketball-coach' );
+		$text  = trim( $head . ' ' . self::at( (string) $r['url'], (int) $start ) . "\n\n" . preg_replace( "/\n{3,}/", "\n\n", $notes ) );
 		$item = [ 'exercise_id' => null, 'title' => mb_substr( (string) $r['title'], 0, 160 ), 'text' => mb_substr( $text, 0, 4000 ), 'note' => '', 'minutes' => is_numeric( $in['minutes'] ?? null ) ? max( 0, min( 240, (int) $in['minutes'] ) ) : 0 ];
 		$out  = ( new TrainingService( $this->ctx ) )->append_items( Input::int( $in, 'training_id' ), Input::int( $in, 'block' ), [ $item ] );
 		AuditLogger::log( $this->ctx->club, 'video.to_training', 'video', $id, [ 'training' => Input::int( $in, 'training_id' ) ] );
@@ -252,19 +263,29 @@ final class VideoService {
 			$out['topic'] = Input::enum( $in, 'topic', array_keys( self::topics() ), 'overig' );
 		}
 		if ( $all || array_key_exists( 'notes', $in ) ) {
-			$out['notes'] = Input::text( $in, 'notes', 4000 ) ?: null;
+			$html = is_scalar( $in['notes'] ?? null ) ? \OBC\Domain\Wiki\WikiService::clean( (string) $in['notes'] ) : '';
+			$text = trim( html_entity_decode( wp_strip_all_tags( $html ), ENT_QUOTES, 'UTF-8' ) );
+			if ( mb_strlen( $text ) > 4000 || strlen( $html ) > 20000 ) {
+				throw ApiException::invalid( 'too_long', __( 'De tekst is te lang.', 'online-basketball-coach' ), [ 'field' => 'notes' ] );
+			}
+			$out['notes'] = '' === $text ? null : $html;
 		}
 		if ( $all || array_key_exists( 'visibility', $in ) ) {
 			$out['visibility'] = Input::enum( $in, 'visibility', self::VISIBILITY, 'all' );
 		}
-		if ( $all || array_key_exists( 'skill_id', $in ) ) {
-			$sid  = Input::int( $in, 'skill_id' );
+		if ( $all || array_key_exists( 'skill_ids', $in ) || array_key_exists( 'skill_id', $in ) ) {
+			$ids  = array_key_exists( 'skill_ids', $in ) ? array_map( 'intval', (array) ( $in['skill_ids'] ?? [] ) ) : [ Input::int( $in, 'skill_id' ) ];
+			$ids  = array_slice( array_values( array_unique( array_filter( $ids ) ) ), 0, 20 );
 			$rows = array_column( SkillLibrary::visible_rows( $this->ctx ), null, 'id' );
-			if ( $sid && ! isset( $rows[ $sid ] ) ) {
-				throw ApiException::invalid( 'invalid_skill', __( 'Kies een vaardigheid uit de bibliotheek.', 'online-basketball-coach' ), [ 'field' => 'skill_id' ] );
+			if ( array_diff( $ids, array_map( 'intval', array_keys( $rows ) ) ) ) {
+				throw ApiException::invalid( 'invalid_skill', __( 'Kies een vaardigheid uit de bibliotheek.', 'online-basketball-coach' ), [ 'field' => 'skill_ids' ] );
 			}
-			$out['skill_id']    = $sid ?: null;
-			$out['skill_title'] = $sid ? mb_substr( (string) $rows[ $sid ]['title'], 0, 160 ) : null;
+			// The names go with the video, so other coaches find the skills in their own library.
+			$titles               = array_map( static fn( $i ) => mb_substr( (string) $rows[ $i ]['title'], 0, 160 ), $ids );
+			$out['skill_ids']     = $ids ? implode( ',', $ids ) : null;
+			$out['skill_titles']  = $ids ? wp_json_encode( $titles ) : null;
+			$out['skill_id']      = $ids[0] ?? null;
+			$out['skill_title']   = $titles[0] ?? null;
 		}
 		if ( $all || array_key_exists( 'category_ids', $in ) ) {
 			$codes = [];
@@ -294,6 +315,32 @@ final class VideoService {
 			$out['pinned'] = empty( $in['pinned'] ) ? 0 : 1;
 		}
 		return $out;
+	}
+
+	/** The video's skills as [id in the poster's library, name], in the chosen order (older videos: the single skill). */
+	public static function skill_pairs( array $r ): array {
+		$ids    = array_values( array_filter( array_map( 'intval', explode( ',', (string) ( $r['skill_ids'] ?? '' ) ) ) ) );
+		$titles = json_decode( (string) ( $r['skill_titles'] ?? '' ), true );
+		if ( $ids && is_array( $titles ) && count( $titles ) === count( $ids ) ) {
+			return array_map( static fn( $i, $t ) => [ $i, (string) $t ], $ids, $titles );
+		}
+		return ! empty( $r['skill_title'] ) ? [ [ (int) $r['skill_id'], (string) $r['skill_title'] ] ] : [];
+	}
+
+	/** 150 => "2:30", 3725 => "1:02:05". */
+	public static function clock( int $s ): string {
+		$h = intdiv( $s, 3600 );
+		$m = intdiv( $s % 3600, 60 );
+		return ( $h ? $h . ':' . str_pad( (string) $m, 2, '0', STR_PAD_LEFT ) : (string) $m ) . ':' . str_pad( (string) ( $s % 60 ), 2, '0', STR_PAD_LEFT );
+	}
+
+	/** The link that starts the video at $s seconds (YouTube: t=…, Vimeo: #t=…s). */
+	public static function at( string $url, int $s ): string {
+		$p = self::provider( $url );
+		if ( ! $p || $s <= 0 ) {
+			return $url;
+		}
+		return 'youtube' === $p[0] ? 'https://youtu.be/' . $p[1] . '?t=' . $s : 'https://vimeo.com/' . $p[1] . '#t=' . $s . 's';
 	}
 
 	/** "2:32", "1:02:05" or a number of seconds; null when it is none of these. */
@@ -337,11 +384,11 @@ final class VideoService {
 		foreach ( array_filter( explode( ',', (string) $r['category_codes'] ) ) as $code ) {
 			$cats[] = $this->mycats[ strtoupper( $code ) ] ?? [ 'id' => 0, 'name' => $code ];
 		}
-		$skill = null;
-		if ( ! empty( $r['skill_title'] ) ) {
-			$sid   = (int) $r['skill_id'];
-			$mine  = isset( $this->myskills[ $sid ] ) && $this->myskills[ $sid ] === mb_strtolower( trim( (string) $r['skill_title'] ) ) ? $sid : (int) ( array_search( mb_strtolower( trim( (string) $r['skill_title'] ) ), $this->myskills, true ) ?: 0 );
-			$skill = [ 'id' => $mine ?: null, 'title' => (string) $r['skill_title'] ];
+		$skills = [];
+		foreach ( self::skill_pairs( $r ) as [ $sid, $title ] ) {
+			$low      = mb_strtolower( trim( $title ) );
+			$mine     = isset( $this->myskills[ $sid ] ) && $this->myskills[ $sid ] === $low ? $sid : (int) ( array_search( $low, $this->myskills, true ) ?: 0 );
+			$skills[] = [ 'id' => $mine ?: null, 'title' => $title ];
 		}
 		[ $prov ] = self::provider( (string) $r['url'] ) ?? [ null ];
 		$out      = [
@@ -351,7 +398,8 @@ final class VideoService {
 			'topic_name'    => self::topics()[ $r['topic'] ] ?? '',
 			'url'           => (string) $r['url'],
 			'provider'      => $prov,
-			'skill'         => $skill,
+			'skill'         => $skills[0] ?? null,
+			'skills'        => $skills,
 			'categories'    => $cats,
 			'visibility'    => (string) $r['visibility'],
 			'pinned'        => (bool) (int) $r['pinned'],
