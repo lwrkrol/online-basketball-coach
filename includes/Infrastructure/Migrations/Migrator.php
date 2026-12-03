@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Migrator {
 
-	public const VERSION = 24;
+	public const VERSION = 26;
 
 	public static function maybe_migrate(): void {
 		if ( (int) get_option( 'obc_db_version', 0 ) >= self::VERSION ) {
@@ -56,6 +56,8 @@ final class Migrator {
 			22 => [ self::class, 'v22_strip_pdf_footers' ],
 			23 => [ self::class, 'v23_terms' ],
 			24 => [ self::class, 'v24_videos' ],
+			25 => [ self::class, 'v25_drive_terms' ],
+			26 => [ self::class, 'v26_video_skills' ],
 		];
 	}
 
@@ -122,9 +124,37 @@ final class Migrator {
 	 * exercises, the skill library, skills in the opleidingsplannen and the leerlijn versions.
 	 */
 	public static function v23_terms(): void {
+		self::rewrite_terms( [ 'afwerk', 'dump%off', 'af te werken', 'afgewerkt', 'werken af', 'werkt af' ] );
+	}
+
+	/** v25: "maakt een drive" instead of "drijft" (and its other forms), in the same places as v23. */
+	public static function v25_drive_terms(): void {
+		self::rewrite_terms( [ 'drijf', 'drijv' ] );
+	}
+
+	/** v26: a video may belong to several skills (skill_ids, comma separated, with their names in skill_titles); the single skill moves into it. */
+	public static function v26_video_skills(): void {
 		global $wpdb;
-		$like  = "LIKE '%%afwerk%%' OR %s LIKE '%%dump%%off%%' OR %s LIKE '%%af te werken%%' OR %s LIKE '%%afgewerkt%%' OR %s LIKE '%%werken af%%' OR %s LIKE '%%werkt af%%'";
-		$where = static fn( array $cols ) => implode( ' OR ', array_map( static fn( $c ) => sprintf( "{$c} {$like}", $c, $c, $c, $c, $c ), $cols ) );
+		$t = $wpdb->prefix . 'obc_videos';
+		if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $t ) ) !== $t ) {
+			return;
+		}
+		$have = (array) $wpdb->get_col( "SHOW COLUMNS FROM {$t}" ); // phpcs:ignore
+		if ( ! in_array( 'skill_ids', $have, true ) ) {
+			$wpdb->query( "ALTER TABLE {$t} ADD COLUMN skill_ids varchar(500) DEFAULT NULL AFTER skill_title" ); // phpcs:ignore
+		}
+		if ( ! in_array( 'skill_titles', $have, true ) ) {
+			$wpdb->query( "ALTER TABLE {$t} ADD COLUMN skill_titles text DEFAULT NULL AFTER skill_ids" ); // phpcs:ignore
+		}
+		foreach ( (array) $wpdb->get_results( "SELECT id, skill_id, skill_title FROM {$t} WHERE skill_title IS NOT NULL AND skill_title <> '' AND ( skill_ids IS NULL OR skill_ids = '' )", ARRAY_A ) as $r ) { // phpcs:ignore
+			$wpdb->update( $t, [ 'skill_ids' => (string) (int) $r['skill_id'], 'skill_titles' => wp_json_encode( [ (string) $r['skill_title'] ] ) ], [ 'id' => (int) $r['id'] ] );
+		}
+	}
+
+	/** Applies Terms to the texts that contain one of the fragments (SQL LIKE, % allowed). */
+	private static function rewrite_terms( array $fragments ): void {
+		global $wpdb;
+		$where = static fn( array $cols ) => implode( ' OR ', array_merge( ...array_map( static fn( $c ) => array_map( static fn( $f ) => "{$c} LIKE '%" . esc_sql( $f ) . "%'", $fragments ), $cols ) ) );
 		$tables = [
 			'exercises'     => [ 'title', 'tags', 'goal', 'description', 'variation', 'question', 'coaching', 'effect', 'diagrams', 'media' ],
 			'skill_library' => [ 'title', 'tags', 'description', 'points', 'media' ],
@@ -194,6 +224,8 @@ final class Migrator {
 				chapters text DEFAULT NULL,
 				skill_id bigint(20) unsigned DEFAULT NULL,
 				skill_title varchar(160) DEFAULT NULL,
+				skill_ids varchar(500) DEFAULT NULL,
+				skill_titles text DEFAULT NULL,
 				category_codes varchar(255) DEFAULT NULL,
 				visibility varchar(10) NOT NULL DEFAULT 'all',
 				pinned tinyint(1) NOT NULL DEFAULT 0,

@@ -2,7 +2,7 @@
  "screens": {
   "videos": {
    "title": "Video’s",
-   "intro": "Video's van YouTube of Vimeo per onderwerp, van coaches en van de redactie. Bovenaan staat wat de redactie uitlicht. Filter op onderwerp, leeftijd of wie hem plaatste. Bij een video zie je waar je op let en de hoofdstukken (klik om naar dat moment te springen), stel je een vraag en zet je hem met Toevoegen aan training in een training. Bij het plaatsen kies je of alle coaches hem zien of alleen jij.",
+   "intro": "Video's van YouTube of Vimeo per onderwerp, van coaches en van de redactie. Bovenaan staat wat de redactie uitlicht. Filter op onderwerp, vaardigheid, leeftijd of wie hem plaatste. De onderwerpen staan vast (de thema's van de leerlijn, plus Teamafspraken en Overig); een video hoort bij één onderwerp en bij een of meer vaardigheden uit je bibliotheek. Bij een video zie je waar je op let (met opmaak) en de hoofdstukken (klik om naar dat moment te springen), stel je een vraag en zet je hem met Toevoegen aan training in een training, eventueel vanaf een bepaald moment (bijvoorbeeld 2:30, of kies een hoofdstuk); in de zaalversie start de video dan op dat moment. Bij het plaatsen kies je of alle coaches hem zien of alleen jij.",
    "guide": "oefeningen"
   },
   "dashboard": {
@@ -364,6 +364,9 @@
       "Sleep aanvallers, verdedigers, de bal, pionnen en de coach naar het veld, of klik erop om ze in het midden te zetten.",
       "Teken een pass, een dribbel, een cut of een screen met de lijnen. Een bocht maak je door de oranje punten van een lijn te verslepen.",
       "Selecteer meerdere elementen om ze samen te verplaatsen.",
+      "Met Afspelen onder een diagram zie je de oefening bewegen: de lijnen komen één voor één in beeld, in de volgorde waarin ze getekend zijn, de spelers lopen mee en de bal gaat mee met passes en dribbels. Teken de lijnen dus in de volgorde waarin het gebeurt. Een lijn die bij geen speler begint, verschijnt alleen.",
+      "Verdedigers zonder eigen lijn spelen bij Afspelen vanzelf mee: tussen de bal en de basket, een stap naar de bal als hun man één pass weg is, aan de helpkant als de bal ver weg is, een close-out als de pass naar hun man onderweg is, helpen op een drive die zijn verdediger voorbij is (bij de aanvaller die daardoor vrijkomt staat dan vrij), om een screen heen aan de kant van de bal, een schot betwisten en daarna uitboxen. X1 verdedigt 1, X2 verdedigt 2, enzovoort. Waar je een verdediger tekent (bijvoorbeeld in deny) blijft zijn uitgangspunt. Wil je dat hij iets anders doet, teken dan zelf zijn lijn. Een verdediger zonder eigen man (man-minder) beschermt de basket en stapt in als de bal dichtbij komt.",
+      "Aanvallers zonder verdere lijn spelen ook mee: bij een drive gaan ze uit de bucket naar een vrije hoek of vleugel (klaar voor de kick-out), en na een schot gaan de twee die het dichtst bij de basket staan naar de rebound en loopt de verste terug. Ze reageren pas als ze het kunnen zien: de drive of het schot.",
       "Download een diagram als PNG of SVG."
      ]
     },

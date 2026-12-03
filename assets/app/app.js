@@ -3,7 +3,7 @@
 (function () {
 	'use strict';
 
-	const { createElement: h, Fragment, useState, useEffect, useCallback, useRef } = wp.element;
+	const { createElement: h, Fragment, useState, useEffect, useCallback, useRef, useMemo } = wp.element;
 	const i18n = wp.i18n || {};
 	/* The product name in texts becomes the name of the site (OBC_CONFIG.brand, the site address by default). */
 	const BRAND_KEEP = ['Afbeeldingen worden gedownload van onlinebasketballcoach.nl; die site moet bereikbaar zijn.', 'Oefeningen van onlinebasketballcoach.nl'];
@@ -2286,6 +2286,295 @@
 			dgShapes(objs, () => ({}), () => false, null));
 	}
 
+	/**
+	 * Playing a diagram: the lines are acted out one by one in the order they were drawn. A movement, dribble or
+	 * screen line moves the player at its start (or the player who did the previous line, when it continues from it);
+	 * a pass sends the ball to the player nearest its end. The ball starts with the player drawn "with ball", or with
+	 * whoever passes or dribbles first. Lines appear while they are played. Times in seconds.
+	 */
+	function dgAnimPlan(objects) {
+		const objs = (objects || []).map((o, i) => Object.assign({ id: 'r' + i }, o));
+		const pos = {};
+		objs.forEach((o) => { if (o.kind === 'player') pos[o.id] = { x: o.x, y: o.y }; });
+		// Nearest player; one who already moved counts as a bit further, so a line from a drawn player stays his.
+		const moved = {};
+		const near = (p, max, fresh) => { let best = null, bd = max; Object.keys(pos).forEach((id) => { const d = Math.hypot(pos[id].x - p.x, pos[id].y - p.y) + (fresh && moved[id] ? 4 : 0); if (d < bd) { bd = d; best = id; } }); return best; };
+		let holder = (objs.find((o) => o.kind === 'player' && o.style === 'ball') || {}).id || null;
+		const mball = objs.find((o) => o.kind === 'misc' && o.what === 'ball');
+		if (!holder && mball) holder = near(mball, 12);
+		const steps = []; let t = 0.6, hasBall = !!holder;
+		objs.forEach((o) => {
+			if (o.kind !== 'line' || !o.nodes || o.nodes.length < 2) return;
+			const pts = dgSample(o.nodes), cum = [0];
+			for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y));
+			const L = cum[cum.length - 1] || 1, start = pts[0], end = pts[pts.length - 1];
+			// The player at its start; else the one who ended an earlier line there (latest first); else a player a bit further off.
+			let owner = near(start, 9, true);
+			if (!owner) { const c = steps.slice().reverse().find((q) => Math.hypot(q.end.x - start.x, q.end.y - start.y) < 6 && (q.kind === 'pass' ? q.to : q.owner)); if (c) owner = c.kind === 'pass' ? c.to : c.owner; }
+			if (!owner) owner = near(start, 13);
+			const kind = o.type === 'pass' ? 'pass' : 'move';
+			const dur = kind === 'pass' ? Math.min(1.2, Math.max(0.5, 0.35 + L / 90)) : Math.min(2.2, Math.max(0.8, 0.5 + L / 45));
+			const s = { id: o.id, kind, type: o.type, owner, pts, cum, L, end, t0: t, t1: t + dur };
+			if (kind === 'pass') {
+				if (!holder && owner) holder = owner;
+				s.from = owner || holder; s.to = near(end, 12); hasBall = true;
+			} else {
+				if (o.type === 'dribble' && owner && !holder) { holder = owner; hasBall = true; }
+				if (owner) { pos[owner] = { x: end.x, y: end.y }; moved[owner] = true; }
+			}
+			steps.push(s); t = s.t1 + 0.25;
+		});
+		// A pass that ends at the basket is a shot; a last dribble that ends near the basket is a drive with a finish.
+		const ballSteps = steps.filter((s) => s.kind === 'pass' || s.type === 'dribble');
+		steps.forEach((s) => {
+			if (s.kind === 'pass' && !s.to && Math.hypot(s.end.x - DG_BASKET.x, s.end.y - DG_BASKET.y) < 9) s.shot = true;
+			if (s.type === 'dribble' && s === ballSteps[ballSteps.length - 1] && Math.hypot(s.end.x - DG_BASKET.x, s.end.y - DG_BASKET.y) < 16) { s.finish = true; t = Math.max(t, s.t1 + 0.7); }
+		});
+		// holder is only set before the first pass or dribble: it is who has the ball at the start.
+		const plan = { steps, dur: t + 1.2, holder, ball: hasBall };
+		plan.track = plan.ball ? dgDefense(objs, plan) : null;
+		return plan;
+	}
+
+	/** The attacked basket (at the top of the drawing). */
+	const DG_BASKET = { x: 75, y: 15.75 };
+	const dgUnit = (a, b) => { const dx = b.x - a.x, dy = b.y - a.y, l = Math.hypot(dx, dy) || 1; return { x: dx / l, y: dy / l, l }; };
+	const dgLerp = (a, b, f) => ({ x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f });
+
+	/**
+	 * What the attack does at time t: positions, the ball, lines drawn so far. flight: a pass on its way (to = the
+	 * receiver, shot = a shot); shotAt: when the ball left for the basket (shot or finish).
+	 */
+	function dgAnimState(objs, plan, t) {
+		const pos = {}, part = {};
+		objs.forEach((o) => { if (o.kind === 'player') pos[o.id] = { x: o.x, y: o.y }; });
+		let holder = plan.holder, ball = null, dribbling = null, flight = null, shotAt = null, shooter = null;
+		const ease = (f) => (f < 0.5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2);
+		plan.steps.forEach((s) => {
+			if (t < s.t0) { part[s.id] = 0; return; }
+			const raw = Math.min(1, (t - s.t0) / (s.t1 - s.t0)), f = ease(raw), p = dgAt(s, f);
+			part[s.id] = raw >= 1 ? 1 : { f, p };
+			if (s.kind === 'pass') {
+				if (s.shot) { shotAt = s.t0; shooter = s.from; }
+				if (raw < 1) { holder = null; ball = { x: p.x, y: p.y }; flight = { to: s.to, shot: !!s.shot, from: s.from }; } else { holder = s.to; ball = s.to ? null : { x: s.end.x, y: s.end.y }; flight = null; }
+			} else if (s.owner) {
+				// A loose ball (a pass that reached no one) goes with the player who starts next to it.
+				if (!holder && ball && !shotAt && Math.hypot(ball.x - s.pts[0].x, ball.y - s.pts[0].y) < 8) { holder = s.owner; ball = null; }
+				pos[s.owner] = { x: p.x, y: p.y };
+				if (raw < 1 && s.type === 'dribble' && s.owner === holder) dribbling = t - s.t0;
+				// The finish: after the drive the ball goes up to the basket.
+				if (s.finish && raw >= 1 && s.owner === holder) {
+					const g = Math.min(1, (t - s.t1) / 0.45), from = { x: pos[s.owner].x + 3.6, y: pos[s.owner].y - 3.6 };
+					shotAt = s.t1; shooter = s.owner;
+					if (g > 0) { holder = null; ball = { x: from.x + (DG_BASKET.x - from.x) * g, y: from.y + (DG_BASKET.y - from.y) * g - 6 * Math.sin(g * Math.PI) }; flight = g < 1 ? { shot: true, from: s.owner } : null; }
+				}
+			}
+		});
+		return { pos, part, holder, ball, dribbling, flight, shotAt, shooter };
+	}
+
+	/**
+	 * The defenders without lines of their own play along, after the rules of the TC (situations 1–11): on the ball
+	 * between ball and basket; one pass away in the gap; at the help side between ball, man and basket; a close-out
+	 * when the pass to their man is on its way; back on the shortest line when beaten; the nearest helper steps into
+	 * the line of a drive that beat its defender (his man is then free) and recovers when the ball is gone; around a
+	 * screen on the ball side (over); the nearest defender contests a shot, the others box out and then go to the
+	 * ball. A defender is matched to an attacker by number (X1 – 1), otherwise to the nearest one. Where the coach
+	 * drew him (for instance in deny) stays his own place relative to that, until his task changes. They react a
+	 * moment late, so a quick drive can beat them. A defender without a man (man-minder, 26 and 28) protects the
+	 * basket on the line to the ball and steps up to stop the ball close to the basket. Returns positions per tick of
+	 * 1/30 s, of these defenders and of the attackers who play along (see attack below).
+	 */
+	function dgDefense(objs, plan) {
+		const owners = {};
+		plan.steps.forEach((s) => { if (s.owner) owners[s.owner] = true; });
+		const att = objs.filter((o) => o.kind === 'player' && (o.style === 'attack' || o.style === 'ball'));
+		const defs = objs.filter((o) => o.kind === 'player' && o.style === 'defense' && !owners[o.id]);
+		const allDefs = objs.filter((o) => o.kind === 'player' && o.style === 'defense');
+		const shots = plan.steps.some((s) => s.shot || s.finish), drives = plan.steps.some((s) => s.type === 'dribble');
+		if (!att.length || (!defs.length && !shots && !drives)) return null;
+		// Matching: X1 guards 1; the rest to the nearest free attacker.
+		const man = {}, taken = {};
+		const num = (l) => { const m = String(l || '').match(/(\d+)/); return m ? m[1] : null; };
+		allDefs.forEach((d) => { const n = num(d.label), a = n && att.find((x) => num(x.label) === n && !taken[x.id]); if (a) { man[d.id] = a.id; taken[a.id] = true; } });
+		allDefs.filter((d) => !man[d.id]).map((d) => att.filter((a) => !taken[a.id]).map((a) => ({ d, a, k: Math.hypot(a.x - d.x, a.y - d.y) }))).reduce((x, y) => x.concat(y), []).sort((p, q) => p.k - q.k)
+			.forEach(({ d, a, k }) => { if (!man[d.id] && !taken[a.id] && k < 45) { man[d.id] = a.id; taken[a.id] = true; } });
+		const B = DG_BASKET, dt = 1 / 30, LAG = 0.2, n = Math.ceil(plan.dur / dt) + 1;
+		const cur = {}, role0 = {}, off = {}, changed = {};
+		defs.forEach((d) => { cur[d.id] = { x: d.x, y: d.y }; });
+		let helper = null;
+		const ballAt = (st) => st.ball || (st.holder && st.pos[st.holder] ? st.pos[st.holder] : null);
+		// The place of defender d at time tt, given the state of the attack (seen a moment late) and the ball now.
+		const target = (d, st, late) => {
+			const a = man[d.id], A = a && late.pos[a];
+			if (st.shotAt != null && st.flight && st.flight.shot) {
+				// 10: the nearest defender contests the shot.
+				const S = st.pos[st.shooter], near = S && defs.slice().sort((p, q) => Math.hypot(cur[p.id].x - S.x, cur[p.id].y - S.y) - Math.hypot(cur[q.id].x - S.x, cur[q.id].y - S.y))[0];
+				if (near && near.id === d.id) { const u = dgUnit(S, B); return { role: 'contest', p: { x: S.x + u.x * 4, y: S.y + u.y * 4 }, v: 55 }; }
+			}
+			if (st.shotAt != null) {
+				// 11: box out (between his man and the basket), then to the ball.
+				if (!A) return { role: 'box', p: dgLerp(cur[d.id], B, 0.3), v: 35 };
+				const u = dgUnit(A, B), box = { x: A.x + u.x * 4.5, y: A.y + u.y * 4.5 };
+				return { role: 'box', p: st.flight ? box : dgLerp(box, B, 0.35), v: 45 };
+			}
+			// 26 and 28: without a man (man-minder): protect the basket on the line to the ball and slow the ball down;
+			// close to the basket he steps up to stop it, the pass then goes to the free player.
+			if (!A) {
+				const Bl = ballAt(st);
+				if (!Bl) return { role: 'free', p: cur[d.id], v: 0 };
+				const u = dgUnit(B, Bl);
+				return { role: 'basket', p: u.l < 30 ? { x: Bl.x - u.x * 5, y: Bl.y - u.y * 5 } : { x: B.x + u.x * Math.min(14, u.l * 0.4), y: B.y + u.y * Math.min(14, u.l * 0.4) }, v: 50 };
+			}
+			// 4: close-out while the pass to his man is on its way; stop short so he can still react to a drive.
+			if (st.flight && st.flight.to === a) { const u = dgUnit(A, B); return { role: 'closeout', p: { x: A.x + u.x * 7, y: A.y + u.y * 7 }, v: 65 }; }
+			// 6: the helper steps into the line of the drive.
+			if (helper === d.id && st.holder) { const H = late.pos[st.holder], u = dgUnit(H, B); return { role: 'help', p: { x: H.x + u.x * Math.min(8, u.l * 0.5), y: H.y + u.y * Math.min(8, u.l * 0.5) }, v: 55 }; }
+			// 1 and 5: on the ball, between ball and basket (also the short way back when beaten).
+			if (st.holder === a) { const u = dgUnit(A, B); return { role: 'ball', p: { x: A.x + u.x * Math.min(8, u.l * 0.45), y: A.y + u.y * Math.min(8, u.l * 0.45) }, v: 42 }; }
+			const Bl = ballAt(st);
+			if (!Bl) return { role: 'one', p: A, v: 0 };
+			const u = dgUnit(A, B);
+			// 2: one pass away: a step towards the ball and the basket (the gap). 3 and 8: further away, at the help
+			// side between man, ball and basket; a cutting man is followed the same way.
+			if (Math.hypot(A.x - Bl.x, A.y - Bl.y) <= 60) { const g = dgLerp(A, Bl, 0.25); return { role: 'one', p: { x: g.x + u.x * 5, y: g.y + u.y * 5 }, v: 42 }; }
+			const m = dgLerp(Bl, B, 0.6);
+			return { role: 'helpside', p: dgLerp(A, m, 0.5), v: 42 };
+		};
+		// The attackers without lines still to come play along too (rules 19, 20 and 24): out of the lane during a drive
+		// (to the nearest free corner or wing, ready for the kick-out), and after a shot the two nearest crash to the
+		// basket while the one furthest away gets back. Each reacts once he can see it: the drive or the shot.
+		const later = (a, tt) => plan.steps.some((s) => s.t1 > tt && (s.owner === a || s.to === a || s.from === a));
+		const SPOTS = [{ x: 10, y: 14 }, { x: 140, y: 14 }, { x: 22, y: 46 }, { x: 128, y: 46 }, { x: 75, y: 66 }];
+		const acur = {}, ahist = [];
+		let crash = null;
+		const attack = (st, tt) => {
+			const out = {};
+			att.forEach((a) => {
+				if (later(a.id, tt) || (a.id === st.holder && !acur[a.id])) return;
+				const c = acur[a.id] || st.pos[a.id];
+				let goal = null, v = 40;
+				if (st.shotAt != null && tt >= st.shotAt + 0.15) {
+					if (!crash) {
+						const idle = att.filter((x) => x.id !== st.shooter && !later(x.id, tt)).map((x) => ({ id: x.id, k: Math.hypot((acur[x.id] || st.pos[x.id]).x - B.x, (acur[x.id] || st.pos[x.id]).y - B.y) })).sort((p, q) => p.k - q.k);
+						crash = { in: idle.filter((x) => x.k < 50).slice(0, 2).map((x) => x.id), back: idle.length >= 3 && idle[idle.length - 1].k > 35 ? idle[idle.length - 1].id : null };
+					}
+					if (crash.in.indexOf(a.id) >= 0) { const u = dgUnit(B, c); goal = { x: B.x + u.x * 8, y: Math.max(B.y + 2, B.y + u.y * 8) }; }
+					else if (crash.back === a.id) { goal = { x: 75, y: Math.max(c.y, 125) }; v = 45; }
+				} else if (st.dribbling != null && st.holder && Math.hypot(st.pos[st.holder].x - B.x, st.pos[st.holder].y - B.y) < 55 && Math.abs(c.x - B.x) < 18 && c.y < 58) {
+					const H = st.pos[st.holder], others = att.filter((x) => x.id !== a.id).map((x) => acur[x.id] || st.pos[x.id]);
+					goal = SPOTS.filter((p) => Math.hypot(p.x - H.x, p.y - H.y) > 20 && others.every((o) => Math.hypot(o.x - p.x, o.y - p.y) > 12)).sort((p, q) => Math.hypot(p.x - c.x, p.y - c.y) - Math.hypot(q.x - c.x, q.y - c.y))[0] || null;
+				}
+				if (goal || acur[a.id]) {
+					const u = goal ? dgUnit(c, goal) : { l: 0 }, step = Math.min(u.l, v * dt);
+					acur[a.id] = u.l > 0.05 ? { x: c.x + u.x * step, y: c.y + u.y * step } : c;
+					out[a.id] = acur[a.id];
+				}
+			});
+			return out;
+		};
+		const ticks = [];
+		for (let k = 0; k < n; k++) {
+			const tt = k * dt, st = dgAnimState(objs, plan, tt), late = dgAnimState(objs, plan, Math.max(0, tt - LAG));
+			const amove = attack(st, tt);
+			ahist.push(amove);
+			Object.assign(st.pos, amove);
+			Object.assign(late.pos, ahist[Math.max(0, k - Math.round(LAG / dt))]);
+			// 6 and 7: a helper while a drive has beaten its defender close to the basket; afterwards he recovers.
+			const H = st.holder && st.pos[st.holder], dh = H && allDefs.find((d) => man[d.id] === st.holder);
+			const dhPos = dh && (cur[dh.id] || st.pos[dh.id]);
+			const beaten = H && (!dhPos || Math.hypot(dhPos.x - B.x, dhPos.y - B.y) > Math.hypot(H.x - B.x, H.y - B.y) + 2);
+			if (H && st.dribbling != null && beaten && Math.hypot(H.x - B.x, H.y - B.y) < 55) {
+				if (!helper) {
+					const P = dgLerp(H, B, 0.4);
+					const c = defs.filter((d) => !dh || d.id !== dh.id).map((d) => ({ d, k: Math.hypot(cur[d.id].x - P.x, cur[d.id].y - P.y) })).sort((p, q) => p.k - q.k)[0];
+					if (c && c.k < 45) helper = c.d.id;
+				}
+			} else if (!st.dribbling) helper = null;
+			const free = helper && man[helper] && st.holder !== man[helper] ? man[helper] : null;
+			defs.forEach((d) => {
+				const g = target(d, st, late);
+				if (k === 0) { role0[d.id] = g.role; off[d.id] = { x: d.x - g.p.x, y: d.y - g.p.y }; }
+				if (g.role !== role0[d.id] && changed[d.id] == null) changed[d.id] = tt;
+				// His drawn place relative to the rule, fading out once his task changes.
+				const fade = changed[d.id] == null ? 1 : Math.max(0, 1 - (tt - changed[d.id]) / 0.6);
+				const goal = { x: g.p.x + off[d.id].x * fade, y: g.p.y + off[d.id].y * fade };
+				if (tt >= (plan.steps[0] ? plan.steps[0].t0 : 0) && g.v > 0) {
+					const c = cur[d.id], u = dgUnit(c, goal), step = Math.min(u.l, g.v * dt);
+					if (u.l > 0.05) cur[d.id] = { x: c.x + u.x * step, y: c.y + u.y * step };
+				}
+				// 9: around a screen (and any other attacker) instead of through him, on the side of the ball.
+				att.forEach((a) => {
+					if (a.id === man[d.id]) return;
+					const S = st.pos[a.id], c = cur[d.id], dd = Math.hypot(c.x - S.x, c.y - S.y);
+					if (dd < 6.5) { const u = dd > 0.01 ? { x: (c.x - S.x) / dd, y: (c.y - S.y) / dd } : { x: 0, y: 1 }, push = Math.min(6.5 - dd, 1.6); cur[d.id] = { x: c.x + u.x * push, y: c.y + u.y * push }; }
+				});
+			});
+			const snap = {};
+			defs.forEach((d) => { snap[d.id] = { x: cur[d.id].x, y: cur[d.id].y }; });
+			Object.keys(amove).forEach((id) => { snap[id] = amove[id]; });
+			ticks.push({ pos: snap, free });
+		}
+		return { dt, ticks };
+	}
+	const dgAt = (s, f) => {
+		const d = f * s.L; let i = 1;
+		while (i < s.cum.length - 1 && s.cum[i] < d) i++;
+		const a = s.pts[i - 1], b = s.pts[i], seg = (s.cum[i] - s.cum[i - 1]) || 1, r = Math.max(0, Math.min(1, (d - s.cum[i - 1]) / seg));
+		return { x: a.x + (b.x - a.x) * r, y: a.y + (b.y - a.y) * r, i };
+	};
+	/** The objects of a diagram at time t of its plan: players moved, lines drawn so far, the ball. */
+	function dgAnimFrame(objects, plan, t) {
+		const objs = (objects || []).map((o, i) => Object.assign({ id: 'r' + i }, o));
+		const st = dgAnimState(objs, plan, t), pos = st.pos, part = st.part, holder = st.holder, ball = st.ball, dribbling = st.dribbling;
+		// The defenders who play along (dgDefense), and the attacker who is free because his defender helps.
+		const tick = plan.track && plan.track.ticks[Math.max(0, Math.min(plan.track.ticks.length - 1, Math.round(t / plan.track.dt)))];
+		if (tick) Object.keys(tick.pos).forEach((id) => { pos[id] = tick.pos[id]; });
+		const out = [];
+		if (tick && tick.free && pos[tick.free]) out.push({ kind: 'misc', what: 'text', x: pos[tick.free].x, y: pos[tick.free].y - 8.5, rot: 0, label: __('vrij', 'online-basketball-coach'), color: 'orange', id: 'anim-free' });
+		objs.forEach((o) => {
+			if (o.kind === 'player') out.push(Object.assign({}, o, pos[o.id]));
+			else if (o.kind === 'line') {
+				const v = part[o.id];
+				if (v === 1 || v === undefined) out.push(o);
+				else if (v && v.f > 0.01) {
+					const s = plan.steps.find((x) => x.id === o.id), pts = s.pts.slice(0, v.p.i).concat([v.p]);
+					if (pts.length > 1) out.push(Object.assign({}, o, { nodes: pts.map((q, k) => ({ t: k ? 'L' : 'M', x: q.x, y: q.y })) }));
+				}
+			} else if (!(o.what === 'ball' && plan.ball)) out.push(o);
+		});
+		if (plan.ball) {
+			const b = ball || (holder && pos[holder] ? { x: pos[holder].x + 3.6, y: pos[holder].y - 3.6 + (dribbling != null ? 3 * Math.abs(Math.sin(dribbling * 9)) : 0) } : null);
+			if (b) out.push({ kind: 'misc', what: 'ball', x: b.x, y: b.y, rot: 0, id: 'anim-ball' });
+		}
+		return out;
+	}
+	/** Does this diagram have something to play? */
+	const dgPlayable = (dg) => !!(dg && (dg.objects || []).some((o) => o.kind === 'line' && o.nodes && o.nodes.length > 1));
+
+	/** A diagram with a play button: plays the lines in drawn order, then shows the result with "Opnieuw". */
+	function DiagramPlay({ value, maxHeight, onZoom, zoomLabel }) {
+		const plan = useMemo(() => (dgPlayable(value) ? dgAnimPlan(value.objects) : null), [value]);
+		const [t, setT] = useState(null);
+		const raf = useRef(0);
+		useEffect(() => () => cancelAnimationFrame(raf.current), []);
+		useEffect(() => { cancelAnimationFrame(raf.current); setT(null); }, [value]);
+		const play = () => {
+			cancelAnimationFrame(raf.current);
+			const t0 = performance.now();
+			const tick = (now) => { const s = (now - t0) / 1000; setT(Math.min(s, plan.dur)); if (s < plan.dur) raf.current = requestAnimationFrame(tick); };
+			raf.current = requestAnimationFrame(tick);
+		};
+		const stop = () => { cancelAnimationFrame(raf.current); setT(null); };
+		const running = t != null && plan && t < plan.dur;
+		const shown = t != null && plan ? Object.assign({}, value, { objects: dgAnimFrame(value.objects, plan, t) }) : value;
+		const svg = h(DiagramSvg, { value: shown, maxHeight });
+		return h('div', { className: 'obc-dgplay' },
+			onZoom ? h('button', { type: 'button', className: 'obc-dgslider__view', onClick: onZoom, 'aria-label': zoomLabel }, svg) : svg,
+			plan && h('button', { type: 'button', className: 'obc-dgplay__btn', onClick: running ? stop : play, 'aria-label': running ? __('Stoppen', 'online-basketball-coach') : t != null ? __('Opnieuw afspelen', 'online-basketball-coach') : __('Diagram afspelen', 'online-basketball-coach') },
+				h('span', { 'aria-hidden': 'true' }, running ? '■' : t != null ? '↺' : '▶'), ' ', running ? __('Stop', 'online-basketball-coach') : t != null ? __('Opnieuw', 'online-basketball-coach') : __('Afspelen', 'online-basketball-coach')));
+	}
+
 	/** The drawn diagram as a png, for a skill's images. */
 	function dgPng(svgEl, vb) {
 		return new Promise((resolve, reject) => {
@@ -2603,7 +2892,7 @@
 					h('main', { className: 'obc-diag__main' },
 						this.stage(),
 						h('label', { className: 'obc-field', style: { width: 'min(100%, 560px)' } }, h('span', { className: 'obc-field__label' }, __('Bijschrift', 'online-basketball-coach')),
-							h('textarea', { className: 'obc-input', rows: 2, value: s.caption, maxLength: 1000, placeholder: __('Bijv. 1 drijft naar binnen en passt naar de hoek', 'online-basketball-coach'), onChange: (e) => this.setState({ caption: e.target.value }) }))),
+							h('textarea', { className: 'obc-input', rows: 2, value: s.caption, maxLength: 1000, placeholder: __('Bijv. 1 maakt een drive naar binnen en passt naar de hoek', 'online-basketball-coach'), onChange: (e) => this.setState({ caption: e.target.value }) }))),
 					h('aside', { className: cx('obc-diag__side obc-diag__side--right', !s.sels.length && 'is-empty') },
 						h('h3', { className: 'obc-dialog__label' }, __('Selectie', 'online-basketball-coach')),
 						!s.sels.length && h('p', { className: 'obc-muted', style: { margin: 0 } }, __('Klik op een element om het te selecteren. Versleep het om het te verplaatsen. Bij een lijn versleep je de oranje punten om de vorm aan te passen.', 'online-basketball-coach')),
@@ -2651,7 +2940,7 @@
 				? h('img', { src: list[i], alt: sprintf(__('Afbeelding %d', 'online-basketball-coach'), i + 1), style: { maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', borderRadius: '6px', background: '#fff', boxShadow: '0 12px 40px rgba(0,0,0,.45)' } })
 				// A diagram with its text next to it (below it on a small screen), in a large, calm letter.
 				: h('div', { className: cx('obc-zoom', list[i].diagram.caption && 'has-cap') },
-					h('div', { className: 'obc-zoom__dg' }, h(DiagramSvg, { value: list[i].diagram, maxHeight: 'var(--obc-zoom-h)' })),
+					h('div', { className: 'obc-zoom__dg' }, h(DiagramPlay, { key: i, value: list[i].diagram, maxHeight: 'var(--obc-zoom-h)' })),
 					list[i].diagram.caption && h('div', { className: 'obc-zoom__cap' },
 						n > 1 && h('span', { className: 'obc-zoom__n' }, sprintf(__('Diagram %1$d van %2$d', 'online-basketball-coach'), i + 1, n)),
 						h('div', { className: 'obc-wiki', dangerouslySetInnerHTML: { __html: richHtml(list[i].diagram.caption) } }))),
@@ -2882,7 +3171,7 @@
 			onTouchEnd: (e) => { if (touch.current == null) return; const dx = e.changedTouches[0].clientX - touch.current; touch.current = null; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); },
 		},
 			h('div', { className: 'obc-dgslider__stage' },
-				h('button', { type: 'button', className: 'obc-dgslider__view', onClick: () => setZoom(cur), 'aria-label': sprintf(__('Diagram %d vergroten', 'online-basketball-coach'), cur + 1) }, h(DiagramSvg, { key: cur, value: dg })),
+				h(DiagramPlay, { key: cur, value: dg, onZoom: () => setZoom(cur), zoomLabel: sprintf(__('Diagram %d vergroten', 'online-basketball-coach'), cur + 1) }),
 				n > 1 && h('button', { type: 'button', className: 'obc-dgslider__nav is-prev', disabled: cur === 0, onClick: () => go(-1), 'aria-label': __('Vorig diagram', 'online-basketball-coach') }, h('span', { 'aria-hidden': 'true' }, '‹')),
 				n > 1 && h('button', { type: 'button', className: 'obc-dgslider__nav is-next', disabled: cur === n - 1, onClick: () => go(1), 'aria-label': __('Volgend diagram', 'online-basketball-coach') }, h('span', { 'aria-hidden': 'true' }, '›'))),
 			(n > 1 || dg.caption) && h('div', { className: 'obc-dgslider__foot' },
@@ -2931,7 +3220,7 @@
 				h('div', { className: cx('obc-exview', !(d.diagrams && item.diagrams.length) && !item.images.length && !videos.length && 'obc-exview--single') },
 					h('div', { className: 'obc-exview__text' },
 						// 1. Why: the goal and the intended learning effect, side by side.
-						(exPlain(item.goal) || exPlain(item.effect)) && h('div', { className: 'obc-exview__why' }, [['goal', __('Doel', 'online-basketball-coach')], ['effect', __('Beoogd leereffect', 'online-basketball-coach')]].map(([k, label]) => exSec(k, label))),
+						(exPlain(item.goal) || exPlain(item.effect)) && h('div', { className: 'obc-exview__why' }, [['goal', __('Doel', 'online-basketball-coach')], ['effect', __('Leerdoel', 'online-basketball-coach')]].map(([k, label]) => exSec(k, label))),
 						// 2. How: what you do, how you vary it, the decision to make and what you coach on.
 						[['description', __('Beschrijving', 'online-basketball-coach')], ['variation', __('Variatie', 'online-basketball-coach')], ['question', __('Decision-making-accent', 'online-basketball-coach')], ['coaching', __('Coachingspunten', 'online-basketball-coach')]].map(([k, label]) => exSec(k, label)),
 						!exPlain(item.goal) && !exPlain(item.description) && h('p', { className: 'obc-muted', style: { margin: 0 } }, __('Nog geen beschrijving.', 'online-basketball-coach')),
@@ -2968,7 +3257,7 @@
 					h('h1', null, item.title),
 					exSkills(d, item).length > 0 && h('div', { className: 'obc-exchips' }, exSkills(d, item).map((s) => skillChip(s)))),
 				row(__('Doel', 'online-basketball-coach'), item.goal),
-				row(__('Beoogd leereffect', 'online-basketball-coach'), item.effect),
+				row(__('Leerdoel', 'online-basketball-coach'), item.effect),
 				row(__('Beschrijving', 'online-basketball-coach'), item.description),
 				row(__('Variatie', 'online-basketball-coach'), item.variation),
 				row(__('Decision-making-accent', 'online-basketball-coach'), item.question),
@@ -3073,7 +3362,7 @@
 					h('header', { className: 'obc-exedit__head' }, h('span', { className: 'obc-exedit__num', 'aria-hidden': 'true' }, '1'), h('div', null, h('h2', { className: 'obc-exedit__title' }, __('Naam en doel', 'online-basketball-coach')), h('span', { className: 'obc-muted obc-small' }, __('Wat leert de speler, en wat moet het opleveren?', 'online-basketball-coach')))),
 					h(Field, { label: __('Naam', 'online-basketball-coach') }, h('input', Object.assign({ className: 'obc-input', maxLength: 160, required: true, autoFocus: !item }, bind('title')))),
 					h(RichField, { label: __('Doel', 'online-basketball-coach'), value: f.goal, onChange: (v) => setF((o) => Object.assign({}, o, { goal: v })), placeholder: __('Wat moet de speler leren?', 'online-basketball-coach') }),
-					h(RichField, { label: __('Beoogd leereffect (optioneel)', 'online-basketball-coach'), value: f.effect, onChange: (v) => setF((o) => Object.assign({}, o, { effect: v })) }),
+					h(RichField, { label: __('Leerdoel (optioneel)', 'online-basketball-coach'), value: f.effect, onChange: (v) => setF((o) => Object.assign({}, o, { effect: v })) }),
 					h('div', null, h(Btn, { onClick: () => setPart('2') }, __('Verder: Uitvoering →', 'online-basketball-coach')))),
 				part === '2' && h('section', { className: 'obc-exedit__sec', 'aria-label': __('Uitvoering', 'online-basketball-coach') },
 					h('header', { className: 'obc-exedit__head' }, h('span', { className: 'obc-exedit__num', 'aria-hidden': 'true' }, '2'), h('div', null, h('h2', { className: 'obc-exedit__title' }, __('Uitvoering', 'online-basketball-coach')), h('span', { className: 'obc-muted obc-small' }, __('Hoe de oefening gaat, hoe je hem varieert en waar je op coacht.', 'online-basketball-coach')))),
@@ -3781,7 +4070,7 @@
 									(r.category_ids || []).map((id) => { const c = (d.categories || []).find((x) => x.id === id); return c ? h(Badge, { key: 'c' + id }, c.name) : null; }),
 									null),
 								open === n && h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '12px', background: 'var(--obc-hover, #f7f8fa)', borderRadius: '10px', padding: '12px' } },
-									field(__('Doel', 'online-basketball-coach'), r.goal), field(__('Beschrijving', 'online-basketball-coach'), r.description), field(__('Variatie', 'online-basketball-coach'), r.variation), field(__('Coachingspunten', 'online-basketball-coach'), r.coaching), field(__('Beoogd leereffect', 'online-basketball-coach'), r.effect), r.question && field(__('Decision-making-accent', 'online-basketball-coach'), r.question),
+									field(__('Doel', 'online-basketball-coach'), r.goal), field(__('Beschrijving', 'online-basketball-coach'), r.description), field(__('Variatie', 'online-basketball-coach'), r.variation), field(__('Coachingspunten', 'online-basketball-coach'), r.coaching), field(__('Leerdoel', 'online-basketball-coach'), r.effect), r.question && field(__('Decision-making-accent', 'online-basketball-coach'), r.question),
 									d.diagrams && r.images && r.images.map((src, k) => h('figure', { key: 'i' + k, style: { margin: 0 } }, h('img', { src, alt: '', style: { width: '100%', border: '1px solid var(--obc-line)', borderRadius: '8px', background: '#fff' } }), r.captions && r.captions[k] && h('figcaption', { className: 'obc-small', style: { marginTop: '4px' } }, r.captions[k]))))))))))));
 	}
 
@@ -3814,13 +4103,36 @@
 	const vwPlayIcon = (n) => h('span', { className: 'obc-vw__play', style: { width: n + 'px', height: n + 'px' } }, h('svg', { width: n * 0.42, height: n * 0.42, viewBox: '0 0 24 24', 'aria-hidden': 'true' }, h('path', { d: 'M8 5v14l11-7z', fill: 'currentColor' })));
 	const vwWho = (v) => h('span', { className: 'obc-vw__who' }, h('span', { className: cx('obc-vw__role', v.by_tc && 'is-tc') }, v.by_tc ? __('Redactie', 'online-basketball-coach') : __('Coach', 'online-basketball-coach')), h('span', { className: 'obc-vw__name' }, v.author));
 
+	/** The first two skills of a video, then "+n". */
+	const vwSkillChips = (v) => v.skills.slice(0, 2).map((x) => h('span', { key: x.id || x.title, className: 'obc-vw__chip' }, x.title)).concat(v.skills.length > 2 ? [h('span', { key: 'more', className: 'obc-vw__chip', title: v.skills.slice(2).map((x) => x.title).join(', ') }, '+' + (v.skills.length - 2))] : []);
+
+	/** Choose several skills: chips of the chosen ones, a search box and a list grouped by skill type. */
+	function SkillMultiPick({ label, skills, value, onChange }) {
+		const [q, setQ] = useState('');
+		const term = q.trim().toLowerCase();
+		const types = [];
+		skills.forEach((s) => { if (value.indexOf(s.id) >= 0 || (term && s.title.toLowerCase().indexOf(term) < 0)) return; const k = s.type ? s.type.id : 0; let g = types.find((t) => t.k === k); if (!g) { g = { k, name: s.type ? s.type.name : __('Zonder categorie', 'online-basketball-coach'), items: [] }; types.push(g); } g.items.push(s); });
+		const n = types.reduce((m, g) => m + g.items.length, 0);
+		const toggle = (id) => onChange(value.indexOf(id) >= 0 ? value.filter((x) => x !== id) : value.concat([id]));
+		return h('div', { className: 'obc-field' },
+			h('span', { className: 'obc-field__label' }, label),
+			value.length > 0 && h('div', { className: 'obc-exchips' }, value.map((id) => skills.find((s) => s.id === id)).filter(Boolean).map((s) => h('button', { key: s.id, type: 'button', className: 'obc-exchip', onClick: () => toggle(s.id), title: __('Weghalen', 'online-basketball-coach'), 'aria-label': sprintf(__('%s weghalen', 'online-basketball-coach'), s.title) },
+				h('span', { className: 'obc-exchip__dot', style: { background: s.type ? s.type.color : 'var(--obc-line-2)' } }), s.title, ' ×'))),
+			skills.length ? h('div', { className: 'obc-vw__skillpick' },
+				h('input', { className: 'obc-input', type: 'search', value: q, placeholder: __('Lijst inperken: typ een deel van de naam', 'online-basketball-coach'), 'aria-label': __('Vaardigheden zoeken', 'online-basketball-coach'), onChange: (e) => setQ(e.target.value) }),
+				h('select', { className: 'obc-input', value: '', onChange: (e) => { const id = +e.target.value; if (id) toggle(id); }, 'aria-label': __('Vaardigheid toevoegen', 'online-basketball-coach') },
+					h('option', { value: '' }, term ? sprintf(__('+ Vaardigheid toevoegen (%d gevonden)', 'online-basketball-coach'), n) : __('+ Vaardigheid toevoegen', 'online-basketball-coach')),
+					types.map((g) => h('optgroup', { key: g.k, label: g.name }, g.items.map((x) => h('option', { key: x.id, value: x.id }, x.title))))))
+				: h('span', { className: 'obc-muted obc-small' }, __('De vaardighedenbibliotheek is nog leeg. Voeg vaardigheden toe onder Opleidingsplan.', 'online-basketball-coach')));
+	}
+
 	function VideoCard({ v, onOpen }) {
 		return h('article', { className: 'obc-vw__card' },
 			h('button', { type: 'button', className: 'obc-vw__thumb', style: { background: VW_TONES[v.topic] || VW_TONES.overig }, onClick: onOpen, 'aria-label': sprintf(__('Bekijk: %s', 'online-basketball-coach'), v.title) },
 				vwCourt(false), vwPlayIcon(52), v.pinned && h('span', { className: 'obc-vw__pin' }, __('Uitgelicht', 'online-basketball-coach'))),
 			h('div', { className: 'obc-vw__body' },
 				h('button', { type: 'button', className: 'obc-vw__title', onClick: onOpen }, v.title),
-				(v.skill || v.categories.length > 0) && h('div', { className: 'obc-vw__chips' }, v.skill && h('span', { className: 'obc-vw__chip' }, v.skill.title), v.categories.length > 0 && h('span', { className: 'obc-vw__chip' }, v.categories.map((c) => c.name).join(' · '))),
+				(v.skills.length > 0 || v.categories.length > 0) && h('div', { className: 'obc-vw__chips' }, vwSkillChips(v), v.categories.length > 0 && h('span', { className: 'obc-vw__chip' }, v.categories.map((c) => c.name).join(' · '))),
 				h('div', { className: 'obc-vw__meta' }, vwWho(v), h('span', { className: 'obc-vw__count', 'aria-label': plural(v.comment_count, __('%d reactie', 'online-basketball-coach'), __('%d reacties', 'online-basketball-coach')) }, h('svg', { width: 15, height: 15, viewBox: '0 0 24 24', 'aria-hidden': 'true', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinejoin: 'round' }, h('path', { d: 'M4 5h16v11H9l-5 4z' })), v.comment_count))));
 	}
 
@@ -3830,12 +4142,14 @@
 		const [q, setQ] = useState('');
 		const [age, setAge] = useState('');
 		const [by, setBy] = useState('');
+		const [skill, setSkill] = useState('');
 		const [form, setForm] = useState(null);
 		const go = (id) => { window.location.hash = '#/videos' + (id ? '/' + id : ''); };
 		const d = s.data;
 		if (!d) return h(Page, { title: __('Video’s', 'online-basketball-coach') }, h(ErrorNote, { error: s.error }), !s.error && h(Loading));
 		const term = q.trim().toLowerCase();
-		const match = (v) => (!term || [v.title, v.author, v.skill ? v.skill.title : ''].join(' ').toLowerCase().indexOf(term) >= 0)
+		const match = (v) => (!term || [v.title, v.author].concat(v.skills.map((x) => x.title)).join(' ').toLowerCase().indexOf(term) >= 0)
+			&& (!skill || v.skills.some((x) => String(x.id) === skill))
 			&& (!age || v.categories.some((c) => String(c.id) === age))
 			&& (!by || (by === 'tc' ? v.by_tc : by === 'trainers' ? !v.by_tc && !v.mine : v.mine));
 		const found = d.items.filter(match);
@@ -3843,6 +4157,11 @@
 		const featured = !topic && pinned[0];
 		const sections = d.topics.map((t) => ({ t, list: found.filter((v) => v.topic === t.key) })).filter((x) => x.list.length && (!topic || x.t.key === topic));
 		const count = (key) => found.filter((v) => v.topic === key).length;
+		// Only skills that have a video, grouped by skill type like elsewhere in the app.
+		const used = {};
+		d.items.forEach((v) => v.skills.forEach((x) => { used[x.id] = (used[x.id] || 0) + 1; }));
+		const skillGroups = [];
+		d.skills.filter((x) => used[x.id] || String(x.id) === skill).forEach((x) => { const k = x.type ? x.type.id : 0; let g = skillGroups.find((t) => t.k === k); if (!g) { g = { k, name: x.type ? x.type.name : __('Zonder categorie', 'online-basketball-coach'), items: [] }; skillGroups.push(g); } g.items.push(x); });
 		return h(Page, {
 			title: __('Video’s', 'online-basketball-coach'),
 			actions: d.can_post && h(Btn, { kind: 'primary', onClick: () => setForm({}) }, '+ ' + __('Video plaatsen', 'online-basketball-coach')),
@@ -3853,11 +4172,12 @@
 				h('div', { className: 'obc-vw__herotext' },
 					h('span', { className: 'obc-vw__flag' }, __('Uitgelicht door de redactie', 'online-basketball-coach')),
 					h('h2', { className: 'obc-vw__herotitle' }, h('button', { type: 'button', onClick: () => go(featured.id) }, featured.title)),
-					h('div', { className: 'obc-vw__chips' }, h('span', { className: 'obc-vw__chip is-topic' }, featured.topic_name), featured.skill && h('span', { className: 'obc-vw__chip' }, featured.skill.title), featured.categories.length > 0 && h('span', { className: 'obc-vw__chip' }, featured.categories.map((c) => c.name).join(' · '))),
+					h('div', { className: 'obc-vw__chips' }, h('span', { className: 'obc-vw__chip is-topic' }, featured.topic_name), vwSkillChips(featured), featured.categories.length > 0 && h('span', { className: 'obc-vw__chip' }, featured.categories.map((c) => c.name).join(' · '))),
 					h('div', { className: 'obc-vw__meta' }, vwWho(featured), h('span', { className: 'obc-muted' }, plural(featured.comment_count, __('%d reactie', 'online-basketball-coach'), __('%d reacties', 'online-basketball-coach')))))),
 			h('div', { className: 'obc-vw__filters' },
 				h('div', { className: 'obc-vw__row' },
 					h(Field, { label: __('Zoeken', 'online-basketball-coach') }, h('input', { className: 'obc-input', type: 'search', value: q, placeholder: __('Titel, vaardigheid of coach', 'online-basketball-coach'), onChange: (e) => setQ(e.target.value) })),
+					skillGroups.length > 0 && h(Field, { label: __('Vaardigheid', 'online-basketball-coach') }, h('select', { className: 'obc-input', value: skill, onChange: (e) => setSkill(e.target.value) }, h('option', { value: '' }, __('Alle vaardigheden', 'online-basketball-coach')), skillGroups.map((g) => h('optgroup', { key: g.k, label: g.name }, g.items.map((x) => h('option', { key: x.id, value: x.id }, x.title + ' (' + (used[x.id] || 0) + ')')))))),
 					h(Field, { label: __('Leeftijd', 'online-basketball-coach') }, h('select', { className: 'obc-input', value: age, onChange: (e) => setAge(e.target.value) }, h('option', { value: '' }, __('Alle leeftijden', 'online-basketball-coach')), d.categories.map((c) => h('option', { key: c.id, value: c.id }, c.name)))),
 					h(Field, { label: __('Geplaatst door', 'online-basketball-coach') }, h('select', { className: 'obc-input', value: by, onChange: (e) => setBy(e.target.value) }, h('option', { value: '' }, __('Iedereen', 'online-basketball-coach')), h('option', { value: 'tc' }, __('De redactie', 'online-basketball-coach')), h('option', { value: 'trainers' }, __('Andere coaches', 'online-basketball-coach')), h('option', { value: 'mine' }, __('Mijzelf', 'online-basketball-coach'))))),
 				h('div', { className: 'obc-vw__topics', role: 'group', 'aria-label': __('Onderwerp', 'online-basketball-coach') },
@@ -3882,7 +4202,7 @@
 		const v = s.data && s.data.item;
 		const act = (p) => { setBusy(true); setErr(null); return p.then(() => { reload(); onChanged(); }, setErr).finally(() => setBusy(false)); };
 		if (!v) return h(Dialog, { title: __('Video', 'online-basketball-coach'), onClose }, h('div', { className: 'obc-dialog__body obc-dialog__body--single' }, h(ErrorNote, { error: s.error }), !s.error && h(Loading)));
-		if (adding) return h(ExerciseToTraining, { ctx, item: v, onClose: () => setAdding(false), post: (tid, block, minutes) => api(ctx.base + '/videos/' + v.id + '/training', { method: 'POST', data: { training_id: tid, block, minutes } }) });
+		if (adding) return h(ExerciseToTraining, { ctx, item: v, onClose: () => setAdding(false), post: (tid, block, minutes, start) => api(ctx.base + '/videos/' + v.id + '/training', { method: 'POST', data: { training_id: tid, block, minutes, start } }) });
 		const embed = videoEmbed(v.url);
 		const src = embed && start != null ? embed + (embed.indexOf('?') >= 0 ? '&' : '?') + (v.provider === 'vimeo' ? 'autoplay=1#t=' + start + 's' : 'autoplay=1&start=' + start) : null;
 		const more = wall.items.filter((x) => x.topic === v.topic && x.id !== v.id).slice(0, 3);
@@ -3894,7 +4214,8 @@
 				wall.can_pin && h(Btn, { disabled: busy, onClick: () => act(api(ctx.base + '/videos/' + v.id, { method: 'PATCH', data: { pinned: !v.pinned } })) }, v.pinned ? __('Niet meer uitlichten', 'online-basketball-coach') : __('Uitlichten', 'online-basketball-coach')),
 				h('span', { style: { flex: 1 } }),
 				v.can_edit && h(Btn, { kind: 'ghost', onClick: () => onEdit(v) }, __('Bewerken', 'online-basketball-coach')),
-				v.can_edit && h(Btn, { kind: 'ghost', disabled: busy, onClick: () => window.confirm(__('Deze video verwijderen? De reacties gaan ook weg.', 'online-basketball-coach')) && api(ctx.base + '/videos/' + v.id, { method: 'DELETE' }).then(() => { onChanged(); onClose(); }, setErr) }, __('Verwijderen', 'online-basketball-coach'))),
+				v.can_edit && h(Btn, { kind: 'ghost', disabled: busy, onClick: () => window.confirm(__('Deze video verwijderen? De reacties gaan ook weg.', 'online-basketball-coach')) && api(ctx.base + '/videos/' + v.id, { method: 'DELETE' }).then(() => { onChanged(); onClose(); }, setErr) }, __('Verwijderen', 'online-basketball-coach')),
+				h(Btn, { onClick: onClose }, __('Sluiten', 'online-basketball-coach'))),
 		},
 			h('div', { className: 'obc-dialog__body obc-vw__view' },
 				h('div', { className: 'obc-vw__main' },
@@ -3906,7 +4227,7 @@
 					h('div', { className: 'obc-vw__meta' }, vwWho(v), h('span', { className: 'obc-muted obc-small' }, trDate(v.created_at.slice(0, 10)) + ' · ' + (v.visibility === 'mine' ? __('alleen jij', 'online-basketball-coach') : __('alle coaches', 'online-basketball-coach')))),
 					(v.notes || v.chapters.length > 0) && h('section', { className: 'obc-vw__box' },
 						h('h3', null, __('Waar let je op', 'online-basketball-coach')),
-						v.notes && h('p', { className: 'obc-vw__notes' }, v.notes),
+						v.notes && h('div', { className: 'obc-wiki obc-vw__notes', dangerouslySetInnerHTML: { __html: richHtml(v.notes) } }),
 						v.chapters.length > 0 && h('ol', { className: 'obc-vw__chapters' }, v.chapters.map((c, i) => h('li', { key: i }, h('button', { type: 'button', disabled: !embed, onClick: () => setStart(c.at) }, h('strong', null, vwTime(c.at)), ' ', c.label))))),
 					h('section', { className: 'obc-vw__box' },
 						h('h3', null, __('Vragen en reacties', 'online-basketball-coach'), ' ', h('span', { className: 'obc-muted' }, v.comments.length)),
@@ -3916,35 +4237,34 @@
 						h(Field, { label: __('Jouw vraag of reactie', 'online-basketball-coach') }, h('textarea', { className: 'obc-input', rows: 3, value: text, placeholder: __('Bijvoorbeeld: hoe pak jij dit aan bij een jonger team?', 'online-basketball-coach'), onChange: (e) => setText(e.target.value) })),
 						h('div', null, h(Btn, { kind: 'primary', disabled: busy || !text.trim(), onClick: () => act(api(ctx.base + '/videos/' + v.id + '/comments', { method: 'POST', data: { body: text } })).then(() => setText('')) }, __('Plaatsen', 'online-basketball-coach'))))),
 				h('aside', { className: 'obc-vw__side' },
-					v.skill && h('section', { className: 'obc-vw__box' }, h('h3', null, __('Hoort bij', 'online-basketball-coach')), h('div', { className: 'obc-vw__link' }, h('span', null, __('Vaardigheid', 'online-basketball-coach')), h('strong', null, v.skill.title))),
+					v.skills.length > 0 && h('section', { className: 'obc-vw__box' }, h('h3', null, __('Hoort bij', 'online-basketball-coach')), v.skills.map((x) => h('div', { key: x.id || x.title, className: 'obc-vw__link' }, h('span', null, __('Vaardigheid', 'online-basketball-coach')), h('strong', null, x.title)))),
 					more.length > 0 && h('section', { className: 'obc-vw__box' }, h('h3', null, sprintf(__('Meer over %s', 'online-basketball-coach'), v.topic_name.toLowerCase())),
 						more.map((x) => h('a', { key: x.id, className: 'obc-vw__mini', href: '#/videos/' + x.id }, h('span', { className: 'obc-vw__minithumb', style: { background: VW_TONES[x.topic] || VW_TONES.overig } }, vwPlayIcon(22)), h('span', null, h('strong', null, x.title), h('span', { className: 'obc-muted obc-small' }, x.author))))))));
 	}
 
 	function VideoForm({ ctx, wall, item, onClose, onSaved }) {
-		const [f, bind, setF] = useForm(item ? { url: item.url, title: item.title, topic: item.topic, skill_id: item.skill ? item.skill.id : '', category_ids: item.categories.map((c) => c.id), notes: item.notes || '', chapters: (item.chapters || []).map((c) => ({ at: vwTime(c.at), label: c.label })), visibility: item.visibility, pinned: item.pinned } : { url: '', title: '', topic: 'verdedigen', skill_id: '', category_ids: [], notes: '', chapters: [], visibility: 'all', pinned: false });
+		const [f, bind, setF] = useForm(item ? { url: item.url, title: item.title, topic: item.topic, skill_ids: (item.skills || []).map((x) => x.id), category_ids: item.categories.map((c) => c.id), notes: item.notes || '', chapters: (item.chapters || []).map((c) => ({ at: vwTime(c.at), label: c.label })), visibility: item.visibility, pinned: item.pinned } : { url: '', title: '', topic: 'verdedigen', skill_ids: [], category_ids: [], notes: '', chapters: [], visibility: 'all', pinned: false });
 		const toggleAge = (id) => setF((o) => Object.assign({}, o, { category_ids: o.category_ids.indexOf(id) >= 0 ? o.category_ids.filter((x) => x !== id) : o.category_ids.concat([id]) }));
 		const setCh = (i, k, val) => setF((o) => Object.assign({}, o, { chapters: o.chapters.map((c, j) => (j === i ? Object.assign({}, c, { [k]: val }) : c)) }));
 		const ok = videoEmbed(f.url.trim());
 		const [submit, busy, error] = useSubmit(() => {
-			const data = Object.assign({}, f, { url: f.url.trim(), skill_id: +f.skill_id || null, chapters: f.chapters.filter((c) => c.label.trim()) });
+			const data = Object.assign({}, f, { url: f.url.trim(), chapters: f.chapters.filter((c) => c.label.trim()) });
 			if (!wall.can_pin) delete data.pinned;
 			return item ? api(ctx.base + '/videos/' + item.id, { method: 'PATCH', data }) : api(ctx.base + '/videos', { method: 'POST', data });
 		}, (r) => onSaved(item ? item.id : r.item_id));
 		const vis = wall.is_central ? [] : [['all', __('Alle coaches', 'online-basketball-coach'), __('Hij staat bij de video’s van alle coaches, met jouw naam erbij.', 'online-basketball-coach')], ['mine', __('Alleen ik', 'online-basketball-coach'), __('Handig voor beelden van je eigen team of als geheugensteun.', 'online-basketball-coach')]];
 		return h(Dialog, { title: item ? __('Video bewerken', 'online-basketball-coach') : __('Video plaatsen', 'online-basketball-coach'), onClose,
-			foot: h(Fragment, null, h('span', { style: { flex: 1 } }), h(Btn, { kind: 'ghost', onClick: onClose }, __('Annuleren', 'online-basketball-coach')), h(Btn, { kind: 'primary', disabled: busy || !f.title.trim() || !ok, onClick: submit }, busy ? __('Bezig…', 'online-basketball-coach') : item ? __('Opslaan', 'online-basketball-coach') : __('Plaatsen', 'online-basketball-coach'))) },
+			foot: h(Fragment, null, h('span', { style: { flex: 1 } }), h(Btn, { kind: 'ghost', onClick: onClose }, __('Sluiten', 'online-basketball-coach')), h(Btn, { kind: 'primary', disabled: busy || !f.title.trim() || !ok, onClick: submit }, busy ? __('Bezig…', 'online-basketball-coach') : item ? __('Opslaan', 'online-basketball-coach') : __('Plaatsen', 'online-basketball-coach'))) },
 			h('div', { className: 'obc-dialog__body obc-dialog__body--single obc-vw__form' },
 				h(ErrorNote, { error }),
 				h(Field, { label: __('Link van de video', 'online-basketball-coach') }, h('input', Object.assign({ className: 'obc-input', type: 'url', placeholder: 'https://youtu.be/…' }, bind('url'))),
 					h('span', { className: 'obc-muted obc-small' }, f.url.trim() && !ok ? __('Plak een link van YouTube of Vimeo.', 'online-basketball-coach') : __('Zet een video op YouTube of Vimeo op niet openbaar, dan zien alleen mensen met de link hem.', 'online-basketball-coach'))),
 				h(Field, { label: __('Titel', 'online-basketball-coach') }, h('input', Object.assign({ className: 'obc-input', maxLength: 160 }, bind('title')))),
-				h('div', { className: 'obc-exedit__grid' },
-					h(Field, { label: __('Onderwerp', 'online-basketball-coach') }, h('select', Object.assign({ className: 'obc-input' }, bind('topic')), wall.topics.map((t) => h('option', { key: t.key, value: t.key }, t.label)))),
-					h(Field, { label: __('Vaardigheid', 'online-basketball-coach') }, h('select', Object.assign({ className: 'obc-input' }, bind('skill_id')), h('option', { value: '' }, __('— Geen', 'online-basketball-coach')), wall.skills.map((x) => h('option', { key: x.id, value: x.id }, x.title))))),
+				h(Field, { label: __('Onderwerp', 'online-basketball-coach') }, h('select', Object.assign({ className: 'obc-input' }, bind('topic')), wall.topics.map((t) => h('option', { key: t.key, value: t.key }, t.label)))),
+				h(SkillMultiPick, { label: __('Vaardigheden (een of meer)', 'online-basketball-coach'), skills: wall.skills, value: f.skill_ids, onChange: (ids) => setF((o) => Object.assign({}, o, { skill_ids: ids })) }),
 				h('div', { className: 'obc-field' }, h('span', { className: 'obc-field__label' }, __('Voor welke leeftijden', 'online-basketball-coach')),
 					h('div', { className: 'obc-vw__ages' }, wall.categories.map((c) => h('button', { key: c.id, type: 'button', className: cx('obc-exage', f.category_ids.indexOf(c.id) >= 0 && 'is-on'), 'aria-pressed': f.category_ids.indexOf(c.id) >= 0, onClick: () => toggleAge(c.id) }, c.name)))),
-				h(Field, { label: __('Waar let je op', 'online-basketball-coach') }, h('textarea', Object.assign({ className: 'obc-input', rows: 4, placeholder: __('Kort: wat zie je, en waarom laat je dit zien?', 'online-basketball-coach') }, bind('notes')))),
+				h(RichField, { label: __('Waar let je op', 'online-basketball-coach'), value: f.notes, placeholder: __('Kort: wat zie je, en waarom laat je dit zien?', 'online-basketball-coach'), onChange: (html) => setF((o) => Object.assign({}, o, { notes: html })) }),
 				h('div', { className: 'obc-field' }, h('span', { className: 'obc-field__label' }, __('Hoofdstukken (optioneel)', 'online-basketball-coach')),
 					f.chapters.map((c, i) => h('div', { key: i, className: 'obc-vw__chrow' },
 						h('input', { className: 'obc-input', value: c.at, placeholder: '2:30', 'aria-label': __('Tijd', 'online-basketball-coach'), onChange: (e) => setCh(i, 'at', e.target.value) }),
@@ -3963,6 +4283,7 @@
 		const [nw, setNw] = useState(null);
 		const [block, setBlock] = useState(null);
 		const [minutes, setMinutes] = useState('');
+		const [from, setFrom] = useState('');
 		const [done, setDone] = useState(null);
 		const tid = /^\d+$/.test(target) ? +target : 0;
 		const [t] = useLoad(() => (tid ? api(ctx.base + '/trainings/' + tid) : Promise.resolve(null)), [tid]);
@@ -3981,7 +4302,7 @@
 		const names = target === 'new' ? (d ? d.blocks : []) : cur ? cur.blocks.map((b) => b.name) : [];
 		const blk = block != null && block < names.length ? block : names.length > 1 ? 1 : 0;
 		const already = !post && cur && cur.blocks.some((b) => (b.items || []).some((x) => x.exercise_id === item.id));
-		const add = (id) => (post ? post(id, blk, +minutes || 0) : api(ctx.base + '/trainings/' + id + '/exercises', { method: 'POST', data: { exercise_id: item.id, block: blk, minutes: +minutes || 0 } }));
+		const add = (id) => (post ? post(id, blk, +minutes || 0, from.trim()) : api(ctx.base + '/trainings/' + id + '/exercises', { method: 'POST', data: { exercise_id: item.id, block: blk, minutes: +minutes || 0 } }));
 		const [submit, busy, error] = useSubmit(() => (target === 'new' ? api(ctx.base + '/trainings', { method: 'POST', data: { team_id: +nw.team, date: nw.date } }).then((r) => add(r.item_id)) : add(tid)), (r) => setDone(r));
 		if (done) {
 			const x = done.item;
@@ -4010,9 +4331,16 @@
 							names.length > 0 && h('div', { style: { display: 'grid', gridTemplateColumns: 'minmax(0, 2fr) minmax(0, 1fr)', gap: '10px' } },
 								h(Field, { label: __('Blok', 'online-basketball-coach') }, h('select', { className: 'obc-input', value: blk, onChange: (e) => setBlock(+e.target.value) }, names.map((n, i) => h('option', { key: i, value: i }, n)))),
 								h(Field, { label: __('Minuten (optioneel)', 'online-basketball-coach') }, h('input', { className: 'obc-input', type: 'number', min: 0, max: 240, value: minutes, onChange: (e) => setMinutes(e.target.value) }))),
+							post && h(Field, { label: __('Bekijken vanaf (optioneel)', 'online-basketball-coach') },
+								h('input', { className: 'obc-input', value: from, placeholder: __('Bijvoorbeeld 2:30', 'online-basketball-coach'), inputMode: 'numeric', style: { maxWidth: '160px' }, onChange: (e) => setFrom(e.target.value) }),
+								(item.chapters || []).length > 0 && h('span', { className: 'obc-vw__chips', style: { marginTop: '6px' } }, item.chapters.map((c, i) => h('button', { key: i, type: 'button', className: cx('obc-exage', from === vwTime(c.at) && 'is-on'), onClick: () => setFrom(vwTime(c.at)) }, vwTime(c.at) + ' ' + c.label))),
+								h('span', { className: 'obc-muted obc-small' }, __('Minuten en seconden. De link in de training start de video op dat moment.', 'online-basketball-coach'))),
 							already && h('span', { className: 'obc-muted obc-small' }, __('Deze oefening staat al in deze training. Je voegt hem nog een keer toe.', 'online-basketball-coach')),
 							h('span', { className: 'obc-muted obc-small' }, (post ? __('De video komt onderaan het blok, met de link en waar je op let. Volgorde, minuten en notities pas je aan in de training.', 'online-basketball-coach') : __('De oefening komt onderaan het blok. Volgorde, minuten en notities pas je aan in de training.', 'online-basketball-coach')))))));
 	}
+
+	/** Plain text with its https links clickable (a video in a training). */
+	const plainLinks = (text) => String(text || '').split(/(https:\/\/[^\s<>"]+)/).map((p, i) => (i % 2 ? h('a', { key: i, href: p, target: '_blank', rel: 'noopener noreferrer' }, p) : p));
 
 	/* ---------------- trainings: blocks with exercises from the bank, print, copy, templates, ticking off ---------------- */
 
@@ -4123,6 +4451,12 @@
 		const [err, setErr] = useState(null);
 		const [note, setNote] = useState(null);
 		const d = s.data;
+		// Plays without drawings for the players' link (imported or older ones): draw and store them quietly.
+		useEffect(() => {
+			((d && d.items) || []).filter((p) => p.can_edit !== false && p.svg_missing).forEach((p) => {
+				api(ctx.base + '/playbook/plays/' + p.id + '/svgs', { method: 'POST', data: { svgs: p.steps.map((x) => pbSvg(x.diagram)) } }).catch(() => null);
+			});
+		}, [d]);
 		const page = (body, actions) => h(Page, { eyebrow: __('Playbook', 'online-basketball-coach'), title: d && d.team ? d.team.name : __('Playbook', 'online-basketball-coach'), actions }, body);
 		if (s.error) return page(h(ErrorNote, { error: s.error }));
 		if (!d) return page(h(Loading));
@@ -4184,7 +4518,7 @@
 		const st = play.steps[i] || { title: '', text: '', diagram: null };
 		const btn = { border: '1px solid rgba(255,255,255,.3)', background: 'transparent', color: '#fff', borderRadius: '999px', padding: '11px 18px', font: 'inherit', fontSize: '15px', fontWeight: 600, cursor: 'pointer', minHeight: '44px' };
 		const cat = (d.categories.find((c) => c.key === play.category) || {}).name;
-		const el = h('div', { role: 'dialog', 'aria-modal': 'true', 'aria-label': play.title, style: { position: 'fixed', inset: 0, zIndex: 99990, background: '#0f2130', color: '#fff', display: 'flex', flexDirection: 'column', overflow: 'auto', fontFamily: 'inherit' } },
+		const el = h('div', { role: 'dialog', 'aria-modal': 'true', 'aria-label': play.title, className: 'obc-below-adminbar', style: { position: 'fixed', inset: 0, zIndex: 99990, background: '#0f2130', color: '#fff', display: 'flex', flexDirection: 'column', overflow: 'auto', fontFamily: 'inherit' } },
 			h('div', { style: { display: 'flex', alignItems: 'center', gap: '12px', padding: '14px 20px', flexWrap: 'wrap' } },
 				h('div', { style: { display: 'flex', flexDirection: 'column', flex: '1 1 240px', minWidth: 0 } },
 					h('strong', { style: { fontSize: '22px', lineHeight: 1.2 } }, play.title),
@@ -4584,7 +4918,7 @@
 							text(__('Coachingspunten', 'online-basketball-coach'), x.coaching),
 							text(__('Coachvraag', 'online-basketball-coach'), x.question),
 							text(__('Variatie', 'online-basketball-coach'), x.variation))
-							: it.text && h('p', { className: 'obc-trprint__plain' }, it.text)),
+							: it.text && h('p', { className: 'obc-trprint__plain' }, plainLinks(it.text))),
 					shown.length > 0 && h('div', { className: 'obc-trprint__media' }, h(DiagramGrid, { list: shown }))));
 		};
 		const notes = !t.template ? [['announcements', __('Mededelingen', 'online-basketball-coach')], ['absent', __('Afwezig', 'online-basketball-coach')], ['focus', __('Aandachtspunten', 'online-basketball-coach')]].filter(([k]) => f.notes && f.notes[k] && f.notes[k].trim()) : [];
@@ -4656,6 +4990,8 @@
 			const dgs = x ? (exd && exd.diagrams ? x.diagrams || [] : []) : it.diagrams || [];
 			const more = x ? [exPlain(x.description), exPlain(x.question), exPlain(x.coaching), exPlain(x.variation)].some(Boolean) || dgs.length : (it.text || dgs.length);
 			const isOpen = open[k] != null ? open[k] : false;
+			// A video from the videowall: straight to the video (from the chosen moment), without opening the explanation.
+			const vid = !x && /^Video(?: vanaf ([\d:]+))?: (https:\/\/(?:youtu\.be|(?:www\.)?youtube\.com|vimeo\.com)\S*)/.exec(it.text || '');
 			return h('li', { key: k, className: cx('obc-court__item', isDone && 'is-done') },
 				h('button', { type: 'button', className: 'obc-court__tick', 'aria-pressed': isDone, 'aria-label': isDone ? __('Niet afgevinkt', 'online-basketball-coach') : __('Afvinken', 'online-basketball-coach'), onClick: () => toggle(k) }, isDone ? '✓' : ''),
 				h('div', { className: 'obc-court__body' },
@@ -4663,11 +4999,12 @@
 						h('strong', { className: 'obc-court__name' }, x ? x.title : it.title || (it.exercise_id ? __('Verwijderde oefening', 'online-basketball-coach') : __('Onderdeel', 'online-basketball-coach'))),
 						+it.minutes > 0 && h('span', { className: 'obc-court__min' }, sprintf(__('%d min', 'online-basketball-coach'), +it.minutes))),
 					it.note && h('p', { className: 'obc-court__note' }, it.note),
+					vid && h('a', { className: 'obc-court__more', href: vid[2], target: '_blank', rel: 'noopener noreferrer', style: { display: 'inline-block', marginRight: '8px' } }, '▶ ' + (vid[1] ? sprintf(__('Video bekijken vanaf %s', 'online-basketball-coach'), vid[1]) : __('Video bekijken', 'online-basketball-coach'))),
 					x && exPlain(x.goal) && h('p', { className: 'obc-court__goal' }, exPlain(x.goal)),
 					more ? h('button', { type: 'button', className: 'obc-court__more', 'aria-expanded': isOpen, onClick: () => setOpen(Object.assign({}, open, { [k]: !isOpen })) }, isOpen ? __('Minder', 'online-basketball-coach') : dgs.length ? sprintf(__('Uitleg en %s', 'online-basketball-coach'), plural(dgs.length, __('%d diagram', 'online-basketball-coach'), __('%d diagrammen', 'online-basketball-coach'))) : __('Uitleg', 'online-basketball-coach')) : null,
 					isOpen && h('div', { className: 'obc-court__detail' },
 						x && exPlain(x.description) && h('div', { className: 'obc-wiki', dangerouslySetInnerHTML: { __html: readHtml(x.description) } }),
-						!x && it.text && h('p', { style: { whiteSpace: 'pre-wrap', margin: 0 } }, it.text),
+						!x && it.text && h('p', { style: { whiteSpace: 'pre-wrap', margin: 0 } }, plainLinks(it.text)),
 						x && exPlain(x.coaching) && h('div', null, h('strong', null, __('Coachingspunten', 'online-basketball-coach')), h('div', { className: 'obc-wiki', dangerouslySetInnerHTML: { __html: exHtml(x.coaching) } })),
 						x && exPlain(x.question) && h('p', { className: 'obc-court__ask' }, h('strong', null, __('Coachvraag: ', 'online-basketball-coach')), exPlain(x.question)),
 						x && exPlain(x.variation) && h('div', null, h('strong', null, __('Variatie', 'online-basketball-coach')), h('div', { className: 'obc-wiki', dangerouslySetInnerHTML: { __html: exHtml(x.variation) } })),
@@ -4792,7 +5129,7 @@
 						: edit ? h(Fragment, null,
 							h('input', { className: 'obc-input', maxLength: 160, value: it.title || '', placeholder: __('Naam, bijvoorbeeld 5 tegen 5', 'online-basketball-coach'), 'aria-label': __('Naam van het onderdeel', 'online-basketball-coach'), onChange: (e) => setItem(bi, ii, { title: e.target.value }), style: { fontWeight: 700 } }),
 							h('textarea', { className: 'obc-input', rows: 2, maxLength: 4000, value: it.text || '', placeholder: __('Korte uitleg (optioneel)', 'online-basketball-coach'), 'aria-label': __('Uitleg', 'online-basketball-coach'), onChange: (e) => setItem(bi, ii, { text: e.target.value }) }))
-							: h(Fragment, null, h('strong', { style: { fontSize: '15px' } }, it.title), it.text && h('span', { style: { whiteSpace: 'pre-wrap', fontSize: '14px' } }, it.text)),
+							: h(Fragment, null, h('strong', { style: { fontSize: '15px' } }, it.title), it.text && h('span', { style: { whiteSpace: 'pre-wrap', fontSize: '14px' } }, plainLinks(it.text))),
 					!it.exercise_id && (it.diagrams || []).length > 0 && h(DiagramGrid, { list: it.diagrams }),
 					edit ? h('input', { className: 'obc-input', maxLength: 500, value: it.note || '', placeholder: __('Notitie, bijvoorbeeld: drie tegen twee in plaats van drie tegen drie', 'online-basketball-coach'), 'aria-label': __('Notitie', 'online-basketball-coach'), onChange: (e) => setItem(bi, ii, { note: e.target.value }), style: { fontSize: '13.5px' } })
 						: it.note && h('span', { style: { fontSize: '14px', fontStyle: 'italic' } }, it.note)),

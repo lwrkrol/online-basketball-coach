@@ -5,7 +5,7 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * The preferred basketball terms of the woordenboek (as in TC Portaal): "Dish-pass" instead of "dump-off pass" and
- * "finishen" instead of "afwerken" (with "finish" for "afwerking"). Used for the bundled libraries, for the update
+ * "finishen" instead of "afwerken" (with "finish" for "afwerking"), "maakt een drive" instead of "drijft". Used for the bundled libraries, for the update
  * of existing texts (v59) and for exercises that come in through an import or a pdf.
  */
 final class Terms {
@@ -23,16 +23,26 @@ final class Terms {
 		[ '/afwerk/i', 'finish' ],
 		[ '/\bwerken af\b/i', 'finishen' ],
 		[ '/\bwerkt af\b/i', 'finisht' ],
+		// Drive: "drijft naar de basket" becomes "maakt een drive naar de basket". Not "drijft de balbezitter
+		// naar …" (steering in defence): a verb with an object after it stays.
+		[ '/\bdrijf verder\b/i', 'ga door met je drive' ],
+		[ '/\bdrijft (hij|zij|ze|direct|meteen|daarna|zelf|opnieuw)\b/i', 'maakt $1 een drive' ],
+		[ '/\bdrijf (direct|meteen|daarna|zelf|opnieuw)\b/i', 'maak $1 een drive' ],
+		[ '/\bte drijven\b/i', 'een drive te maken' ],
+		[ '/\bdrijven\b(?! (?:de|het|hem|haar|zijn|hun|je) )/i', 'een drive maken' ],
+		[ '/\bdrijft\b(?! (?:de|het|hem|haar|zijn|hun|je) )(?: in(?= en\b|[,.;:]|$))?/i', 'maakt een drive' ],
+		[ '/\bdrijf\b(?! (?:de|het|hem|haar|zijn|hun|je) )(?: in(?= en\b|[,.;:]|$))?/i', 'maak een drive' ],
 	];
 
 	public static function apply( string $text ): string {
-		if ( '' === $text || ! preg_match( '/dump[- ]off|afwerk|af te werken|afgewerkt|werken af|werkt af/i', $text ) ) {
+		if ( '' === $text || ! preg_match( '/dump[- ]off|afwerk|af te werken|afgewerkt|werken af|werkt af|drij[fv]/i', $text ) ) {
 			return $text;
 		}
 		foreach ( self::MAP as [ $re, $to ] ) {
 			$text = (string) preg_replace_callback(
 				$re,
 				static function ( array $m ) use ( $to ): string {
+					$to    = str_replace( '$1', (string) ( $m[1] ?? '' ), $to );
 					$first = mb_substr( $m[0], 0, 1 );
 					return mb_strtoupper( $first ) === $first && mb_strtolower( $first ) !== $first ? mb_strtoupper( mb_substr( $to, 0, 1 ) ) . mb_substr( $to, 1 ) : $to;
 				},
