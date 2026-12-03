@@ -69,11 +69,11 @@ Test als sitebeheerder (centrale bank) én als coach: maak een coach met `wp_cre
 python3 tools/release.py 1.2.0 nl.txt en.txt     # één changelogregel per regel, NL en EN in dezelfde volgorde
 ```
 
-Maakt de commit, tag `v1.2.0`, en in `dist/` de zip en een patch. Versies in deze repo: v1.0.0 (start), v1.1.0, v1.2.0 (video's), v1.2.1, v1.2.2.
+Maakt de commit, tag `v1.2.0`, en in `dist/` de zip en een patch. Versies in deze repo: v1.0.0 (start), v1.1.0, v1.2.0 (video's), v1.2.1, v1.2.2, v1.3.0 (gelijk met TC 0.72.1).
 
 ## Gelijktrekken met TC Portaal
 
-- **Laatst gelijkgetrokken**: TC Portaal `v0.72.1` ↔ OBC branch `claude/sync-tc-0.72.1` (na 1.2.2): Leerdoel,
+- **Laatst gelijkgetrokken**: TC Portaal `v0.72.1` ↔ OBC `1.3.0`: Leerdoel,
   diagram afspelen (verdediging en aanval spelen mee), termen "maakt een drive", video's met meerdere vaardigheden
   (`skill_ids` + `skill_titles`, migratie v26), opmaak bij "Waar let je op", video vanaf een startmoment in de
   training, klikbare links in trainingen, tekeningen in de spelerslink van het playbook. Daarvoor: TC `v0.69.1` ↔
