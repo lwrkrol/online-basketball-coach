@@ -760,6 +760,17 @@
  ],
  "changelog": [
   {
+   "version": "1.3.0",
+   "items": [
+    "Diagram afspelen: met de knop Afspelen onder een diagram zie je de oefening bewegen. De lijnen komen één voor één in beeld, spelers en bal bewegen mee, en verdedigers en aanvallers zonder eigen lijn spelen vanzelf mee.",
+    "Video's: een video kan nu bij meerdere vaardigheden horen, je kunt filteren op vaardigheid en \"Waar let je op\" kan opmaak hebben.",
+    "Video aan training toevoegen: kies vanaf welk moment je de video wilt zien (bijvoorbeeld 2:30 of een hoofdstuk). De link in de training en de knop Video bekijken in de zaalversie starten de video op dat moment.",
+    "Links in vrije onderdelen van een training zijn nu klikbaar.",
+    "Spelerslink van het playbook: de spelers en hun nummers staan weer in de tekeningen, en plays zonder tekening krijgen die vanzelf zodra je Playbooks opent.",
+    "\"Beoogd leereffect\" heet nu \"Leerdoel\", en in de teksten staat \"maakt een drive\" in plaats van \"drijft\"."
+   ]
+  },
+  {
    "version": "1.2.2",
    "items": [
     "Diagram vergroten (klik op een diagram): de tekst bij het diagram staat nu groot en goed leesbaar naast het diagram, met erboven welk diagram het is. Op een telefoon staat de tekst onder het diagram en de pijltjes onderaan."

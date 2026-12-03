@@ -587,6 +587,17 @@
  ],
  "changelog": [
   {
+   "version": "1.3.0",
+   "items": [
+    "Play a diagram: with the Play button below a diagram you see the drill move. The lines appear one by one, players and ball move along, and defenders and attackers without a line of their own play along automatically.",
+    "Videos: a video can now belong to several skills, you can filter by skill and \"What to look for\" can have formatting.",
+    "Adding a video to a practice: choose from which moment you want to watch it (for example 2:30 or a chapter). The link in the practice and the Watch video button in the court view start the video at that moment.",
+    "Links in free parts of a practice can now be clicked.",
+    "Players' link of the playbook: the players and their numbers are back in the drawings, and plays without a drawing get one automatically as soon as you open Playbooks.",
+    "\"Intended learning effect\" is now called \"Learning goal\"."
+   ]
+  },
+  {
    "version": "1.2.2",
    "items": [
     "Enlarging a diagram (click on a diagram): the text of the diagram now appears large and easy to read next to the diagram, with which diagram it is above it. On a phone the text is below the diagram and the arrows at the bottom."

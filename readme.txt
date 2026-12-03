@@ -4,7 +4,7 @@ Tags: basketball, coach, training, opleidingsplan, playbook
 Requires at least: 6.5
 Tested up to: 6.8
 Requires PHP: 8.1
-Stable tag: 1.2.2
+Stable tag: 1.3.0
 License: GPLv2 or later
 
 Remake van onlinebasketballcoach.nl als WordPress-plugin, gebouwd op de modules van TC Manager.
@@ -30,6 +30,14 @@ Elke coach maakt na het inloggen zijn eigen omgeving aan, met teams per seizoen.
 3. Ga naar Basketball Coach in wp-admin voor de instellingen en het overzicht van coaches.
 
 == Changelog ==
+
+= 1.3.0 =
+* Diagram afspelen: met de knop Afspelen onder een diagram zie je de oefening bewegen. De lijnen komen één voor één in beeld, spelers en bal bewegen mee, en verdedigers en aanvallers zonder eigen lijn spelen vanzelf mee.
+* Video's: een video kan nu bij meerdere vaardigheden horen, je kunt filteren op vaardigheid en "Waar let je op" kan opmaak hebben.
+* Video aan training toevoegen: kies vanaf welk moment je de video wilt zien (bijvoorbeeld 2:30 of een hoofdstuk). De link in de training en de knop Video bekijken in de zaalversie starten de video op dat moment.
+* Links in vrije onderdelen van een training zijn nu klikbaar.
+* Spelerslink van het playbook: de spelers en hun nummers staan weer in de tekeningen, en plays zonder tekening krijgen die vanzelf zodra je Playbooks opent.
+* "Beoogd leereffect" heet nu "Leerdoel", en in de teksten staat "maakt een drive" in plaats van "drijft".
 
 = 1.2.2 =
 * Diagram vergroten (klik op een diagram): de tekst bij het diagram staat nu groot en goed leesbaar naast het diagram, met erboven welk diagram het is. Op een telefoon staat de tekst onder het diagram en de pijltjes onderaan.
