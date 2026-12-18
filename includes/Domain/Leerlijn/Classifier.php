@@ -118,8 +118,15 @@ final class Classifier {
 		if ( ! $codes ) {
 			return [ [], [] ];
 		}
-		$cat = array_values( array_unique( array_filter( array_map( static fn( $id ) => self::codes()[ $id ] ?? null, self::ids( $row['category_ids'] ?? '' ) ) ) ) );
-		$ages = [];
+		$ages = self::ages_for( $codes, (string) ( $row['category_ids'] ?? '' ) );
+		return [ $codes, $ages ];
+	}
+
+	/** Per age the earliest phase of these skills in the leerlijn, limited to the exercise's age categories. */
+	public static function ages_for( array $codes, string $category_ids ): array {
+		$skills = Leerlijn::skills();
+		$cat    = array_values( array_unique( array_filter( array_map( static fn( $id ) => self::codes()[ $id ] ?? null, self::ids( $category_ids ) ) ) ) );
+		$ages   = [];
 		foreach ( Dataset::AGES as $a ) {
 			if ( $cat && ! in_array( $a, $cat, true ) ) {
 				continue;
@@ -130,7 +137,7 @@ final class Classifier {
 				$ages[ $a ] = $ph[0];
 			}
 		}
-		return [ $codes, $ages ];
+		return $ages;
 	}
 
 	/** Fields to store for an exercise in auto mode. */

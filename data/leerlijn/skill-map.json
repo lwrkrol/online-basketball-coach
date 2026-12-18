@@ -1,21 +1,21 @@
 {
- "note": "Titels van vaardigheden uit de vaardighedenbank (genormaliseerd) → vaardigheids-ID's van de leerlijn. Gebruikt voor het automatische voorstel bij oefeningen. Masterplan-principes en -technieken toegevoegd (november 2026).",
+ "note": "Titels van vaardigheden uit de vaardighedenbank (genormaliseerd) → vaardigheids-ID's van de leerlijn. Gebruikt voor het automatische voorstel bij oefeningen. Masterplan-principes en -technieken toegevoegd (november 2026). Omgezet naar de leerlijn \"één lijst\" (december 2026).",
  "map": {
   "balans": [
-   "FTW-001",
-   "SCH-002",
+   "MOT-003",
+   "SCH-001",
    "MOT-004"
   ],
   "houding stance": [
-   "FTW-001",
+   "MOT-003",
    "IVD-001"
   ],
   "stoppen en pivoteren": [
-   "FTW-002",
-   "FTW-003"
+   "MOT-013",
+   "MOT-014"
   ],
   "dribbelstart": [
-   "FTW-002"
+   "MOT-013"
   ],
   "een tel stop jumpstop": [
    "FTW-004"
@@ -30,11 +30,9 @@
    "FTW-007"
   ],
   "agility": [
-   "FTW-008",
    "MOT-012"
   ],
   "snelheid": [
-   "FTW-009",
    "MOT-013"
   ],
   "power": [
@@ -60,19 +58,17 @@
   ],
   "bal beschermen": [
    "BAL-003",
-   "REB-008"
+   "REB-007"
   ],
   "vasthouden van de bal": [
    "BAL-004"
   ],
   "schot techniek": [
    "BAL-004",
-   "SCH-001",
-   "SCH-002"
+   "SCH-001"
   ],
   "vangen van de bal": [
-   "BAL-005",
-   "BAL-006"
+   "BAL-007"
   ],
   "passen en vangen": [
    "BAL-007",
@@ -84,7 +80,7 @@
   ],
   "speed dribbel": [
    "DRI-004",
-   "TRO-006"
+   "TRO-020"
   ],
   "cross over dribbel": [
    "DRI-007"
@@ -139,8 +135,7 @@
    "PAS-007"
   ],
   "outlet pass": [
-   "PAS-012",
-   "TRO-004"
+   "PAS-012"
   ],
   "skip pass": [
    "PAS-014"
@@ -156,7 +151,7 @@
    "SCH-007"
   ],
   "turn around jumpshot": [
-   "SCH-009"
+   "SCH-004"
   ],
   "3 punter": [
    "SCH-013"
@@ -165,8 +160,7 @@
    "SCH-014"
   ],
   "schieten onder druk": [
-   "SCH-016",
-   "SCH-017"
+   "SCH-018"
   ],
   "layup": [
    "FIN-001",
@@ -203,14 +197,14 @@
    "FIN-014"
   ],
   "finishen": [
-   "FIN-016"
+   "FIN-018"
   ],
   "spacing": [
-   "ZBL-001",
-   "ZBL-003"
+   "ZBL-015",
+   "ZBL-009"
   ],
   "vragen om de bal": [
-   "ZBL-002",
+   "ZBL-005",
    "ZBL-015"
   ],
   "front cut": [
@@ -290,7 +284,7 @@
    "IVD-002"
   ],
   "open step": [
-   "IVD-004"
+   "IVD-003"
   ],
   "tussen man en basket": [
    "IVD-006"
@@ -305,13 +299,13 @@
    "IVD-014"
   ],
   "denial": [
-   "IVD-017"
+   "IVD-015"
   ],
   "face guarding": [
-   "IVD-017"
+   "IVD-015"
   ],
   "fronten": [
-   "IVD-017"
+   "IVD-015"
   ],
   "sturen": [
    "IVD-018"
@@ -344,7 +338,6 @@
    "TVD-014"
   ],
   "communicatie": [
-   "TVD-017",
    "TRD-008"
   ],
   "timing rebound": [
@@ -354,15 +347,17 @@
    "REB-005"
   ],
   "rebounden": [
-   "REB-010",
-   "REB-011"
+   "REB-007",
+   "REB-013",
+   "REB-005"
   ],
   "tip in": [
    "REB-013"
   ],
   "fast break": [
-   "TRO-006",
-   "TRO-011"
+   "DRI-004",
+   "TRO-020",
+   "FIN-004"
   ],
   "oog hand coordinatie": [
    "MOT-001"
@@ -390,7 +385,7 @@
    "MOT-010"
   ],
   "stabiliteit": [
-   "MOT-015"
+   "MOT-004"
   ],
   "crossover": [
    "DRI-007"
@@ -420,8 +415,8 @@
    "SCR-005"
   ],
   "stoppen starten en pivoteren": [
-   "FTW-002",
-   "FTW-003"
+   "MOT-013",
+   "MOT-014"
   ],
   "change of pace hesitation": [
    "DRI-011"
@@ -445,24 +440,24 @@
    "MOT-007"
   ],
   "stability": [
-   "MOT-015"
+   "MOT-004"
   ],
   "protecting the ball": [
    "BAL-003",
-   "REB-008"
+   "REB-007"
   ],
   "ball feel": [
    "BAL-001"
   ],
   "dribble start": [
-   "FTW-002"
+   "MOT-013"
   ],
   "one hand push pass": [
    "PAS-004",
    "PAS-005"
   ],
   "stance": [
-   "FTW-001",
+   "MOT-003",
    "IVD-001"
   ],
   "layup off the dribble": [
@@ -479,15 +474,14 @@
    "MOT-010"
   ],
   "balance": [
-   "FTW-001",
-   "SCH-002",
+   "MOT-003",
+   "SCH-001",
    "MOT-004"
   ],
   "reaction": [
    "MOT-006"
   ],
   "speed": [
-   "FTW-009",
    "MOT-013"
   ],
   "chest pass": [
@@ -503,13 +497,13 @@
    "FTW-004"
   ],
   "rebounding": [
-   "REB-010",
-   "REB-011"
+   "REB-007",
+   "REB-013",
+   "REB-005"
   ],
   "shooting technique": [
    "BAL-004",
-   "SCH-001",
-   "SCH-002"
+   "SCH-001"
   ],
   "bounce pass": [
    "PAS-002"
@@ -521,8 +515,7 @@
    "FTW-005"
   ],
   "catching the ball": [
-   "BAL-005",
-   "BAL-006"
+   "BAL-007"
   ],
   "change of direction dribble": [
    "DRI-015"
@@ -531,11 +524,10 @@
    "DRI-014"
   ],
   "calling for the ball": [
-   "ZBL-002",
+   "ZBL-005",
    "ZBL-015"
   ],
   "communication": [
-   "TVD-017",
    "TRD-008"
   ],
   "ball pressure": [
@@ -568,7 +560,7 @@
    "PAS-008"
   ],
   "finishing": [
-   "FIN-016"
+   "FIN-018"
   ],
   "lay in": [
    "FIN-009"
@@ -607,15 +599,14 @@
    "DRI-013"
   ],
   "shooting under pressure": [
-   "SCH-016",
-   "SCH-017"
+   "SCH-018"
   ],
   "speed dribble": [
    "DRI-004",
-   "TRO-006"
+   "TRO-020"
   ],
   "fronting": [
-   "IVD-017"
+   "IVD-015"
   ],
   "help the helper": [
    "TVD-006"
@@ -627,7 +618,7 @@
    "SCH-014"
   ],
   "turnaround jump shot": [
-   "SCH-009"
+   "SCH-004"
   ],
   "switching": [
    "TVD-008"
@@ -641,8 +632,8 @@
    "SCR-005"
   ],
   "stopping and pivoting": [
-   "FTW-002",
-   "FTW-003"
+   "MOT-013",
+   "MOT-014"
   ],
   "hesitation dribble": [
    "DRI-011"
@@ -651,23 +642,19 @@
    "PAS-006"
   ],
   "spacing positie": [
-   "ZBL-001",
-   "ZBL-003",
+   "ZBL-015",
    "ZBL-009"
   ],
   "timing passinglijnen": [
    "ZBL-015",
-   "ZBL-016",
-   "PAS-019"
+   "PAS-010"
   ],
   "drive kick": [
    "DRI-016",
-   "PAS-016",
-   "DEC-015"
+   "PAS-016"
   ],
   "create advantage 1v1": [
-   "DEC-006",
-   "DEC-018",
+   "DEC-005",
    "FTW-011"
   ],
   "screening on en off ball": [
@@ -675,42 +662,34 @@
    "SCR-005"
   ],
   "herkennen van mismatch": [
-   "DEC-013",
-   "DEC-014",
-   "PST-010"
+   "PST-001"
   ],
   "herkennen van een mismatch": [
-   "DEC-013",
-   "DEC-014",
-   "PST-010"
+   "PST-001"
   ],
   "use of advantage": [
-   "DEC-020",
    "PAS-018",
    "SCH-018"
   ],
   "rebounding aanvallend": [
-   "REB-010",
-   "REB-012"
+   "REB-007",
+   "REB-013"
   ],
   "immediate defensive transition": [
-   "TRD-001",
    "TRD-002",
    "TRD-003"
   ],
   "stop the ball early": [
-   "TRD-005",
-   "TRD-006",
-   "TRD-004"
+   "TRD-005"
   ],
   "defending numerical advantages": [
-   "TRD-009",
-   "TRD-010",
-   "TRD-011"
+   "TRD-003",
+   "TRD-005"
   ],
   "defending spatial advantages": [
-   "TRD-012",
-   "IVD-005"
+   "TRD-002",
+   "TRD-003",
+   "TVD-004"
   ],
   "protect the paint": [
    "IVD-006",
@@ -718,15 +697,12 @@
   ],
   "close out contain": [
    "IVD-009",
-   "IVD-010",
    "IVD-008"
   ],
   "communicatie assignments": [
-   "TVD-017",
-   "TVD-018"
+   "TRD-008"
   ],
   "box out positioning": [
-   "REB-004",
    "REB-005"
   ],
   "switching rotations": [
@@ -734,44 +710,39 @@
    "TVD-007"
   ],
   "secure rebound outlet": [
-   "REB-011",
-   "REB-015",
-   "TRO-004"
+   "REB-007",
+   "REB-005",
+   "PAS-012"
   ],
   "fastbreak early offense": [
-   "TRO-001",
-   "TRO-006",
+   "TRO-020",
+   "DRI-004",
    "TRO-007"
   ],
   "exploiting numerical advantages": [
-   "TRO-011",
-   "TRO-012",
-   "TRO-013"
+   "TRO-020",
+   "FIN-004"
   ],
   "exploiting spatial advantages": [
-   "TRO-016",
-   "DEC-012"
+   "TRO-020",
+   "DEC-005"
   ],
   "secondary break flow": [
-   "TRO-017",
    "TRO-018"
   ],
   "rebounden o d": [
-   "REB-003",
-   "REB-010",
-   "REB-011"
+   "REB-005",
+   "REB-007",
+   "REB-013"
   ],
   "decision making onder druk": [
-   "DEC-005",
-   "DEC-024",
-   "DEC-025"
+   "DEC-005"
   ],
   "tempo control change of pace": [
-   "DEC-022",
    "DRI-014"
   ],
   "balance offense defense": [
-   "DEC-026"
+   "TRD-002"
   ],
   "dribbel met beide handen": [
    "DRI-001",
@@ -803,8 +774,7 @@
    "SCH-007"
   ],
   "schotselectie en verschillende afstanden": [
-   "SCH-018",
-   "DEC-017"
+   "SCH-018"
   ],
   "pass and cut v cut": [
    "ZBL-008",
@@ -817,6 +787,25 @@
   ],
   "traps": [
    "TVD-014"
+  ],
+  "belly up": [
+   "IVD-026"
+  ],
+  "double screen": [
+   "SCR-019"
+  ],
+  "circle movement": [
+   "ZBL-009"
+  ],
+  "laker cuts": [
+   "ZBL-004"
+  ],
+  "bank shot": [
+   "FIN-021"
+  ],
+  "zoneverdediging en press": [
+   "TVD-022",
+   "TVD-020"
   ]
  }
 }

@@ -45,15 +45,22 @@ final class LeerlijnService {
 			}
 		}
 		return [
-			'version'    => [ 'id' => $cur['id'], 'label' => $cur['label'] ],
+			'version'    => [ 'id' => $cur['id'], 'label' => $cur['label'], 'published_at' => $cur['published_at'] ?? null ],
 			'ages'       => $d['ages'],
 			'themes'     => $d['themes'],
 			'goals'      => $d['goals'],
-			'skills'     => array_map( static fn( $s ) => [ 'code' => $s['code'], 'name' => $s['name'], 'cat' => $s['cat'], 'goal' => $s['goal'], 'pr' => $s['pr'], 'ages' => $s['ages'] ], $d['skills'] ),
+			'skills'     => array_map( static fn( $s ) => self::skill_out( $ctx, $s ), $d['skills'] ),
 			'principles' => $d['principles'],
 			'cross'      => $d['cross'],
 			'teams'      => $teams,
 			'can_classify' => \OBC\Domain\Plans\ExerciseService::may_create( $ctx ),
+			// The site administrator edits the explanation, images and videos of a skill here.
+			'can_edit'   => \OBC\Infrastructure\Authorization\Policy::is_platform_admin( (int) get_current_user_id() ),
 		];
+	}
+
+	/** A skill for the app, with its explanation and its images and videos. */
+	public static function skill_out( ?Context $ctx, array $s ): array {
+		return [ 'code' => $s['code'], 'name' => $s['name'], 'cat' => $s['cat'], 'goal' => $s['goal'], 'pr' => $s['pr'], 'kern' => (string) ( $s['kern'] ?? '' ), 'basis' => ! empty( $s['basis'] ), 'ages' => $s['ages'], 'desc' => (string) ( $s['desc'] ?? '' ), 'teach' => (string) ( $s['teach'] ?? '' ), 'media' => SkillEditor::present( $ctx, $s ) ];
 	}
 }
