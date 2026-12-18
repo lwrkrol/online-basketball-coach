@@ -9936,3 +9936,325 @@ msgstr "Video from %s:"
 
 msgid "Vul het startmoment in als minuten:seconden, bijvoorbeeld 2:30."
 msgstr "Enter the start moment as minutes:seconds, for example 2:30."
+
+msgid "%d oefenkaarten (A4)"
+msgstr "%d drill cards (A4)"
+
+msgid "Alleen spelvormen (%d)"
+msgstr "Small-sided games only (%d)"
+
+msgid "Basisvorm"
+msgstr "Basic form"
+
+msgid "Baskets"
+msgstr "Baskets"
+
+msgid "Bestand kiezen (.srt, .vtt of .txt)"
+msgstr "Choose a file (.srt, .vtt or .txt)"
+
+msgid "Bijv. 1 bal per groep, 2 kleuren hesjes"
+msgstr "E.g. 1 ball per group, 2 colors of bibs"
+
+msgid "Bijv. 1 per groep"
+msgstr "E.g. 1 per group"
+
+msgid "Bijv. 2 aanvallers, 2 verdedigers; na 5 keer wisselen"
+msgstr "E.g. 2 attackers, 2 defenders; switch after 5 reps"
+
+msgid "Bijv. de aanvaller kiest zelf; binnen 3 tellen schieten"
+msgstr "E.g. the attacker decides; shoot within 3 seconds"
+
+msgid "Bijv. de dribbelaar passt altijd; de coach roept \"help!\""
+msgstr "E.g. the dribbler always passes; the coach calls \"help!\""
+
+msgid "Bijv. geen: iedereen speelt mee"
+msgstr "E.g. none: everyone plays"
+
+msgid "Bijv. halve veld, één kant"
+msgstr "E.g. half court, one side"
+
+msgid ""
+"Claude vat het transcript samen; lees het na en pas het zo nodig aan via "
+"Bewerken."
+msgstr ""
+"Claude summarises the transcript; read it through and adjust it via Edit if "
+"needed."
+
+msgid "De huidige samenvatting vervangen door een nieuwe van Claude?"
+msgstr "Replace the current summary with a new one from Claude?"
+
+msgid "Doel:"
+msgstr "Goal:"
+
+msgid "Drie vormen bij dit leerdoel"
+msgstr "Three forms for this learning goal"
+
+msgid "Duur"
+msgstr "Duration"
+
+msgid "Duur (minuten)"
+msgstr "Duration (minutes)"
+
+msgid "Eén A4 om mee te nemen in de zaal, met QR-code naar de oefening"
+msgstr "One A4 to take into the gym, with a QR code to the drill"
+
+msgid "Eén A4 per oefening om mee te nemen in de zaal"
+msgstr "One A4 per drill to take into the gym"
+
+msgid "Geen oefeningen om af te drukken."
+msgstr "No drills to print."
+
+msgid "Groepsindeling"
+msgstr "Groups"
+
+msgid ""
+"Het aantal spelers en de intensiteit vul je in bij Kenmerken. De coachvraag "
+"komt uit het Decision-making-accent."
+msgstr ""
+"You fill in the number of players and the intensity under Characteristics. "
+"The coaching question comes from the decision-making focus."
+
+msgid "Leerdoel: %s"
+msgstr "Learning goal: %s"
+
+msgid "Makkelijker"
+msgstr "Easier"
+
+msgid "Materiaal"
+msgstr "Equipment"
+
+msgid ""
+"Met tijden erin kun je straks op een tijd klikken om vanaf daar te kijken."
+msgstr "With times in it, you can click a time to watch from there."
+
+msgid "Met weerstand"
+msgstr "With opposition"
+
+msgid "Moeilijker"
+msgstr "Harder"
+
+msgid "Oefenkaart"
+msgstr "Drill card"
+
+msgid "Oefenkaart %s"
+msgstr "Drill card %s"
+
+msgid "Oefenkaart (A4)"
+msgstr "Drill card (A4)"
+
+msgid "Oefenkaart · versie %s"
+msgstr "Drill card · version %s"
+
+msgid "Oefenkaarten"
+msgstr "Drill cards"
+
+msgid ""
+"Of laat Claude hem maken: sla eerst op met een transcript en kies dan bij de"
+" video Samenvatting maken."
+msgstr ""
+"Or let Claude write it: save with a transcript first, then choose Make "
+"summary on the video."
+
+msgid "Open in de app (video en tekening)"
+msgstr "Open in the app (video and diagram)"
+
+msgid "Opnieuw laten samenvatten"
+msgstr "Summarise again"
+
+msgid ""
+"Plak de tekst van de video, of kies een ondertitelbestand. Bij YouTube: … "
+"onder de video → Transcript weergeven, en kopieer de tekst."
+msgstr ""
+"Paste the text of the video, or choose a subtitle file. On YouTube: … below "
+"the video → Show transcript, and copy the text."
+
+msgid "QR-code naar de oefening in de app"
+msgstr "QR code to the drill in the app"
+
+msgid "Samenvatting"
+msgstr "Summary"
+
+msgid "Samenvatting (optioneel)"
+msgstr "Summary (optional)"
+
+msgid "Samenvatting maken"
+msgstr "Make summary"
+
+msgid "Small sided game"
+msgstr "Small-sided game"
+
+msgid ""
+"Small sided games: spelvormen met weinig spelers per kant, zoals 2-tegen-2, "
+"3-tegen-3 en 4-tegen-4."
+msgstr ""
+"Small-sided games: game forms with few players per side, such as 2-on-2, "
+"3-on-3 and 4-on-4."
+
+msgid "Spelprincipe: %s"
+msgstr "Game principle: %s"
+
+msgid "Spelvorm"
+msgstr "Game form"
+
+msgid "Terug"
+msgstr "Back"
+
+msgid "Titel, vaardigheid, coach of wat er gezegd wordt"
+msgstr "Title, skill, coach or what is said"
+
+msgid "Toegevoegd in periode…"
+msgstr "Added in period…"
+
+msgid "Toegevoegd tot en met"
+msgstr "Added up to and including"
+
+msgid "Transcript"
+msgstr "Transcript"
+
+msgid "Transcript (optioneel)"
+msgstr "Transcript (optional)"
+
+msgid "Van de oefening"
+msgstr "From the drill"
+
+msgid "Veldruimte"
+msgstr "Court space"
+
+msgid "Voor de oefenkaart"
+msgstr "For the drill card"
+
+msgid "Waar gaat de video over, en wat neem je mee naar de training?"
+msgstr "What is the video about, and what do you take to practice?"
+
+msgid "Wachttijd"
+msgstr "Waiting time"
+
+msgid "Wat verandert er?"
+msgstr "What changes?"
+
+msgid "Zo speel je"
+msgstr "How to play"
+
+msgid "Zoeken in het transcript"
+msgstr "Search the transcript"
+
+msgid "deze oefening"
+msgstr "this drill"
+
+msgid "duur, materiaal, ruimte en een makkelijkere en moeilijkere variant"
+msgstr "duration, equipment, space and an easier and a harder variation"
+
+msgid "klik op een tijd om vanaf daar te kijken"
+msgstr "click a time to watch from there"
+
+msgid "materiaal"
+msgstr "equipment"
+
+msgid "nog geen oefening"
+msgstr "no drill yet"
+
+msgid "regels"
+msgstr "rules"
+
+msgid "ruimte"
+msgstr "space"
+
+msgid "startpositie"
+msgstr "starting position"
+
+msgid "t/m"
+msgstr "to"
+
+msgid "tegenstander"
+msgstr "opponent"
+
+msgid "van"
+msgstr "from"
+
+msgid "(Melding van Claude: %s)"
+msgstr "(Message from Claude: %s)"
+
+msgid ""
+"Claude gaf geen samenvatting terug. Probeer het opnieuw of schrijf de "
+"samenvatting zelf."
+msgstr ""
+"Claude did not return a summary. Try again or write the summary yourself."
+
+msgid "Claude is even overbelast. Probeer het over een paar minuten opnieuw."
+msgstr "Claude is overloaded at the moment. Try again in a few minutes."
+
+msgid ""
+"De API-sleutel klopt niet. De sitebeheerder vult een geldige sleutel in "
+"onder Basketball Coach in wp-admin."
+msgstr ""
+"The API key is not valid. The site administrator enters a valid key under "
+"Basketball Coach in wp-admin."
+
+msgid "De samenvatting is te lang."
+msgstr "The summary is too long."
+
+msgid ""
+"Deze API-sleutel mag dit niet gebruiken. Controleer de sleutel en het model "
+"onder Basketball Coach in wp-admin."
+msgstr ""
+"This API key is not allowed to use this. Check the key and the model under "
+"Basketball Coach in wp-admin."
+
+msgid ""
+"Er gaan nu te veel verzoeken naar Claude. Probeer het over een minuut "
+"opnieuw."
+msgstr ""
+"Too many requests are going to Claude right now. Try again in a minute."
+
+msgid ""
+"Er is geen tegoed meer op het account bij Anthropic. Zet tegoed op het "
+"account (console.anthropic.com → Billing) en probeer het opnieuw."
+msgstr ""
+"There is no credit left on the Anthropic account. Add credit to the account "
+"(console.anthropic.com → Billing) and try again."
+
+msgid ""
+"Het model \"%s\" is niet beschikbaar. Kies een ander model onder Basketball "
+"Coach in wp-admin, of laat het veld leeg voor het standaardmodel."
+msgstr ""
+"The model \"%s\" is not available. Choose another model under Basketball "
+"Coach in wp-admin, or leave the field empty for the default model."
+
+msgid ""
+"Het samenvatten is niet gelukt. Probeer het opnieuw of schrijf de "
+"samenvatting zelf."
+msgstr "Summarising did not work. Try again or write the summary yourself."
+
+msgid "Het transcript is te lang."
+msgstr "The transcript is too long."
+
+msgid "Kies een of meer oefeningen."
+msgstr "Choose one or more drills."
+
+msgid "Maximaal %d samenvattingen per dag. Probeer het morgen opnieuw."
+msgstr "At most %d summaries per day. Try again tomorrow."
+
+msgid ""
+"Samenvatten is nu niet bereikbaar. Probeer het over een paar minuten "
+"opnieuw."
+msgstr "Summarising cannot be reached right now. Try again in a few minutes."
+
+msgid ""
+"Samenvatten staat niet aan: de sitebeheerder zet hiervoor een API-sleutel "
+"onder Basketball Coach in wp-admin."
+msgstr ""
+"Summarising is not switched on: the site administrator sets an API key for "
+"it under Basketball Coach in wp-admin."
+
+msgid "Samenvatting gemaakt. Lees hem na en pas hem zo nodig aan."
+msgstr "Summary made. Read it through and adjust it if needed."
+
+msgid ""
+"Tekeningen herkennen is niet ingesteld. De sitebeheerder zet een API-sleutel"
+" onder Basketball Coach in wp-admin."
+msgstr ""
+"Diagram recognition is not set up. The site administrator sets an API key "
+"under Basketball Coach in wp-admin."
+
+msgid "Voeg eerst een transcript toe."
+msgstr "Add a transcript first."
