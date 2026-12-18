@@ -677,6 +677,8 @@ final class LeerlijnEditor {
 
 	/** "3.0" → "3.1"; "Leerlijn v3" → "Leerlijn v4"; otherwise " (concept)". */
 	public static function next_label( string $label ): string {
+		// A trailing date in brackets ("Leerlijn 4.2 (16 december 2026)") is not the version number: drop it.
+		$label = trim( (string) preg_replace( '/\s*\([^()]*\d{4}[^()]*\)\s*$/', '', $label ) );
 		if ( preg_match( '/^(.*?)(\d+)(\D*)$/', $label, $m ) ) {
 			return $m[1] . ( (int) $m[2] + 1 ) . $m[3];
 		}
