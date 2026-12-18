@@ -73,6 +73,12 @@
 		if (!popped && navScreen(NAV.e[NAV.cur].h) !== navScreen(was && NAV.e[was] ? NAV.e[was].h : '')) window.scrollTo(0, 0);
 		if (y > 0) [150, 500, 1000, 1800].forEach((ms) => setTimeout(() => { if (Math.abs(window.scrollY - y) > 4 && document.documentElement.scrollHeight >= y + 200) window.scrollTo(0, y); }, ms));
 	});
+	/** Change the current step's hash without a new history step (a filter, a tab). */
+	const navReplace = (hh) => {
+		try { window.history.replaceState(Object.assign({}, window.history.state || {}, { tcmNav: NAV.cur }), '', hh); } catch (e) { /* no history */ }
+		if (NAV.e[NAV.cur]) NAV.e[NAV.cur].h = hh;
+		navSave();
+	};
 	/** The title of the current step, shown on a back link to it. */
 	const navTitle = (t) => { const e = NAV.e[NAV.cur]; if (e && typeof t === 'string' && t && e.t !== t) { e.t = t; navSave(); } };
 	const navLabel = (e) => {
@@ -92,6 +98,11 @@
 		return o ? { h: o.h, label: navLabel(o), steps } : null;
 	};
 	const navBack = (o) => { window.history.go(-o.steps); };
+	/** Go to a step of the same screen: back in history when you just came from there, otherwise a new step. */
+	const navUp = (p, match) => {
+		const me = NAV.e[NAV.cur]; const prev = me && me.p && NAV.e[me.p];
+		if (prev && (prev.h === '#/' + p || (match && match(prev.h)))) window.history.back(); else go(p);
+	};
 	/** useState that belongs to this history step: when you come back to it, the choice is still there. */
 	function useBackState(key, init) {
 		const at = useRef(NAV.cur);
@@ -205,6 +216,14 @@
 	const Field = ({ label, children, wide, hint }) => h('label', { className: cx('obc-field', wide && 'obc-field--wide') }, h('span', { className: 'obc-field__label' }, label), children, hint && h('span', { className: 'obc-muted obc-small' }, hint));
 	const Loading = () => h('div', { className: 'obc-loading', role: 'status' }, __('Laden…', 'online-basketball-coach'));
 	const Empty = ({ children }) => h('div', { className: 'obc-empty' }, children);
+
+	/** Empty list with a heading, an explanation and an optional next step (link or button). */
+	const EmptyState = ({ title, text, href, action, onAction }) => h('div', { className: 'obc-empty obc-empty--act' },
+		title && h('strong', { className: 'obc-empty__title' }, title),
+		text && h('p', null, text),
+		action && (href ? h('a', { href, className: 'obc-more' }, action, h('span', { 'aria-hidden': true }, ' ›')) : h('button', { type: 'button', className: 'obc-more', onClick: onAction }, action, h('span', { 'aria-hidden': true }, ' ›'))));
+	/** A search or filter without results: its own message, with "Filters wissen". */
+	const NoResult = ({ text, onClear }) => h(EmptyState, { title: __('Geen resultaat', 'online-basketball-coach'), text: text || __('Niets gevonden met deze zoekterm of filters.', 'online-basketball-coach'), action: onClear && __('Filters wissen', 'online-basketball-coach'), onAction: onClear });
 
 	function Alert({ tone = 'error', children, onClose }) {
 		return h('div', { className: 'obc-alert obc-alert--' + tone, role: tone === 'error' ? 'alert' : 'status' },
@@ -480,6 +499,67 @@
 	}
 
 	/** Goals × ages of the published leerlijn, grouped by theme; principles in coach language below. */
+	function LrnAges({ L }) {
+		const [closed, setClosed] = useBackState('lrn_ages_closed', []);
+		const [hl, setHl] = useState(null);
+		const cols = LRN_AGES.concat(['U22']);
+		const ph = (ages, c) => ages[LRN_AGES.indexOf(c) >= 0 ? c : 'U20'];
+		// A phase opens the goal at that age with only the skills in that phase (U22 follows U20, with a note there).
+		const open = (g, c, p) => {
+			const age = LRN_AGES.indexOf(c) >= 0 ? c : 'U20';
+			try { window.sessionStorage.setItem('obc_lrn_pick', JSON.stringify({ goal: g.code, age, ph: p, u22: c === 'U22' })); } catch (e) { /* storage off */ }
+			go(lrnHash(age, g.code));
+		};
+		const toggle = (c) => setClosed(closed.indexOf(c) >= 0 ? closed.filter((x) => x !== c) : closed.concat([c]));
+		const goalsOf = (t) => L.goals.filter((g) => g.theme === t.code);
+		const themes = L.themes.filter((t) => goalsOf(t).length);
+		const count = (c) => c === 'U22' ? __('volgt U20', 'online-basketball-coach') : plural(L.goals.filter((g) => g.ages[c]).length, __('%d doel', 'online-basketball-coach'), __('%d doelen', 'online-basketball-coach'));
+		const phBtn = (g, c, i) => {
+			const p = ph(g.ages, c);
+			if (!p) return h('span', { className: 'obc-op__none' }, h('span', { 'aria-hidden': true }, '—'), h('span', { className: 'obc-vh' }, sprintf(__('%1$s, %2$s: geldt nog niet', 'online-basketball-coach'), c, g.name)));
+			return h('button', { type: 'button', className: 'obc-op__ph obc-op__ph--' + p, 'aria-label': c + ', ' + g.name + ', ' + LRN_PH[p], title: c + ': ' + LRN_PH[p] + ' · ' + LRN_PHD[p], onClick: () => open(g, c, p), onFocus: () => setHl({ g: g.code, c: i }), onBlur: () => setHl(null) }, p);
+		};
+		// Principles table (below): phase per age, not clickable.
+		const cell = (p, i) => h('td', { key: i, className: cx('obc-lrnplan__c', i > 5 && 'is-follow') }, p ? h('span', { title: LRN_PH[p] }, lrnDot(p, 26)) : h('span', { className: 'obc-lrnplan__none', 'aria-label': __('geen trainingsdoel', 'online-basketball-coach') }, '·'));
+		const table = h('table', { className: 'obc-op', onMouseLeave: () => setHl(null) },
+			h('colgroup', null, h('col', { className: 'obc-op__goalcol' }), cols.map((c) => h('col', { key: c }))),
+			h('thead', null, h('tr', null, h('th', { scope: 'col' }, __('Leerdoel', 'online-basketball-coach')),
+				cols.map((c, i) => h('th', { key: c, scope: 'col', className: cx('obc-op__c', i > 5 && 'is-follow', hl && hl.c === i && 'is-hl') }, c, h('span', null, count(c)))))),
+			themes.map((t) => {
+				const on = closed.indexOf(t.code) < 0;
+				return h('tbody', { key: t.code },
+					h('tr', { className: 'obc-op__theme' }, h('th', { scope: 'rowgroup', colSpan: cols.length + 1 },
+						h('button', { type: 'button', 'aria-expanded': on, onClick: () => toggle(t.code) }, h('span', null, t.name), gcChevron(on)))),
+					on && goalsOf(t).map((g) => h('tr', { key: g.code, className: cx('obc-op__row', hl && hl.g === g.code && 'is-hl') },
+						h('th', { scope: 'row', className: 'obc-op__goal' }, g.name),
+						cols.map((c, i) => h('td', { key: c, className: cx('obc-op__c', i > 5 && 'is-follow', hl && hl.c === i && 'is-hl'), onMouseEnter: () => setHl({ g: g.code, c: i }) }, phBtn(g, c, i))))));
+			}));
+		// Phone: a card per theme, per goal the ages with their phase.
+		const cards = h('div', { className: 'obc-op__cards' }, themes.map((t) => {
+			const on = closed.indexOf(t.code) < 0;
+			return h('section', { key: t.code, className: 'obc-op__card' },
+				h('h3', { className: 'obc-lrf__tname' }, h('button', { type: 'button', 'aria-expanded': on, onClick: () => toggle(t.code) }, h('span', null, t.name), h('span', { className: 'obc-lrf__chev', 'aria-hidden': true }, gcChevron(on)))),
+				on && h('div', { className: 'obc-op__cardbody' }, goalsOf(t).map((g) => h('div', { key: g.code, className: 'obc-op__cgoal' },
+					h('h4', null, g.name),
+					h('div', { className: 'obc-op__pairs' }, cols.map((c, i) => h('div', { key: c, className: cx('obc-op__pair', i > 5 && 'is-follow') }, h('span', { className: 'obc-op__age' }, c), phBtn(g, c, i))))))));
+		}));
+		return h('div', { className: 'obc-stack obc-op-page' },
+			h('p', { className: 'obc-lrv__hint' }, __('Kies een fase voor oefeningen. Een streepje betekent dat dit leerdoel voor die leeftijd nog niet geldt.', 'online-basketball-coach')),
+			h('div', { className: 'obc-op__legend' }, ['A', 'T', 'V'].map((p) => h('div', { key: p, className: 'obc-op__leg' },
+				h('span', { className: 'obc-op__ph obc-op__ph--' + p, 'aria-hidden': true }, p),
+				h('span', null, h('strong', null, LRN_PH[p]), h('span', { className: 'obc-op__legd' }, LRN_PHD[p]))))),
+			h('div', { className: 'obc-op__wrap' }, table),
+			cards,
+			h('p', { className: 'obc-muted obc-small', style: { margin: 0 } }, __('U22 volgt U20. Beide kolommen tonen dezelfde fasen.', 'online-basketball-coach')),
+			h(Card, { title: __('Spelprincipes in coachtaal', 'online-basketball-coach'), pad: false }, h('div', { style: { overflowX: 'auto' } }, h('table', { className: 'obc-lrnplan' },
+				h('thead', null, h('tr', null, h('th', { scope: 'col' }, __('Spelprincipe', 'online-basketball-coach')), cols.map((c, i) => h('th', { key: c, scope: 'col', className: cx('obc-lrnplan__c', i > 5 && 'is-follow') }, c)))),
+				Array.from(new Set(L.principles.map((p) => p.moment))).map((m) => h('tbody', { key: m },
+					h('tr', null, h('th', { scope: 'rowgroup', colSpan: cols.length + 1, className: 'obc-lrnplan__theme' }, m)),
+					L.principles.filter((p) => p.moment === m).map((p) => h('tr', { key: p.id }, h('td', { className: 'obc-lrnplan__goal' }, h('strong', null, p.coach), h('span', { className: 'obc-muted obc-small', style: { display: 'block' } }, [p.name, p.en].filter(Boolean).join(' · '))), cols.map((c, i) => cell(ph(p.ages, c), i, null, ''))))))))),
+			L.cross.length > 0 && h(Card, { title: __('Overkoepelend', 'online-basketball-coach') }, h('ul', { style: { margin: 0, paddingLeft: '18px' } }, L.cross.map((c) => h('li', { key: c.name }, h('strong', null, c.name), ' · ', c.text)))));
+	}
+
+	/** Goals × ages of the published leerlijn, grouped by theme; principles in coach language below. */
 	function LrnPlan({ ctx, top }) {
 		const [s] = useLoad(() => api(ctx.base + '/leerlijn'), [ctx.clubId]);
 		const page = (body) => h(Page, { title: __('Opleidingsplan', 'online-basketball-coach') }, top, body);
@@ -488,7 +568,7 @@
 		const L = s.data;
 		const cols = LRN_AGES.concat(['U22', 'SE']);
 		const ph = (ages, c) => ages[LRN_AGES.indexOf(c) >= 0 ? c : 'U20'];
-		const open = (g, c) => { try { window.sessionStorage.setItem('obc_lrn_open', JSON.stringify({ age: LRN_AGES.indexOf(c) >= 0 ? c : 'U20', goal: g.code, theme: g.theme })); } catch (e) { /* storage off */ } go('leerlijn'); };
+		const open = (g, c) => { go(lrnHash(LRN_AGES.indexOf(c) >= 0 ? c : 'U20', g.code)); };
 		const cell = (p, i, onClick, title) => h('td', { key: i, className: cx('obc-lrnplan__c', i > 5 && 'is-follow') }, p ? (onClick ? h('button', { type: 'button', className: 'obc-lrnplan__btn', onClick, title }, lrnDot(p, 26)) : h('span', { title }, lrnDot(p, 26))) : h('span', { className: 'obc-lrnplan__none', 'aria-label': __('geen trainingsdoel', 'online-basketball-coach') }, '·'));
 		const head = h('thead', null, h('tr', null, h('th', { scope: 'col' }, __('Leerdoel', 'online-basketball-coach')), cols.map((c, i) => h('th', { key: c, scope: 'col', className: cx('obc-lrnplan__c', i > 5 && 'is-follow') }, c, h('span', null, i > 5 ? __('volgt U20', 'online-basketball-coach') : plural(L.goals.filter((g) => g.ages[c]).length, __('%d doel', 'online-basketball-coach'), __('%d doelen', 'online-basketball-coach')))))));
 		return page(h('div', { className: 'obc-stack' },
@@ -1797,7 +1877,7 @@
 		none: ['neutral', __('Niet gepland', 'online-basketball-coach')],
 	};
 	const trnMonday = (d) => { const x = new Date(d + 'T12:00:00'); return spAdd(d, -((x.getDay() + 6) % 7)); };
-	const trnOpenGoal = (age, g) => { try { window.sessionStorage.setItem('obc_lrn_open', JSON.stringify({ age, goal: g.goal, theme: g.theme })); } catch (e) { /* storage off */ } go('leerlijn'); };
+	const trnOpenGoal = (age, g) => { go(lrnHash(age, g.goal)); };
 
 	/** Status of every goal of a team: planned block started (and ended) or not, trained or not, how long ago. */
 	const trnRows = (d) => d.goals.map((g) => {
@@ -1967,8 +2047,19 @@
 				: h('span', { className: 'obc-muted obc-small' }, __('Geen leerdoelen bevestigd.', 'online-basketball-coach')));
 	}
 
+	/** Decorative court lines on the right of a block header (half court with the free throw circle). */
+	const BlockCourt = () => h('svg', { className: 'obc-blockhead__court', viewBox: '0 0 260 140', 'aria-hidden': true, focusable: 'false' },
+		h('g', { fill: 'none', stroke: 'currentColor', strokeWidth: 2 },
+			h('path', { d: 'M250 -10V150' }), h('rect', { x: 150, y: 35, width: 100, height: 70 }),
+			h('path', { d: 'M150 35a35 35 0 0 0 0 70' }), h('path', { d: 'M150 35a35 35 0 0 1 0 70', strokeDasharray: '6 6' }),
+			h('path', { d: 'M250 -15A120 120 0 1 0 250 155' }), h('circle', { cx: 236, cy: 70, r: 9 })));
+
+	const LRN_VIEWS = [['goals', __('Leerdoelen', 'online-basketball-coach')], ['skills', __('Met vaardigheden', 'online-basketball-coach')], ['phase', __('Per fase', 'online-basketball-coach')], ['pr', __('Per spelprincipe', 'online-basketball-coach')], ['ages', __('Alle leeftijden', 'online-basketball-coach')]];
+	const LRN_PH_LOW = { A: __('aanleren', 'online-basketball-coach'), T: __('toepassen', 'online-basketball-coach'), V: __('verbeteren', 'online-basketball-coach') };
+	const gcChevron = (up) => h('svg', { className: 'obc-gc__chev', viewBox: '0 0 16 16', width: 16, height: 16, 'aria-hidden': true }, h('path', { d: up ? 'M3.5 10.5 8 6l4.5 4.5' : 'M3.5 6 8 10.5 12.5 6', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' }));
+
 	function LrnGoalLinks({ goals, age, title }) {
-		const open = (g) => { try { window.sessionStorage.setItem('obc_lrn_open', JSON.stringify({ age, goal: g.goal, theme: g.theme })); } catch (e) { /* storage off */ } go('leerlijn'); };
+		const open = (g) => { go(lrnHash(age, g.goal)); };
 		return h('div', { style: { display: 'flex', flexDirection: 'column', gap: '6px' } },
 			h('span', { className: 'obc-dialog__label' }, title || __('Leerdoelen in dit blok', 'online-basketball-coach')),
 			h('ul', { style: { listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: '6px' } }, goals.map((g) => h('li', { key: g.id || g.goal },
@@ -2049,7 +2140,7 @@
 		const kOf = (i) => (gm ? i.goal : i.skill_id);
 		const where = {}; items.forEach((i) => { (where[kOf(i)] = where[kOf(i)] || []).push(i.block); });
 		const themeName = (c) => ((d.themes || []).find((t) => t.code === c) || {}).name || '';
-		const toGoal = (g) => { try { window.sessionStorage.setItem('obc_lrn_open', JSON.stringify({ age: d.age, goal: g.goal, theme: g.theme })); } catch (e) { /* storage off */ } go('leerlijn'); };
+		const toGoal = (g) => { go(lrnHash(d.age, g.goal)); };
 		const itemPath = gm ? '/goals' : '/items';
 		const end = () => { setDrag(null); setOver(null); };
 		const start = (x, title) => (e) => { e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', title); } catch (er) { /* old browsers */ } setDrag(x); };
@@ -5627,7 +5718,8 @@
 	/* ================= Leerlijn (v3): age → theme → learning goal → exercise ================= */
 
 	const LRN_PH = { A: __('Aanleren', 'online-basketball-coach'), T: __('Toepassen', 'online-basketball-coach'), V: __('Verbeteren', 'online-basketball-coach') };
-	const LRN_PHD = { A: __('Nieuwe techniek oefenen in eenvoudige situaties.', 'online-basketball-coach'), T: __('Gebruik de vaardigheid in spelvormen.', 'online-basketball-coach'), V: __('Sneller en effectiever uitvoeren onder weerstand.', 'online-basketball-coach') };
+	const LRN_PHO = { A: 1, T: 2, V: 3 };
+	const LRN_PHD = { A: __('Nieuwe techniek oefenen in eenvoudige situaties.', 'online-basketball-coach'), T: __('Gebruik de vaardigheid in spelvormen.', 'online-basketball-coach'), V: __('Sneller en effectiever uitvoeren onder druk.', 'online-basketball-coach') };
 	const LRN_AGES = ['U10', 'U12', 'U14', 'U16', 'U18', 'U20'];
 	const lrnDot = (p, size) => h('span', { className: 'obc-lrn-dot obc-lrn-dot--' + p, style: size ? { width: size + 'px', height: size + 'px', fontSize: Math.round(size * 0.52) + 'px' } : undefined, 'aria-hidden': true }, p);
 	const lrnChip = (p) => (p ? h('span', { className: 'obc-lrn-chip obc-lrn-chip--' + p, title: LRN_PHD[p] }, lrnDot(p), LRN_PH[p]) : null);
@@ -5644,98 +5736,628 @@
 	/** Coach language of the principles most linked to a goal's active skills. */
 	const lrnCoach = (ix, L, g, age) => {
 		const n = {};
-		L.skills.filter((s) => s.goal === g.code && s.ages[age]).forEach((s) => String(s.pr || '').split(',').map((x) => parseInt(x, 10)).filter(Boolean).forEach((id) => { n[id] = (n[id] || 0) + 1; }));
+		// A principle where a skill is kern weighs more than one it only supports.
+		L.skills.filter((s) => s.goal === g.code && s.ages[age]).forEach((s) => { const k = lrnIds(s.kern); lrnIds(s.pr).forEach((id) => { n[id] = (n[id] || 0) + (k.indexOf(id) >= 0 ? 3 : 1); }); });
 		return Object.keys(n).sort((a, b) => n[b] - n[a]).map((id) => ix.pr[id]).filter((p) => p && p.ages[age]).slice(0, 2).map((p) => p.coach);
 	};
+	/** How many skills are in each phase: skills with .phase, or (with age) with .ages[age]. */
+	const lrnMixOf = (skills, age) => { const c = { A: 0, T: 0, V: 0 }; (skills || []).forEach((k) => { const p = age ? (k.ages || {})[age] : k.phase; if (c[p] != null) c[p]++; }); return c; };
+	const LRN_BAR = { A: '#a8d2ec', T: '#4f9fd0', V: '#00658b' };
+	/**
+	 * A goal's skills per phase: a small bar and the counts ("1 A · 3 V"). With onPick each count is a button that
+	 * shows only the skills in that phase.
+	 */
+	function LrnMix({ c, onPick, on }) {
+		const ps = ['A', 'T', 'V'].filter((p) => c[p] > 0);
+		if (!ps.length) return null;
+		const say = ps.map((p) => c[p] + ' ' + LRN_PH[p].toLowerCase()).join(', ');
+		return h('span', { className: 'obc-lrn-mix', title: say },
+			h('span', { className: 'obc-lrn-mix__bar', 'aria-hidden': true }, ps.map((p) => h('i', { key: p, style: { flex: c[p], background: LRN_BAR[p] } }))),
+			h('span', { className: 'obc-lrn-mix__n', 'aria-label': onPick ? undefined : say }, ps.map((p, i) => h(Fragment, { key: p },
+				i > 0 && h('span', { className: 'obc-lrn-mix__sep', 'aria-hidden': true }, '·'),
+				onPick
+					? h('button', { type: 'button', className: cx('obc-lrn-mix__c', on === p && 'is-on'), 'aria-pressed': on === p, title: sprintf(__('Alleen de %1$d vaardigheden in de fase %2$s', 'online-basketball-coach'), c[p], LRN_PH[p].toLowerCase()), onClick: (e) => { e.stopPropagation(); onPick(p); } }, h('b', null, c[p]), ' ' + p)
+					: h('span', { 'aria-hidden': true }, h('b', null, c[p]), ' ' + p)))));
+	}
+
+	/** Address of a leerlijn step: overview of an age, a goal, or a skill within the goal. */
+	const lrnHash = (age, goal, skill) => 'leerlijn/' + [age, goal, skill].filter(Boolean).map(encodeURIComponent).join('/');
+	const lrnParseHash = () => {
+		const p = (window.location.hash || '').replace(/^#\/?/, '').split('/').map((x) => { try { return decodeURIComponent(x); } catch (e) { return x; } });
+		const isAge = LRN_AGES.indexOf(p[1]) >= 0;
+		// Without an age (#/leerlijn/<goal>): the goal at the age you looked at last.
+		const g = isAge ? 2 : p[1] && p[1] !== 'eigen' ? 1 : 0;
+		// An opened exercise of the goal: …/<goal>[/<skill>]/oefening/<id>.
+		const xi = g ? p.indexOf('oefening', g + 1) : -1;
+		const ex = xi > 0 && /^\d+$/.test(p[xi + 1] || '') ? +p[xi + 1] : null;
+		return { own: p[1] === 'eigen', age: isAge ? p[1] : null, goal: g && p[g] ? p[g] : null, skill: g && p[g] && p[g + 1] && p[g + 1] !== 'oefening' ? p[g + 1] : null, ex };
+	};
+
+	/** The phase (and U22) chosen in the overview of all ages, for the goal that is opened next. */
+	const lrnTakePick = (at) => {
+		let r = null;
+		try { r = JSON.parse(window.sessionStorage.getItem('obc_lrn_pick') || 'null'); window.sessionStorage.removeItem('obc_lrn_pick'); } catch (e) { r = null; }
+		return r && r.goal === at.goal && r.age === at.age ? r : null;
+	};
+
+	/** Is the screen phone-sized? Follows resizing. */
+	function useNarrow(px) {
+		const q = '(max-width: ' + (px || 767) + 'px)';
+		const get = () => !!(window.matchMedia && window.matchMedia(q).matches);
+		const [on, setOn] = useState(get);
+		useEffect(() => {
+			if (!window.matchMedia) return undefined;
+			const m = window.matchMedia(q); const f = () => setOn(m.matches);
+			if (m.addEventListener) m.addEventListener('change', f); else m.addListener(f);
+			return () => { if (m.removeEventListener) m.removeEventListener('change', f); else m.removeListener(f); };
+		}, [q]);
+		return on;
+	}
+
+	/** The blocks of a rich text: each paragraph, and each list item, is one block (html). */
+	const exBlocks = (t) => {
+		if (!exPlain(t)) return [];
+		const el = document.createElement('div'); el.innerHTML = exHtml(t);
+		const out = [];
+		Array.from(el.childNodes).forEach((n) => {
+			if (n.nodeType === 1 && /^(UL|OL)$/.test(n.tagName)) Array.from(n.children).forEach((li) => { if ((li.textContent || '').trim()) out.push(li.innerHTML); });
+			else if ((n.textContent || '').trim()) out.push(n.nodeType === 1 ? n.innerHTML : n.textContent.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]));
+		});
+		return out;
+	};
+	/** "Cutter: wacht tot het screen staat." → ['Cutter', 'wacht tot het screen staat.'] (a short label before a colon). */
+	const exLabelSplit = (html) => {
+		const el = document.createElement('div'); el.innerHTML = html;
+		const txt = (el.textContent || '').trim();
+		const m = txt.match(/^([^:.!?]{2,28}):\s+(\S[\s\S]*)$/);
+		if (!m) return null;
+		return [m[1].trim(), m[2].charAt(0).toUpperCase() + m[2].slice(1)];
+	};
+
+	/**
+	 * Exercises from the leerlijn in one window: cards with search and one phase filter, and the exercise itself in the same
+	 * window (back to the list keeps filters, scroll and the chosen card). rows: [{ x, ph }] (ph = phase at this age).
+	 */
+	function LrnExWindow({ ctx, d, age, subject, crumbs, where, rows, ph0, open0, onClose, extra, backLabel }) {
+		const [q, setQ] = useState('');
+		const [ph, setPh] = useState(ph0 || null);
+		const [openId, setOpenId] = useState(open0 || null);
+		const [sec, setSec] = useState({});
+		const [act, setAct] = useState(null);
+		const listY = useRef(0); const lastCard = useRef(null);
+		const box = useRef(null); const headRef = useRef(null);
+		const narrow = useNarrow();
+		const full = useFullExercises(ctx, d, openId ? [openId] : []);
+		const closeRef = useRef(onClose); closeRef.current = onClose;
+		useEffect(() => {
+			// Escape closes the page; a zoomed drawing catches Escape first (ImageZoom listens in the capture phase).
+			const key = (e) => { if (e.key === 'Escape' && !act && !document.querySelector('.obc-dialog')) closeRef.current(); };
+			document.addEventListener('keydown', key);
+			return () => document.removeEventListener('keydown', key);
+		}, [act]);
+		// It is a page in the app (no window on top): start at its top, and back on the screen where you were.
+		const [y0] = useState(() => window.scrollY); // where the screen under it was scrolled to
+		useEffect(() => {
+			toTop();
+			return () => setTimeout(() => window.scrollTo(0, y0), 0);
+		}, []);
+		const norm = (v) => String(v || '').toLowerCase();
+		const qq = norm(q).trim();
+		const found = rows.filter((r) => !qq || norm(r.x.title).indexOf(qq) >= 0 || norm(exPlain(r.x.goal)).indexOf(qq) >= 0);
+		const count = { A: 0, T: 0, V: 0 }; found.forEach((r) => { if (count[r.ph] != null) count[r.ph]++; });
+		const list = ph ? found.filter((r) => r.ph === ph) : found;
+		// The opened exercise steps through the filtered list (or all, when it is not in there).
+		const nav = list.some((r) => r.x.id === openId) ? list : rows;
+		const pos = nav.findIndex((r) => r.x.id === openId);
+		const row = pos >= 0 ? nav[pos] : null;
+		const item = row && full ? full.items.find((x) => x.id === row.x.id) : null;
+		const focusHead = () => setTimeout(() => { if (headRef.current) headRef.current.focus({ preventScroll: true }); }, 0);
+		function toTop() {
+			const el = box.current; if (!el) return;
+			const top = el.getBoundingClientRect().top + window.scrollY - 70;
+			window.scrollTo(0, Math.max(0, top));
+		}
+		const openEx = (id) => { if (!openId) listY.current = window.scrollY; lastCard.current = id; setOpenId(id); setSec({}); setTimeout(toTop, 0); focusHead(); };
+		const backToList = () => {
+			setOpenId(null);
+			setTimeout(() => {
+				window.scrollTo(0, listY.current);
+				const b = box.current && box.current.querySelector('[data-ex="' + lastCard.current + '"]');
+				if (b) b.focus({ preventScroll: true });
+			}, 0);
+		};
+		const clear = () => { setQ(''); setPh(null); };
+		if (act && item && act === 'print') return h(ExercisePrint, { ctx, d: full, item, onClose: () => setAct(null) });
+		if (act && item && act === 'card') return h(ExerciseCardPrint, { ctx, ids: [item.id], age: LRN_AGES.indexOf(age) >= 0 ? age : '', onClose: () => setAct(null) });
+		if (act && item && act === 'add') return h(ExerciseToTraining, { ctx, item, onClose: () => setAct(null) });
+		const pill = (p) => p ? h('span', { className: 'obc-exw__pill obc-gc__ph obc-gc__ph--' + p, title: LRN_PHD[p] }, LRN_PH[p]) : null;
+		const crumbLine = (parts) => h('p', { className: 'obc-exw__crumbs' }, parts.filter(Boolean).map((c, i) => h(Fragment, { key: i }, i > 0 && h('span', { 'aria-hidden': true, className: 'obc-exw__sep' }, ' / '), c)));
+		// Title "3-tegen-3: speel de vrije man": on the phone the part after the colon goes on its own line.
+		const splitTitle = (t) => { const m = String(t || '').match(/^([^:]{2,60}):\s+(.+)$/); return m ? [m[1], m[2].charAt(0).toUpperCase() + m[2].slice(1)] : [t, null]; };
+		const head = (title, sub, parts) => h('header', { className: 'obc-exw__head' },
+			h('div', { className: 'obc-exw__headmain' },
+				h('div', { className: 'obc-exw__titlerow' },
+					age && h('span', { className: 'obc-exw__age' }, age),
+					h('h2', { className: 'obc-exw__title', tabIndex: -1, ref: headRef }, title)),
+				sub && h('p', { className: 'obc-exw__sub' }, sub),
+				parts && crumbLine(parts)),
+			h('button', { type: 'button', className: 'obc-exw__close', onClick: onClose, 'aria-label': __('Sluiten', 'online-basketball-coach') }, h('span', { 'aria-hidden': true }, '×')));
+		let body;
+		if (!openId) {
+			const tab = (p, label, n) => h('button', { key: p || 'all', type: 'button', className: cx('obc-exw__tab', (ph || null) === p && 'is-on'), 'aria-pressed': (ph || null) === p, onClick: () => setPh(p) }, label + ' (' + n + ')');
+			body = h(Fragment, null,
+				head(narrow ? subject : sprintf(__('Oefeningen bij %s', 'online-basketball-coach'), subject), narrow ? plural(rows.length, __('%d oefening', 'online-basketball-coach'), __('%d oefeningen', 'online-basketball-coach')) : null, narrow ? null : crumbs),
+				h('div', { className: 'obc-exw__body' },
+					h('div', { className: 'obc-exw__tools' },
+						h('input', { type: 'search', className: 'obc-input obc-exw__q', value: q, placeholder: narrow ? __('Zoeken', 'online-basketball-coach') : __('Zoek op titel of trainingsdoel', 'online-basketball-coach'), 'aria-label': __('Zoek op titel of trainingsdoel', 'online-basketball-coach'), onChange: (e) => setQ(e.target.value) }),
+						narrow
+							? h('label', { className: 'obc-exw__phsel' }, h('span', { className: 'obc-vh' }, __('Fase', 'online-basketball-coach')),
+								h('select', { value: ph || '', onChange: (e) => setPh(e.target.value || null) },
+									h('option', { value: '' }, sprintf(__('Alle fasen (%d)', 'online-basketball-coach'), found.length)), ['A', 'T', 'V'].map((p) => h('option', { key: p, value: p }, LRN_PH[p] + ' (' + count[p] + ')'))))
+							: h('div', { className: 'obc-exw__tabs', role: 'group', 'aria-label': __('Filter op fase', 'online-basketball-coach') }, tab(null, __('Alle', 'online-basketball-coach'), found.length), ['A', 'T', 'V'].map((p) => tab(p, LRN_PH[p], count[p])))),
+					h('p', { className: 'obc-vh', 'aria-live': 'polite' }, plural(list.length, __('%d oefening', 'online-basketball-coach'), __('%d oefeningen', 'online-basketball-coach'))),
+					list.length ? h('ul', { className: 'obc-exw__grid' }, list.map((r) => h('li', { key: r.x.id, className: 'obc-exw__card' },
+						h('div', { className: 'obc-exw__cardtop' }, pill(r.ph),
+							h('button', { type: 'button', className: 'obc-exw__open', 'data-ex': r.x.id, onClick: () => openEx(r.x.id), 'aria-label': sprintf(__('%s openen', 'online-basketball-coach'), r.x.title) }, __('Openen', 'online-basketball-coach'), h('span', { 'aria-hidden': true }, ' ›'))),
+						h('h3', { className: 'obc-exw__ctitle' }, h('a', { href: '#', tabIndex: -1, onClick: (e) => { e.preventDefault(); openEx(r.x.id); } }, r.x.title)),
+						exPlain(r.x.goal) && h('p', { className: 'obc-exw__cgoal' }, exPlain(r.x.goal)))))
+						: h('div', { className: 'obc-exw__none' },
+							h('p', null, rows.length ? __('Geen oefeningen met deze zoekterm of fase.', 'online-basketball-coach') : __('Nog geen oefeningen gekoppeld.', 'online-basketball-coach')),
+							rows.length > 0 && h(Btn, { onClick: clear }, __('Filters wissen', 'online-basketball-coach')))));
+		} else {
+			const tt = splitTitle(row ? row.x.title : '');
+			const it = item && !item.light ? item : null;
+			const dgs = it && d.diagrams !== false ? it.diagrams || [] : [];
+			const imgs = it ? it.images || [] : [];
+			const vids = it ? (it.videos || []).map((v) => ({ kind: 'video', url: v.url, embed: v.embed, host: v.host })) : [];
+			const field = dgs.length ? ((dgs[0].field || {}).size === 'full' ? __('Heel veld', 'online-basketball-coach') : __('Half veld', 'online-basketball-coach')) : null;
+			const meta = it ? [it.min_players && plural(it.min_players, __('%d speler', 'online-basketball-coach'), __('%d spelers', 'online-basketball-coach')), field, it.intensity && sprintf(__('Intensiteit %d/10', 'online-basketball-coach'), it.intensity)].filter(Boolean) : [];
+			// "Zo gaat het:" before a step says the same as the heading.
+			const steps = it ? exBlocks(it.description).map((x) => x.replace(/^\s*<strong>\s*Zo gaat het:?\s*<\/strong>:?\s*/i, '').replace(/^./, (c) => c.toUpperCase())) : [];
+			const tips = it ? exBlocks(it.coaching) : [];
+			const tipRows = tips.map(exLabelSplit);
+			// On the phone each part folds open (several at a time); on a wider screen everything is shown.
+			const part = (k, title, content, extra) => {
+				const on = !narrow || !!sec[k];
+				return h('section', { key: k, className: cx('obc-exw__sec', 'obc-exw__sec--' + k, extra) },
+					narrow ? h('h3', { className: 'obc-exw__h3' }, h('button', { type: 'button', className: 'obc-exw__fold', 'aria-expanded': on, 'aria-controls': 'obc-exw-' + k, onClick: () => setSec(Object.assign({}, sec, { [k]: !on })) }, h('span', null, title), gcChevron(on)))
+						: h('h3', { className: 'obc-exw__h3' }, title),
+					on && h('div', { id: 'obc-exw-' + k, className: 'obc-exw__secbody' }, content));
+			};
+			const media = dgs.length ? h(DiagramSlider, { list: dgs, zoomText: __('Vergroot tekening', 'online-basketball-coach') })
+				: imgs.length ? h('div', { className: 'obc-eximgs' }, imgs.map((x, i) => h('figure', { key: x.n, className: 'obc-eximg' }, h('img', { src: x.url, alt: sprintf(__('Afbeelding %d', 'online-basketball-coach'), i + 1) })))) : null;
+			const play = (steps.length || exPlain(it && it.question)) ? h(Fragment, null,
+				steps.length > 0 && h('ol', { className: 'obc-exw__steps' }, steps.map((s, i) => h('li', { key: i }, h('span', { className: 'obc-exw__no', 'aria-hidden': true }, i + 1), h('div', { className: 'obc-wiki', dangerouslySetInnerHTML: { __html: s } })))),
+				exPlain(it.question) && h('div', { className: 'obc-exw__ask' }, h('span', { className: 'obc-exw__asklabel' }, __('Coachvraag', 'online-basketball-coach')), h('div', { className: 'obc-wiki', dangerouslySetInnerHTML: { __html: exHtml(it.question) } }))) : null;
+			const care = tips.length ? (tipRows.every(Boolean)
+				? h('dl', { className: 'obc-exw__tips' }, tipRows.map((r, i) => h(Fragment, { key: i }, h('dt', null, r[0]), h('dd', null, r[1]))))
+				: h('ul', { className: 'obc-exw__tiplist' }, tips.map((s, i) => h('li', { key: i, className: 'obc-wiki', dangerouslySetInnerHTML: { __html: s } })))) : null;
+			const prev = pos > 0 ? nav[pos - 1] : null; const next = pos >= 0 && pos < nav.length - 1 ? nav[pos + 1] : null;
+			const go2 = (r) => { lastCard.current = r.x.id; setOpenId(r.x.id); setSec({}); setTimeout(toTop, 0); focusHead(); };
+			body = h(Fragment, null,
+				head(narrow ? tt[0] : (row ? row.x.title : ''), narrow ? tt[1] : null, narrow ? null : [].concat(where || [], pos >= 0 ? [sprintf(__('Oefening %1$d van %2$d', 'online-basketball-coach'), pos + 1, nav.length)] : [])),
+				h('div', { className: 'obc-exw__body' },
+					h('div', { className: 'obc-exw__backrow' },
+						h('button', { type: 'button', className: 'obc-exw__back', onClick: backLabel ? onClose : backToList }, h('span', { 'aria-hidden': true }, '‹ '), backLabel || __('Terug naar oefeningen', 'online-basketball-coach')),
+						row && pill(row.ph)),
+					!it ? h(Loading) : h(Fragment, null,
+						h('section', { className: 'obc-exw__goal' },
+							h('h3', { className: 'obc-exw__h3' }, __('Trainingsdoel', 'online-basketball-coach')),
+							exPlain(it.goal) ? h('div', { className: 'obc-wiki obc-exw__goaltext', dangerouslySetInnerHTML: { __html: exHtml(it.goal) } }) : h('p', { className: 'obc-muted' }, __('Nog niet ingevuld.', 'online-basketball-coach')),
+							exPlain(it.effect) && h('div', { className: 'obc-exw__effect' }, h('strong', null, __('Leerdoel', 'online-basketball-coach') + ': '), exPlain(it.effect)),
+							meta.length > 0 && h('p', { className: 'obc-exw__meta' }, meta.map((m, i) => h(Fragment, { key: i }, i > 0 && h('span', { 'aria-hidden': true }, ' • '), h('span', null, m))))),
+						(media || play) && h('div', { className: cx('obc-exw__two', !(media && play) && 'is-one') },
+							media && part('field', dgs.length === 1 ? __('Beginopstelling', 'online-basketball-coach') : dgs.length ? __('Tekeningen', 'online-basketball-coach') : __('Afbeeldingen', 'online-basketball-coach'), media),
+							play && part('play', __('Zo speel je', 'online-basketball-coach'), play)),
+						care && part('care', __('Waar let je op?', 'online-basketball-coach'), care),
+						exPlain(it.variation) && h('section', { className: 'obc-exw__sec obc-exw__sec--var' },
+							h('h3', { className: 'obc-exw__h3' }, h('button', { type: 'button', className: 'obc-exw__fold', 'aria-expanded': !!sec.v, 'aria-controls': 'obc-exw-v', onClick: () => setSec(Object.assign({}, sec, { v: !sec.v })) }, h('span', null, narrow ? __('Variaties', 'online-basketball-coach') : __('Makkelijker of moeilijker maken', 'online-basketball-coach')), gcChevron(!!sec.v))),
+							sec.v && h('div', { id: 'obc-exw-v', className: 'obc-exw__secbody obc-wiki', dangerouslySetInnerHTML: { __html: exHtml(it.variation) } })),
+						vids.length > 0 && part('vid', __('Video’s', 'online-basketball-coach'), h(SkillMediaList, { media: vids })),
+						h('div', { className: 'obc-exw__acts' },
+							d.can_edit && h(Btn, { onClick: () => setAct('add') }, __('Aan training toevoegen', 'online-basketball-coach')),
+							CFG.demo ? demoPdf(__('PDF / afdrukken', 'online-basketball-coach')) : h(Btn, { onClick: () => setAct('print') }, __('PDF / afdrukken', 'online-basketball-coach')),
+							h(Btn, { onClick: () => setAct('card'), title: __('Eén A4 om mee te nemen in de zaal, met QR-code naar de oefening', 'online-basketball-coach') }, __('Oefenkaart', 'online-basketball-coach')),
+							extra && extra(item).filter(Boolean).map(([l, fn, kind]) => h(Btn, { key: l, kind: kind || 'secondary', onClick: fn }, l)))),
+					h('nav', { className: 'obc-exw__pager', 'aria-label': __('Andere oefening', 'online-basketball-coach') },
+						prev ? h('button', { type: 'button', className: 'obc-exw__prev', onClick: () => go2(prev) }, h('span', { 'aria-hidden': true }, '‹ '), __('Vorige oefening', 'online-basketball-coach')) : h('span'),
+						next && h('button', { type: 'button', className: 'obc-exw__next', onClick: () => go2(next) }, __('Volgende oefening', 'online-basketball-coach'), h('span', { 'aria-hidden': true }, ' ›')))));
+		}
+		return h('div', { className: 'obc-exw obc-exw--page', role: 'region', ref: box, 'aria-label': openId && row ? row.x.title : sprintf(__('Oefeningen bij %s', 'online-basketball-coach'), subject) }, body);
+	}
 
 	function Leerlijn({ ctx }) {
 		const [s] = useLoad(() => api(ctx.base + '/leerlijn'), [ctx.clubId]);
 		const [ex, , setEx] = useLoad(() => api(ctx.base + '/exercises'), [ctx.clubId]);
 		const key = 'obc_lrn_age_' + ctx.clubId;
-		const [age, setAgeS] = useState(() => { try { return window.localStorage.getItem(key) || ''; } catch (e) { return ''; } });
-		const [theme, setTheme] = useState(null);
-		const [goal, setGoal] = useState(null);
-		const [open, setOpen] = useState(null);
+		// The address holds where you are: #/leerlijn/U14 (overview), #/leerlijn/U14/<goal>[/<skill>] or #/leerlijn/eigen,
+		// so the back button and links from other screens (seizoensplanning, training) land on the right step.
+		const at0 = lrnParseHash();
+		const [age, setAgeS] = useState(() => { if (at0.age) return at0.age; try { return window.localStorage.getItem(key) || ''; } catch (e) { return ''; } });
+		// An age from the address or chosen here; otherwise a coach starts at the age of his own team.
+		const [ageSure, setAgeSure] = useState(!!at0.age);
+		const [goal, setGoal] = useState(at0.goal);
+		const [detail, setDetail] = useState(!!at0.goal);
+		const [exWin, setExWin] = useState(null);
+		const [exId, setExId] = useState(at0.ex);
 		const [more, setMore] = useState(false);
-		const [only, setOnly] = useState(null);
-		const dFull = useFullExercises(ctx, ex.data, open ? [open] : []);
+		const [only, setOnly] = useState(at0.skill);
+		const pick0 = useState(() => lrnTakePick(at0))[0];
+		const [onlyPh, setOnlyPh] = useState(pick0 ? pick0.ph : null);
+		const [u22, setU22] = useState(!!(pick0 && pick0.u22));
+		// Overview: 'goals' (goals only), 'skills' (goals with their skills) or 'phase' (three columns A / T / V).
+		const viewKey = 'obc_lrn_view';
+		const [view, setViewS] = useState(() => { try { const v = window.localStorage.getItem(viewKey); return ['goals', 'skills', 'phase', 'pr', 'ages'].indexOf(v) >= 0 ? v : window.localStorage.getItem('obc_lrn_skills') === '0' ? 'goals' : 'skills'; } catch (e) { return 'skills'; } });
+		const setView = (v) => { setViewS(v); try { window.localStorage.setItem(viewKey, v); } catch (e) { /* private mode */ } };
+		const [phf, setPhf] = useBackState('lrn_phf', null);
+		const [phOpen, setPhOpen] = useBackState('lrn_phopen', null);
+		// Per spelprincipe: search, hide later principles, tab per game moment (phone), opened cards.
+		const [prQ, setPrQ] = useBackState('lrn_prq', '');
+		const [prHide, setPrHideS] = useState(() => { try { return window.localStorage.getItem('obc_lrn_prhide') === '1'; } catch (e) { return false; } });
+		const setPrHide = (v) => { setPrHideS(v); try { window.localStorage.setItem('obc_lrn_prhide', v ? '1' : '0'); } catch (e) { /* private mode */ } };
+		const [prDet, setPrDet] = useBackState('lrn_prdet', null);
+		const [prOpen, setPrOpen] = useState({});
+		// Eigen vaardigheden: its own page within Leerlijnen (#/leerlijn/eigen).
+		const [ownOn, setOwnS] = useState(at0.own);
+		const lrnOverview = (hh) => navScreen(hh) === 'leerlijn' && !/^#\/leerlijn\/(eigen|U\d+\/.)/.test(hh);
+		const setOwn = (v) => { if (v) go('leerlijn/eigen'); else navUp('leerlijn', lrnOverview); };
 		useEffect(() => {
-			// Opened from the planbord: that goal at that age.
-			try { const o = JSON.parse(window.sessionStorage.getItem('obc_lrn_open') || 'null'); if (o && o.goal) { window.sessionStorage.removeItem('obc_lrn_open'); if (o.age) setAgeS(o.age); setGoal(o.goal); setTheme(o.theme || null); } } catch (e) { /* storage off */ }
+			// Back, forward or a link: follow the address.
+			const f = () => {
+				if (navScreen(window.location.hash) !== 'leerlijn') return;
+				const r = lrnParseHash();
+				setOwnS(r.own);
+				if (r.age) { setAgeS(r.age); setAgeSure(true); } else if (!r.goal && !r.own) setAgeSure(false);
+				if (r.goal) { const pk = lrnTakePick(r); setGoal(r.goal); setDetail(true); setOnly(r.skill); setExWin(null); setExId(r.ex); if (pk) { setOnlyPh(pk.ph); setU22(!!pk.u22); } } else setDetail(false);
+				try { window.scrollTo(0, 0); } catch (e) { /* no window */ }
+			};
+			window.addEventListener('hashchange', f);
+			return () => window.removeEventListener('hashchange', f);
 		}, []);
+		useEffect(() => { if (detail && goal && s.data) { const g = (s.data.goals || []).find((x) => x.code === goal); if (g) navTitle(g.name); } });
 		const page = (body) => h(Page, { title: __('Leerlijn', 'online-basketball-coach') }, body);
 		if (s.error) return page(h(ErrorNote, { error: s.error }));
 		if (!s.data) return page(h(Loading));
-		const L = s.data; const ix = lrnIndex(L);
-		const a = LRN_AGES.indexOf(age) >= 0 ? age : (L.teams[0] && L.teams[0].age) || 'U10';
-		const setAge = (v) => { setAgeS(v); setGoal(null); setMore(false); setOnly(null); try { window.localStorage.setItem(key, v); } catch (e) { /* private mode */ } };
+		// Archived own skills only keep a name for old links: not in the overviews.
+		const L = Object.assign({}, s.data, { skills: s.data.skills.filter((x) => !x.archived) }); const ix = lrnIndex(s.data);
+		const teamAges = L.teams.map((t) => t.age).filter((x) => LRN_AGES.indexOf(x) >= 0);
+		const a = LRN_AGES.indexOf(age) >= 0 && (ageSure || !teamAges.length || teamAges.indexOf(age) >= 0) ? age : teamAges[0] || (LRN_AGES.indexOf(age) >= 0 ? age : 'U10');
+		const setAge = (v) => {
+			const wasDetail = detail;
+			setAgeS(v); setAgeSure(true); setGoal(null); setDetail(false); setMore(false); setOnly(null); setOnlyPh(null); try { window.localStorage.setItem(key, v); } catch (e) { /* private mode */ }
+			if (wasDetail) go(lrnHash(v)); else navReplace('#/' + lrnHash(v));
+		};
 		const items = ex.data ? ex.data.items : [];
-		const countFor = (g) => items.reduce((n, x) => n + (lrnMatch(ix, x, a, g.code) ? 1 : 0), 0);
-		const themes = L.themes.map((t) => Object.assign({}, t, { goals: L.goals.filter((g) => g.theme === t.code && g.ages[a]) })).filter((t) => t.goals.length);
-		const goalObj = goal && ix.goal[goal] && ix.goal[goal].ages[a] ? ix.goal[goal] : null;
-		const th = themes.find((t) => t.code === (theme || (goalObj && goalObj.theme))) || null;
-		const step = goalObj ? 4 : th ? 3 : 2;
-		// The skills behind the goal: what is trained at this age (with its phase), and what comes at a later age.
-		const gSkills = goalObj ? L.skills.filter((x) => x.goal === goalObj.code) : [];
-		const nowSkills = gSkills.filter((x) => x.ages[a]);
-		const laterSkills = gSkills.filter((x) => !x.ages[a]).map((x) => ({ x, from: LRN_AGES.find((y) => LRN_AGES.indexOf(y) > LRN_AGES.indexOf(a) && x.ages[y]) })).filter((r) => r.from);
+		// A goal is on at this age by the leerlijn, or because an own skill of the club is trained there.
+		const goalOn = (g) => !!(g && (g.ages[a] || L.skills.some((x) => x.own && x.goal === g.code && x.ages[a])));
+		const themes = L.themes.map((t) => Object.assign({}, t, { goals: L.goals.filter((g) => g.theme === t.code && goalOn(g)) })).filter((t) => t.goals.length);
+		const goalObj = goal && goalOn(ix.goal[goal]) ? ix.goal[goal] : null;
+		const th = goalObj ? themes.find((t) => t.code === goalObj.theme) || null : null;
+		const showDetail = !!(goalObj && detail);
+		// The skills behind the goal that are trained at this age (with their phase).
+		const goalSkills = goalObj ? L.skills.filter((x) => x.goal === goalObj.code && x.ages[a]) : [];
+		// Opened from a count ("4 A"): only the skills in that phase.
+		const phOn = onlyPh && goalSkills.some((x) => x.ages[a] === onlyPh) ? onlyPh : null;
+		const nowSkills = phOn ? goalSkills.filter((x) => x.ages[a] === phOn) : goalSkills;
 		const skillOn = only && nowSkills.some((x) => x.code === only) ? only : null;
-		const matches = goalObj ? items.map((x) => ({ x, m: lrnMatch(ix, x, a, goalObj.code) })).filter((r) => r.m && (!skillOn || (r.x.lrn.skills || []).indexOf(skillOn) >= 0)) : [];
-		const nameList = (g) => { const n = L.skills.filter((x) => x.goal === g.code && x.ages[a]).map((x) => x.name); return n.length > 3 ? n.slice(0, 3).join(', ') + ' ' + sprintf(__('en %d meer', 'online-basketball-coach'), n.length - 3) : n.join(', '); };
-		const first = matches.filter((r) => r.m.primary); const rest = matches.filter((r) => !r.m.primary);
+		const allMatches0 = goalObj ? items.map((x) => ({ x, m: lrnMatch(ix, x, a, goalObj.code) })).filter((r) => r.m) : [];
+		const hasSkill = (r, code) => ((r.x.lrn || {}).skills || []).indexOf(code) >= 0;
+		const allMatches = phOn ? allMatches0.filter((r) => nowSkills.some((k) => hasSkill(r, k.code))) : allMatches0;
+		const matches = skillOn ? allMatches.filter((r) => hasSkill(r, skillOn)) : allMatches;
+		// Aanleren first, then toepassen, then verfijnen.
+		const byPh = (x, y) => (LRN_PHO[x.m.phase] || 9) - (LRN_PHO[y.m.phase] || 9);
+		const first = matches.filter((r) => r.m.primary).sort(byPh); const rest = matches.filter((r) => !r.m.primary).sort(byPh);
 		const accent = (L.ages.find((x) => x.code === a) || {}).accent;
 		const hidden = L.themes.length - themes.length;
-		const card = ({ x, m }) => h('li', { key: x.id },
-			h('button', { type: 'button', className: 'obc-lrn-ex', onClick: () => setOpen(x.id) },
-				h('span', { className: 'obc-lrn-ex__title' }, x.title),
-				exPlain(x.goal) && h('span', { className: 'obc-lrn-ex__goal' }, exPlain(x.goal)),
-				h('span', { className: 'obc-lrn-ex__meta' }, lrnChip(m.phase), [x.min_players && sprintf(__('vanaf %d spelers', 'online-basketball-coach'), x.min_players), x.n_diagrams > 0 && plural(x.n_diagrams, __('%d diagram', 'online-basketball-coach'), __('%d diagrammen', 'online-basketball-coach'))].filter(Boolean).join(' · '))));
-		const cur = open && dFull ? dFull.items.find((x) => x.id === open) : null;
-		return page(h('div', { className: 'obc-lrn', 'data-step': step },
-			h('div', { className: 'obc-lrn__top' },
-				h('p', { className: 'obc-hint', style: { margin: 0 } }, __('Kies je team, een thema en een leerdoel. Je ziet oefeningen die passen bij de leeftijd en de fase van het leerdoel.', 'online-basketball-coach')),
-				h('div', { role: 'group', 'aria-label': __('Leeftijd', 'online-basketball-coach'), className: 'obc-lrn__ages' }, LRN_AGES.map((x) => h('button', { key: x, type: 'button', 'aria-pressed': x === a, className: cx('obc-lrn__age', x === a && 'is-on'), onClick: () => setAge(x) }, x))),
-				L.teams.length > 0 && h('span', { className: 'obc-muted obc-small' }, __('Je teams: ', 'online-basketball-coach'), L.teams.map((t, i) => h(Fragment, { key: t.id }, i > 0 && ', ', h('button', { type: 'button', className: 'obc-linkbtn', onClick: () => setAge(t.age) }, t.name + ' (' + t.age + ')')))),
-				accent && h('span', { className: 'obc-small', style: { color: 'var(--obc-ink-2)' } }, h('strong', null, a + ': '), accent)),
-			h('div', { className: 'obc-lrn__panes' },
-				h('section', { className: 'obc-lrn__pane obc-lrn__pane--themes', 'aria-label': __('Thema\'s', 'online-basketball-coach') },
-					h('h2', null, sprintf(__('Thema\'s voor %s', 'online-basketball-coach'), a)),
-					h('div', { className: 'obc-lrn__tiles' }, themes.map((t) => h('button', { key: t.code, type: 'button', 'aria-pressed': !!th && th.code === t.code, className: cx('obc-lrn-tile', th && th.code === t.code && 'is-on'), onClick: () => { setTheme(t.code); setGoal(null); setMore(false); } },
-						h('strong', null, t.name), h('span', null, plural(t.goals.length, __('%d leerdoel', 'online-basketball-coach'), __('%d leerdoelen', 'online-basketball-coach')))))),
-					hidden > 0 && h('p', { className: 'obc-muted obc-small', style: { margin: 0 } }, sprintf(__('%1$d thema\'s hebben bij %2$s nog geen leerdoelen en staan daarom niet in de lijst.', 'online-basketball-coach'), hidden, a))),
-				h('section', { className: 'obc-lrn__pane obc-lrn__pane--goals', 'aria-label': __('Leerdoelen', 'online-basketball-coach') },
-					h('button', { type: 'button', className: 'obc-lrn__back', onClick: () => { setTheme(null); setGoal(null); } }, '← ' + __('Thema\'s', 'online-basketball-coach')),
-					th ? h(Fragment, null,
-						h('h2', null, __('Leerdoelen', 'online-basketball-coach')),
-						h('ul', { className: 'obc-lrn__goals' }, th.goals.map((g) => { const n = ex.data ? countFor(g) : null; const on = goalObj && goalObj.code === g.code; return h('li', { key: g.code },
-							h('button', { type: 'button', 'aria-pressed': !!on, className: cx('obc-lrn-goal', on && 'is-on'), onClick: () => { setGoal(g.code); setTheme(th.code); setMore(false); setOnly(null); } },
-								h('strong', null, g.name),
-								h('span', { className: 'obc-lrn-goal__skills' }, nameList(g)),
-								h('span', { className: 'obc-lrn-goal__meta' }, lrnChip(g.ages[a]), lrnCoach(ix, L, g, a).map((c) => h('span', { key: c, className: 'obc-lrn-coach' }, c))),
-								n != null && h('span', { className: 'obc-muted obc-small' }, n ? plural(n, __('%d oefening', 'online-basketball-coach'), __('%d oefeningen', 'online-basketball-coach')) : __('nog geen oefeningen', 'online-basketball-coach')))); })),
-						h('div', { className: 'obc-lrn__legend' }, ['A', 'T', 'V'].map((p) => h('span', { key: p, title: LRN_PHD[p] }, lrnDot(p), LRN_PH[p]))))
-						: h('p', { className: 'obc-muted', style: { margin: 0 } }, __('Kies een thema.', 'online-basketball-coach'))),
-				h('section', { className: 'obc-lrn__pane obc-lrn__pane--ex', 'aria-label': __('Oefeningen', 'online-basketball-coach') },
-					h('button', { type: 'button', className: 'obc-lrn__back', onClick: () => setGoal(null) }, '← ' + __('Leerdoelen', 'online-basketball-coach')),
-					goalObj ? h(Fragment, null,
-						h('h2', null, goalObj.name),
-						h('p', { className: 'obc-lrn__phase' }, lrnDot(goalObj.ages[a], 22), h('span', null, h('strong', null, LRN_PH[goalObj.ages[a]] + ': '), LRN_PHD[goalObj.ages[a]])),
-						h('div', { className: 'obc-lrn__skills' },
-							h('span', { className: 'obc-dialog__label' }, sprintf(__('Wat je bij %s traint', 'online-basketball-coach'), a)),
-							h('div', { className: 'obc-lrn__skillchips' }, nowSkills.map((x) => h('button', { key: x.code, type: 'button', 'aria-pressed': skillOn === x.code, className: cx('obc-lrn-skill', skillOn === x.code && 'is-on'), title: skillOn === x.code ? __('Toon alle oefeningen', 'online-basketball-coach') : __('Toon alleen oefeningen voor deze vaardigheid', 'online-basketball-coach'), onClick: () => setOnly(skillOn === x.code ? null : x.code) }, lrnDot(x.ages[a], 18), x.name))),
-							laterSkills.length > 0 && h('span', { className: 'obc-muted obc-small' }, __('Later: ', 'online-basketball-coach') + laterSkills.map((r) => r.x.name + ' (' + r.from + ')').join(', '))),
-						ex.error ? h(ErrorNote, { error: ex.error }) : !ex.data ? h(Loading) : matches.length === 0
-							? h('div', { className: 'obc-lrn__empty' }, h('strong', null, __('Nog geen oefeningen voor dit leerdoel', 'online-basketball-coach')), h('span', null, sprintf(__('Er is nog geen oefening ingedeeld die bij %s past. Kies een ander leerdoel uit dit thema.', 'online-basketball-coach'), a)), h(Btn, { size: 'sm', onClick: () => setGoal(null) }, __('Terug naar de leerdoelen', 'online-basketball-coach')))
-							: h(Fragment, null,
-								h('ul', { className: 'obc-lrn__exlist' }, (first.length ? first : rest).map(card)),
-								first.length > 0 && rest.length > 0 && (more ? h(Fragment, null, h('h3', { className: 'obc-dialog__label', style: { marginTop: '10px' } }, __('Meer oefeningen', 'online-basketball-coach')), h('ul', { className: 'obc-lrn__exlist' }, rest.map(card)))
-									: h(Btn, { size: 'sm', kind: 'ghost', onClick: () => setMore(true) }, sprintf(__('Meer oefeningen (%d, andere fase)', 'online-basketball-coach'), rest.length)))))
-						: h('p', { className: 'obc-muted', style: { margin: 0 } }, th ? __('Kies een leerdoel.', 'online-basketball-coach') : __('Kies eerst een thema.', 'online-basketball-coach')))),
-			cur && cur.light && h('div', { className: 'obc-loading', role: 'status', style: { position: 'fixed', inset: 0, display: 'grid', placeItems: 'center', background: 'rgba(0,0,0,.15)', zIndex: 50 } }, __('Laden…', 'online-basketball-coach')),
-			cur && !cur.light && h(ExerciseView, { key: 'v' + cur.id, ctx, d: dFull, item: cur, addable: true, onClose: () => setOpen(null) })));
+		const allAges = view === 'ages';
+		const vNum = (((L.version || {}).label || '').match(/\d+(\.\d+)+/) || [])[0];
+		const vWhen = (L.version || {}).published_at ? new Date(L.version.published_at.replace(' ', 'T')) : null;
+		const vMonth = vWhen && !isNaN(vWhen) ? vWhen.toLocaleDateString('nl-NL', { month: 'long', year: 'numeric' }) : '';
+		const pick = (c, p, sk) => { NAV.keepY = window.scrollY; setU22(false); setGoal(c); setDetail(true); setOnly(sk || null); setOnlyPh(p || null); setMore(false); go(lrnHash(a, c, sk)); /* the hashchange handler scrolls up, after the list position is saved */ };
+		// An exercise opens in the exercises window, with all exercises of this goal around it (previous / next).
+		// It is a step in the address, so the browser's back button returns to the goal.
+		const goalWin = (id) => { NAV.keepY = window.scrollY; go(lrnHash(a, goalObj.code, skillOn) + '/oefening/' + id); };
+		const goalWinProps = () => ({ subject: goalObj.name, crumbs: [__('Leerlijn', 'online-basketball-coach'), th && th.name, goalObj.name], where: [goalObj.name, th && th.name], rows: first.concat(rest).map((r) => ({ x: r.x, ph: r.m.phase })), open0: exId, backLabel: sprintf(__('Terug naar %s', 'online-basketball-coach'), goalObj.name), onClose: () => navUp(lrnHash(a, goalObj.code, skillOn)) });
+		const card = ({ x, m }) => h('li', { key: x.id, className: 'obc-exw__card' },
+			h('div', { className: 'obc-exw__cardtop' },
+				m.phase ? h('span', { className: 'obc-exw__pill obc-gc__ph obc-gc__ph--' + m.phase, title: LRN_PHD[m.phase] }, LRN_PH[m.phase]) : h('span'),
+				h('button', { type: 'button', className: 'obc-exw__open', onClick: () => goalWin(x.id), 'aria-label': sprintf(__('%s openen', 'online-basketball-coach'), x.title) }, __('Openen', 'online-basketball-coach'), h('span', { 'aria-hidden': true }, ' ›'))),
+			h('h3', { className: 'obc-exw__ctitle' }, h('a', { href: '#', tabIndex: -1, onClick: (e) => { e.preventDefault(); goalWin(x.id); } }, x.title)),
+			exPlain(x.goal) && h('p', { className: 'obc-exw__cgoal' }, exPlain(x.goal)),
+			(x.min_players || x.n_diagrams > 0) && h('p', { className: 'obc-lrv-ex__meta' }, [x.min_players && sprintf(__('vanaf %d spelers', 'online-basketball-coach'), x.min_players), x.n_diagrams > 0 && plural(x.n_diagrams, __('%d diagram', 'online-basketball-coach'), __('%d diagrammen', 'online-basketball-coach'))].filter(Boolean).join(' · ')));
+		const ages = h('div', { role: 'group', 'aria-label': __('Leeftijd', 'online-basketball-coach'), className: 'obc-lrn__ages' }, LRN_AGES.map((x) => h('button', { key: x, type: 'button', 'aria-pressed': x === a, className: cx('obc-lrn__age', x === a && 'is-on'), onClick: () => setAge(x) }, x)));
+
+		/* ----- overview: all goals of this age, per theme; a click opens the goal ----- */
+		const openSkill = (g, x) => { pick(g, null, x); setTimeout(() => { const el = document.getElementById('obc-lrv-sk-' + x); if (el) el.scrollIntoView({ block: 'start' }); }, 60); };
+		const skillsOf = (g) => L.skills.filter((x) => x.goal === g && x.ages[a]);
+		const skillBtn = (g, x, dot) => h('button', { type: 'button', className: 'obc-lrv-gs__skill', title: LRN_PH[x.ages[a]], onClick: () => openSkill(g, x.code) }, dot && lrnDot(x.ages[a], 12), h('span', null, x.name), x.own);
+		const withSkills = view === 'skills';
+		const f = view === 'phase' || view === 'pr' || view === 'ages' ? null : phf;
+		// With a phase filter: only goals with a skill in that phase, and only those skills.
+		const shown = themes.map((t) => Object.assign({}, t, { goals: f ? t.goals.filter((g) => skillsOf(g.code).some((x) => x.ages[a] === f)) : t.goals })).filter((t) => t.goals.length);
+		// Phase filter: one phase at a time (check mark + dark ring); "Alles tonen" clears it. A select on the phone.
+		const legend = view === 'phase' ? null : h(Fragment, null,
+			h('div', { className: 'obc-lrv__legend obc-lrv__phf', role: 'group', 'aria-label': __('Filter op fase', 'online-basketball-coach') },
+				h('span', { className: 'obc-lrv__phlabel' }, __('Fase', 'online-basketball-coach')),
+				['A', 'T', 'V'].map((p) => h('button', { key: p, type: 'button', className: cx('obc-lrv__phbtn', 'obc-gc__ph--' + p, phf === p && 'is-on'), 'aria-pressed': phf === p, title: sprintf(__('Alleen %s tonen', 'online-basketball-coach'), LRN_PH[p].toLowerCase()) + ': ' + LRN_PHD[p], onClick: () => setPhf(phf === p ? null : p) }, phf === p && h('span', { 'aria-hidden': true }, '✓ '), LRN_PH[p])),
+				h('button', { type: 'button', className: cx('obc-lrv__phall', !f && 'is-on'), 'aria-pressed': !f, onClick: () => setPhf(null) }, __('Alles tonen', 'online-basketball-coach'))),
+			h('label', { className: 'obc-lrv__viewpick obc-lrv__phpick' }, h('span', null, __('Fase', 'online-basketball-coach')),
+				h('select', { value: f || '', onChange: (e) => setPhf(e.target.value || null) },
+					h('option', { value: '' }, __('Alles tonen', 'online-basketball-coach')), ['A', 'T', 'V'].map((p) => h('option', { key: p, value: p }, LRN_PH[p])))));
+		// Leerdoelen: a table per theme; the whole row opens the goal, with the number of skills per phase.
+		const goalTable = h('div', { className: 'obc-lrt', role: 'table', 'aria-label': sprintf(__('Leerdoelen bij %s', 'online-basketball-coach'), a) },
+			h('div', { className: 'obc-lrt__head', role: 'row' }, h('span', { role: 'columnheader' }, __('Thema', 'online-basketball-coach')), h('span', { role: 'columnheader' }, __('Leerdoel', 'online-basketball-coach')), h('span', { role: 'columnheader' }, __('Vaardigheden', 'online-basketball-coach'))),
+			shown.map((t) => h('div', { key: t.code, className: 'obc-lrt__theme', role: 'rowgroup' },
+				h('div', { className: 'obc-lrt__tname', role: 'rowheader' }, t.name),
+				h('div', { className: 'obc-lrt__goals' }, t.goals.map((g) => {
+					const c = lrnMixOf(skillsOf(g.code).filter((x) => !f || x.ages[a] === f), a);
+					return h('button', { key: g.code, type: 'button', role: 'row', className: cx('obc-lrt__row', goalObj && goalObj.code === g.code && 'is-last'), onClick: () => pick(g.code, f || null) },
+						h('span', { className: 'obc-lrt__gname', role: 'cell' }, g.name),
+						h('span', { className: 'obc-lrt__counts', role: 'cell' }, ['A', 'T', 'V'].filter((p) => c[p] > 0).map((p) => h('span', { key: p, className: 'obc-gc__ph obc-gc__ph--' + p }, c[p] + ' ' + LRN_PH_LOW[p]))),
+						h('span', { className: 'obc-lrt__go', 'aria-hidden': true }, '›'));
+				})))));
+		// Met vaardigheden: per theme a card; left the goal with its counts (whole goal), right the skills in the chosen phase.
+		const skillTable = h('div', { className: 'obc-lrs' },
+			h('div', { className: 'obc-lrs__head', 'aria-hidden': true }, h('span', null, __('Leerdoel', 'online-basketball-coach'), h('span', { className: 'obc-lrs__sub' }, ' / ' + __('alle fasen', 'online-basketball-coach'))), h('span', null, __('Vaardigheden', 'online-basketball-coach'), h('span', { className: 'obc-lrs__sub' }, ' / ' + (f ? LRN_PH_LOW[f] : __('alle fasen', 'online-basketball-coach'))))),
+			shown.map((t) => h('section', { key: t.code, className: 'obc-lrs__theme', 'aria-label': t.name },
+				h('h3', { className: 'obc-lrs__tname' }, t.name),
+				t.goals.map((g) => {
+					const all = skillsOf(g.code); const c = lrnMixOf(all, a); const sk = all.filter((x) => !f || x.ages[a] === f);
+					return h('div', { key: g.code, className: cx('obc-lrs__row', goalObj && goalObj.code === g.code && 'is-last') },
+						h('div', { className: 'obc-lrs__goal' },
+							h('button', { type: 'button', className: 'obc-lrs__gname', onClick: () => pick(g.code) }, g.name),
+							h('span', { className: 'obc-lrs__counts' }, ['A', 'T', 'V'].filter((p) => c[p] > 0).map((p) => c[p] + ' ' + LRN_PH_LOW[p]).join(' · '))),
+						h('ul', { className: 'obc-lrs__skills', 'aria-label': sprintf(__('Vaardigheden bij %s', 'online-basketball-coach'), g.name) }, sk.map((x) => h('li', { key: x.code },
+							h('button', { type: 'button', className: 'obc-lrs__skill', onClick: () => openSkill(g.code, x.code) },
+								h('span', { className: 'obc-lrs__sname' }, x.name, x.own),
+								!f && h('span', { className: 'obc-lrs__ph obc-lrs__ph--' + x.ages[a] }, LRN_PH_LOW[x.ages[a]]),
+								h('span', { className: 'obc-lrt__go', 'aria-hidden': true }, '›'))))));
+				}))));
+		const listView = view === 'goals' ? goalTable : view === 'skills' ? skillTable : h('div', { className: 'obc-lrv__grid' }, shown.map((t) => h('div', { key: t.code, className: cx('obc-lrv__row', withSkills && 'obc-lrv__row--sk') },
+			h('div', { className: 'obc-lrv__theme' }, t.name),
+			h('div', { className: withSkills ? 'obc-lrv__goals' : 'obc-lrv__chips' }, t.goals.map((g) => {
+				const on = !!goalObj && goalObj.code === g.code;
+				const chip = h('div', { key: g.code, className: cx('obc-lrv-chip', on && 'is-on') },
+					h('button', { type: 'button', className: 'obc-lrv-chip__name', 'aria-pressed': on, onClick: () => pick(g.code) }, g.name),
+					h(LrnMix, { c: lrnMixOf(skillsOf(g.code), a), onPick: (p) => pick(g.code, p) }));
+				if (!withSkills) return chip;
+				const sk = skillsOf(g.code).filter((x) => !f || x.ages[a] === f);
+				return h('div', { key: g.code, className: 'obc-lrv-gs' }, chip,
+					h('ul', { className: 'obc-lrv-gs__skills' }, sk.map((x) => h('li', { key: x.code }, skillBtn(g.code, x, true)))));
+			})))));
+		// Per fase: totals for the whole age, then per theme (collapsible) one row per goal on a shared A / T / V grid.
+		const phTotal = { A: 0, T: 0, V: 0 };
+		themes.forEach((t) => t.goals.forEach((g) => skillsOf(g.code).forEach((x) => { if (phTotal[x.ages[a]] != null) phTotal[x.ages[a]] += 1; })));
+		const openList = phOpen || (themes[0] ? [themes[0].code] : []);
+		const toggleTheme = (c) => setPhOpen(openList.indexOf(c) >= 0 ? openList.filter((x) => x !== c) : openList.concat([c]));
+		const skLink = (g, x) => h('a', { href: lrnHash(a, g, x.code), className: 'obc-lrf__skill', onClick: (e) => { e.preventDefault(); openSkill(g, x.code); } }, h('span', null, x.name, x.own), h('span', { className: 'obc-lrt__go', 'aria-hidden': true }, '›'));
+		const phaseView = h('div', { className: 'obc-lrf' },
+			h('div', { className: 'obc-lrf__heads' }, ['A', 'T', 'V'].map((p) => h('div', { key: p, className: 'obc-lrf__head obc-lrf__head--' + p },
+				h('div', { className: 'obc-lrf__headtop' }, h('h3', null, LRN_PH[p]), h('span', null, plural(phTotal[p], __('%d vaardigheid', 'online-basketball-coach'), __('%d vaardigheden', 'online-basketball-coach')))),
+				h('p', null, LRN_PHD[p])))),
+			themes.map((t) => {
+				const on = openList.indexOf(t.code) >= 0; const id = 'obc-lrf-' + t.code;
+				return h('section', { key: t.code, className: cx('obc-lrf__theme', on && 'is-open') },
+					h('h3', { className: 'obc-lrf__tname' }, h('button', { type: 'button', 'aria-expanded': on, 'aria-controls': id, onClick: () => toggleTheme(t.code) }, h('span', null, t.name), h('span', { className: 'obc-lrf__chev', 'aria-hidden': true }, gcChevron(on)))),
+					on && h('div', { id, className: 'obc-lrf__body' },
+						t.goals.map((g) => {
+							const sk = skillsOf(g.code);
+							return h('div', { key: g.code, className: 'obc-lrf__goal' },
+								h('a', { href: lrnHash(a, g.code), className: 'obc-lrf__gname', onClick: (e) => { e.preventDefault(); pick(g.code); } }, g.name, h('span', { 'aria-hidden': true }, '›')),
+								h('div', { className: 'obc-lrf__grid' }, ['A', 'T', 'V'].map((p) => {
+									const xs = sk.filter((x) => x.ages[a] === p);
+									return h('div', { key: p, className: cx('obc-lrf__cell', !xs.length && 'is-empty') },
+										h('span', { className: 'obc-lrf__cellph obc-gc__ph obc-gc__ph--' + p }, LRN_PH[p] + ' · ' + xs.length),
+										xs.length ? h('ul', null, xs.map((x) => h('li', { key: x.code }, skLink(g.code, x))))
+											: h('span', { className: 'obc-lrf__none' }, h('span', { 'aria-hidden': true }, '—'), h('span', { className: 'obc-vh' }, __('Geen vaardigheid in deze fase', 'online-basketball-coach'))));
+								})));
+						}),
+						h('p', { className: 'obc-lrf__note' }, sprintf(__('Een streepje betekent dat dit leerdoel bij %s geen vaardigheid in die fase heeft.', 'online-basketball-coach'), a))));
+			}));
+		/* ----- per game principle: the skills linked to each principle ----- */
+		const prIds = (x) => lrnIds(x.pr);
+		const ageSkills = L.skills.filter((x) => x.ages[a]);
+		// Without any roles in the leerlijn yet, every link counts as kern (the view as it was before roles).
+		const hasRoles = L.skills.some((x) => x.kern || x.basis);
+		const isKern = (x, id) => !hasRoles || lrnIds(x.kern).indexOf(id) >= 0;
+		const ageIx = (v) => LRN_AGES.indexOf(v);
+		const forAge = (list) => (list || []).filter((r) => (!r.van || ageIx(a) >= ageIx(r.van)) && (!r.tot || ageIx(a) <= ageIx(r.tot)));
+		const norm = (v) => String(v || '').toLowerCase();
+		const q = norm(prQ).trim();
+		const hit = (v) => norm(v).indexOf(q) >= 0;
+		const prList = (L.principles || []).map((p) => {
+			const all = ageSkills.filter((x) => prIds(x).indexOf(p.id) >= 0);
+			const pHit = !q || hit(p.name) || hit(p.en) || hit(p.coach) || hit(p.ex);
+			const found = q ? all.filter((x) => hit(x.name) || hit((ix.goal[x.goal] || {}).name)) : [];
+			const codes = all.map((x) => x.code);
+			const exs = items.filter((x) => (x.lrn || {}).ages && x.lrn.ages[a] && ((x.lrn || {}).skills || []).some((c) => codes.indexOf(c) >= 0));
+			const start = LRN_AGES.find((g) => p.ages && p.ages[g]);
+			const texts = { alsdan: forAge(p.alsdan), vraag: forAge(p.vraag), situatie: forAge(p.situatie) };
+			const tHit = !!q && ['alsdan', 'vraag', 'situatie'].some((k) => texts[k].some((r) => hit(r.als) || hit(r.dan) || hit(r.tekst)));
+			// The skills counted on the card: with a search on a skill or goal only those, otherwise all (kern first, each once).
+			const sk = q && !pHit && !tHit ? found : all;
+			const kern = sk.filter((x) => isKern(x, p.id)); const help = sk.filter((x) => !isKern(x, p.id));
+			return { p, all, sk, kern, help, found, exs, texts, nt: texts.alsdan.length + texts.vraag.length + texts.situatie.length, on: !!(p.ages && p.ages[a]), start, show: !q || pHit || tHit || found.length > 0 };
+		});
+		const prAct = prList.filter((r) => r.on);
+		const prShown = prList.filter((r) => r.show && (r.on || !prHide));
+		const moments = []; prList.forEach((r) => { if (moments.indexOf(r.p.moment) < 0) moments.push(r.p.moment); });
+		const momName = (m) => m === 'Alle spelmomenten' ? __('Overkoepelende principes', 'online-basketball-coach') : m;
+		const momOf = moments.map((m) => ({ m, rows: prShown.filter((r) => r.p.moment === m) })).filter((x) => x.rows.length);
+		const linked = {}; prAct.forEach((r) => r.all.forEach((x) => { linked[x.code] = 1; }));
+		const shownSk = {}; prShown.filter((r) => r.on).forEach((r) => r.sk.forEach((x) => { shownSk[x.code] = 1; }));
+		const qf = (x) => !q || hit(x.name) || hit((ix.goal[x.goal] || {}).name);
+		const unl = ageSkills.filter((x) => !linked[x.code] && !(x.basis && !prIds(x).length) && qf(x));
+		const basis = ageSkills.filter((x) => x.basis && !prIds(x).length && qf(x));
+		const seeUnl = L.can_edit;
+		const isOver = (r) => r.p.moment === 'Alle spelmomenten';
+		const nPr = prShown.filter((r) => r.on && !isOver(r)).length; const nOver = prShown.filter((r) => r.on && isOver(r)).length;
+		const togglePr = (k) => setPrOpen(Object.assign({}, prOpen, { [k]: !prOpen[k] }));
+		const two = (id) => String(id).padStart(2, '0');
+		const phCounts = (list) => { const c = lrnMixOf(list, a); return ['A', 'T', 'V'].filter((x) => c[x] > 0).map((x) => c[x] + ' ' + LRN_PH_LOW[x]).join(' · '); };
+		const phPill = (ph) => h('span', { className: 'obc-prc__pill obc-gc__ph obc-gc__ph--' + ph, title: LRN_PHD[ph] }, LRN_PH[ph]);
+		const exBtn = (r) => h('button', { type: 'button', className: 'obc-prc__exbtn', disabled: !ex.data || !r.exs.length, onClick: () => prWin(r) }, ex.data ? sprintf(__('Oefeningen (%d)', 'online-basketball-coach'), r.exs.length) : __('Oefeningen', 'online-basketball-coach'), h('span', { 'aria-hidden': true }, ' ›'));
+		const skTable = (list, label) => h('table', { className: 'obc-prc__tbl' },
+			h('thead', null, h('tr', null, h('th', { scope: 'col' }, label), h('th', { scope: 'col' }, __('Leerdoel', 'online-basketball-coach')), h('th', { scope: 'col' }, __('Fase', 'online-basketball-coach')))),
+			h('tbody', null, list.map((x) => h('tr', { key: x.code, className: q && hit(x.name) ? 'is-hit' : undefined },
+				h('td', null, h('a', { href: lrnHash(a, x.goal, x.code), className: 'obc-prc__skill', onClick: (e) => { e.preventDefault(); openSkill(x.goal, x.code); } }, x.name, x.own, h('span', { 'aria-hidden': true }, ' ›'))),
+				h('td', { 'data-label': __('Leerdoel', 'online-basketball-coach') }, (ix.goal[x.goal] || {}).name),
+				h('td', null, phPill(x.ages[a]))))));
+		const prDetail = (r) => {
+			const p = r.p; const tOn = prOpen['t' + p.id]; const hOn = prOpen['h' + p.id] || (q && r.help.some((x) => hit(x.name)));
+			return h('section', { key: 'd' + p.id, id: 'obc-prd-' + p.id, className: 'obc-prc__detail', 'aria-label': p.name },
+				h('header', { className: 'obc-prc__dhead' },
+					h('h4', null, h('span', { className: 'obc-prc__no' }, two(p.id)), ' ', p.name, p.en && p.en !== p.name && h('span', { className: 'obc-prc__en' }, p.en)),
+					h('span', { className: 'obc-prc__dn' }, plural(r.sk.length, __('%d vaardigheid', 'online-basketball-coach'), __('%d vaardigheden', 'online-basketball-coach')))),
+				r.kern.length > 0 && skTable(r.kern, sprintf(__('Kernvaardigheden (%d)', 'online-basketball-coach'), r.kern.length)),
+				r.help.length > 0 && h('div', { className: 'obc-prc__fold' },
+					h('button', { type: 'button', 'aria-expanded': !!hOn, 'aria-controls': 'obc-prh-' + p.id, onClick: () => togglePr('h' + p.id) }, h('span', null, sprintf(__('Ondersteunend (%d)', 'online-basketball-coach'), r.help.length)), gcChevron(!!hOn)),
+					hOn && h('div', { id: 'obc-prh-' + p.id }, skTable(r.help, __('Vaardigheid', 'online-basketball-coach')))),
+				r.nt > 0 && h('div', { className: 'obc-prc__fold' },
+					h('button', { type: 'button', 'aria-expanded': !!tOn, 'aria-controls': 'obc-prt-' + p.id, onClick: () => togglePr('t' + p.id) }, h('span', null, sprintf(__('Als … dan, coachvragen en spelsituaties bij %s', 'online-basketball-coach'), a)), gcChevron(!!tOn)),
+					tOn && h('div', { id: 'obc-prt-' + p.id, className: 'obc-lrv-pr__tbody' },
+						r.texts.alsdan.length > 0 && h('div', { className: 'obc-lrv-pr__tgroup' }, h('h5', null, __('Als … dan …', 'online-basketball-coach')), h('ul', { className: 'obc-lrv-pr__alsdan' }, r.texts.alsdan.map((t, i) => h('li', { key: i }, h('span', null, h('b', null, __('Als', 'online-basketball-coach')), ' ', t.als), h('span', null, h('b', null, __('dan', 'online-basketball-coach')), ' ', t.dan))))),
+						r.texts.vraag.length > 0 && h('div', { className: 'obc-lrv-pr__tgroup' }, h('h5', null, __('Coachvragen', 'online-basketball-coach')), h('ul', null, r.texts.vraag.map((t, i) => h('li', { key: i }, t.tekst)))),
+						r.texts.situatie.length > 0 && h('div', { className: 'obc-lrv-pr__tgroup' }, h('h5', null, __('Spelsituaties', 'online-basketball-coach')), h('ul', null, r.texts.situatie.map((t, i) => h('li', { key: i }, t.tekst)))))),
+				h('footer', { className: 'obc-prc__dfoot' },
+					h('span', { className: 'obc-muted' }, [r.kern.length && plural(r.kern.length, __('%d kernvaardigheid', 'online-basketball-coach'), __('%d kernvaardigheden', 'online-basketball-coach')), r.help.length && plural(r.help.length, __('%d ondersteunende vaardigheid', 'online-basketball-coach'), __('%d ondersteunende vaardigheden', 'online-basketball-coach'))].filter(Boolean).join(' + ')),
+					exBtn(r)));
+		};
+		const prCard = (r) => {
+			const p = r.p; const det = prDet === p.id;
+			return h('article', { key: p.id, className: cx('obc-prc', !r.on && 'is-later', det && 'is-open') },
+				h('div', { className: 'obc-prc__top' },
+					h('span', { className: 'obc-prc__no' }, two(p.id)),
+					r.on ? phPill(p.ages[a]) : h('span', { className: 'obc-prc__later' }, r.start ? sprintf(__('vanaf %s', 'online-basketball-coach'), r.start) : __('niet in de leerlijn', 'online-basketball-coach'))),
+				h('h4', { className: 'obc-prc__name' }, p.name),
+				p.coach && h('p', { className: 'obc-prc__coach' }, p.coach),
+				r.found.length > 0 && h('p', { className: 'obc-prc__found' }, __('Gevonden:', 'online-basketball-coach'), ' ', r.found.map((x, i) => h(Fragment, { key: x.code }, i > 0 && ', ', h('a', { href: lrnHash(a, x.goal, x.code), onClick: (e) => { e.preventDefault(); openSkill(x.goal, x.code); } }, x.name)))),
+				h('div', { className: 'obc-prc__bottom' },
+					r.on ? h('span', { className: 'obc-prc__counts' }, r.sk.length ? phCounts(r.sk) : __('Nog geen vaardigheden gekoppeld.', 'online-basketball-coach'))
+						: h('span', { className: 'obc-prc__counts' }, r.start ? sprintf(__('Begint bij %s.', 'online-basketball-coach'), r.start) : __('Nog bij geen leeftijd.', 'online-basketball-coach')),
+					r.on && h('button', { type: 'button', className: 'obc-prc__det', 'aria-expanded': det, 'aria-controls': 'obc-prd-' + p.id, onClick: () => setPrDet(det ? null : p.id) }, det ? __('Details sluiten', 'online-basketball-coach') : __('Details bekijken', 'online-basketball-coach'), gcChevron(det)),
+					r.on && exBtn(r)));
+		};
+		const prWin = (r) => setExWin({ subject: r.p.name, crumbs: [__('Leerlijn', 'online-basketball-coach'), __('Per spelprincipe', 'online-basketball-coach'), momName(r.p.moment)], where: [r.p.name, momName(r.p.moment)], rows: r.exs.slice().sort((x, y) => String(x.title).localeCompare(String(y.title), LOCALE)).map((x) => ({ x, ph: x.lrn.ages[a] })) });
+		const prView = h('div', { className: 'obc-lrv-pr obc-prv' },
+			h('div', { className: 'obc-prv__tools' },
+				h('input', { type: 'search', className: 'obc-input obc-prv__q', value: prQ, placeholder: __('Zoek op spelprincipe, leerdoel of vaardigheid', 'online-basketball-coach'), 'aria-label': __('Zoek op spelprincipe, leerdoel of vaardigheid', 'online-basketball-coach'), onChange: (e) => setPrQ(e.target.value) }),
+				h('label', { className: 'obc-prv__only' }, h('input', { type: 'checkbox', checked: prHide, onChange: (e) => setPrHide(e.target.checked) }), sprintf(__('Alleen wat bij %s speelt', 'online-basketball-coach'), a))),
+			h('p', { className: 'obc-prv__sum' }, [plural(nPr, __('%d spelprincipe', 'online-basketball-coach'), __('%d spelprincipes', 'online-basketball-coach')), plural(nOver, __('%d overkoepelend principe', 'online-basketball-coach'), __('%d overkoepelende principes', 'online-basketball-coach')), plural(Object.keys(shownSk).length, __('%d gekoppelde vaardigheid', 'online-basketball-coach'), __('%d gekoppelde vaardigheden', 'online-basketball-coach'))].join(' • ')),
+			momOf.length === 0 ? h('p', { className: 'obc-muted' }, __('Niets gevonden.', 'online-basketball-coach')) : momOf.map((x) => h('section', { key: x.m, className: 'obc-prv__mom' },
+				h('h3', null, momName(x.m)),
+				h('div', { className: 'obc-prv__grid' }, x.rows.map((r) => [prCard(r), prDet === r.p.id && r.on && prDetail(r)])))),
+			basis.length > 0 && h('details', { className: 'obc-lrv-pr__none obc-lrv-pr__basis' },
+				h('summary', null, sprintf(__('Basis bij %1$s: %2$s', 'online-basketball-coach'), a, plural(basis.length, __('%d vaardigheid', 'online-basketball-coach'), __('%d vaardigheden', 'online-basketball-coach'))), h('span', { className: 'obc-muted obc-small' }, ' · ' + __('bewegen, voetenwerk en balgevoel: nodig voor alles, niet voor één spelprincipe', 'online-basketball-coach'))),
+				themes.map((t) => { const sk = basis.filter((x) => (ix.goal[x.goal] || {}).theme === t.code); return sk.length > 0 && h('div', { key: t.code, className: 'obc-lrv-pr__nonetheme' },
+					h('h4', null, t.name), h('ul', null, sk.map((x) => h('li', { key: x.code }, skillBtn(x.goal, x, true))))); })),
+			seeUnl && unl.length > 0 && h('details', { className: 'obc-lrv-pr__none' },
+				h('summary', null, sprintf(hasRoles ? __('Nog niet ingedeeld bij %1$s: %2$s', 'online-basketball-coach') : __('Zonder spelprincipe bij %1$s: %2$s', 'online-basketball-coach'), a, plural(unl.length, __('%d vaardigheid', 'online-basketball-coach'), __('%d vaardigheden', 'online-basketball-coach'))), h('span', { className: 'obc-muted obc-small' }, ' · ' + __('alleen zichtbaar voor de redactie', 'online-basketball-coach'))),
+				themes.map((t) => { const sk = unl.filter((x) => (ix.goal[x.goal] || {}).theme === t.code); return sk.length > 0 && h('div', { key: t.code, className: 'obc-lrv-pr__nonetheme' },
+					h('h4', null, t.name), h('ul', null, sk.map((x) => h('li', { key: x.code }, skillBtn(x.goal, x, true))))); })),
+			null);
+		const overview = h('div', { className: 'obc-lrv' },
+			h('div', { className: 'obc-lrv__main' },
+				h('div', { className: 'obc-lrv__bar' },
+					h('div', { className: 'obc-lrv__views', role: 'radiogroup', 'aria-label': __('Weergave', 'online-basketball-coach') },
+						LRN_VIEWS.map(([v, l]) => h('button', { key: v, type: 'button', role: 'radio', 'aria-checked': view === v, className: cx('obc-lrv__view', view === v && 'is-on'), onClick: () => setView(v) }, l))),
+					h('label', { className: 'obc-lrv__viewpick' }, h('span', null, __('Weergave', 'online-basketball-coach')),
+						h('select', { value: view, onChange: (e) => setView(e.target.value) }, LRN_VIEWS.map(([v, l]) => h('option', { key: v, value: v }, l))))),
+				view !== 'pr' && view !== 'phase' && view !== 'ages' && h('div', { className: 'obc-lrv__bar2' },
+					view !== 'phase' ? h('span', { className: 'obc-lrv__count' }, plural(shown.length, __('%d thema', 'online-basketball-coach'), __('%d thema\'s', 'online-basketball-coach')), ' · ', plural(shown.reduce((n, t) => n + t.goals.length, 0), __('%d leerdoel', 'online-basketball-coach'), __('%d leerdoelen', 'online-basketball-coach'))) : h('span'),
+					legend),
+				view !== 'pr' && view !== 'ages' && h('p', { className: 'obc-lrv__hint' }, view === 'goals' ? __('Kies een leerdoel voor uitleg, tips en oefeningen.', 'online-basketball-coach') : __('Kies een leerdoel of vaardigheid voor uitleg, tips en oefeningen.', 'online-basketball-coach')),
+				view === 'ages' ? h(LrnAges, { L }) : view === 'phase' ? phaseView : view === 'pr' ? prView : shown.length ? listView : h('p', { className: 'obc-muted' }, sprintf(__('Bij %1$s staat niets in de fase %2$s.', 'online-basketball-coach'), a, LRN_PH[f] ? LRN_PH[f].toLowerCase() : '')),
+				hidden > 0 && view !== 'pr' && view !== 'ages' && h('p', { className: 'obc-muted obc-small', style: { margin: 0 } }, (hidden === 1 ? sprintf(__('1 thema heeft bij %s nog geen leerdoelen en staat daarom niet in de lijst.', 'online-basketball-coach'), a) : sprintf(__('%1$d thema\'s hebben bij %2$s nog geen leerdoelen en staan daarom niet in de lijst.', 'online-basketball-coach'), hidden, a)))));
+
+		/* ----- detail of one goal: explanation per skill, and the exercises ----- */
+		// Opened from another screen (seizoensplanning, a training): a link straight back there.
+		const origin = navOrigin();
+		const detailView = goalObj && h('div', { className: 'obc-lrv-detail' },
+			h('nav', { className: 'obc-lrv-crumbs', 'aria-label': __('Waar je bent', 'online-basketball-coach') },
+				origin && h('a', { className: 'obc-linkbtn obc-lrv-crumbs__from', href: origin.h, onClick: (e) => { e.preventDefault(); navBack(origin); } }, '← ' + origin.label),
+				h('button', { type: 'button', className: 'obc-linkbtn', onClick: () => navUp(lrnHash(a), (hh) => lrnOverview(hh) && (hh.indexOf('/U') < 0 || hh.indexOf('/' + a) > 0)) }, (origin ? '' : '← ') + sprintf(__('Leerlijn %s', 'online-basketball-coach'), a)),
+				th && h(Fragment, null, h('span', { 'aria-hidden': true }, '›'), h('span', null, th.name)),
+				h('span', { 'aria-hidden': true }, '›'), h('strong', null, goalObj.name)),
+			u22 && a === 'U20' && h('p', { className: 'obc-hint', style: { margin: 0 } }, __('U22 volgt de leerlijn van U20: dit zijn de fasen en oefeningen van U20.', 'online-basketball-coach')),
+			h('section', { className: 'obc-blockhead obc-lrv-goal' },
+				h(BlockCourt),
+				h('div', { className: 'obc-blockhead__top' },
+					h('span', { className: 'obc-blockhead__no' }, a)),
+				h('h2', { className: 'obc-blockhead__title' }, goalObj.name),
+				goalObj.desc && h('p', { className: 'obc-blockhead__focus obc-lrv-goal__desc' }, goalObj.desc),
+				goalObj.look && h('p', { className: 'obc-blockhead__focus obc-lrv-goal__desc' }, h('strong', null, __('Waar let de trainer op? ', 'online-basketball-coach')), goalObj.look),
+				h('div', { className: 'obc-lrv-goal__foot' },
+					th && h('div', { className: 'obc-lrv-goal__pr' },
+						h('span', { className: 'obc-lrv-goal__prlabel' }, __('Thema', 'online-basketball-coach')),
+						h('span', { className: 'obc-lrn-coach' }, th.name)),
+					(() => { const pr = lrnCoach(ix, L, goalObj, a); return pr.length > 0 && h('div', { className: 'obc-lrv-goal__pr' },
+						h('span', { className: 'obc-lrv-goal__prlabel' }, pr.length === 1 ? __('Spelprincipe', 'online-basketball-coach') : __('Spelprincipes', 'online-basketball-coach')),
+						pr.map((c) => h('span', { key: c, className: 'obc-lrn-coach' }, c))); })())),
+			h('section', { className: 'obc-lrv-skills' },
+				h('div', { className: 'obc-lrv-sechead' },
+					h('h3', null, sprintf(__('Vaardigheden die je bij %1$s traint voor %2$s', 'online-basketball-coach'), a, goalObj.name)),
+					h('span', { className: 'obc-lrv-sechead__n' }, plural(nowSkills.length, __('%d vaardigheid', 'online-basketball-coach'), __('%d vaardigheden', 'online-basketball-coach')) + (phOn ? ' · ' + sprintf(__('alleen %s', 'online-basketball-coach'), LRN_PH[phOn].toLowerCase()) : '')),
+					phOn && h('button', { type: 'button', className: 'obc-more', onClick: () => { setOnlyPh(null); setOnly(null); } }, sprintf(__('Alle %d vaardigheden tonen', 'online-basketball-coach'), goalSkills.length) + ' ›')),
+				h('div', { className: 'obc-lrv-skills__list' }, nowSkills.map((k) => {
+					const on = skillOn === k.code; const n = ex.data ? allMatches.filter((r) => hasSkill(r, k.code)).length : null; const media = k.media || []; const has = !!(k.desc || k.teach || media.length || k.club_add);
+					return h('div', { key: k.code, id: 'obc-lrv-sk-' + k.code, className: cx('obc-lrv-skill', on && 'is-on') },
+						h('button', { type: 'button', className: 'obc-lrv-skill__head', 'aria-expanded': on, onClick: () => { setOnly(on ? null : k.code); setMore(false); } },
+							lrnDot(k.ages[a], 24),
+							h('span', { className: 'obc-lrv-skill__name' }, k.name, k.own),
+							n != null && h('span', { className: 'obc-muted obc-small obc-lrv-skill__n' }, plural(n, __('%d oefening', 'online-basketball-coach'), __('%d oefeningen', 'online-basketball-coach'))),
+							h('span', { className: 'obc-lrv-skill__more' }, (has ? __('Uitleg', 'online-basketball-coach') : __('Oefeningen', 'online-basketball-coach')) + (on ? ' ▴' : ' ▾'))),
+						on && h('div', { className: 'obc-lrv-skill__body' },
+							(k.desc || k.teach || k.club_add) ? h(LrnSkillText, { skill: k, cols: true }) : h('p', { className: 'obc-muted obc-small', style: { margin: 0 } }, __('Nog geen uitleg bij deze vaardigheid. Hieronder de oefeningen.', 'online-basketball-coach')),
+							media.length > 0 && h('div', { className: 'obc-lrv-skill__media' }, h(SkillMediaList, { media })),
+							L.can_edit && !k.own && h('div', null, h(Btn, { size: 'sm', kind: 'ghost', onClick: () => { try { window.sessionStorage.setItem('obc_lrsk_open', k.code); } catch (e) { /* storage off */ } go('leerlijnbeheer'); } }, '✎ ' + __('Bewerken in Leerlijn beheren', 'online-basketball-coach')))));
+				}))),
+			h('section', { className: 'obc-lrv-ex' },
+				h('div', { className: 'obc-lrv-sechead' },
+					h('h3', null, skillOn ? sprintf(__('Oefeningen voor %s', 'online-basketball-coach'), (nowSkills.find((k) => k.code === skillOn) || {}).name) : sprintf(__('Oefeningen voor %s', 'online-basketball-coach'), goalObj.name)),
+					ex.data && h('span', { className: 'obc-lrv-sechead__n' }, plural(matches.length, __('%d oefening', 'online-basketball-coach'), __('%d oefeningen', 'online-basketball-coach'))),
+					skillOn && allMatches.length > 0 && h('button', { type: 'button', className: 'obc-more', onClick: () => setOnly(null) }, sprintf(__('Alle %d oefeningen van dit leerdoel', 'online-basketball-coach'), allMatches.length) + ' ›')),
+				ex.error ? h(ErrorNote, { error: ex.error }) : !ex.data ? h(Loading) : matches.length === 0
+					? h(EmptyState, { title: skillOn ? __('Nog geen oefeningen voor deze vaardigheid', 'online-basketball-coach') : __('Nog geen oefeningen voor dit leerdoel', 'online-basketball-coach'), text: sprintf(__('Er is nog geen oefening ingedeeld die bij %s past.', 'online-basketball-coach'), a) })
+					: h(Fragment, null,
+						h('ul', { className: 'obc-exw__grid' }, (first.length ? first : rest).map(card)),
+						first.length > 0 && rest.length > 0 && (more ? h(Fragment, null, h('h3', { className: 'obc-lrv-ex__more' }, __('Meer oefeningen, in een andere fase', 'online-basketball-coach')), h('ul', { className: 'obc-exw__grid' }, rest.map(card)))
+							: h('button', { type: 'button', className: 'obc-more', style: { alignSelf: 'flex-start' }, onClick: () => setMore(true) }, sprintf(__('Meer oefeningen (%d, andere fase)', 'online-basketball-coach'), rest.length) + ' ›')))));
+
+		if (exId && showDetail && ex.data) return h(Page, { title: __('Leerlijn', 'online-basketball-coach'), hideTitle: true }, h(LrnExWindow, Object.assign({ key: 'g' + exId, ctx, d: ex.data, age: a }, goalWinProps())));
+		if (exWin && ex.data) return h(Page, { title: __('Leerlijn', 'online-basketball-coach'), hideTitle: true }, h(LrnExWindow, Object.assign({ key: 'w', ctx, d: ex.data, age: a, onClose: () => setExWin(null) }, exWin)));
+		return h(Page, { title: __('Leerlijn', 'online-basketball-coach'), hideTitle: true }, h('div', { className: 'obc-lrn obc-lrn--v2' },
+			!showDetail && h('div', { className: 'obc-lrn__top' },
+				h('div', { className: 'obc-blockhead obc-lrvhead' },
+					h(BlockCourt),
+					h('div', { className: 'obc-blockhead__top' }, (allAges ? vNum : a) && h('span', { className: 'obc-blockhead__no' }, allAges ? vNum : a), h('h2', { className: 'obc-lrvhead__title' }, __('Leerlijn', 'online-basketball-coach'))),
+					allAges ? h('p', { className: 'obc-blockhead__focus' }, [__('Alle leeftijden', 'online-basketball-coach'), vMonth].filter(Boolean).join(' • '), h('span', { className: 'obc-op__sep', 'aria-hidden': true }, ' / '), sprintf(__('%1$d leerdoelen in %2$d thema\'s', 'online-basketball-coach'), L.goals.length, L.themes.filter((t) => L.goals.some((g) => g.theme === t.code)).length))
+						: accent && h('p', { className: 'obc-blockhead__focus' }, accent)),
+				!allAges && h('div', { className: 'obc-lrv__agebar' },
+					ages,
+					L.teams.length > 0 && h('span', { className: 'obc-lrv__teams' }, L.teams.length > 1 ? __('Je teams', 'online-basketball-coach') : __('Je team', 'online-basketball-coach'), L.teams.map((t) => h('button', { key: t.id, type: 'button', className: 'obc-lrv__team', onClick: () => setAge(t.age), title: sprintf(__('Leerlijn %s tonen', 'online-basketball-coach'), t.age) }, t.name + ' (' + t.age + ')')))),
+				),
+			showDetail ? detailView : overview));
 	}
 
-	/* ================= Online Basketball Coach: shell, dashboard, teams, leden, beheer ================= */
+	// A skill's game principles with their role (or Basis), and a principle's texts: to see what changed.
+	const lrnIds = (v) => String(v || '').split(',').map((x) => parseInt(x, 10)).filter((x, i, all) => x > 0 && all.indexOf(x) === i);
+	function LrnSkillText({ skill, empty, cols }) {
+		const pts = String(skill.teach || '').split('\n').map((t) => t.replace(/^\s*[-•*]\s*/, '').trim()).filter(Boolean);
+		const add = null;
+		if (!skill.desc && !pts.length) return empty ? h('p', { className: 'obc-muted obc-small' }, __('Nog geen uitleg bij deze vaardigheid.', 'online-basketball-coach')) : null;
+		if (cols) {
+			return h(Fragment, null, h('div', { className: 'obc-skilltxt obc-skilltxt--cols' },
+				skill.desc && h('div', null, h('span', { className: 'obc-eyebrow' }, __('Wat is het', 'online-basketball-coach')), h('p', { className: 'obc-skilltxt__desc' }, skill.desc)),
+				pts.length > 0 && h('div', { className: 'obc-skilltxt__teach' }, h('span', { className: 'obc-eyebrow' }, __('Zo leer je het aan', 'online-basketball-coach')), h('ul', null, pts.map((t, i) => h('li', { key: i }, t))))), add);
+		}
+		return h('div', { className: 'obc-skilltxt' },
+			skill.desc && h('p', { className: 'obc-skilltxt__desc' }, skill.desc),
+			pts.length > 0 && h('div', { className: 'obc-skilltxt__teach' },
+				h('strong', null, __('Zo leer je het aan', 'online-basketball-coach')),
+				h('ul', null, pts.map((t, i) => h('li', { key: i }, t)))),
+			add);
+	}
 
 	/** Menu: [route, label, visible]. */
 	function menuGroups(club, can) {
