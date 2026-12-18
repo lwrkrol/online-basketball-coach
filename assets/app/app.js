@@ -14,6 +14,8 @@
 	};
 	const __ = (s, d) => { const t = i18n.__ ? i18n.__(s, d || 'online-basketball-coach') : s; return BRAND_KEEP.indexOf(s) >= 0 ? t : brandText(t); };
 	const sprintf = (f, ...a) => (i18n.sprintf ? i18n.sprintf(f, ...a) : f);
+	/** Folder of this script (assets/app/), for files next to it such as the print logo. */
+	const APP_DIR = ((document.currentScript && document.currentScript.src) || '').replace(/[^/]*$/, '');
 	const CFG = Object.assign({ base: '/obc/v1', user: {}, currentClub: 0, logoutUrl: '' }, window.OBC_CONFIG || {});
 
 	const api = (path, o = {}) => wp.apiFetch({ path: CFG.base + path, method: o.method || 'GET', data: o.data });
@@ -3185,6 +3187,7 @@
 	/** onCopy: open the editor with a copy; addable: offer adding the exercise to a training; onDelete: TC removes a shared exercise of someone else. */
 	function ExerciseView({ ctx, d, item, onClose, onEdit, onSkill, onTag, onCopy, onDelete, addable }) {
 		const [print, setPrint] = useState(false);
+		const [cardOpen, setCardOpen] = useState(false);
 		const [adding, setAdding] = useState(false);
 		const [zoom, setZoom] = useState(null);
 		const [info, setInfo] = useState(false);
@@ -3194,6 +3197,7 @@
 		const ages = exAges(d, item);
 		const videos = item.videos.map((v) => ({ kind: 'video', url: v.url, embed: v.embed, host: v.host }));
 		if (print) return h(ExercisePrint, { ctx, d, item, onClose: () => setPrint(false) });
+		if (cardOpen) return h(ExerciseCardPrint, { ctx, ids: [item.id], onClose: () => setCardOpen(false) });
 		if (adding) return h(ExerciseToTraining, { ctx, item, onClose: () => setAdding(false) });
 		if (pbLink) return h(PlayLinkDialog, { ctx, item, data: pbLink.data, onChange: pbLink.set, onClose: () => setPbLink(null) });
 		const exSec = (k, label) => exPlain(item[k]) ? h('section', { key: k, className: 'obc-exview__sec' }, h('h3', { className: 'obc-dialog__label' }, label), k === 'question' ? h('div', { className: 'obc-exquestion obc-wiki', dangerouslySetInnerHTML: { __html: readHtml(item[k]) } }) : exText(item[k])) : null;
@@ -3205,6 +3209,7 @@
 				addable && d.can_edit && h(Btn, { kind: item.can_edit ? 'secondary' : 'primary', onClick: () => setAdding(true) }, __('Aan training toevoegen', 'online-basketball-coach')),
 				onCopy && d.can_edit && h(Btn, { onClick: onCopy, title: item.can_edit ? null : item.locked || item.source === 'central' ? __('Deze oefening beheert de sitebeheerder. Maak een kopie als je een eigen versie wilt.', 'online-basketball-coach') : __('Een oefening van een ander pas je niet aan. Maak een kopie en pas die aan.', 'online-basketball-coach') }, d.is_central && !item.can_edit ? __('Opnemen in centrale bank', 'online-basketball-coach') : __('Kopiëren', 'online-basketball-coach')),
 				CFG.demo ? demoPdf(__('PDF / afdrukken', 'online-basketball-coach')) : h(Btn, { onClick: () => setPrint(true) }, __('PDF / afdrukken', 'online-basketball-coach')),
+				!CFG.demo && h(Btn, { onClick: () => setCardOpen(true), title: __('Eén A4 om mee te nemen in de zaal, met QR-code naar de oefening', 'online-basketball-coach') }, __('Oefenkaart', 'online-basketball-coach')),
 				h('span', { style: { flex: 1 } }),
 				onDelete && !item.can_edit && item.can_delete && h(Btn, { kind: 'danger', onClick: onDelete }, __('Verwijderen', 'online-basketball-coach')),
 				h(Btn, { onClick: onClose }, __('Sluiten', 'online-basketball-coach'))),
@@ -3234,6 +3239,166 @@
 						videos.length > 0 && h('section', { className: 'obc-exview__sec' }, h('h3', { className: 'obc-dialog__label' }, __('Video’s', 'online-basketball-coach')), h(SkillMediaList, { media: videos }))))));
 	}
 
+	/**
+	 * Exercise card (fase 8): what a trainer needs in the hall besides the texts. The variants say what they change
+	 * (EX_LEVERS, from the evaluation of the U12 runbook).
+	 */
+	const EX_LEVERS = { materiaal: __('materiaal', 'online-basketball-coach'), ruimte: __('ruimte', 'online-basketball-coach'), startpositie: __('startpositie', 'online-basketball-coach'), regels: __('regels', 'online-basketball-coach'), tegenstander: __('tegenstander', 'online-basketball-coach') };
+	const EX_CARD_FIELDS = [
+		['material', __('Materiaal', 'online-basketball-coach'), __('Bijv. 1 bal per groep, 2 kleuren hesjes', 'online-basketball-coach')],
+		['space', __('Veldruimte', 'online-basketball-coach'), __('Bijv. halve veld, één kant', 'online-basketball-coach')],
+		['baskets', __('Baskets', 'online-basketball-coach'), __('Bijv. 1 per groep', 'online-basketball-coach')],
+		['groups', __('Groepsindeling', 'online-basketball-coach'), __('Bijv. 2 aanvallers, 2 verdedigers; na 5 keer wisselen', 'online-basketball-coach')],
+		['wait', __('Wachttijd', 'online-basketball-coach'), __('Bijv. geen: iedereen speelt mee', 'online-basketball-coach')],
+	];
+	function ExCardFields({ value, onChange }) {
+		const v = value || {};
+		const set = (k, x) => onChange(Object.assign({}, v, { [k]: x }));
+		const filled = Object.keys(v).some((k) => v[k] !== '' && v[k] != null && !(Array.isArray(v[k]) && !v[k].length));
+		const [open, setOpen] = useState(filled);
+		const levers = (k) => h('div', { className: 'obc-exchips', role: 'group', 'aria-label': __('Wat verandert er?', 'online-basketball-coach') },
+			Object.keys(EX_LEVERS).map((l) => { const on = (v[k] || []).indexOf(l) >= 0; return h('button', { key: l, type: 'button', className: cx('obc-exage', on && 'is-on'), 'aria-pressed': on, onClick: () => set(k, on ? v[k].filter((x) => x !== l) : (v[k] || []).concat([l])) }, EX_LEVERS[l]); }));
+		return h('section', { className: 'obc-excard-f' },
+			h('button', { type: 'button', className: 'obc-excard-f__toggle', 'aria-expanded': open, onClick: () => setOpen(!open) },
+				h('span', null, h('strong', null, __('Voor de oefenkaart', 'online-basketball-coach')), h('span', { className: 'obc-muted obc-small' }, ' · ' + __('duur, materiaal, ruimte en een makkelijkere en moeilijkere variant', 'online-basketball-coach'))), h('span', { 'aria-hidden': 'true' }, open ? '▴' : '▾')),
+			open && h('div', { className: 'obc-excard-f__body' },
+				h('div', { className: 'obc-excard-f__grid' },
+					h(Field, { label: __('Duur (minuten)', 'online-basketball-coach') }, h('input', { className: 'obc-input', type: 'number', min: 1, max: 180, inputMode: 'numeric', placeholder: '–', value: v.minutes || '', onChange: (e) => set('minutes', e.target.value ? parseInt(e.target.value, 10) || '' : '') })),
+					EX_CARD_FIELDS.map(([k, label, ph]) => h(Field, { key: k, label }, h('input', { className: 'obc-input', maxLength: 200, placeholder: ph, value: v[k] || '', onChange: (e) => set(k, e.target.value) })))),
+				h('div', { className: 'obc-excard-f__vars' },
+					[['easier', __('Makkelijker', 'online-basketball-coach'), __('Bijv. de dribbelaar passt altijd; de coach roept "help!"', 'online-basketball-coach')], ['harder', __('Moeilijker', 'online-basketball-coach'), __('Bijv. de aanvaller kiest zelf; binnen 3 tellen schieten', 'online-basketball-coach')]].map(([k, label, ph]) => h('div', { key: k, className: 'obc-excard-f__var obc-excard-f__var--' + k },
+						h(Field, { label }, h('textarea', { className: 'obc-input', rows: 2, maxLength: 600, placeholder: ph, value: v[k] || '', onChange: (e) => set(k, e.target.value) })),
+						h('span', { className: 'obc-muted obc-small' }, __('Wat verandert er?', 'online-basketball-coach')), levers(k + '_by')))),
+				h('span', { className: 'obc-muted obc-small' }, __('Het aantal spelers en de intensiteit vul je in bij Kenmerken. De coachvraag komt uit het Decision-making-accent.', 'online-basketball-coach'))));
+	}
+
+	/** QR code as svg (qrcode-generator, loaded once from assets/vendor when the first card is shown). */
+	let qrLib = null;
+	const loadQr = () => qrLib || (qrLib = new Promise((ok, fail) => {
+		if (window.qrcode) { ok(window.qrcode); return; }
+		const el = document.createElement('script'); el.src = vendor('qrcode/qrcode.js'); el.async = true;
+		el.onload = () => (window.qrcode ? ok(window.qrcode) : fail(new Error('qrcode')));
+		el.onerror = () => { qrLib = null; fail(new Error('qrcode')); };
+		document.head.appendChild(el);
+	}));
+	function QrCode({ text, label }) {
+		const [svg, setSvg] = useState('');
+		useEffect(() => {
+			let live = true;
+			loadQr().then((qr) => { const q = qr(0, 'M'); q.addData(text); q.make(); if (live) setSvg(q.createSvgTag({ cellSize: 4, margin: 0, scalable: true })); }, () => {});
+			return () => { live = false; };
+		}, [text]);
+		return svg ? h('span', { className: 'obc-qr', role: 'img', 'aria-label': label, dangerouslySetInnerHTML: { __html: svg } }) : h('span', { className: 'obc-qr' });
+	}
+
+	/** Link to an exercise in the app, for the QR code on a card. */
+	const exAppUrl = (id) => String(window.location.href).split('#')[0] + '#/oefeningen/' + id;
+	const EC_FORM = { basis: __('Basisvorm', 'online-basketball-coach'), weerstand: __('Met weerstand', 'online-basketball-coach'), spelvorm: __('Spelvorm', 'online-basketball-coach') };
+
+	function ecSheet(c, d, club, today, cls) {
+		const it = c.item; const k = it.card || {};
+		const fact = (label, val) => h('div', { className: 'obc-ec__fact' }, h('span', null, label), val ? h('strong', null, val) : h('span', { className: 'obc-ec__blank' }));
+		const players = it.min_players ? sprintf(__('vanaf %d spelers', 'online-basketball-coach'), it.min_players) : '';
+		const dgs = (d.diagrams ? it.diagrams : []).slice(0, 2);
+		const imgs = dgs.length ? [] : it.images.slice(0, 2);
+		const vars = [['easier', __('Makkelijker', 'online-basketball-coach')], ['harder', __('Moeilijker', 'online-basketball-coach')]].filter(([x]) => k[x]);
+		const kick = [__('Oefenkaart', 'online-basketball-coach'), c.age, c.phase && LRN_PH[c.phase], c.goal && c.goal.theme].filter(Boolean).join(' · ');
+		return h('article', { key: it.id, className: cls || 'obc-exprint__sheet obc-ec' },
+			h('header', { className: 'obc-mc__head' },
+				h('span', { className: 'obc-mc__club' }, printLogo(club), club.name),
+				h('span', { className: 'obc-ec__kick' }, kick)),
+			h('div', { className: 'obc-ec__top' },
+				h('div', { className: 'obc-ec__titles' },
+					h('h1', { className: 'obc-ec__title' }, it.title),
+					exPlain(it.goal) && h('p', { className: 'obc-ec__goal' }, h('strong', null, __('Doel:', 'online-basketball-coach') + ' '), exPlain(it.goal)),
+					h('div', { className: 'obc-ec__chips' },
+						c.goal && h('span', { className: 'obc-ec__chip' }, sprintf(__('Leerdoel: %s', 'online-basketball-coach'), c.goal.name)),
+						c.phase && h('span', { className: 'obc-ec__chip obc-ec__chip--ph' }, LRN_PH[c.phase] + ' (' + c.age + ')'),
+						c.principles.map((p) => h('span', { key: p.name, className: 'obc-ec__chip' }, sprintf(__('Spelprincipe: %s', 'online-basketball-coach'), p.name) + (p.moment ? ' · ' + __(p.moment) : ''))),
+						c.ssg && h('span', { className: 'obc-ec__chip obc-ec__chip--ssg' }, __('Small sided game', 'online-basketball-coach')))),
+				h('div', { className: 'obc-ec__qr' }, h(QrCode, { text: exAppUrl(it.id), label: __('QR-code naar de oefening in de app', 'online-basketball-coach') }), h('span', null, __('Open in de app (video en tekening)', 'online-basketball-coach')))),
+			h('div', { className: 'obc-ec__facts' },
+				fact(__('Duur', 'online-basketball-coach'), k.minutes ? sprintf(__('%d minuten', 'online-basketball-coach'), k.minutes) : ''), fact(__('Spelers', 'online-basketball-coach'), players), fact(__('Materiaal', 'online-basketball-coach'), k.material), fact(__('Veldruimte', 'online-basketball-coach'), k.space),
+				fact(__('Baskets', 'online-basketball-coach'), k.baskets), fact(__('Groepsindeling', 'online-basketball-coach'), k.groups), fact(__('Wachttijd', 'online-basketball-coach'), k.wait), fact(__('Intensiteit', 'online-basketball-coach'), it.intensity ? sprintf(__('%d van 10', 'online-basketball-coach'), it.intensity) : '')),
+			(dgs.length > 0 || imgs.length > 0) && h('div', { className: cx('obc-ec__pics', (dgs.length || imgs.length) === 1 && 'is-one') },
+				dgs.map((dg, i) => h('figure', { key: i }, h(DiagramSvg, { value: dg }), dg.caption && h('figcaption', null, h('strong', null, (i + 1) + '. '), h('span', { className: 'obc-wiki obc-caption', dangerouslySetInnerHTML: { __html: richHtml(dg.caption) } })))),
+				imgs.map((x, i) => h('figure', { key: 'i' + i }, h('img', { src: x.url, alt: '' })))),
+			h('div', { className: 'obc-ec__cols' },
+				h('section', null, h('h2', null, __('Zo speel je', 'online-basketball-coach')), exPlain(it.description) ? h('div', { className: 'obc-wiki', dangerouslySetInnerHTML: { __html: exHtml(it.description) } }) : h('p', { className: 'obc-muted' }, __('Nog geen beschrijving.', 'online-basketball-coach'))),
+				exPlain(it.coaching) && h('section', null, h('h2', null, __('Coachingspunten', 'online-basketball-coach')), h('div', { className: 'obc-wiki', dangerouslySetInnerHTML: { __html: exHtml(it.coaching) } }))),
+			vars.length > 0 ? h('div', { className: 'obc-ec__vars' }, vars.map(([x, label]) => h('div', { key: x, className: 'obc-ec__var obc-ec__var--' + x },
+				h('div', { className: 'obc-ec__varhead' }, h('strong', null, label), (k[x + '_by'] || []).map((l) => h('span', { key: l, className: 'obc-ec__lever' }, EX_LEVERS[l] || l))),
+				h('p', null, k[x]))))
+				: exPlain(it.variation) && h('div', { className: 'obc-ec__var' }, h('div', { className: 'obc-ec__varhead' }, h('strong', null, __('Variatie', 'online-basketball-coach'))), h('div', { className: 'obc-wiki', dangerouslySetInnerHTML: { __html: exHtml(it.variation) } })),
+			exPlain(it.question) && h('div', { className: 'obc-ec__q' }, h('span', null, __('Coachvraag', 'online-basketball-coach')), h('div', { className: 'obc-wiki', dangerouslySetInnerHTML: { __html: exHtml(it.question) } })),
+			c.forms.length > 0 && h('section', { className: 'obc-ec__forms' },
+				h('h2', null, __('Drie vormen bij dit leerdoel', 'online-basketball-coach')),
+				h('div', null, c.forms.map((f, i) => h('div', { key: f.kind, className: cx('obc-ec__form', f.self && 'is-self', !f.id && 'is-none') },
+					h('span', null, (i + 1) + ' · ' + EC_FORM[f.kind] + (f.self ? ' · ' + __('deze oefening', 'online-basketball-coach') : '')),
+					f.id ? h('strong', null, f.title) : h('em', null, __('nog geen oefening', 'online-basketball-coach')))))),
+			h('footer', { className: 'obc-mc__foot' }, h('span', null, club.name), h('span', null, sprintf(__('Oefenkaart · versie %s', 'online-basketball-coach'), today))));
+	}
+
+	/**
+	 * Exercise cards (fase 8): one A4 per exercise for the trainer in the hall. ids: the exercises in order; age: the
+	 * age to show the goal and phase for (the trainer can change it in the bar). Prints with obc-print-one, one card
+	 * per page.
+	 */
+	function ExerciseCardPrint({ ctx, ids, age, title, onClose }) {
+		const [a, setA] = useState(age || '');
+		const [s] = useLoad(() => api(ctx.base + '/exercises/kaarten' + qs({ ids: ids.join(','), age: a })), [ids.join(','), a]);
+		useEffect(() => {
+			const key = (e) => { if (e.key === 'Escape') onClose(); };
+			document.addEventListener('keydown', key);
+			return () => { document.removeEventListener('keydown', key); document.body.classList.remove('obc-print-ex', 'obc-print-one'); };
+		}, []);
+		const d = s.data;
+		const doPrint = () => {
+			printPage({ title: title || (d && d.cards.length === 1 ? sprintf(__('Oefenkaart %s', 'online-basketball-coach'), d.cards[0].item.title) : __('Oefenkaarten', 'online-basketball-coach')), classes: ['obc-print-ex', 'obc-print-one'], margin: '10mm 0 9mm' });
+		};
+		const ages = d ? LRN_AGES.filter((x) => d.cards.some((c) => c.ages.indexOf(x) >= 0)) : [];
+		const now = new Date(); const today = intlName({ day: 'numeric', month: 'long', year: 'numeric' }, now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate()) + 'T12:00:00Z');
+		const club = ctx.club || {};
+		const bar = h('div', { className: 'obc-exprint__bar' },
+			h('strong', { style: { flex: 1 } }, d && d.cards.length > 1 ? sprintf(__('%d oefenkaarten (A4)', 'online-basketball-coach'), d.cards.length) : __('Oefenkaart (A4)', 'online-basketball-coach')),
+			ages.length > 0 && h('label', { className: 'obc-inline obc-small', style: { gap: '6px' } }, __('Leeftijd', 'online-basketball-coach'),
+				h('select', { className: 'obc-input', value: a, onChange: (e) => setA(e.target.value), style: { width: 'auto', color: 'var(--obc-ink)', background: '#fff' } },
+					h('option', { value: '' }, __('Van de oefening', 'online-basketball-coach')), ages.map((x) => h('option', { key: x, value: x }, x)))),
+			h(Btn, { onClick: onClose }, __('Sluiten', 'online-basketball-coach')),
+			h(Btn, { kind: 'primary', onClick: doPrint, disabled: !d || !d.cards.length }, __('Afdrukken of PDF opslaan', 'online-basketball-coach')));
+		const sheet = (c) => ecSheet(c, d, club, today);
+		const view = h('div', { className: 'obc-exprint' }, bar,
+			!d ? h('div', { className: 'obc-exprint__sheet' }, s.error ? h(ErrorNote, { error: s.error }) : h(Loading)) :
+				!d.cards.length ? h('div', { className: 'obc-exprint__sheet' }, h(Empty, null, __('Geen oefeningen om af te drukken.', 'online-basketball-coach'))) :
+				d.cards.map(sheet));
+		return wp.element.createPortal ? wp.element.createPortal(h('div', { className: 'obc-app obc-rb-portal' }, view), document.body) : view;
+	}
+
+	/**
+	 * Browser print → pdf without the browser's own header and footer (link, date, page title): a page that declares
+	 * margin boxes gets none from Chrome and Edge. We put the page number bottom right (and, with a top margin, the club
+	 * top right). margin: the @page margin, classes: body classes while printing, title: the pdf's file name.
+	 */
+	function printPage({ title, classes, margin, club, numbers }) {
+		const font = 'font: 8.5pt Inter, Arial, sans-serif; color: #5b6b78;';
+		const q = (t) => '"' + String(t || '').replace(/["\\]/g, '') + '"';
+		const m = margin || '12mm 14mm 12mm';
+		const side = (m.split(/\s+/)[1] || m.split(/\s+/)[0]) === '0' ? ' padding-right: 14mm;' : '';
+		const boxes = (numbers === false ? '' : '@bottom-right { content: counter(page) " / " counter(pages); ' + font + ' vertical-align: top;' + side + ' }')
+			+ (club && club.name && !/^0/.test(m) ? '@top-right { content: ' + q(club.name) + '; ' + font + ' vertical-align: bottom; }' : '');
+		const css = document.createElement('style'); css.textContent = '@page { size: A4; margin: ' + m + '; ' + boxes + ' }'; document.head.appendChild(css);
+		const old = document.title; if (title) document.title = title;
+		const cls = classes || ['obc-print-ex'];
+		cls.forEach((c) => document.body.classList.add(c));
+		const done = () => { cls.forEach((c) => document.body.classList.remove(c)); css.remove(); document.title = old; window.removeEventListener('afterprint', done); };
+		window.addEventListener('afterprint', done); window.print();
+	}
+	/** The logo on a print: the workspace's, else the site's, else Online Basketball Coach, so every pdf has one. */
+	function printLogo(club) {
+		const src = (club && club.logo_url) || CFG.logo || (APP_DIR && APP_DIR + 'logo-print.svg');
+		return src ? h('img', { src, alt: '', className: (club && club.logo_url) || CFG.logo ? null : 'is-portal' }) : null;
+	}
+
 	/** Print view of one exercise (browser print → pdf), with the club logo; no video links. */
 	function ExercisePrint({ ctx, d, item, onClose }) {
 		useEffect(() => {
@@ -3241,7 +3406,7 @@
 			document.addEventListener('keydown', key);
 			return () => { document.removeEventListener('keydown', key); document.body.classList.remove('obc-print-ex'); };
 		}, []);
-		const doPrint = () => { document.body.classList.add('obc-print-ex'); const done = () => { document.body.classList.remove('obc-print-ex'); window.removeEventListener('afterprint', done); }; window.addEventListener('afterprint', done); window.print(); };
+		const doPrint = () => printPage({ club: ctx.club });
 		const ages = exAges(d, item);
 		const row = (title, text) => exPlain(text) ? h('section', { className: 'obc-exprint__row' }, h('h2', null, title), h('div', { className: 'obc-wiki', dangerouslySetInnerHTML: { __html: exHtml(text) } })) : null;
 		return h('div', { className: 'obc-exprint' },
@@ -3318,7 +3483,7 @@
 	function ExerciseEditor({ ctx, d, item, from, onClose, onSaved }) {
 		const src = item || from;
 		const [f, bind, setF] = useForm(src
-			? { title: item ? item.title : sprintf(__('%s (kopie)', 'online-basketball-coach'), from.title), tags: (src.tags || []).join(', '), phase: src.phase, goal: src.goal, description: src.description, variation: src.variation, question: src.question, coaching: src.coaching || '', effect: src.effect, min_players: src.min_players || '', intensity: src.intensity || 5, skill_ids: src.skill_ids, category_ids: src.category_ids, videos: src.videos.map((v) => v.url), diagrams: src.diagrams, shared: item ? item.shared : false }
+			? { title: item ? item.title : sprintf(__('%s (kopie)', 'online-basketball-coach'), from.title), tags: (src.tags || []).join(', '), phase: src.phase, goal: src.goal, description: src.description, variation: src.variation, question: src.question, coaching: src.coaching || '', effect: src.effect, min_players: src.min_players || '', intensity: src.intensity || 5, card: Object.assign({}, src.card || {}), skill_ids: src.skill_ids, category_ids: src.category_ids, videos: src.videos.map((v) => v.url), diagrams: src.diagrams, shared: item ? item.shared : false }
 			: { title: '', tags: '', phase: 'attack', goal: '', description: '', variation: '', question: '', coaching: '', effect: '', min_players: '', intensity: 5, skill_ids: [], category_ids: [], videos: [], diagrams: [], shared: false });
 		const ownsIt = !item || item.mine;
 		const [q, setQ] = useState('');
@@ -3370,6 +3535,7 @@
 					h(RichField, { label: __('Variatie', 'online-basketball-coach'), value: f.variation, onChange: (v) => setF((o) => Object.assign({}, o, { variation: v })), placeholder: __('Hoe maak je de oefening lastiger of makkelijker?', 'online-basketball-coach') }),
 					h(RichField, { label: __('Decision-making-accent', 'online-basketball-coach'), value: f.question, onChange: (v) => setF((o) => Object.assign({}, o, { question: v })), placeholder: __('Welke vraag stel je als coach tijdens de oefening?', 'online-basketball-coach') }),
 					h(RichField, { label: __('Coachingspunten', 'online-basketball-coach'), value: f.coaching, onChange: (v) => setF((o) => Object.assign({}, o, { coaching: v })), placeholder: __('Waar let je op en wat verbeter je? Eén punt per regel.', 'online-basketball-coach') }),
+					h(ExCardFields, { value: f.card || {}, onChange: (v) => setF((o) => Object.assign({}, o, { card: v })) }),
 					h('div', null, h(Btn, { onClick: () => setPart('3') }, __('Verder: Kenmerken →', 'online-basketball-coach')))),
 				part === '3' && h('section', { className: 'obc-exedit__sec', 'aria-label': __('Kenmerken en koppelingen', 'online-basketball-coach') },
 					h('header', { className: 'obc-exedit__head' }, h('span', { className: 'obc-exedit__num', 'aria-hidden': 'true' }, '3'), h('div', null, h('h2', { className: 'obc-exedit__title' }, __('Kenmerken en koppelingen', 'online-basketball-coach')), h('span', { className: 'obc-muted obc-small' }, __('Zo vinden coaches de oefening, en zo hangt hij aan vaardigheden, leeftijden en de leerlijn.', 'online-basketball-coach')))),
@@ -3526,16 +3692,18 @@
 	/** The fixed tag of small sided games (games with few players per side); the server adds it on import and in migration v28. */
 	const EX_SSG = 'Small sided game';
 	const exIsSsg = (x) => (x.tags || []).some((t) => t.toLowerCase() === EX_SSG.toLowerCase());
+	/** The exercises of a training (in order, once each), for the exercise cards. */
+	const trExIds = (f) => Array.from(new Set([].concat(...((f && f.blocks) || []).map((b) => (b.items || []).map((it) => it.exercise_id))).filter(Boolean)));
 	const exSort = (list, how) => (how === 'new' ? list.slice().sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')) || b.id - a.id) : list);
 
-	function Exercises({ ctx }) {
+	function Exercises({ ctx, openId }) {
 		const [s, , set] = useLoad(() => api(ctx.base + '/exercises'), [ctx.clubId]);
 		const [tab, setTab] = useState('bank');
 		const [q, setQ] = useState('');
 		const [phase, setPhase] = useState('');
 		const [skill, setSkill] = useState('');
 		const [age, setAge] = useState('');
-		const [open, setOpen] = useState(null);
+		const [open, setOpen] = useState(openId ? { id: openId } : null);
 		const [importing, setImporting] = useState(false);
 		const [src, setSrc] = useState('');
 		const [obcImp, setObcImp] = useState(false);
@@ -4737,7 +4905,7 @@
 			document.addEventListener('keydown', key);
 			return () => { document.removeEventListener('keydown', key); document.body.classList.remove('obc-print-ex'); };
 		}, []);
-		const doPrint = () => { document.body.classList.add('obc-print-ex'); const done = () => { document.body.classList.remove('obc-print-ex'); window.removeEventListener('afterprint', done); }; window.addEventListener('afterprint', done); window.print(); };
+		const doPrint = () => printPage({ club: ctx.club });
 		const el = h('div', { className: 'obc-exprint', style: { zIndex: 99995 } },
 			h('div', { className: 'obc-exprint__bar' }, h('strong', { style: { flex: 1 } }, __('Afdrukvoorbeeld', 'online-basketball-coach')), h(Btn, { onClick: onClose }, __('Sluiten', 'online-basketball-coach')), h(Btn, { kind: 'primary', onClick: doPrint }, __('Afdrukken of PDF opslaan', 'online-basketball-coach'))),
 			plays.map((p, k) => h('article', { key: p.id, className: 'obc-exprint__sheet', style: k < plays.length - 1 ? { breakAfter: 'page', pageBreakAfter: 'always', marginBottom: '24px' } : null },
@@ -4900,7 +5068,7 @@
 			document.addEventListener('keydown', key);
 			return () => { document.removeEventListener('keydown', key); document.body.classList.remove('obc-print-ex'); };
 		}, []);
-		const doPrint = () => { document.body.classList.add('obc-print-ex'); const done = () => { document.body.classList.remove('obc-print-ex'); window.removeEventListener('afterprint', done); }; window.addEventListener('afterprint', done); window.print(); };
+		const doPrint = () => printPage({ club: ctx.club });
 		const hhmm = (m) => String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
 		let clock = f.start_time ? trSpan('00:00', f.start_time) : null;
 		const plan = f.blocks.map((b) => { const len = trLen(b), from = clock; if (clock != null) clock += len; return { b, len, from, to: clock }; });
@@ -5216,6 +5384,7 @@
 				trStatus(t),
 				!t.template && h(Btn, { onClick: () => go('trainingen/' + t.id + '/zaal') }, __('Zaalversie', 'online-basketball-coach')),
 				CFG.demo ? demoPdf(__('Afdrukken', 'online-basketball-coach')) : h(Btn, { onClick: () => setDlg('print') }, __('Afdrukken', 'online-basketball-coach')),
+				!CFG.demo && trExIds(f).length > 0 && h(Btn, { onClick: () => setDlg('cards'), title: __('Eén A4 per oefening om mee te nemen in de zaal', 'online-basketball-coach') }, __('Oefenkaarten', 'online-basketball-coach')),
 				edit && !t.template && (t.status === 'given' ? h(Btn, { onClick: notGiven }, __('Toch niet gegeven', 'online-basketball-coach')) : h(Btn, { kind: 'primary', disabled: dirty, title: dirty ? __('Sla eerst je wijzigingen op.', 'online-basketball-coach') : undefined, onClick: () => setDlg('given') }, __('Training gegeven', 'online-basketball-coach')))),
 		},
 			h(ErrorNote, { error: err, onClose: () => setErr(null) }),
@@ -5236,6 +5405,7 @@
 			pick != null && exd && h(TrainingPicker, { ctx, d: exd, week, block: f.blocks[pick] ? f.blocks[pick].name : '', onClose: () => setPick(null), onAdd: (eid) => setBlock(pick, { items: f.blocks[pick].items.concat([{ _k: trK(), exercise_id: eid, note: '', minutes: '' }]) }) }),
 			view && exd && exd.items.find((x) => x.id === view && !x.light) && h(ExerciseView, { ctx, d: exd, item: exd.items.find((x) => x.id === view), onClose: () => setView(null) }),
 			dlg === 'print' && h(TrainingPrint, { ctx, t, f, week, exd, locName, onClose: () => setDlg(null) }),
+			dlg === 'cards' && h(ExerciseCardPrint, { ctx, ids: trExIds(f), age: LRN_AGES.find((x) => String((t.team && t.team.category) || '').indexOf(x) >= 0) || '', title: [__('Oefenkaarten', 'online-basketball-coach'), t.title].filter(Boolean).join(' '), onClose: () => setDlg(null) }),
 			dlg === 'copy' && h(TrainingCopy, { ctx, t, teams: s.data.teams, onClose: () => setDlg(null) }),
 			dlg === 'given' && h(TrainingGiven, { ctx, t, week, covered, onClose: () => setDlg(null), onDone: (r) => { setDlg(null); set(r); } }));
 	}
@@ -6242,7 +6412,7 @@
 		else if (name === 'vaardigheden') screen = h(Skills, { ctx });
 		else if (name === 'leerlijn') screen = h(Leerlijn, { ctx });
 		else if (name === 'videos') screen = h(VideoWall, { ctx, openId: route.id || null });
-		else if (name === 'oefeningen') screen = h(Exercises, { ctx });
+		else if (name === 'oefeningen') screen = h(Exercises, { key: 'ex' + (route.id || ''), ctx, openId: route.id ? Number(route.id) : null });
 		else if (name === 'trainingen') screen = route.id ? h(TrainingDetail, { key: route.id, ctx, id: route.id, sub: route.sub }) : h(Trainings, { ctx });
 		else if (name === 'playbook') screen = h(Playbook, { ctx });
 		else if (name === 'wiki') screen = h(Wiki, { ctx, id: route.id ? Number(route.id) : null });

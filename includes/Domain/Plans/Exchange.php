@@ -181,6 +181,7 @@ final class Exchange {
 			'phase'       => (string) $r['phase'],
 			'min_players' => null !== $r['min_players'] ? (int) $r['min_players'] : null,
 			'intensity'   => null !== $r['intensity'] ? (int) $r['intensity'] : null,
+			'card'        => ExerciseService::card_out( $r['card'] ?? null ),
 			'skills'      => array_values( array_filter( array_map( static fn( $id ) => $skills[ $id ]['title'] ?? null, SkillLibrary::ids( $r['skill_ids'] ) ) ) ),
 			'categories'  => array_values( array_filter( array_map( static fn( $id ) => $cats[ $id ]['code'] ?? null, SkillLibrary::ids( $r['category_ids'] ) ) ) ),
 			'diagrams'    => is_array( $diagrams ) ? array_values( array_filter( $diagrams, 'is_array' ) ) : [],
@@ -334,6 +335,7 @@ final class Exchange {
 					'category_ids' => array_values( array_filter( array_map( static fn( $c ) => $cats[ strtoupper( trim( (string) $c ) ) ] ?? 0, (array) ( $e['categories'] ?? [] ) ) ) ),
 					'min_players'  => $e['min_players'] ?? null,
 					'intensity'    => $e['intensity'] ?? null,
+					'card'         => is_array( $e['card'] ?? null ) ? $e['card'] : null,
 					'videos'       => array_slice( $videos, 0, SkillMedia::MAX - count( $images ) ),
 					'diagrams'     => array_slice( array_values( array_filter( (array) ( $e['diagrams'] ?? [] ), 'is_array' ) ), 0, ExerciseService::MAX_DIAGRAMS ),
 				];

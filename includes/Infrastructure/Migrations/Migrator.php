@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Migrator {
 
-	public const VERSION = 28;
+	public const VERSION = 29;
 
 	public static function maybe_migrate(): void {
 		if ( (int) get_option( 'obc_db_version', 0 ) >= self::VERSION ) {
@@ -60,6 +60,7 @@ final class Migrator {
 			26 => [ self::class, 'v26_video_skills' ],
 			27 => [ self::class, 'v27_more_terms' ],
 			28 => [ self::class, 'v28_small_sided_games' ],
+			29 => [ self::class, 'v29_exercise_card' ],
 		];
 	}
 
@@ -150,6 +151,18 @@ final class Migrator {
 		}
 		foreach ( (array) $wpdb->get_results( "SELECT id, skill_id, skill_title FROM {$t} WHERE skill_title IS NOT NULL AND skill_title <> '' AND ( skill_ids IS NULL OR skill_ids = '' )", ARRAY_A ) as $r ) { // phpcs:ignore
 			$wpdb->update( $t, [ 'skill_ids' => (string) (int) $r['skill_id'], 'skill_titles' => wp_json_encode( [ (string) $r['skill_title'] ] ) ], [ 'id' => (int) $r['id'] ] );
+		}
+	}
+
+	/**
+	 * v29: what an exercise card needs besides the texts (as TC Portaal v76): minutes, material, space, baskets, groups,
+	 * waiting time and an easier and a harder variant, as one JSON object.
+	 */
+	public static function v29_exercise_card(): void {
+		global $wpdb;
+		$t = $wpdb->prefix . 'obc_exercises';
+		if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $t ) ) === $t && ! in_array( 'card', (array) $wpdb->get_col( "SHOW COLUMNS FROM {$t}" ), true ) ) { // phpcs:ignore
+			$wpdb->query( "ALTER TABLE {$t} ADD COLUMN card text DEFAULT NULL AFTER intensity" ); // phpcs:ignore
 		}
 	}
 
@@ -982,6 +995,7 @@ final class Migrator {
 				shared tinyint(1) unsigned NOT NULL DEFAULT 1,
 				min_players smallint(5) unsigned DEFAULT NULL,
 				intensity tinyint(3) unsigned DEFAULT NULL,
+				card text DEFAULT NULL,
 				created_by bigint(20) unsigned DEFAULT NULL,
 				updated_by bigint(20) unsigned DEFAULT NULL,
 				created_at datetime NOT NULL,

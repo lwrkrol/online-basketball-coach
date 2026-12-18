@@ -178,6 +178,7 @@ final class Router {
 		self::route( "$c/diagram-templates", 'POST', static fn( $r, $x ) => self::created( $dt( $x )->create( $b( $r ) ) ) );
 		self::route( "$c/diagram-templates/$i", 'PATCH', static fn( $r, $x ) => $dt( $x )->rename( (int) $r['id'], $b( $r ) ) );
 		self::route( "$c/diagram-templates/$i", 'DELETE', static fn( $r, $x ) => $dt( $x )->delete( (int) $r['id'] ) );
+		self::route( "$c/exercises/kaarten", 'GET', static fn( $r, $x ) => ( new \OBC\Domain\Plans\ExerciseCards( $x ) )->cards( explode( ',', (string) $r->get_param( 'ids' ) ), $r->get_param( 'age' ) ? (string) $r->get_param( 'age' ) : null ) );
 		self::route( "$c/exercises/tags", 'GET', static fn( $r, $x ) => $ex( $x )->tags() );
 		self::route( "$c/exercises/tags", 'POST', static fn( $r, $x ) => $ex( $x )->tags_update( $b( $r ) ) );
 		self::route( "$c/exercises/import-obc", 'GET', static fn( $r, $x ) => ( new \OBC\Domain\Plans\ExerciseImport( $x ) )->preview() );

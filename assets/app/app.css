@@ -1637,3 +1637,95 @@ body.obc-court-open { overflow: hidden; }
 .obc-app .obc-exssg.is-on { background: var(--obc-side); border-color: var(--obc-side); color: #fff; }
 .obc-exdate { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--obc-ink-2); }
 .obc-exdate .obc-input { width: auto; }
+
+/* Oefenkaart (as TC Portaal): fields in the editor, the card of 1 A4, the shared print head and foot, printing one sheet */
+.obc-mc__head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 8px; border-bottom: 2px solid #fc6719; font-size: 12px; }
+.obc-mc__club { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
+.obc-mc__club img { height: 28px; width: auto; }
+.obc-mc__kick { color: var(--obc-muted); text-align: right; }
+.obc-mc__foot { margin-top: auto; display: flex; justify-content: space-between; font-size: 11px; color: var(--obc-muted); border-top: 1px solid #dbe5ee; padding-top: 6px; }
+@media (max-width: 640px) { .obc-mc__head { flex-direction: column; align-items: flex-start; } }
+@media print {
+	body.obc-print-one > *:not(.obc-rb-portal) { display: none !important; }
+	body.obc-print-one .obc-rb-portal .obc-exprint { position: static; }
+}
+.obc-excard-f { border: 1px solid var(--obc-line); border-radius: var(--obc-radius); background: var(--obc-surface); }
+.obc-excard-f__toggle { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; border: 0; background: none; cursor: pointer; text-align: left; font: inherit; color: var(--obc-ink); }
+.obc-excard-f__body { display: flex; flex-direction: column; gap: 14px; padding: 0 14px 14px; }
+.obc-excard-f__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px 14px; }
+.obc-excard-f__vars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.obc-excard-f__var { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 8px; }
+.obc-excard-f__var--easier { background: #eef6ec; }
+.obc-excard-f__var--harder { background: #fdeee3; }
+@media (max-width: 640px) { .obc-excard-f__vars { grid-template-columns: 1fr; } }
+
+.obc-qr { display: block; width: 92px; height: 92px; }
+.obc-qr svg { display: block; width: 100%; height: 100%; }
+.obc-exprint__sheet.obc-ec { gap: 12px; font-size: 13px; line-height: 1.45; margin-bottom: 24px; }
+.obc-ec h2 { margin: 0 0 4px; padding: 0; font-size: 12.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #12293b; }
+.obc-ec__kick { color: var(--obc-muted); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; text-align: right; }
+.obc-ec__top { display: flex; gap: 16px; align-items: flex-start; }
+.obc-ec__titles { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.obc-ec__title { margin: 0; font-size: 26px; line-height: 1.15; color: #12293b; }
+.obc-ec__goal { margin: 0; font-size: 14px; }
+.obc-ec__chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.obc-ec__chip { padding: 3px 10px; border-radius: 999px; background: #e6f0f7; color: #00649b; font-size: 12px; font-weight: 600; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.obc-ec__chip--ph { background: #fff1e5; color: #b44f00; }
+.obc-ec__chip--ssg { background: #eaf5e6; color: #2f6b1f; }
+.obc-ec__qr { flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; width: 110px; font-size: 10.5px; color: var(--obc-muted); text-align: center; }
+.obc-ec__facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid #e6dccf; border-radius: 10px; overflow: hidden; background: #fffaf4; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.obc-ec__fact { display: flex; flex-direction: column; gap: 2px; padding: 7px 10px; border-right: 1px solid #ece3d7; border-bottom: 1px solid #ece3d7; min-height: 44px; }
+.obc-ec__fact:nth-child(4n) { border-right: 0; }
+.obc-ec__fact:nth-child(n+5) { border-bottom: 0; }
+.obc-ec__fact > span:first-child { font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--obc-muted); }
+.obc-ec__fact strong { font-weight: 500; font-size: 13px; }
+.obc-ec__blank { display: block; margin-top: 12px; border-bottom: 1px solid #c9b9a6; }
+.obc-ec__pics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.obc-ec__pics.is-one { grid-template-columns: minmax(0, 60%); justify-content: center; }
+.obc-ec__pics figure { margin: 0; border: 1px solid var(--obc-line); border-radius: 10px; padding: 8px; display: flex; flex-direction: column; gap: 6px; break-inside: avoid; }
+.obc-ec__pics svg, .obc-ec__pics img { display: block; width: 100%; height: auto; max-height: 300px; object-fit: contain; }
+.obc-ec__pics figcaption { font-size: 12px; }
+.obc-ec__pics figcaption .obc-caption p { display: inline; margin: 0; }
+.obc-ec__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.obc-ec__cols .obc-wiki { font-size: 13px; }
+.obc-ec__cols .obc-wiki p, .obc-ec__cols .obc-wiki ul, .obc-ec__cols .obc-wiki ol { margin: 0 0 4px; }
+.obc-ec__vars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.obc-ec__var { border-radius: 10px; padding: 9px 12px; background: #f4f7fa; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.obc-ec__var--easier { background: #eef6ec; }
+.obc-ec__var--harder { background: #fdeee3; }
+.obc-ec__var p, .obc-ec__var .obc-wiki p { margin: 4px 0 0; white-space: pre-wrap; }
+.obc-ec__varhead { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.obc-ec__lever { font-size: 11px; padding: 1px 8px; border: 1px solid #c9d3dc; border-radius: 999px; background: #fff; color: #4a5a6a; }
+.obc-ec__q { border-left: 4px solid #fc6719; background: #fff5eb; padding: 8px 12px; border-radius: 0 8px 8px 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.obc-ec__q > span { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #b44f00; }
+.obc-ec__q .obc-wiki p { margin: 2px 0 0; font-size: 14px; }
+.obc-ec__forms > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.obc-ec__form { display: flex; flex-direction: column; gap: 3px; border: 1px solid var(--obc-line); border-radius: 10px; padding: 8px 10px; background: #fffaf4; font-size: 12.5px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.obc-ec__form > span { font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--obc-muted); }
+.obc-ec__form strong { font-weight: 500; }
+.obc-ec__form.is-self { border: 2px solid #12293b; background: #f2f6fa; }
+.obc-ec__form.is-none { border-style: dashed; color: var(--obc-muted); }
+@media print {
+	body.obc-print-ex .obc-exprint__sheet.obc-ec { padding: 0 13mm; min-height: 0; box-sizing: border-box; gap: 7px; font-size: 9pt; margin: 0; break-after: page; }
+	body.obc-print-ex .obc-exprint__sheet.obc-ec:last-child { break-after: auto; }
+	body.obc-print-ex .obc-ec__title { font-size: 17pt; }
+	body.obc-print-ex .obc-ec__goal { font-size: 10pt; }
+	body.obc-print-ex .obc-ec__fact { padding: 4px 8px; min-height: 0; }
+	body.obc-print-ex .obc-ec__pics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+	body.obc-print-ex .obc-ec__pics figure { padding: 5px; gap: 4px; }
+	body.obc-print-ex .obc-ec__pics svg, body.obc-print-ex .obc-ec__pics img { width: 100% !important; height: 48mm !important; max-height: none !important; }
+	body.obc-print-ex .obc-ec__pics figcaption { font-size: 8pt; line-height: 1.35; }
+	body.obc-print-ex .obc-ec__cols .obc-wiki, body.obc-print-ex .obc-ec__fact strong { font-size: 9pt; }
+	body.obc-print-ex .obc-ec__q .obc-wiki p { font-size: 10pt; }
+	body.obc-print-ex .obc-ec .obc-mc__foot { margin-top: 4px; }
+}
+@media (max-width: 640px) {
+	.obc-ec__top { flex-direction: column; }
+	.obc-ec__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.obc-ec__fact:nth-child(n) { border-right: 1px solid #ece3d7; border-bottom: 1px solid #ece3d7; }
+	.obc-ec__cols, .obc-ec__vars, .obc-ec__pics, .obc-ec__forms > div { grid-template-columns: 1fr; }
+}
+@media print {
+	body.obc-print-ex a, body.obc-print-org a { color: inherit !important; text-decoration: none !important; }
+}
+img.is-portal { object-fit: contain; width: auto !important; max-width: 160px !important; }

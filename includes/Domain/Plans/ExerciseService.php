@@ -117,7 +117,7 @@ final class ExerciseService {
 	}
 
 	/** All exercises the user sees, over all workspaces, by title. */
-	private static function rows_visible( Context $ctx ): array {
+	public static function rows_visible( Context $ctx ): array {
 		global $wpdb;
 		$t = Db::table( 'exercises' );
 		if ( self::site_admin( $ctx ) ) {
@@ -302,6 +302,44 @@ final class ExerciseService {
 		];
 	}
 
+	/** What an easier or harder variant changes (as TC Portaal: the evaluation of the U12 runbook, p. 8). */
+	public const CARD_LEVERS = [ 'materiaal', 'ruimte', 'startpositie', 'regels', 'tegenstander' ];
+	private const CARD_TEXT  = [ 'material' => 200, 'space' => 200, 'baskets' => 200, 'groups' => 200, 'wait' => 200, 'easier' => 600, 'harder' => 600 ];
+
+	/**
+	 * The exercise card from input: {minutes, material, space, baskets, groups, wait, easier, easier_by[], harder,
+	 * harder_by[]}; plain text, unknown keys and empty values left out. Null when nothing is left.
+	 */
+	public static function card_in( $in ): ?array {
+		if ( ! is_array( $in ) ) {
+			return null;
+		}
+		$out = [];
+		$min = $in['minutes'] ?? null;
+		if ( is_numeric( $min ) && (int) $min >= 1 && (int) $min <= 180 ) {
+			$out['minutes'] = (int) $min;
+		}
+		foreach ( self::CARD_TEXT as $k => $max ) {
+			$v = is_scalar( $in[ $k ] ?? null ) ? trim( (string) preg_replace( '/[ \t]+/', ' ', wp_strip_all_tags( (string) $in[ $k ] ) ) ) : '';
+			if ( '' !== $v ) {
+				$out[ $k ] = mb_substr( $v, 0, $max );
+			}
+		}
+		foreach ( [ 'easier_by', 'harder_by' ] as $k ) {
+			$list = array_values( array_intersect( self::CARD_LEVERS, array_map( 'strval', is_array( $in[ $k ] ?? null ) ? $in[ $k ] : [] ) ) );
+			if ( $list ) {
+				$out[ $k ] = $list;
+			}
+		}
+		return $out ?: null;
+	}
+
+	/** The stored card as an object for the app (empty object when there is none). */
+	public static function card_out( $json ): array {
+		$d = is_string( $json ) && '' !== $json ? json_decode( $json, true ) : null;
+		return self::card_in( $d ) ?? [];
+	}
+
 	private static function diagrams_out( $json ): array {
 		$list = is_string( $json ) && '' !== $json ? json_decode( $json, true ) : [];
 		return is_array( $list ) ? array_values( array_filter( $list, 'is_array' ) ) : [];
@@ -372,6 +410,10 @@ final class ExerciseService {
 				}
 			}
 		}
+		if ( array_key_exists( 'card', $in ) ) {
+			$card        = self::card_in( $in['card'] );
+			$out['card'] = $card ? wp_json_encode( $card ) : null;
+		}
 		if ( array_key_exists( 'videos', $in ) ) {
 			$list = [];
 			foreach ( is_array( $in['videos'] ) ? $in['videos'] : [] as $v ) {
@@ -416,6 +458,7 @@ final class ExerciseService {
 			'phase'        => in_array( $r['phase'], self::PHASES, true ) ? $r['phase'] : 'all',
 			'min_players'  => (int) ( $r['min_players'] ?? 0 ) ?: null,
 			'intensity'    => (int) ( $r['intensity'] ?? 0 ) ?: null,
+			'card'         => (object) self::card_out( $r['card'] ?? null ),
 			'goal'         => (string) $r['goal'],
 			'description'  => $full ? (string) $r['description'] : '',
 			'variation'    => $full ? (string) $r['variation'] : '',
