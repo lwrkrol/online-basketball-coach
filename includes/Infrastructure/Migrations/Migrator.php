@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Migrator {
 
-	public const VERSION = 29;
+	public const VERSION = 30;
 
 	public static function maybe_migrate(): void {
 		if ( (int) get_option( 'obc_db_version', 0 ) >= self::VERSION ) {
@@ -61,6 +61,7 @@ final class Migrator {
 			27 => [ self::class, 'v27_more_terms' ],
 			28 => [ self::class, 'v28_small_sided_games' ],
 			29 => [ self::class, 'v29_exercise_card' ],
+			30 => [ self::class, 'v30_video_transcript' ],
 		];
 	}
 
@@ -151,6 +152,22 @@ final class Migrator {
 		}
 		foreach ( (array) $wpdb->get_results( "SELECT id, skill_id, skill_title FROM {$t} WHERE skill_title IS NOT NULL AND skill_title <> '' AND ( skill_ids IS NULL OR skill_ids = '' )", ARRAY_A ) as $r ) { // phpcs:ignore
 			$wpdb->update( $t, [ 'skill_ids' => (string) (int) $r['skill_id'], 'skill_titles' => wp_json_encode( [ (string) $r['skill_title'] ] ) ], [ 'id' => (int) $r['id'] ] );
+		}
+	}
+
+	/** v30: a transcript and a summary per video (as TC Portaal v80), for search and for Claude's summary. */
+	public static function v30_video_transcript(): void {
+		global $wpdb;
+		$t = $wpdb->prefix . 'obc_videos';
+		if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $t ) ) !== $t ) {
+			return;
+		}
+		$have = (array) $wpdb->get_col( "SHOW COLUMNS FROM {$t}" ); // phpcs:ignore
+		if ( ! in_array( 'transcript', $have, true ) ) {
+			$wpdb->query( "ALTER TABLE {$t} ADD COLUMN transcript mediumtext DEFAULT NULL AFTER chapters" ); // phpcs:ignore
+		}
+		if ( ! in_array( 'summary', $have, true ) ) {
+			$wpdb->query( "ALTER TABLE {$t} ADD COLUMN summary text DEFAULT NULL AFTER transcript" ); // phpcs:ignore
 		}
 	}
 

@@ -1729,3 +1729,19 @@ body.obc-court-open { overflow: hidden; }
 	body.obc-print-ex a, body.obc-print-org a { color: inherit !important; text-decoration: none !important; }
 }
 img.is-portal { object-fit: contain; width: auto !important; max-width: 160px !important; }
+
+/* Video: summary and transcript (as TC Portaal) */
+.obc-vw__summary { line-height: 1.6; color: var(--obc-ink-2); }
+.obc-vw__summary p { margin: 0 0 6px; }
+.obc-vw__summary ul { margin: 0 0 6px; padding-left: 20px; }
+.obc-vw__summary h4 { margin: 12px 0 4px; font-size: 15px; font-weight: 700; color: var(--obc-ink); }
+.obc-vw__summary strong, .obc-vw__summary b { font-weight: 700; color: var(--obc-ink); }
+.obc-vw__summary .obc-wiki > :last-child { margin-bottom: 0; }
+.obc-vw__tx > summary { cursor: pointer; list-style-position: inside; }
+.obc-vw__tx[open] > summary { margin-bottom: 4px; }
+.obc-vw__txlines { max-height: 320px; overflow-y: auto; overscroll-behavior: contain; padding-right: 6px; }
+.obc-vw__txlines p { margin: 0 0 6px; line-height: 1.5; }
+.obc-app .obc-vw__txat { all: unset; cursor: pointer; color: var(--obc-info); font-weight: 700; font-variant-numeric: tabular-nums; margin-right: 4px; }
+.obc-app .obc-vw__txat:disabled { cursor: default; color: var(--obc-muted, #667); }
+.obc-app .obc-vw__txat:focus-visible { outline: 2px solid var(--obc-accent); outline-offset: 2px; }
+.obc-vw__txfile { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 6px; }

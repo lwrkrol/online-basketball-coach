@@ -4321,11 +4321,19 @@
 		const [by, setBy] = useState('');
 		const [skill, setSkill] = useState('');
 		const [form, setForm] = useState(null);
+		const [said, setSaid] = useState({ q: '', ids: [] });
 		const go = (id) => { window.location.hash = '#/videos' + (id ? '/' + id : ''); };
+		// Also what is said in the video: the transcripts are searched on the server.
+		useEffect(() => {
+			const t = q.trim();
+			if (t.length < 2) return undefined;
+			const timer = setTimeout(() => api(ctx.base + '/videos/zoek' + qs({ q: t })).then((r) => setSaid({ q: t, ids: r.ids || [] }), () => {}), 300);
+			return () => clearTimeout(timer);
+		}, [q, ctx.clubId]);
 		const d = s.data;
 		if (!d) return h(Page, { title: __('Video’s', 'online-basketball-coach') }, h(ErrorNote, { error: s.error }), !s.error && h(Loading));
 		const term = q.trim().toLowerCase();
-		const match = (v) => (!term || [v.title, v.author].concat(v.skills.map((x) => x.title)).join(' ').toLowerCase().indexOf(term) >= 0)
+		const match = (v) => (!term || [v.title, v.author, v.summary || ''].concat(v.skills.map((x) => x.title)).join(' ').toLowerCase().indexOf(term) >= 0 || (said.q === q.trim() && said.ids.indexOf(v.id) >= 0))
 			&& (!skill || v.skills.some((x) => String(x.id) === skill))
 			&& (!age || v.categories.some((c) => String(c.id) === age))
 			&& (!by || (by === 'tc' ? v.by_tc : by === 'trainers' ? !v.by_tc && !v.mine : v.mine));
@@ -4353,7 +4361,7 @@
 					h('div', { className: 'obc-vw__meta' }, vwWho(featured), h('span', { className: 'obc-muted' }, plural(featured.comment_count, __('%d reactie', 'online-basketball-coach'), __('%d reacties', 'online-basketball-coach')))))),
 			h('div', { className: 'obc-vw__filters' },
 				h('div', { className: 'obc-vw__row' },
-					h(Field, { label: __('Zoeken', 'online-basketball-coach') }, h('input', { className: 'obc-input', type: 'search', value: q, placeholder: __('Titel, vaardigheid of coach', 'online-basketball-coach'), onChange: (e) => setQ(e.target.value) })),
+					h(Field, { label: __('Zoeken', 'online-basketball-coach') }, h('input', { className: 'obc-input', type: 'search', value: q, placeholder: __('Titel, vaardigheid, coach of wat er gezegd wordt', 'online-basketball-coach'), onChange: (e) => setQ(e.target.value) })),
 					skillGroups.length > 0 && h(Field, { label: __('Vaardigheid', 'online-basketball-coach') }, h('select', { className: 'obc-input', value: skill, onChange: (e) => setSkill(e.target.value) }, h('option', { value: '' }, __('Alle vaardigheden', 'online-basketball-coach')), skillGroups.map((g) => h('optgroup', { key: g.k, label: g.name }, g.items.map((x) => h('option', { key: x.id, value: x.id }, x.title + ' (' + (used[x.id] || 0) + ')')))))),
 					h(Field, { label: __('Leeftijd', 'online-basketball-coach') }, h('select', { className: 'obc-input', value: age, onChange: (e) => setAge(e.target.value) }, h('option', { value: '' }, __('Alle leeftijden', 'online-basketball-coach')), d.categories.map((c) => h('option', { key: c.id, value: c.id }, c.name)))),
 					h(Field, { label: __('Geplaatst door', 'online-basketball-coach') }, h('select', { className: 'obc-input', value: by, onChange: (e) => setBy(e.target.value) }, h('option', { value: '' }, __('Iedereen', 'online-basketball-coach')), h('option', { value: 'tc' }, __('De redactie', 'online-basketball-coach')), h('option', { value: 'trainers' }, __('Andere coaches', 'online-basketball-coach')), h('option', { value: 'mine' }, __('Mijzelf', 'online-basketball-coach'))))),
@@ -4376,6 +4384,7 @@
 		const [adding, setAdding] = useState(false);
 		const [busy, setBusy] = useState(false);
 		const [err, setErr] = useState(null);
+		const [txq, setTxq] = useState('');
 		const v = s.data && s.data.item;
 		const act = (p) => { setBusy(true); setErr(null); return p.then(() => { reload(); onChanged(); }, setErr).finally(() => setBusy(false)); };
 		if (!v) return h(Dialog, { title: __('Video', 'online-basketball-coach'), onClose }, h('div', { className: 'obc-dialog__body obc-dialog__body--single' }, h(ErrorNote, { error: s.error }), !s.error && h(Loading)));
@@ -4406,6 +4415,16 @@
 						h('h3', null, __('Waar let je op', 'online-basketball-coach')),
 						v.notes && h('div', { className: 'obc-wiki obc-vw__notes', dangerouslySetInnerHTML: { __html: richHtml(v.notes) } }),
 						v.chapters.length > 0 && h('ol', { className: 'obc-vw__chapters' }, v.chapters.map((c, i) => h('li', { key: i }, h('button', { type: 'button', disabled: !embed, onClick: () => setStart(c.at) }, h('strong', null, vwTime(c.at)), ' ', c.label))))),
+					(v.summary || (v.can_edit && v.transcript && wall.ai)) && h('section', { className: 'obc-vw__box' },
+						h('h3', null, __('Samenvatting', 'online-basketball-coach')),
+						v.summary && h('div', { className: 'obc-vw__summary' }, vwSummary(v.summary)),
+						v.can_edit && v.transcript && wall.ai && h('div', null, h(Btn, { size: 'sm', disabled: busy, onClick: () => (!v.summary || window.confirm(__('De huidige samenvatting vervangen door een nieuwe van Claude?', 'online-basketball-coach'))) && act(api(ctx.base + '/videos/' + v.id + '/samenvatting', { method: 'POST' })) }, busy ? __('Bezig…', 'online-basketball-coach') : v.summary ? __('Opnieuw laten samenvatten', 'online-basketball-coach') : __('Samenvatting maken', 'online-basketball-coach')),
+							h('span', { className: 'obc-muted obc-small', style: { marginLeft: '8px' } }, __('Claude vat het transcript samen; lees het na en pas het zo nodig aan via Bewerken.', 'online-basketball-coach')))),
+					v.transcript && h('details', { className: 'obc-vw__box obc-vw__tx' },
+						h('summary', null, h('strong', null, __('Transcript', 'online-basketball-coach')), ' ', h('span', { className: 'obc-muted obc-small' }, embed && vwTxLines(v.transcript).some((l) => l.at != null) ? __('klik op een tijd om vanaf daar te kijken', 'online-basketball-coach') : '')),
+						h('input', { className: 'obc-input obc-input--sm', type: 'search', value: txq, placeholder: __('Zoeken in het transcript', 'online-basketball-coach'), 'aria-label': __('Zoeken in het transcript', 'online-basketball-coach'), onChange: (e) => setTxq(e.target.value) }),
+						h('div', { className: 'obc-vw__txlines' }, vwTxLines(v.transcript).filter((l) => !txq.trim() || l.text.toLowerCase().indexOf(txq.trim().toLowerCase()) >= 0).map((l, i) => h('p', { key: i },
+							l.at != null && h('button', { type: 'button', className: 'obc-vw__txat', disabled: !embed, onClick: () => setStart(l.at) }, vwTime(l.at)), ' ', l.text)))),
 					h('section', { className: 'obc-vw__box' },
 						h('h3', null, __('Vragen en reacties', 'online-basketball-coach'), ' ', h('span', { className: 'obc-muted' }, v.comments.length)),
 						v.comments.map((c) => h('div', { key: c.id, className: 'obc-vw__comment' },
@@ -4419,8 +4438,44 @@
 						more.map((x) => h('a', { key: x.id, className: 'obc-vw__mini', href: '#/videos/' + x.id }, h('span', { className: 'obc-vw__minithumb', style: { background: VW_TONES[x.topic] || VW_TONES.overig } }, vwPlayIcon(22)), h('span', null, h('strong', null, x.title), h('span', { className: 'obc-muted obc-small' }, x.author))))))));
 	}
 
+	/** Transcript lines: "2:31 tekst" gets its time in seconds (at), other lines are plain text. */
+	function vwTxLines(tx) {
+		return String(tx || '').split('\n').filter((l) => l.trim()).map((l) => {
+			const m = l.match(/^(?:(\d{1,2}):)?(\d{1,2}):(\d{2})\s+(.*)$/);
+			return m ? { at: (+(m[1] || 0)) * 3600 + (+m[2]) * 60 + (+m[3]), text: m[4] } : { at: null, text: l };
+		});
+	}
+
+	/** A summary: html from the editor or Claude; older plain text: lines, "- " lines as a list. */
+	function vwSummary(text) {
+		if (/<[a-z][\s\S]*>/i.test(String(text))) return h('div', { className: 'obc-wiki', dangerouslySetInnerHTML: { __html: text } });
+		const out = [];
+		let list = null;
+		String(text).split('\n').forEach((l, i) => {
+			const m = l.match(/^\s*[-•*]\s+(.*)$/);
+			if (m) { if (!list) { list = []; out.push(h('ul', { key: 'u' + i }, list)); } list.push(h('li', { key: i }, m[1])); }
+			else if (l.trim()) { list = null; out.push(h('p', { key: i }, l)); }
+		});
+		return out;
+	}
+
+	/** An older plain-text summary as html for the editor ("- " lines become a list). */
+	function vwSumHtml(text) {
+		const t = String(text || '');
+		if (!t || /<[a-z][\s\S]*>/i.test(t)) return t;
+		let out = '', list = false;
+		t.split('\n').forEach((l) => {
+			const m = l.match(/^\s*[-•*]\s+(.*)$/);
+			if (m) { if (!list) { out += '<ul>'; list = true; } out += '<li>' + escHtml(m[1]) + '</li>'; return; }
+			if (list) { out += '</ul>'; list = false; }
+			if (l.trim()) out += '<p>' + escHtml(l) + '</p>';
+		});
+		return out + (list ? '</ul>' : '');
+	}
+
 	function VideoForm({ ctx, wall, item, onClose, onSaved }) {
-		const [f, bind, setF] = useForm(item ? { url: item.url, title: item.title, topic: item.topic, skill_ids: (item.skills || []).map((x) => x.id), category_ids: item.categories.map((c) => c.id), notes: item.notes || '', chapters: (item.chapters || []).map((c) => ({ at: vwTime(c.at), label: c.label })), visibility: item.visibility, pinned: item.pinned } : { url: '', title: '', topic: 'verdedigen', skill_ids: [], category_ids: [], notes: '', chapters: [], visibility: 'all', pinned: false });
+		const [f, bind, setF] = useForm(item ? { url: item.url, title: item.title, topic: item.topic, skill_ids: (item.skills || []).map((x) => x.id), category_ids: item.categories.map((c) => c.id), notes: item.notes || '', chapters: (item.chapters || []).map((c) => ({ at: vwTime(c.at), label: c.label })), visibility: item.visibility, pinned: item.pinned, transcript: item.transcript || '', summary: item.summary || '' } : { url: '', title: '', topic: 'verdedigen', skill_ids: [], category_ids: [], notes: '', chapters: [], visibility: 'all', pinned: false, transcript: '', summary: '' });
+		const readTx = (e) => { const file = e.target.files && e.target.files[0]; if (!file) return; const r = new FileReader(); r.onload = () => setF((o) => Object.assign({}, o, { transcript: String(r.result || '') })); r.readAsText(file); e.target.value = ''; };
 		const toggleAge = (id) => setF((o) => Object.assign({}, o, { category_ids: o.category_ids.indexOf(id) >= 0 ? o.category_ids.filter((x) => x !== id) : o.category_ids.concat([id]) }));
 		const setCh = (i, k, val) => setF((o) => Object.assign({}, o, { chapters: o.chapters.map((c, j) => (j === i ? Object.assign({}, c, { [k]: val }) : c)) }));
 		const ok = videoEmbed(f.url.trim());
@@ -4448,6 +4503,12 @@
 						h('input', { className: 'obc-input', value: c.label, placeholder: __('Wat er dan te zien is', 'online-basketball-coach'), 'aria-label': __('Omschrijving', 'online-basketball-coach'), onChange: (e) => setCh(i, 'label', e.target.value) }),
 						h(Btn, { kind: 'ghost', size: 'sm', onClick: () => setF((o) => Object.assign({}, o, { chapters: o.chapters.filter((x, j) => j !== i) })), 'aria-label': __('Hoofdstuk weghalen', 'online-basketball-coach') }, '×'))),
 					f.chapters.length < 12 && h('div', null, h(Btn, { size: 'sm', onClick: () => setF((o) => Object.assign({}, o, { chapters: o.chapters.concat([{ at: '', label: '' }]) })) }, '+ ' + __('Hoofdstuk', 'online-basketball-coach')))),
+				h(Field, { label: __('Transcript (optioneel)', 'online-basketball-coach') },
+					h('textarea', Object.assign({ className: 'obc-input', rows: 5, placeholder: __('Plak de tekst van de video, of kies een ondertitelbestand. Bij YouTube: … onder de video → Transcript weergeven, en kopieer de tekst.', 'online-basketball-coach') }, bind('transcript'))),
+					h('span', { className: 'obc-vw__txfile' }, h('label', { className: 'obc-btn obc-btn--secondary obc-btn--sm' }, __('Bestand kiezen (.srt, .vtt of .txt)', 'online-basketball-coach'), h('input', { type: 'file', accept: '.srt,.vtt,.txt,text/plain,text/vtt', hidden: true, onChange: readTx })),
+						h('span', { className: 'obc-muted obc-small' }, __('Met tijden erin kun je straks op een tijd klikken om vanaf daar te kijken.', 'online-basketball-coach')))),
+				h(RichField, { label: __('Samenvatting (optioneel)', 'online-basketball-coach'), value: vwSumHtml(f.summary), placeholder: __('Waar gaat de video over, en wat neem je mee naar de training?', 'online-basketball-coach'), onChange: (v) => setF((o) => Object.assign({}, o, { summary: v })) }),
+				wall.ai && h('p', { className: 'obc-muted obc-small', style: { marginTop: '-8px' } }, __('Of laat Claude hem maken: sla eerst op met een transcript en kies dan bij de video Samenvatting maken.', 'online-basketball-coach')),
 				vis.length > 0 && h('fieldset', { className: 'obc-vw__vis' }, h('legend', { className: 'obc-field__label' }, __('Wie mag hem zien', 'online-basketball-coach')),
 					vis.map(([k, label, hint]) => h('label', { key: k, className: cx('obc-vw__visopt', f.visibility === k && 'is-on') }, h('input', { type: 'radio', name: 'obc-vw-vis', checked: f.visibility === k, onChange: () => setF((o) => Object.assign({}, o, { visibility: k })) }), h('span', null, h('strong', null, label), h('span', { className: 'obc-muted obc-small' }, hint))))),
 				wall.can_pin && h(Check, { label: __('Uitlichten: groot bovenaan bij de video’s van alle coaches', 'online-basketball-coach'), checked: !!f.pinned, onChange: (val) => setF((o) => Object.assign({}, o, { pinned: val })) })));

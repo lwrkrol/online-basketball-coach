@@ -97,6 +97,8 @@ final class Router {
 		$vw = static fn( $x ) => new \OBC\Domain\Videos\VideoService( $x );
 		self::route( "$c/videos", 'GET', static fn( $r, $x ) => $vw( $x )->list( $q( $r ) ) );
 		self::route( "$c/videos", 'POST', static fn( $r, $x ) => self::created( $vw( $x )->create( $b( $r ) ) ) );
+		self::route( "$c/videos/zoek", 'GET', static fn( $r, $x ) => $vw( $x )->search( $q( $r ) ) );
+		self::route( "$c/videos/$i/samenvatting", 'POST', static fn( $r, $x ) => $vw( $x )->summarize( (int) $r['id'] ) );
 		self::route( "$c/videos/$i", 'GET', static fn( $r, $x ) => $vw( $x )->get( (int) $r['id'] ) );
 		self::route( "$c/videos/$i", 'PATCH', static fn( $r, $x ) => $vw( $x )->update( (int) $r['id'], $b( $r ) ) );
 		self::route( "$c/videos/$i", 'DELETE', static fn( $r, $x ) => $vw( $x )->delete( (int) $r['id'] ) );
