@@ -1632,3 +1632,8 @@ body.obc-court-open { overflow: hidden; }
 .obc-zoom, .obc-zoom.has-cap { --obc-zoom-h: 58vh; grid-template-columns: minmax(0, 1fr); padding: 10px; }
 .obc-zoom__cap { max-height: none; font-size: 17px; padding: 14px 16px; }
 }
+
+/* Exercises: "Alleen spelvormen" (small sided games) and the period filter */
+.obc-app .obc-exssg.is-on { background: var(--obc-side); border-color: var(--obc-side); color: #fff; }
+.obc-exdate { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--obc-ink-2); }
+.obc-exdate .obc-input { width: auto; }

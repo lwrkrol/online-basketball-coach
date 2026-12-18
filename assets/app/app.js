@@ -3523,6 +3523,9 @@
 	const exDay = (x) => String(x.created_at || '').slice(0, 10);
 	const exDaysAgo = (n) => { const t = new Date(Date.now() - n * 86400000); return new Date(t.getTime() - t.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
 	const exAddedText = (x) => (exDay(x) ? new Date(exDay(x) + 'T12:00:00').toLocaleDateString(LOCALE, { day: 'numeric', month: 'short', year: 'numeric' }) : '');
+	/** The fixed tag of small sided games (games with few players per side); the server adds it on import and in migration v28. */
+	const EX_SSG = 'Small sided game';
+	const exIsSsg = (x) => (x.tags || []).some((t) => t.toLowerCase() === EX_SSG.toLowerCase());
 	const exSort = (list, how) => (how === 'new' ? list.slice().sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')) || b.id - a.id) : list);
 
 	function Exercises({ ctx }) {
@@ -3543,6 +3546,8 @@
 		const [xMsg, setXMsg] = useState(null);
 		const [added, setAdded] = useState('');
 		const [addedFrom, setAddedFrom] = useState('');
+		const [addedTo, setAddedTo] = useState('');
+		const [ssg, setSsg] = useState(false);
 		const [sort, setSort] = useState('name');
 		const [picked, setPicked] = useState({});
 		const dFull = useFullExercises(ctx, s.data, open ? [open.id, open.copy] : []);
@@ -3553,10 +3558,12 @@
 		if (obcImp) return page(h(ObcExerciseImport, { ctx, onClose: () => { setObcImp(false); api(ctx.base + '/exercises').then(set, () => null); } }));
 		const term = q.trim().toLowerCase();
 		const since = added === 'date' ? addedFrom : added ? exDaysAgo(+added) : '';
-		const filtered = !!(term || phase || skill || age || src || tag || since);
-		const rows = !filtered ? [] : exSort(d.items.filter((x) => (!since || exDay(x) >= since) && (!tag || (x.tags || []).indexOf(tag) >= 0) && (!src || x.source === src) && (!term || (x.title + ' ' + exPlain(x.goal) + ' ' + (x.tags || []).join(' ') + ' ' + (x.light ? x.text : exPlain(x.description))).toLowerCase().indexOf(term) >= 0) && (!phase || x.phase === phase) && (!skill || x.skill_ids.indexOf(+skill) >= 0) && (!age || x.category_ids.indexOf(+age) >= 0)), sort === 'new' || since ? 'new' : 'name');
+		const until = added === 'date' ? addedTo : '';
+		const filtered = !!(term || phase || skill || age || src || tag || since || until || ssg);
+		const ssgN = d.items.filter(exIsSsg).length;
+		const rows = !filtered ? [] : exSort(d.items.filter((x) => (!since || exDay(x) >= since) && (!until || exDay(x) <= until) && (!ssg || exIsSsg(x)) && (!tag || (x.tags || []).indexOf(tag) >= 0) && (!src || x.source === src) && (!term || (x.title + ' ' + exPlain(x.goal) + ' ' + (x.tags || []).join(' ') + ' ' + (x.light ? x.text : exPlain(x.description))).toLowerCase().indexOf(term) >= 0) && (!phase || x.phase === phase) && (!skill || x.skill_ids.indexOf(+skill) >= 0) && (!age || x.category_ids.indexOf(+age) >= 0)), sort === 'new' || since || until ? 'new' : 'name');
 		const recent = exSort(d.items, 'new').slice(0, 8);
-		const showAdded = sort === 'new' || !!since;
+		const showAdded = sort === 'new' || !!since || !!until;
 		const cur = open && open.id ? d.items.find((x) => x.id === open.id) : null;
 		const copyOf = open && open.copy ? d.items.find((x) => x.id === open.copy) : null;
 		const removeEx = (x) => { if (!window.confirm(sprintf(__('Oefening "%s" van %s verwijderen uit de oefeningenbank?', 'online-basketball-coach'), x.title, x.author || __('een ander', 'online-basketball-coach')))) return; api(ctx.base + '/exercises/' + x.id, { method: 'DELETE' }).then((r) => { set(r); setOpen(null); }, (e) => window.alert((e && e.message) || __('Verwijderen lukte niet.', 'online-basketball-coach'))); };
@@ -3587,15 +3594,17 @@
 			tab === 'bank' ? h(Fragment, null,
 				h('div', { className: 'obc-inline', style: { flexWrap: 'wrap', gap: '8px' } },
 					h('input', { className: 'obc-input', type: 'search', value: q, placeholder: __('Zoeken', 'online-basketball-coach'), 'aria-label': __('Zoeken', 'online-basketball-coach'), onChange: (e) => setQ(e.target.value), style: { width: '220px' } }),
+					ssgN > 0 && h('button', { type: 'button', className: cx('obc-btn obc-btn--secondary obc-exssg', ssg && 'is-on'), 'aria-pressed': ssg ? 'true' : 'false', title: __('Small sided games: spelvormen met weinig spelers per kant, zoals 2-tegen-2, 3-tegen-3 en 4-tegen-4.', 'online-basketball-coach'), onClick: () => setSsg(!ssg) }, (ssg ? '✓ ' : '') + sprintf(__('Alleen spelvormen (%d)', 'online-basketball-coach'), ssgN)),
 					sel(phase, setPhase, __('Alle spelmomenten', 'online-basketball-coach'), d.phases.map((p) => h('option', { key: p.key, value: p.key }, p.name))),
 					sel(skill, setSkill, __('Alle vaardigheden', 'online-basketball-coach'), d.skills.map((x) => h('option', { key: x.id, value: x.id }, x.title))),
 					d.categories.length > 0 && sel(age, setAge, __('Alle leeftijden', 'online-basketball-coach'), d.categories.map((c) => h('option', { key: c.id, value: c.id }, c.name))),
 					tags.length > 0 && sel(tag, setTag, __('Alle tags', 'online-basketball-coach'), tags.map((t) => h('option', { key: t, value: t }, t))),
 					sel(src, setSrc, __('Alle bronnen', 'online-basketball-coach'), Object.keys(EX_SOURCE).filter((k) => d.items.some((x) => x.source === k)).map((k) => h('option', { key: k, value: k }, EX_SOURCE[k]))),
-					sel(added, (v) => { setAdded(v); if (v === 'date' && !addedFrom) setAddedFrom(exDaysAgo(30)); }, __('Toegevoegd: altijd', 'online-basketball-coach'), [['7', __('Toegevoegd: afgelopen week', 'online-basketball-coach')], ['30', __('Toegevoegd: afgelopen maand', 'online-basketball-coach')], ['90', __('Toegevoegd: afgelopen 3 maanden', 'online-basketball-coach')], ['365', __('Toegevoegd: afgelopen jaar', 'online-basketball-coach')], ['date', __('Toegevoegd vanaf datum…', 'online-basketball-coach')]].map(([v, l]) => h('option', { key: v, value: v }, l))),
-					added === 'date' && h('input', { className: 'obc-input', type: 'date', value: addedFrom, max: exDaysAgo(0), 'aria-label': __('Toegevoegd vanaf', 'online-basketball-coach'), onChange: (e) => setAddedFrom(e.target.value), style: { width: 'auto' } }),
-					filtered && !since && h('select', { className: 'obc-input', value: sort, onChange: (e) => setSort(e.target.value), 'aria-label': __('Sorteren', 'online-basketball-coach'), style: { width: 'auto' } }, h('option', { value: 'name' }, __('Op naam', 'online-basketball-coach')), h('option', { value: 'new' }, __('Nieuwste eerst', 'online-basketball-coach'))),
-					filtered && h(Btn, { size: 'sm', kind: 'ghost', onClick: () => { setQ(''); setPhase(''); setSkill(''); setAge(''); setSrc(''); setTag(''); setAdded(''); setAddedFrom(''); setSort('name'); setLimit(100); } }, __('Filters wissen', 'online-basketball-coach'))),
+					sel(added, (v) => { setAdded(v); if (v === 'date' && !addedFrom) setAddedFrom(exDaysAgo(30)); }, __('Toegevoegd: altijd', 'online-basketball-coach'), [['7', __('Toegevoegd: afgelopen week', 'online-basketball-coach')], ['30', __('Toegevoegd: afgelopen maand', 'online-basketball-coach')], ['90', __('Toegevoegd: afgelopen 3 maanden', 'online-basketball-coach')], ['365', __('Toegevoegd: afgelopen jaar', 'online-basketball-coach')], ['date', __('Toegevoegd in periode…', 'online-basketball-coach')]].map(([v, l]) => h('option', { key: v, value: v }, l))),
+					added === 'date' && h('label', { className: 'obc-exdate' }, h('span', null, __('van', 'online-basketball-coach')), h('input', { className: 'obc-input', type: 'date', value: addedFrom, max: addedTo || exDaysAgo(0), 'aria-label': __('Toegevoegd vanaf', 'online-basketball-coach'), onChange: (e) => setAddedFrom(e.target.value) })),
+					added === 'date' && h('label', { className: 'obc-exdate' }, h('span', null, __('t/m', 'online-basketball-coach')), h('input', { className: 'obc-input', type: 'date', value: addedTo, min: addedFrom || undefined, max: exDaysAgo(0), 'aria-label': __('Toegevoegd tot en met', 'online-basketball-coach'), onChange: (e) => setAddedTo(e.target.value) })),
+					filtered && !since && !until && h('select', { className: 'obc-input', value: sort, onChange: (e) => setSort(e.target.value), 'aria-label': __('Sorteren', 'online-basketball-coach'), style: { width: 'auto' } }, h('option', { value: 'name' }, __('Op naam', 'online-basketball-coach')), h('option', { value: 'new' }, __('Nieuwste eerst', 'online-basketball-coach'))),
+					filtered && h(Btn, { size: 'sm', kind: 'ghost', onClick: () => { setQ(''); setPhase(''); setSkill(''); setAge(''); setSrc(''); setTag(''); setSsg(false); setAdded(''); setAddedFrom(''); setAddedTo(''); setSort('name'); setLimit(100); } }, __('Filters wissen', 'online-basketball-coach'))),
 				pickedIds.length > 0 && h('div', { className: 'obc-exbulk', role: 'status' },
 					h('strong', null, plural(pickedIds.length, __('%d oefening geselecteerd', 'online-basketball-coach'), __('%d oefeningen geselecteerd', 'online-basketball-coach'))),
 					(() => { const out = pickedIds.filter((id) => !rows.some((r) => r.id === id)).length; return out > 0 && h('span', { className: 'obc-muted obc-small' }, plural(out, __('waarvan %d buiten dit filter', 'online-basketball-coach'), __('waarvan %d buiten dit filter', 'online-basketball-coach'))); })(),

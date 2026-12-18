@@ -498,6 +498,34 @@ final class ExerciseService {
 		return $this->tags() + [ 'notice' => $notice, 'bank' => $this->list() ];
 	}
 
+	/** The fixed tag of a small sided game: a game with few players per side (2-tegen-2, 3-tegen-3, 4-tegen-4), as in TC Portaal. */
+	public const SSG_TAG = 'Small sided game';
+
+	/** Other spellings of the fixed tag, and tags that make an exercise a small sided game. */
+	private const SSG_SAME  = [ 'small sided game', 'small-sided game', 'small sided games', 'small-sided games', 'ssg' ];
+	private const SSG_HINTS = [ '2-tegen-2', '3-tegen-3', '4-tegen-4', '2 tegen 2', '3 tegen 3', '4 tegen 4', '2v2', '3v3', '4v4', '2 vs 2', '3 vs 3', '4 vs 4', '2-vs-2', '3-vs-3', '4-vs-4' ];
+
+	/** Is this a small sided game: the fixed tag or one of its spellings, a game-form tag, or 2–4 against as many in the title? */
+	public static function is_ssg( ?string $tags, string $title ): bool {
+		foreach ( array_filter( explode( ',', (string) $tags ), 'strlen' ) as $t ) {
+			$t = mb_strtolower( trim( $t ) );
+			if ( in_array( $t, self::SSG_SAME, true ) || in_array( $t, self::SSG_HINTS, true ) ) {
+				return true;
+			}
+		}
+		return (bool) preg_match( '/(?<![\d.])([2-4])\s*-?\s*(?:tegen|vs?\.?|on|x)\s*-?\s*\1(?![\d.])/iu', $title );
+	}
+
+	/** The tags with the fixed tag for a small sided game (other spellings replaced); unchanged for anything else. */
+	public static function ssg_tags( ?string $tags, string $title ): ?string {
+		if ( ! self::is_ssg( $tags, $title ) ) {
+			return $tags;
+		}
+		$list = array_filter( explode( ',', (string) $tags ), static fn( $t ) => '' !== trim( $t ) && ! in_array( mb_strtolower( trim( $t ) ), self::SSG_SAME, true ) );
+		array_unshift( $list, self::SSG_TAG );
+		return self::tags_in( $list );
+	}
+
 	/** Tags from a list or a "a, b" text: cleaned, without #, unique (case-insensitive), at most 1000 characters. */
 	public static function tags_in( $raw ): ?string {
 		$list = is_array( $raw ) ? $raw : preg_split( '/[,;]+/', (string) $raw );
@@ -680,6 +708,7 @@ final class ExerciseService {
 				}
 			}
 			$f['shared'] = $this->is_central() || self::flag( $in, 'shared', false ) ? 1 : 0;
+			$f['tags']   = self::ssg_tags( $f['tags'] ?? null, (string) $f['title'] );
 			$id = $repo->insert( $f + [ 'created_by' => $this->ctx->user ?: null, 'updated_by' => $this->ctx->user ?: null ] );
 			self::classify( $id );
 			AuditLogger::log( $this->ctx->club, 'exercise.created', 'exercise', $id, $from ? [ 'copy_of' => $from ] : [] );
@@ -716,6 +745,7 @@ final class ExerciseService {
 		$media       = array_slice( array_merge( $images, $videos ), 0, SkillMedia::MAX );
 		$f['media']  = $media ? SkillMedia::encode( $media ) : null;
 		$f['shared'] = $this->is_central() ? 1 : 0;
+		$f['tags']   = self::ssg_tags( $f['tags'] ?? null, (string) $f['title'] );
 		$id          = $this->ctx->repo( 'exercises' )->insert( $f + [ 'created_by' => $this->ctx->user ?: null, 'updated_by' => $this->ctx->user ?: null ] );
 		self::classify( $id );
 		AuditLogger::log( $this->ctx->club, 'exercise.imported', 'exercise', $id, [ 'title' => $f['title'] ] );

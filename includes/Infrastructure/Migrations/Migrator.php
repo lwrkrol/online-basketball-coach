@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Migrator {
 
-	public const VERSION = 27;
+	public const VERSION = 28;
 
 	public static function maybe_migrate(): void {
 		if ( (int) get_option( 'obc_db_version', 0 ) >= self::VERSION ) {
@@ -59,6 +59,7 @@ final class Migrator {
 			25 => [ self::class, 'v25_drive_terms' ],
 			26 => [ self::class, 'v26_video_skills' ],
 			27 => [ self::class, 'v27_more_terms' ],
+			28 => [ self::class, 'v28_small_sided_games' ],
 		];
 	}
 
@@ -150,6 +151,37 @@ final class Migrator {
 		foreach ( (array) $wpdb->get_results( "SELECT id, skill_id, skill_title FROM {$t} WHERE skill_title IS NOT NULL AND skill_title <> '' AND ( skill_ids IS NULL OR skill_ids = '' )", ARRAY_A ) as $r ) { // phpcs:ignore
 			$wpdb->update( $t, [ 'skill_ids' => (string) (int) $r['skill_id'], 'skill_titles' => wp_json_encode( [ (string) $r['skill_title'] ] ) ], [ 'id' => (int) $r['id'] ] );
 		}
+	}
+
+	/**
+	 * v28: small sided games get the fixed tag "Small sided game" (as TC Portaal v70). A copy that matched its fingerprint
+	 * (plan template or central bank) keeps matching, so it keeps following.
+	 */
+	public static function v28_small_sided_games(): void {
+		global $wpdb;
+		$t = $wpdb->prefix . 'obc_exercises';
+		if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $t ) ) !== $t ) {
+			return;
+		}
+		$last = 0;
+		do {
+			$rows = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$t} WHERE id > %d ORDER BY id LIMIT 500", $last ), ARRAY_A ) ?: []; // phpcs:ignore
+			foreach ( $rows as $r ) {
+				$last = (int) $r['id'];
+				$new  = \OBC\Domain\Plans\ExerciseService::ssg_tags( $r['tags'], (string) $r['title'] );
+				if ( $new === $r['tags'] ) {
+					continue;
+				}
+				$u   = [ 'tags' => $new ];
+				$old = \OBC\Domain\Plans\ExerciseService::content_hash( $r );
+				foreach ( [ 'origin_hash', 'central_hash' ] as $h ) {
+					if ( ! empty( $r[ $h ] ) && $old === (string) $r[ $h ] ) {
+						$u[ $h ] = \OBC\Domain\Plans\ExerciseService::content_hash( array_merge( $r, $u ) );
+					}
+				}
+				$wpdb->update( $t, $u, [ 'id' => $last ] );
+			}
+		} while ( count( $rows ) === 500 );
 	}
 
 	/** v27: transitie, fast break, pivotvoet, man-meer- en man-minder-situatie (as TC Portaal v62), in the same places as v23. */
