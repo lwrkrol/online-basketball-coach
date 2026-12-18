@@ -3715,6 +3715,41 @@
 		return h('span', null, h(Badge, { tone: r.source === 'shared' ? 'info' : 'neutral' }, (r.source === 'shared' ? __('Gedeeld door %s', 'online-basketball-coach') : __('Van %s, niet gedeeld', 'online-basketball-coach')).replace('%s', r.author || __('een coach', 'online-basketball-coach'))));
 	};
 
+	/* ---------- central bank: the startpakket exercises for leerlijn 4 (site administrator) ---------- */
+
+	function StartpakketImport({ ctx, onClose }) {
+		const [s, reload] = useLoad(() => api(ctx.base + '/exercises/startpakket'), [ctx.clubId]);
+		const [run, setRun] = useState(null);
+		if (s.error) return h(ErrorNote, { error: s.error });
+		if (!s.data) return h(Loading);
+		const d = s.data;
+		const start = () => {
+			const st = { n: 0, total: d.total, added: 0, existed: 0, errors: [], done: false };
+			setRun(Object.assign({}, st));
+			const step = (offset) => api(ctx.base + '/exercises/startpakket', { method: 'POST', data: { offset } }).then((r) => {
+				st.n = r.offset; st.added += r.added; st.existed += r.existed; st.errors = st.errors.concat(r.errors);
+				setRun(Object.assign({}, st));
+				return r.offset < r.total ? step(r.offset) : null;
+			});
+			step(0).then(() => null, (e) => { st.errors.push((e && e.message) || __('mislukt', 'online-basketball-coach')); }).then(() => { st.done = true; setRun(Object.assign({}, st)); reload(); });
+		};
+		const back = h('div', null, h(Btn, { size: 'sm', kind: 'ghost', disabled: run && !run.done, onClick: onClose }, '← ' + __('Terug naar de oefeningenbank', 'online-basketball-coach')));
+		return h('div', { className: 'obc-stack' }, back,
+			h(Card, { title: __('Startpakket-oefeningen voor de leerlijn', 'online-basketball-coach') },
+				h('div', { className: 'obc-stack' },
+					h('p', { style: { margin: 0 } }, __('Oefeningen die bij leerlijn 4 horen: elke vaardigheid heeft bij elke leeftijd een oefening in de goede fase (aanleren, toepassen, verbeteren). Met opstellings- en verloopdiagram, coachingspunten en de gegevens voor de oefenkaart. Ze komen in de oefeningenbank en zijn dus voor alle coaches zichtbaar.', 'online-basketball-coach')),
+					h('div', { style: { display: 'flex', gap: '8px', flexWrap: 'wrap' } },
+						h(Badge, { tone: 'info' }, plural(d.total, __('%d oefening in het startpakket', 'online-basketball-coach'), __('%d oefeningen in het startpakket', 'online-basketball-coach'))),
+						h(Badge, { tone: d.present ? 'neutral' : 'ok' }, plural(d.present, __('%d staat al in de bank', 'online-basketball-coach'), __('%d staan al in de bank', 'online-basketball-coach')))),
+					run && h('progress', { max: run.total || 1, value: run.n, style: { width: '100%' } }),
+					run && h('p', { style: { margin: 0 } }, sprintf(__('%1$d van %2$d verwerkt: %3$d toegevoegd, %4$d stonden er al.', 'online-basketball-coach'), run.n, run.total, run.added, run.existed)),
+					run && !run.done && h('p', { className: 'obc-hint', style: { margin: 0 } }, __('Laat dit scherm open tot het klaar is. Stop je eerder, dan start je later gewoon opnieuw: wat al in de bank staat, wordt overgeslagen.', 'online-basketball-coach')),
+					run && run.errors.length > 0 && h(Alert, { tone: 'error' }, h('strong', null, __('Niet toegevoegd', 'online-basketball-coach')), h('ul', { style: { margin: '6px 0 0', paddingLeft: '20px' } }, run.errors.slice(0, 50).map((e, i) => h('li', { key: i }, e)))),
+					h('div', { className: 'obc-form__actions' },
+						run && run.done ? h(Btn, { kind: 'primary', onClick: onClose }, __('Naar de oefeningenbank', 'online-basketball-coach'))
+							: h(Btn, { kind: 'primary', disabled: !!run || d.present >= d.total, onClick: start }, d.present ? __('Ontbrekende oefeningen toevoegen', 'online-basketball-coach') : __('Oefeningen toevoegen', 'online-basketball-coach'))))));
+	}
+
 	/* ---------- central bank: exercises of onlinebasketballcoach.nl (site administrator) ---------- */
 
 	function ObcExerciseImport({ ctx, onClose }) {
@@ -3823,6 +3858,7 @@
 		const [importing, setImporting] = useState(false);
 		const [src, setSrc] = useBackState('Exercises.src', '');
 		const [obcImp, setObcImp] = useState(false);
+		const [startImp, setStartImp] = useState(false);
 		const [limit, setLimit] = useState(100);
 		const [tag, setTag] = useBackState('Exercises.tag', '');
 		const [tagAdmin, setTagAdmin] = useState(false);
@@ -3839,6 +3875,7 @@
 		if (s.error) return page(h(ErrorNote, { error: s.error }));
 		if (!s.data) return page(h(Loading));
 		const d = dFull;
+		if (startImp) return page(h(StartpakketImport, { ctx, onClose: () => { setStartImp(false); api(ctx.base + '/exercises').then(set, () => null); } }));
 		if (obcImp) return page(h(ObcExerciseImport, { ctx, onClose: () => { setObcImp(false); api(ctx.base + '/exercises').then(set, () => null); } }));
 		const term = q.trim().toLowerCase();
 		const since = added === 'date' ? addedFrom : added ? exDaysAgo(+added) : '';
@@ -3936,7 +3973,7 @@
 			open && open.edit && !open.copy && (!open.id || (cur && !cur.light)) && h(ExerciseEditor, { key: 'e' + (open.id || 'new'), ctx, d, item: cur, onClose: () => setOpen(cur ? { id: cur.id } : null), onSaved: (r, id) => { set(r); setOpen(id ? { id } : null); } }),
 			importing && h(ExercisePdfImport, { ctx, d, onClose: () => setImporting(false), onDone: (r) => { setImporting(false); if (r) set(r); } }),
 			tagAdmin && h(ExerciseTags, { ctx, onClose: () => setTagAdmin(false), onBank: (r) => { set(r); if (tag) setTag(''); } })),
-			d.can_edit && h('span', { className: 'obc-inline' }, d.is_central && d.site_admin && h(Btn, { onClick: () => setTagAdmin(true) }, __('Tags beheren', 'online-basketball-coach')), d.can_import_obc && h(Btn, { onClick: () => setObcImp(true) }, __('Oefeningen van onlinebasketballcoach.nl', 'online-basketball-coach')), d.site_admin && h(Btn, { onClick: () => setImporting(true) }, __('Importeren uit pdf', 'online-basketball-coach')), h(Btn, { onClick: () => setXImp(true) }, __('Importeren', 'online-basketball-coach')), (d.site_admin || d.items.some((x) => x.mine)) && h(Btn, { onClick: exportEx }, __('Exporteren', 'online-basketball-coach')), h(Btn, { kind: 'primary', onClick: () => setOpen({ edit: true }) }, __('+ Oefening', 'online-basketball-coach'))));
+			d.can_edit && h('span', { className: 'obc-inline' }, d.is_central && d.site_admin && h(Btn, { onClick: () => setTagAdmin(true) }, __('Tags beheren', 'online-basketball-coach')), d.can_import_obc && h(Btn, { onClick: () => setObcImp(true) }, __('Oefeningen van onlinebasketballcoach.nl', 'online-basketball-coach')), d.can_import_start && h(Btn, { onClick: () => setStartImp(true) }, __('Startpakket-oefeningen', 'online-basketball-coach')), d.site_admin && h(Btn, { onClick: () => setImporting(true) }, __('Importeren uit pdf', 'online-basketball-coach')), h(Btn, { onClick: () => setXImp(true) }, __('Importeren', 'online-basketball-coach')), (d.site_admin || d.items.some((x) => x.mine)) && h(Btn, { onClick: exportEx }, __('Exporteren', 'online-basketball-coach')), h(Btn, { kind: 'primary', onClick: () => setOpen({ edit: true }) }, __('+ Oefening', 'online-basketball-coach'))));
 	}
 
 	/* ---------- exercise import from pdf sheets (Organisatie, Uitvoering, Aandachtspunten, Variatie): text only, read in the browser ---------- */

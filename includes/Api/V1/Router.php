@@ -203,6 +203,8 @@ final class Router {
 		self::route( "$c/exercises/kaarten", 'GET', static fn( $r, $x ) => ( new \OBC\Domain\Plans\ExerciseCards( $x ) )->cards( explode( ',', (string) $r->get_param( 'ids' ) ), $r->get_param( 'age' ) ? (string) $r->get_param( 'age' ) : null ) );
 		self::route( "$c/exercises/tags", 'GET', static fn( $r, $x ) => $ex( $x )->tags() );
 		self::route( "$c/exercises/tags", 'POST', static fn( $r, $x ) => $ex( $x )->tags_update( $b( $r ) ) );
+		self::route( "$c/exercises/startpakket", 'GET', static fn( $r, $x ) => ( new \OBC\Domain\Plans\StartpakketImport( $x ) )->status() );
+		self::route( "$c/exercises/startpakket", 'POST', static fn( $r, $x ) => ( new \OBC\Domain\Plans\StartpakketImport( $x ) )->import( $b( $r ) ) );
 		self::route( "$c/exercises/import-obc", 'GET', static fn( $r, $x ) => ( new \OBC\Domain\Plans\ExerciseImport( $x ) )->preview() );
 		self::route( "$c/exercises/import-obc", 'POST', static fn( $r, $x ) => ( new \OBC\Domain\Plans\ExerciseImport( $x ) )->import( $b( $r ) ) );
 		self::route( "$c/exercises/translate", 'POST', static fn( $r, $x ) => ( new \OBC\Domain\Plans\ExerciseTranslator( $x ) )->translate( $r->get_json_params() ?: $r->get_params() ) );

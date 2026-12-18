@@ -256,7 +256,11 @@ final class Exchange {
 			$cats[ strtoupper( trim( (string) $c['code'] ) ) ] = (int) $c['id'];
 		}
 		$have = [];
+		// own_only (the startpakket into the central bank): only this workspace's exercises count as already there.
 		foreach ( self::rows( 'exercises', ExerciseService::visible_ids( $this->ctx ) ) as $r ) {
+			if ( ! empty( $in['own_only'] ) && (int) $r['club_id'] !== (int) $this->ctx->club ) {
+				continue;
+			}
 			$have[ self::norm( (string) $r['title'] ) ] ??= (int) $r['id'];
 		}
 		$unknown = [];
