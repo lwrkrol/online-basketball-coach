@@ -116,8 +116,8 @@ final class ExercisePdfReader {
 		$body = json_decode( (string) wp_remote_retrieve_body( $res ), true );
 		if ( $code >= 400 || ! is_array( $body ) ) {
 			error_log( '[obc] anthropic pdf ' . $code . ': ' . substr( (string) wp_remote_retrieve_body( $res ), 0, 500 ) ); // phpcs:ignore
-			$msg = 401 === $code ? __( 'De API-sleutel klopt niet. Neem contact op met de platformbeheerder.', 'online-basketball-coach' )
-				: ( 413 === $code || ( 400 === $code && str_contains( (string) wp_remote_retrieve_body( $res ), 'page' ) ) ? __( 'Deze pdf is te groot of heeft te veel pagina’s (maximaal 100). Splits hem in delen.', 'online-basketball-coach' ) : __( 'Het lezen van de pdf is niet gelukt. Probeer het opnieuw.', 'online-basketball-coach' ) );
+			$msg = 413 === $code || ( 400 === $code && str_contains( (string) wp_remote_retrieve_body( $res ), 'page' ) ) ? __( 'Deze pdf is te groot of heeft te veel pagina’s (maximaal 100). Splits hem in delen.', 'online-basketball-coach' )
+				: DiagramVision::api_message( $code, (string) wp_remote_retrieve_body( $res ), __( 'Het lezen van de pdf is niet gelukt. Probeer het opnieuw.', 'online-basketball-coach' ) );
 			throw ApiException::invalid( 'ai_error', $msg );
 		}
 		$text = '';

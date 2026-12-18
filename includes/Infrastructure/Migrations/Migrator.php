@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Migrator {
 
-	public const VERSION = 26;
+	public const VERSION = 27;
 
 	public static function maybe_migrate(): void {
 		if ( (int) get_option( 'obc_db_version', 0 ) >= self::VERSION ) {
@@ -58,6 +58,7 @@ final class Migrator {
 			24 => [ self::class, 'v24_videos' ],
 			25 => [ self::class, 'v25_drive_terms' ],
 			26 => [ self::class, 'v26_video_skills' ],
+			27 => [ self::class, 'v27_more_terms' ],
 		];
 	}
 
@@ -149,6 +150,11 @@ final class Migrator {
 		foreach ( (array) $wpdb->get_results( "SELECT id, skill_id, skill_title FROM {$t} WHERE skill_title IS NOT NULL AND skill_title <> '' AND ( skill_ids IS NULL OR skill_ids = '' )", ARRAY_A ) as $r ) { // phpcs:ignore
 			$wpdb->update( $t, [ 'skill_ids' => (string) (int) $r['skill_id'], 'skill_titles' => wp_json_encode( [ (string) $r['skill_title'] ] ) ], [ 'id' => (int) $r['id'] ] );
 		}
+	}
+
+	/** v27: transitie, fast break, pivotvoet, man-meer- en man-minder-situatie (as TC Portaal v62), in the same places as v23. */
+	public static function v27_more_terms(): void {
+		self::rewrite_terms( [ 'omschakel', 'snelle aanval', 'draaivoet', 'overtal', 'ondertal' ] );
 	}
 
 	/** Applies Terms to the texts that contain one of the fragments (SQL LIKE, % allowed). */
