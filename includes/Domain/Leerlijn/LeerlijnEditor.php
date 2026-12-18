@@ -48,7 +48,7 @@ final class LeerlijnEditor {
 		if ( ! self::draft() ) {
 			$cur = Leerlijn::current();
 			if ( ! $cur ) {
-				throw ApiException::invalid( 'no_leerlijn', __( 'Er is nog geen gepubliceerde leerlijn om van uit te gaan. Importeer eerst een Excel-bestand.', 'online-basketball-coach' ) );
+				throw ApiException::invalid( 'no_leerlijn', __( 'Er is nog geen gepubliceerde leerlijn om van uit te gaan. Neem eerst de leerlijn uit de plugin over.', 'online-basketball-coach' ) );
 			}
 			$data          = $cur['data'];
 			$data['label'] = self::next_label( (string) $cur['label'] );

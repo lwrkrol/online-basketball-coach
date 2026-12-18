@@ -267,7 +267,7 @@ final class SkillEditor {
 
 	public static function need_draft(): void {
 		if ( ! LeerlijnEditor::draft() ) {
-			throw ApiException::invalid( 'no_draft', __( 'Maak eerst een concept. Wijzigingen in de leerlijn komen in het concept; verenigingen zien ze na publiceren.', 'online-basketball-coach' ) );
+			throw ApiException::invalid( 'no_draft', __( 'Maak eerst een concept. Wijzigingen in de leerlijn komen in het concept; coaches zien ze na publiceren.', 'online-basketball-coach' ) );
 		}
 	}
 

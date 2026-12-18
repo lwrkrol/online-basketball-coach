@@ -6591,7 +6591,7 @@
 		const upd = (fn) => { setD((prev) => { const n = clone(prev); n.moves = n.moves || { goals: {}, skills: {} }; n.moves.goals = n.moves.goals || {}; n.moves.skills = n.moves.skills || {}; fn(n); return n; }); setDirty(true); };
 		const run = (p, msg) => { setBusy(true); setErr(null); setNote(null); return p.then((r) => { set(r); if (msg) setNote(typeof msg === 'function' ? msg(r) : msg); return r; }, (e) => { setErr(e); throw e; }).finally(() => setBusy(false)); };
 		const save = () => run(api('/leerlijn/beheer/concept', { method: 'PUT', data: { data: d } }), __('Opgeslagen in het concept.', 'online-basketball-coach'));
-		const start = () => run(api('/leerlijn/beheer/concept', { method: 'POST' }), __('Concept gemaakt. Clubs zien je wijzigingen pas na publiceren.', 'online-basketball-coach'));
+		const start = () => run(api('/leerlijn/beheer/concept', { method: 'POST' }), __('Concept gemaakt. Coaches zien je wijzigingen pas na publiceren.', 'online-basketball-coach'));
 		const discard = () => window.confirm(__('Het concept weggooien? Al je wijzigingen in dit concept zijn dan weg.', 'online-basketball-coach')) && run(api('/leerlijn/beheer/concept', { method: 'DELETE' }), __('Concept weggegooid.', 'online-basketball-coach'));
 		const publish = () => {
 			if (!window.confirm(sprintf(__('Leerlijn %s publiceren? Alle coaches zien direct de nieuwe leerlijn. De huidige versie blijft bewaard en kun je terugzetten.', 'online-basketball-coach'), d.label || ''))) return;
@@ -7088,7 +7088,7 @@
 			err && h(ErrorNote, { error: err }),
 			note && h(Alert, { tone: 'ok', onClose: () => setNote(null) }, note),
 			sugg > 0 && h(Alert, { tone: 'info' }, h('div', { className: 'obc-lrned__btns' },
-				h('span', { style: { flex: 1 } }, sprintf(sugg === 1 ? __('Er staat %d voorstel klaar voor de leerlijn.', 'online-basketball-coach') : __('Er staan %d voorstellen klaar voor de leerlijn: nieuwe namen en beschrijvingen, nieuwe leerdoelen en vaardigheden, en leeftijden volgens het Masterplan.', 'online-basketball-coach'), sugg) + ' ' + __('Vul ze in, lees ze na en pas ze aan waar nodig. Clubs zien ze pas na publiceren.', 'online-basketball-coach')),
+				h('span', { style: { flex: 1 } }, sprintf(sugg === 1 ? __('Er staat %d voorstel klaar voor de leerlijn.', 'online-basketball-coach') : __('Er staan %d voorstellen klaar voor de leerlijn: nieuwe namen en beschrijvingen, nieuwe leerdoelen en vaardigheden, en leeftijden volgens het Masterplan.', 'online-basketball-coach'), sugg) + ' ' + __('Vul ze in, lees ze na en pas ze aan waar nodig. Coaches zien ze pas na publiceren.', 'online-basketball-coach')),
 				h(Btn, { size: 'sm', kind: 'primary', onClick: fillDesc }, __('Voorstellen invullen', 'online-basketball-coach')))),
 			data.pr_proposal && h(Alert, { tone: 'info' }, h('div', { className: 'obc-lrned__btns' },
 				h('span', { style: { flex: 1 } }, __('Het voorstel “spelprincipes met inhoud” staat klaar: per vaardigheid de rol bij elk spelprincipe (kern of ondersteunend) of Basis, per spelprincipe Als-Dan-voorbeelden, coachvragen en spelsituaties per leeftijd, de nieuwe vaardigheid Ruimte houden en de Dish-pass vanaf U16.', 'online-basketball-coach')),
