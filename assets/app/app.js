@@ -26,6 +26,86 @@
 	const cx = (...c) => c.filter(Boolean).join(' ');
 	const go = (p) => { window.location.hash = '#/' + p; };
 
+	/* ---------------- navigation history ----------------
+	 * Every step in the app (a hash) is a history entry with its own id. Per entry we keep where you came from (p),
+	 * the page title (t), screen choices such as a tab or filter (s) and the scroll position (y). That lets a back link
+	 * return to the screen you came from, and a screen pick up its tab and filters again when you come back to it. */
+	const NAV_KEY = 'obc_nav';
+	const NAV = (() => {
+		let d = null;
+		try { d = JSON.parse(window.sessionStorage.getItem(NAV_KEY) || 'null'); } catch (e) { d = null; }
+		return d && d.e && typeof d.seq === 'number' ? Object.assign(d, { cur: null }) : { seq: 0, e: {}, cur: null, labels: {} };
+	})();
+	const navSave = () => {
+		const ids = Object.keys(NAV.e).map(Number).sort((x, y) => x - y);
+		ids.slice(0, Math.max(0, ids.length - 150)).forEach((id) => { delete NAV.e[id]; });
+		try { window.sessionStorage.setItem(NAV_KEY, JSON.stringify({ seq: NAV.seq, e: NAV.e, labels: NAV.labels || {} })); } catch (e) { /* storage off */ }
+	};
+	const navHash = () => window.location.hash || '#/dashboard';
+	// The screen of a hash: its name plus a numeric id (teams/2); sub pages and leerlijn steps belong to the same screen.
+	const navScreen = (hh) => { const p = String(hh || '').replace(/^#\/?/, '').split('/'); return (p[0] || 'dashboard') + (/^\d+$/.test(p[1] || '') ? '/' + p[1] : ''); };
+	const navStamp = (fromId) => {
+		const st = window.history.state;
+		// From the menu: a fresh start, without a way back to the screen before.
+		if (NAV.fresh) { NAV.fresh = false; fromId = null; }
+		if (st && typeof st.obcNav === 'number' && NAV.e[st.obcNav]) {
+			NAV.cur = st.obcNav;
+			NAV.e[NAV.cur].h = navHash();
+			return true;
+		}
+		NAV.seq += 1;
+		NAV.cur = NAV.seq;
+		NAV.e[NAV.cur] = { h: navHash(), p: fromId || null };
+		try { window.history.replaceState(Object.assign({}, st || {}, { obcNav: NAV.cur }), '', window.location.href); } catch (e) { /* no history */ }
+		return false;
+	};
+	navStamp(null);
+	navSave();
+	window.addEventListener('hashchange', () => {
+		const was = NAV.cur;
+		if (was && NAV.e[was]) NAV.e[was].y = NAV.keepY != null ? NAV.keepY : window.scrollY;
+		NAV.keepY = null;
+		const popped = navStamp(was);
+		navSave();
+		// Back or forward to a known step: put the scroll position back once the screen has loaded.
+		const y = popped ? NAV.e[NAV.cur].y : 0;
+		// A new step starts at the top of the page.
+		if (!popped && navScreen(NAV.e[NAV.cur].h) !== navScreen(was && NAV.e[was] ? NAV.e[was].h : '')) window.scrollTo(0, 0);
+		if (y > 0) [150, 500, 1000, 1800].forEach((ms) => setTimeout(() => { if (Math.abs(window.scrollY - y) > 4 && document.documentElement.scrollHeight >= y + 200) window.scrollTo(0, y); }, ms));
+	});
+	/** The title of the current step, shown on a back link to it. */
+	const navTitle = (t) => { const e = NAV.e[NAV.cur]; if (e && typeof t === 'string' && t && e.t !== t) { e.t = t; navSave(); } };
+	const navLabel = (e) => {
+		const hh = String(e.h || '').replace(/^#\/?/, '');
+		const name = hh.split('/')[0] || 'dashboard';
+		const deep = hh.split('/').filter(Boolean).length > 1;
+		return (deep && e.t) || (NAV.labels || {})[name] || e.t || __('Terug', 'online-basketball-coach');
+	};
+	/** The screen you came from (another screen than this one): { h, label, steps } or null. */
+	const navOrigin = () => {
+		const me = NAV.e[NAV.cur];
+		if (!me) return null;
+		const here = navScreen(me.h);
+		let id = me.p, steps = 1;
+		while (id && NAV.e[id] && navScreen(NAV.e[id].h) === here) { id = NAV.e[id].p; steps += 1; }
+		const o = id && NAV.e[id];
+		return o ? { h: o.h, label: navLabel(o), steps } : null;
+	};
+	const navBack = (o) => { window.history.go(-o.steps); };
+	/** useState that belongs to this history step: when you come back to it, the choice is still there. */
+	function useBackState(key, init) {
+		const at = useRef(NAV.cur);
+		const [v, setV] = useState(() => { const e = NAV.e[at.current]; return e && e.s && key in e.s ? e.s[key] : (typeof init === 'function' ? init() : init); });
+		const set = useCallback((x) => setV((old) => {
+			const nv = typeof x === 'function' ? x(old) : x;
+			const e = NAV.e[at.current];
+			if (e) { e.s = Object.assign({}, e.s || {}, { [key]: nv }); navSave(); }
+			return nv;
+		}), [key]);
+		return [v, set];
+	}
+
+
 	const L = {
 		state: {},
 		season: { draft: __('Concept', 'online-basketball-coach'), active: __('Actief', 'online-basketball-coach'), closed: __('Gesloten', 'online-basketball-coach') },
@@ -140,11 +220,19 @@
 			error.request_id && h('code', { className: 'obc-reqid' }, error.request_id));
 	}
 
+	/** Back link: to the screen you came from, otherwise to the fixed parent (back = [href, label]). */
+	function BackLink({ back }) {
+		const o = navOrigin();
+		if (o) return h('a', { className: 'obc-back', href: o.h, onClick: (e) => { e.preventDefault(); navBack(o); } }, '← ' + (o.h === back[0] ? back[1] : o.label));
+		return h('a', { className: 'obc-back', href: back[0] }, '← ' + back[1]);
+	}
+
 	function Page({ eyebrow, title, actions, back, children }) {
+		useEffect(() => { navTitle(title); });
 		return h('div', { className: 'obc-page' },
 			h('header', { className: 'obc-page__head' },
 				h('div', null,
-					back && h('a', { className: 'obc-back', href: back[0] }, '← ' + back[1]),
+					back && h(BackLink, { back }),
 					eyebrow && h('p', { className: 'obc-eyebrow' }, eyebrow),
 					h('h1', { className: 'obc-title' }, title)),
 				actions && h('div', { className: 'obc-page__actions' }, actions)),
@@ -573,16 +661,45 @@
 	const imageForm = (file) => shrinkImage(file).then((f) => { const fd = new FormData(); fd.append('file', f, f.name); return [fd, f]; });
 
 	/** Overlay window; Escape or a click beside it closes. */
-	function Dialog({ title, eyebrow, onClose, children, foot, narrow }) {
+	/** The page behind open windows does not scroll; one shared count, so windows that open and close in any order never leave it locked. */
+	let scrollLocks = 0;
+	const lockScroll = () => {
+		if (scrollLocks++ === 0) { document.body.style.overflow = 'hidden'; document.documentElement.style.overflow = 'hidden'; }
+		let done = false;
+		return () => { if (done) return; done = true; if (--scrollLocks <= 0) { scrollLocks = 0; document.body.style.overflow = ''; document.documentElement.style.overflow = ''; } };
+	};
+	/** A window scrolls itself: wheel and touch never reach a theme's own scroll handling (smooth-scroll scripts on the page). */
+	const ownScroll = (el) => {
+		if (!el || el.tcmOwnScroll) return;
+		el.tcmOwnScroll = true;
+		const stop = (e) => e.stopPropagation();
+		['touchstart', 'touchmove'].forEach((t) => el.addEventListener(t, stop, { passive: true }));
+		// A script that cancels the wheel before it gets here (capture phase): scroll the window ourselves.
+		el.addEventListener('wheel', (e) => {
+			e.stopPropagation();
+			if (!e.defaultPrevented || e.ctrlKey) return;
+			let n = e.target;
+			while (n && n !== el) { if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) break; n = n.parentElement; }
+			const box = n || el;
+			box.scrollTop += e.deltaMode === 1 ? e.deltaY * 40 : e.deltaMode === 2 ? e.deltaY * box.clientHeight : e.deltaY;
+		}, { passive: true });
+	};
+	/** Fixed to the screen by the window itself, above everything, whatever a theme does to the page around it. */
+	const OVERLAY_STYLE = { position: 'fixed', left: 0, right: 0, bottom: 0, width: 'auto', height: 'auto', maxHeight: 'none', zIndex: 100000, overflowY: 'auto', transform: 'none' };
+	const PORTAL_STYLE = { position: 'static', display: 'block', height: 0, minHeight: 0, margin: 0, padding: 0, background: 'none', transform: 'none', filter: 'none', contain: 'none', overflow: 'visible', zIndex: 'auto' };
+	/** Fixed windows go straight under <body>, so a theme container (transform, stacking) cannot hold them in. */
+	const toBody = (el) => (wp.element.createPortal && document.body ? wp.element.createPortal(h('div', { className: 'obc-app obc-portal', style: PORTAL_STYLE }, el), document.body) : el);
+
+	function Dialog({ title, eyebrow, onClose, children, foot, narrow, top }) {
 		const closeRef = useRef(onClose);
 		closeRef.current = onClose;
 		useEffect(() => {
 			const key = (e) => { if (e.key === 'Escape') closeRef.current(); };
-			const prev = document.body.style.overflow;
-			document.addEventListener('keydown', key); document.body.style.overflow = 'hidden';
-			return () => { document.removeEventListener('keydown', key); document.body.style.overflow = prev; };
+			const unlock = lockScroll();
+			document.addEventListener('keydown', key);
+			return () => { document.removeEventListener('keydown', key); unlock(); };
 		}, []);
-		return h('div', { className: 'obc-dialog', onMouseDown: (e) => { if (e.target === e.currentTarget) onClose(); } },
+		return h('div', { className: 'obc-dialog', 'data-lenis-prevent': '', ref: ownScroll, style: top ? { zIndex: 100000 } : undefined, onMouseDown: (e) => { if (e.target === e.currentTarget) onClose(); } },
 			h('div', { className: cx('obc-dialog__box', narrow && 'obc-dialog__box--narrow'), role: 'dialog', 'aria-modal': 'true', 'aria-label': typeof title === 'string' ? title : undefined },
 				h('div', { className: 'obc-dialog__head' },
 					h('div', { style: { display: 'flex', flexDirection: 'column', gap: '6px', minWidth: 0 } }, eyebrow && h('div', { className: 'obc-dialog__eyebrow' }, eyebrow), h('h2', { className: 'obc-dialog__title' }, title)),
@@ -2658,8 +2775,7 @@
 			this.labelRef = (el) => { this.labelEl = el; };
 		}
 		componentDidMount() {
-			this.prevOverflow = document.body.style.overflow;
-			document.body.style.overflow = 'hidden';
+			this.unlock = lockScroll();
 			this.onKey = (e) => {
 				const tag = (e.target.tagName || '').toLowerCase();
 				if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
@@ -2669,7 +2785,7 @@
 			};
 			window.addEventListener('keydown', this.onKey);
 		}
-		componentWillUnmount() { window.removeEventListener('keydown', this.onKey); document.body.style.overflow = this.prevOverflow || ''; }
+		componentWillUnmount() { window.removeEventListener('keydown', this.onKey); if (this.unlock) this.unlock(); }
 		commit(fn, extra) { this.setState((s) => Object.assign({ hist: s.hist.concat([s.objects]).slice(-60), objects: fn(s.objects) }, extra || {})); }
 		undo() { this.setState((s) => (s.hist.length ? { objects: s.hist[s.hist.length - 1], hist: s.hist.slice(0, -1), sels: [], editId: null } : null)); }
 		remove(ids) { this.commit((objs) => objs.filter((o) => ids.indexOf(o.id) < 0), { sels: [], editId: null }); }
@@ -3698,25 +3814,25 @@
 
 	function Exercises({ ctx, openId }) {
 		const [s, , set] = useLoad(() => api(ctx.base + '/exercises'), [ctx.clubId]);
-		const [tab, setTab] = useState('bank');
-		const [q, setQ] = useState('');
-		const [phase, setPhase] = useState('');
-		const [skill, setSkill] = useState('');
-		const [age, setAge] = useState('');
+		const [tab, setTab] = useBackState('Exercises.tab', 'bank');
+		const [q, setQ] = useBackState('Exercises.q', '');
+		const [phase, setPhase] = useBackState('Exercises.phase', '');
+		const [skill, setSkill] = useBackState('Exercises.skill', '');
+		const [age, setAge] = useBackState('Exercises.age', '');
 		const [open, setOpen] = useState(openId ? { id: openId } : null);
 		const [importing, setImporting] = useState(false);
-		const [src, setSrc] = useState('');
+		const [src, setSrc] = useBackState('Exercises.src', '');
 		const [obcImp, setObcImp] = useState(false);
 		const [limit, setLimit] = useState(100);
-		const [tag, setTag] = useState('');
+		const [tag, setTag] = useBackState('Exercises.tag', '');
 		const [tagAdmin, setTagAdmin] = useState(false);
 		const [xImp, setXImp] = useState(false);
 		const [xMsg, setXMsg] = useState(null);
-		const [added, setAdded] = useState('');
-		const [addedFrom, setAddedFrom] = useState('');
-		const [addedTo, setAddedTo] = useState('');
-		const [ssg, setSsg] = useState(false);
-		const [sort, setSort] = useState('name');
+		const [added, setAdded] = useBackState('Exercises.added', '');
+		const [addedFrom, setAddedFrom] = useBackState('Exercises.addedFrom', '');
+		const [addedTo, setAddedTo] = useBackState('Exercises.addedTo', '');
+		const [ssg, setSsg] = useBackState('Exercises.ssg', false);
+		const [sort, setSort] = useBackState('Exercises.sort', 'name');
 		const [picked, setPicked] = useState({});
 		const dFull = useFullExercises(ctx, s.data, open ? [open.id, open.copy] : []);
 		const page = (body, actions) => h(Page, { title: ctx.club.kind === 'central' ? __('Oefeningenbank', 'online-basketball-coach') : __('Oefeningen', 'online-basketball-coach'), actions }, body);
@@ -6462,6 +6578,7 @@
 
 		const navGroups = menuGroups(club, can).map(([title, items]) => [title, items.filter((n) => n[2])]).filter((g) => g[1].length);
 		const nav = [].concat(...navGroups.map((g) => g[1]));
+		NAV.labels = Object.assign({ help: __('Help', 'online-basketball-coach') }, ...nav.map((n) => ({ [n[0]]: n[1] })));
 		const extra = ['account', 'help', 'abonnement'].indexOf(route.name) >= 0;
 		const name = extra || nav.some((n) => n[0] === route.name) ? route.name : nav[0][0];
 		const showSeason = ['teams', 'trainingen', 'playbook'].indexOf(name) >= 0 && !route.id;
