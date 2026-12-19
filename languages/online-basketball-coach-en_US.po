@@ -12073,3 +12073,22 @@ msgstr ""
 
 msgid "%d oefening in de bank"
 msgstr "%d drill in the bank"
+
+msgid ""
+"%d oefening wordt via haar leerlijncodes gekoppeld aan de vaardigheden in je"
+" bibliotheek die daarbij horen."
+msgstr ""
+"%d drill is linked through its learning pathway codes to the skills in your "
+"library that go with them."
+
+msgid ""
+"%d oefeningen worden via hun leerlijncodes gekoppeld aan de vaardigheden in "
+"je bibliotheek die daarbij horen."
+msgstr ""
+"%d drills are linked through their learning pathway codes to the skills in "
+"your library that go with them."
+
+msgid ""
+"Deze vaardigheden staan niet in je bibliotheek en worden niet op naam "
+"gekoppeld:"
+msgstr "These skills aren't in your library and won't be linked by name:"

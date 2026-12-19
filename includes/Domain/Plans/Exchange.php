@@ -251,6 +251,20 @@ final class Exchange {
 			$skills[ mb_strtolower( trim( (string) $s['title'] ) ) ] ??= (int) $s['id'];
 			$skills[ self::skill_key( (string) $s['title'] ) ]       ??= (int) $s['id'];
 		}
+		// Leerlijn code => library skills that cover it: links an exercise whose skill names this library does not
+		// have (another language, the Masterplan on a site without it) through the leerlijn codes it carries.
+		// Without an exact code, a skill of the same learning goal (at most three).
+		$by_code = [];
+		$by_goal = [];
+		$goal_of = \OBC\Domain\Leerlijn\Classifier::goal_of_codes();
+		foreach ( SkillLibrary::visible_rows( $this->ctx ) as $s ) {
+			foreach ( \OBC\Domain\Leerlijn\Classifier::codes_of_title( (string) $s['title'] ) as $c ) {
+				$by_code[ $c ][] = (int) $s['id'];
+				if ( isset( $goal_of[ $c ] ) ) {
+					$by_goal[ $goal_of[ $c ] ][ (int) $s['id'] ] = true;
+				}
+			}
+		}
 		$cats = [];
 		foreach ( PlanService::categories_for( $this->ctx ) as $c ) {
 			$cats[ strtoupper( trim( (string) $c['code'] ) ) ] = (int) $c['id'];
@@ -266,8 +280,9 @@ final class Exchange {
 		$unknown = [];
 		// A name this library does not have can still find its Masterplan twin or the technique it is part of.
 		$fallback = SkillLibrary::fallbacks( $this->ctx );
-		$skill   = static function ( array $titles ) use ( $skills, $fallback, &$unknown ): array {
-			$ids = [];
+		$skill   = static function ( array $titles, ?bool &$miss = null ) use ( $skills, $fallback, &$unknown ): array {
+			$ids  = [];
+			$miss = false;
 			foreach ( $titles as $t ) {
 				if ( ! is_string( $t ) || '' === trim( $t ) ) {
 					continue;
@@ -283,6 +298,7 @@ final class Exchange {
 					$ids[] = $id;
 				} else {
 					$unknown[ trim( $t ) ] = true;
+					$miss                  = true;
 				}
 			}
 			return array_values( array_unique( $ids ) );
@@ -290,8 +306,9 @@ final class Exchange {
 		$service = new ExerciseService( $this->ctx );
 		$ref     = [];
 		$added   = 0;
-		$existed = 0;
-		$errors  = [];
+		$existed  = 0;
+		$by_codes = 0;
+		$errors   = [];
 		foreach ( $doc['exercises'] as $e ) {
 			// The preferred terms of the woordenboek (Dish-pass, finishen), also in names of skills; not in links and files.
 			$e     = array_merge( $e, Terms::apply_all( array_diff_key( (array) $e, [ 'media' => 1, 'ref' => 1 ] ) ) );
@@ -306,7 +323,32 @@ final class Exchange {
 				$skill( (array) ( $e['skills'] ?? [] ) );
 				continue;
 			}
-			$sids = $skill( (array) ( $e['skills'] ?? [] ) );
+			$miss = false;
+			$sids = $skill( (array) ( $e['skills'] ?? [] ), $miss );
+			if ( $miss || ! $sids ) {
+				$more  = [];
+				$codes = array_map( 'strval', (array) ( $e['lrn']['skills'] ?? [] ) );
+				foreach ( $codes as $c ) {
+					foreach ( $by_code[ $c ] ?? [] as $id ) {
+						$more[] = $id;
+					}
+				}
+				if ( ! $more && ! $sids ) {
+					$score = [];
+					foreach ( $codes as $c ) {
+						foreach ( array_keys( $by_goal[ $goal_of[ $c ] ?? '' ] ?? [] ) as $id ) {
+							$score[ $id ] = ( $score[ $id ] ?? 0 ) + 1;
+						}
+					}
+					arsort( $score );
+					$more = array_slice( array_keys( $score ), 0, 3 );
+				}
+				$more = array_values( array_diff( array_unique( $more ), $sids ) );
+				if ( $more ) {
+					$sids = array_merge( $sids, $more );
+					++$by_codes;
+				}
+			}
 			if ( $dry ) {
 				$have[ $key ] = -1;
 				++$added;
@@ -431,6 +473,7 @@ final class Exchange {
 			'wiki_added'       => $wiki_added,
 			'wiki_exist'       => $wiki_exist,
 			'unknown_skills'   => array_slice( array_keys( $unknown ), 0, 50 ),
+			'linked_by_code'   => $by_codes,
 			'errors'           => array_slice( $errors, 0, 50 ),
 			'from'             => $doc['app'],
 		];
