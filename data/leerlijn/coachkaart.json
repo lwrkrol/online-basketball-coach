@@ -1,0 +1,122 @@
+{
+	"U10": {
+		"intro": "Laat spelers vooral spelen en veel de bal raken. Leer de basis spelenderwijs aan en houd uitleg kort.",
+		"wel": "1-tegen-1 en 2-tegen-2 · tikspelletjes en wedstrijdjes · veel balcontacten · links én rechts",
+		"niet": "Vaste posities · systemen · lange uitleg of rijen wachten",
+		"rows": {
+			"techniek": "Iedere speler een bal. Oefen links en rechts, eerst rustig en dan sneller.",
+			"spelinzicht": "Speel kleine partijtjes. Stel één eenvoudige vraag: waar is de ruimte, wie is vrij?",
+			"bewegen": "Rennen, stoppen, draaien, springen en landen: maak er een spel van.",
+			"zelfvertrouwen": "Beloon proberen, niet alleen scoren. Iedereen mag fouten maken.",
+			"samenspel": "Laat spelers elkaar de bal geven en elkaar aanmoedigen. Iedereen speelt evenveel."
+		},
+		"bijsturen": "Gaat het mis? Maak het makkelijker: langzamer, dichterbij of zonder tegenstander. Lukt het? Voeg een tikker of een tijd toe.",
+		"ik": {
+			"wedstrijdbewust": ["Ik weet naar welke basket we spelen.", "Ik zoek een vrije plek als ik de bal niet heb.", "Ik sta tussen mijn tegenstander en de basket.", "Ik ren meteen terug als we de bal kwijt zijn."],
+			"technicus": ["Ik dribbel met mijn hoofd omhoog.", "Ik dribbel met links en met rechts.", "Ik vang de bal met twee handen.", "Ik maak een lay-up aan beide kanten."],
+			"fysiek": ["Ik stop op twee voeten.", "Ik land zacht na een sprong.", "Ik kan snel van richting veranderen.", "Ik ren, stop en start in balans."],
+			"mentaal": ["Ik probeer het opnieuw als het mislukt.", "Ik luister als de trainer iets uitlegt.", "Ik durf de bal te vragen.", "Ik blijf mijn best doen, ook als we achter staan."],
+			"toegewijd": ["Ik ben op tijd en help met de ballen.", "Ik moedig mijn teamgenoten aan.", "Ik geef de tegenstander een hand na de wedstrijd.", "Ik vertel wat ik deze periode geleerd heb."]
+		}
+	},
+	"U12": {
+		"intro": "Help spelers zelfstandig basketballen. Geef veel balcontacten en laat ze zelf oplossingen proberen.",
+		"wel": "1-tegen-1, 2-tegen-2 en 3-tegen-3 · veel balcontacten · kleine groepjes · links én rechts",
+		"niet": "Vaste aanvalssystemen · screens · zoneverdediging",
+		"rows": {
+			"techniek": "Laat spelers links en rechts oefenen. Maak kleine groepjes, zodat niemand lang hoeft te wachten.",
+			"spelinzicht": "Vraag wat de speler ziet en welke keuze daarbij past. Laat na balwinst en balverlies direct doorspelen.",
+			"bewegen": "Wissel starten, wenden, remmen, springen en landen af.",
+			"zelfvertrouwen": "Geef ruimte om fouten te maken. Benoem wat beter ging bij de volgende poging.",
+			"samenspel": "Laat spelers elkaar helpen en geef iedereen kansen om de bal te krijgen. Pas de uitdaging aan per speler."
+		},
+		"bijsturen": "Gaat het mis? Verlaag het tempo en laat één aandachtspunt tegelijk oefenen. Lukt het goed? Zet er een verdediger bij of laat sneller beginnen.",
+		"ik": {
+			"wedstrijdbewust": ["Ik kijk waar de vrije ruimte is.", "Ik kies tussen schieten, passen en dribbelen.", "Ik help als mijn teamgenoot voorbij gedribbeld wordt.", "Ik speel direct door na balwinst en balverlies."],
+			"technicus": ["Ik dribbel met beide handen.", "Ik maak een lay-up links en rechts.", "Ik vang de bal en sta meteen in triple threat.", "Ik pivoteer zonder te lopen."],
+			"fysiek": ["Ik stop en land in balans.", "Ik zet snel af en kom laag uit een draai.", "Ik blijf laag in mijn stance.", "Ik houd het tempo de hele training vol."],
+			"mentaal": ["Ik probeer het opnieuw als iets mislukt.", "Ik durf in een wedstrijd te doen wat ik oefen.", "Ik blijf rustig onder druk.", "Ik zeg wat ik wil verbeteren."],
+			"toegewijd": ["Ik help mijn teamgenoten en houd me aan afspraken.", "Ik ben op tijd en heb mijn spullen bij me.", "Ik geef een teamgenoot een compliment.", "Ik oefen ook thuis of op het pleintje."]
+		}
+	},
+	"U14": {
+		"intro": "Spelers leren keuzes maken in het spel. Oefen vaardigheden onder druk en laat spelers het spel lezen.",
+		"wel": "3-tegen-3 en 4-tegen-4 · spelen onder druk · help in de verdediging · transitie",
+		"niet": "Specialisatie op één positie · ingestudeerde plays als hoofdzaak",
+		"rows": {
+			"techniek": "Oefen vaardigheden onder druk en op snelheid. Herhaal wat nog niet zit.",
+			"spelinzicht": "Laat spelers het spel lezen: wat doet de verdediger, waar is de ruimte? Vraag waarom ze kozen.",
+			"bewegen": "Werk aan snelheid, wendbaarheid en landen. Let op groei: doseer sprongen en sprints.",
+			"zelfvertrouwen": "Geef spelers een rol in de training. Benoem vooruitgang, niet alleen de uitslag.",
+			"samenspel": "Laat spelers met elkaar praten: roepen, wijzen, helpen. Geef ze samen een opdracht."
+		},
+		"bijsturen": "Gaat het mis? Haal de druk eraf en oefen het onderdeel apart. Lukt het? Voeg een verdediger, een tijd of een keuze toe.",
+		"ik": {
+			"wedstrijdbewust": ["Ik lees wat de verdediger doet.", "Ik speel de vrije man in een man-meer-situatie.", "Ik help en kom terug naar mijn man (Help & Recover).", "Ik sprint terug en stop de fast break."],
+			"technicus": ["Ik finish met links en rechts onder druk.", "Ik kies de goede pass op het goede moment.", "Ik schiet met een vaste techniek.", "Ik pivoteer en bescherm de bal onder druk."],
+			"fysiek": ["Ik land stabiel na een sprong.", "Ik versnel en rem in balans.", "Ik blijf laag in de verdediging.", "Ik houd intensiteit vast tot het einde."],
+			"mentaal": ["Ik blijf geconcentreerd na een fout.", "Ik neem verantwoordelijkheid met de bal.", "Ik stel mezelf een doel per training.", "Ik blijf positief als het tegenzit."],
+			"toegewijd": ["Ik praat in het veld met mijn teamgenoten.", "Ik ben op tijd en kom fit naar de training.", "Ik help jongere spelers.", "Ik kijk terug op wat ik deze periode leerde."]
+		}
+	},
+	"U16": {
+		"intro": "Spelers verfijnen hun vaardigheden en leren samenwerken als team. Train op wedstrijdtempo en geef verantwoordelijkheid.",
+		"wel": "4-tegen-4 en 5-tegen-5 · screens lezen en oplossen · teamverdediging · wedstrijdtempo",
+		"niet": "Alleen herhalen zonder tegenstander · lange stilstand in de training",
+		"rows": {
+			"techniek": "Train op wedstrijdtempo. Laat spelers hun zwakke kant bewust oefenen.",
+			"spelinzicht": "Bespreek situaties: wat zag je, wat waren de opties? Laat spelers het zelf oplossen.",
+			"bewegen": "Kracht, snelheid en herstel horen bij de training. Bouw de belasting op.",
+			"zelfvertrouwen": "Geef spelers verantwoordelijkheid, ook bij spannende momenten.",
+			"samenspel": "Laat spelers afspraken maken en elkaar aanspreken. Benoem goede communicatie."
+		},
+		"bijsturen": "Gaat het mis? Stop kort, vraag wat er gebeurde en laat het opnieuw spelen. Lukt het? Verhoog tempo of druk.",
+		"ik": {
+			"wedstrijdbewust": ["Ik lees het screen en kies de juiste oplossing.", "Ik maak de goede keuze in de transitie.", "Ik communiceer in de verdediging.", "Ik pas mijn spel aan de tegenstander aan."],
+			"technicus": ["Ik schiet ook na een dribbel in balans.", "Ik finish na contact.", "Ik gebruik beide handen evengoed.", "Ik gebruik pivoteren om ruimte te maken."],
+			"fysiek": ["Ik ben sterk in het contact.", "Ik herstel snel na een sprint.", "Ik zorg goed voor mijn lichaam.", "Ik houd wedstrijdtempo vol."],
+			"mentaal": ["Ik blijf rustig in spannende momenten.", "Ik leer van een fout en ga door.", "Ik neem de verantwoordelijkheid voor mijn rol.", "Ik werk aan mijn eigen doelen."],
+			"toegewijd": ["Ik ben een voorbeeld op de training.", "Ik spreek teamgenoten positief aan.", "Ik zet het team voorop.", "Ik denk mee over wat het team nodig heeft."]
+		}
+	},
+	"U18": {
+		"intro": "Spelers bereiden zich voor op het seniorenspel. Train specifiek, op hoog tempo en met duidelijke rollen.",
+		"wel": "5-tegen-5 · spelen op wedstrijdtempo · rollen in het team · scouting van de tegenstander",
+		"niet": "Oefenen zonder doel · spelers alleen laten kiezen zonder terugkoppeling",
+		"rows": {
+			"techniek": "Oefen positiespecifiek én allround. Herhaal onder vermoeidheid en druk.",
+			"spelinzicht": "Bekijk samen beelden of situaties. Laat spelers uitleggen waarom ze kozen.",
+			"bewegen": "Werk gericht aan kracht, explosiviteit en herstel. Houd belasting bij.",
+			"zelfvertrouwen": "Geef duidelijke rollen en vertrouwen. Bespreek wat goed ging en wat beter kan.",
+			"samenspel": "Laat spelers leiding nemen in de training. Maak afspraken samen."
+		},
+		"bijsturen": "Gaat het mis? Laat spelers zelf benoemen wat er misging en hoe het beter kan. Lukt het? Maak het specifieker of sneller.",
+		"ik": {
+			"wedstrijdbewust": ["Ik ken mijn rol in aanval en verdediging.", "Ik lees de verdediging en kies snel.", "Ik herken wat de tegenstander wil.", "Ik stuur mijn teamgenoten in het veld."],
+			"technicus": ["Ik scoor vanaf mijn favoriete plekken.", "Ik heb een move voor elke situatie.", "Ik verdedig sterk één tegen één.", "Ik maak weinig balverlies onder druk."],
+			"fysiek": ["Ik ben fit voor een hele wedstrijd.", "Ik ben explosief in de eerste stap.", "Ik herstel goed tussen trainingen.", "Ik voorkom blessures met een goede warming-up."],
+			"mentaal": ["Ik blijf gefocust, wat de stand ook is.", "Ik ga goed om met kritiek.", "Ik zet door als het moeilijk wordt.", "Ik bereid me voor op een wedstrijd."],
+			"toegewijd": ["Ik ben een voorbeeld voor jongere spelers.", "Ik neem leiding in de groep.", "Ik zet het teambelang voorop.", "Ik denk na over mijn volgende stap."]
+		}
+	},
+	"U20": {
+		"intro": "Spelers maken de stap naar de senioren. Train als senioren, met verantwoordelijkheid voor het eigen spel.",
+		"wel": "5-tegen-5 op seniorentempo · rollen en specialisatie · scouting · eigen verantwoordelijkheid",
+		"niet": "Alles voorzeggen · trainen zonder tempo of doel",
+		"rows": {
+			"techniek": "Verfijn wat de speler nodig heeft in zijn rol. Train onder wedstrijdomstandigheden.",
+			"spelinzicht": "Bespreek tactiek samen. Vraag de speler om oplossingen, niet alleen om uitvoering.",
+			"bewegen": "Plan kracht, snelheid en herstel bewust. Speler is mede verantwoordelijk.",
+			"zelfvertrouwen": "Geef vertrouwen en eerlijke feedback. Spreek verwachtingen uit.",
+			"samenspel": "Laat spelers het team mee sturen: afspraken, sfeer en elkaar aanspreken."
+		},
+		"bijsturen": "Gaat het mis? Bespreek kort wat er gebeurde en laat de speler de oplossing kiezen. Lukt het? Verhoog druk, tempo of de eisen.",
+		"ik": {
+			"wedstrijdbewust": ["Ik voer de tactiek uit en pas me aan.", "Ik herken momenten in de wedstrijd.", "Ik maak mijn teamgenoten beter.", "Ik denk mee over de aanpak."],
+			"technicus": ["Ik beheers de vaardigheden van mijn rol.", "Ik ben betrouwbaar in de belangrijke momenten.", "Ik scoor efficiënt.", "Ik werk zelf aan mijn zwakke punten."],
+			"fysiek": ["Ik ben klaar voor het seniorenspel.", "Ik train ook buiten de teamtraining.", "Ik herstel bewust.", "Ik ken de signalen van mijn lichaam."],
+			"mentaal": ["Ik ben stabiel in wisselende omstandigheden.", "Ik neem beslissingen onder druk.", "Ik stel mezelf doelen en evalueer ze.", "Ik blijf gedreven, ook na een verlies."],
+			"toegewijd": ["Ik draag bij aan de club, ook buiten het veld.", "Ik ben een rolmodel.", "Ik help het team en de staf.", "Ik weet wat ik nodig heb voor de volgende stap."]
+		}
+	}
+}

@@ -285,7 +285,7 @@ final class TeamService {
 		$this->ctx->repo( 'teams' )->get( $id );
 		Db::transaction(
 			function () use ( $id ) {
-				foreach ( [ 'trainings', 'plays', 'playbooks', 'trainer_assignments', 'team_sessions', 'season_marks' ] as $t ) {
+				foreach ( [ 'trainings', 'plays', 'playbooks', 'trainer_assignments', 'team_sessions', 'season_marks', 'season_evals', 'season_handovers' ] as $t ) {
 					$this->ctx->repo( $t )->delete_where( [ 'team_id' => $id ] );
 				}
 				$this->ctx->repo( 'teams' )->delete( $id );

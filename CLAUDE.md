@@ -69,11 +69,11 @@ Test als sitebeheerder (centrale bank) én als coach: maak een coach met `wp_cre
 python3 tools/release.py 1.2.0 nl.txt en.txt     # één changelogregel per regel, NL en EN in dezelfde volgorde
 ```
 
-Maakt de commit, tag `v1.2.0`, en in `dist/` de zip en een patch. Versies in deze repo: v1.0.0 (start), v1.1.0, v1.2.0 (video's), v1.2.1, v1.2.2, v1.3.0 (gelijk met TC 0.72.1), v1.4.0 (deels gelijk met TC 1.17.1: oefenkaart, small sided games, video-transcript, navigatie), v1.5.0 (leerlijn 4.2, Leerlijnen-schermen, Leerlijn beheren voor de redactie, 538 startpakket-oefeningen).
+Maakt de commit, tag `v1.2.0`, en in `dist/` de zip en een patch. Versies in deze repo: v1.0.0 (start), v1.1.0, v1.2.0 (video's), v1.2.1, v1.2.2, v1.3.0 (gelijk met TC 0.72.1), v1.4.0 (deels gelijk met TC 1.17.1: oefenkaart, small sided games, video-transcript, navigatie), v1.5.0 (leerlijn 4.2, Leerlijnen-schermen, Leerlijn beheren voor de redactie, 538 startpakket-oefeningen), v1.6.0 (seizoensplanning per team: rollen, spelmomenten, kaarten, voorbeeldtraining, blokevaluatie, overdracht).
 
 ## Gelijktrekken met TC Portaal
 
-- **Laatst gelijkgetrokken (deels)**: TC Portaal `v1.17.1` → OBC `1.4.0` (release 1 van 3, met
+- **Laatst gelijkgetrokken**: TC Portaal `v1.17.1` → OBC `1.4.0`, `1.5.0` en `1.6.0` (release 1 van 3, met
   `port_js.py --only` en met de hand): Claude-model `claude-sonnet-5-5` en fouten in gewone taal (`DiagramVision::api_message`),
   meer vaste termen (migratie v27), vaste tag Small sided game + knop Alleen spelvormen (v28), periode bij Toegevoegd,
   oefenkaart met QR-code (`card`, v29, `ExerciseCards` zonder voorbeeldtrainingen: de drie vormen komen uit oefeningen bij
@@ -88,8 +88,16 @@ Maakt de commit, tag `v1.2.0`, en in `dist/` de zip en een patch. Versies in dez
   sessionStorage), en de 538 startpakket-oefeningen in de centrale bank (`data/exercises/startpakket.json.gz`,
   `StartpakketImport`, knop Startpakket-oefeningen in Oefeningen; `Exchange` met `own_only`). wp-admin → Leerlijn toont
   alleen nog de stand en de indeling van oefeningen. Niet overgenomen: koppelingen van video's en plays aan de leerlijn
-  (OBC-video's en plays hebben geen `lrn_skills`). Nog niet: seizoensplanning per team, voorbeeldtraining,
-  wedstrijd-/coachkaart, blokevaluatie, overdracht (release 3).
+  (OBC-video's en plays hebben geen `lrn_skills`).
+  Release 3 → OBC `1.6.0`: seizoensplanning per team zoals in TC (migratie v32: `role` in `season_goals`, tabellen
+  `season_evals` en `season_handovers`): rol per leerdoel per blok (Accent/Doorlopend/Herhaling, `SpRole` op het planbord,
+  doorlopend in latere blokken via `SeasonPlanService::carried()`), vier spelmomenten (`Leerlijn\Moments`), wedstrijdkaart
+  (`MatchCardPrint`) en coachkaart (`Leerlijn\CoachCard`, `data/leerlijn/coachkaart.json`, tabblad Coachkaart in Leerlijn
+  beheren), voorbeeldtraining op zaaltijd (`Plans\ExampleTraining`, met de centrale bank), blokevaluatie (`SpEval`; de
+  coach zet zelf een leerdoel als Herhaling in het volgende blok: `POST season-plan/team/{id}/herhaling`) en overdracht
+  (`Leerlijn\Pillars`, `HandoverPrint`). Leerdoelkaarten `LrnGoalLinks`/`GcSkill` van TC (zonder accent per blok).
+  Niet overgenomen (alleen voor clubs): runbook, eigen vaardigheden en accenten, TC-overzicht van de blokevaluaties,
+  modules, licentiecheck.
 - Daarvoor: TC Portaal `v0.72.1` ↔ OBC `1.3.0`: Leerdoel,
   diagram afspelen (verdediging en aanval spelen mee), termen "maakt een drive", video's met meerdere vaardigheden
   (`skill_ids` + `skill_titles`, migratie v26), opmaak bij "Waar let je op", video vanaf een startmoment in de

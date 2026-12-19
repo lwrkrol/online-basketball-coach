@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Migrator {
 
-	public const VERSION = 31;
+	public const VERSION = 32;
 
 	public static function maybe_migrate(): void {
 		if ( (int) get_option( 'obc_db_version', 0 ) >= self::VERSION ) {
@@ -63,6 +63,7 @@ final class Migrator {
 			29 => [ self::class, 'v29_exercise_card' ],
 			30 => [ self::class, 'v30_video_transcript' ],
 			31 => [ self::class, 'v31_leerlijn_een_lijst' ],
+			32 => [ self::class, 'v32_season_roles_evals_handover' ],
 		];
 	}
 
@@ -390,8 +391,59 @@ final class Migrator {
 		\OBC\Domain\Leerlijn\Leerlijn::adopt_bundled();
 	}
 
+	/**
+	 * v32: season planning per team as in TC Portaal 1.12: a role per planned learning goal and block (accent, doorlopend,
+	 * herhaling), the block evaluation per team, block and learning goal, and the handover per team.
+	 */
+	public static function v32_season_roles_evals_handover(): void {
+		global $wpdb;
+		$p = $wpdb->prefix . 'obc_';
+		$c = $wpdb->get_charset_collate();
+		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+		$t = $p . 'season_goals';
+		if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $t ) ) === $t && ! in_array( 'role', (array) $wpdb->get_col( "SHOW COLUMNS FROM {$t}" ), true ) ) { // phpcs:ignore
+			$wpdb->query( "ALTER TABLE {$t} ADD COLUMN role varchar(12) NOT NULL DEFAULT '' AFTER sort" ); // phpcs:ignore
+		}
+		dbDelta(
+			"CREATE TABLE {$p}season_evals (
+				id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+				club_id bigint(20) unsigned NOT NULL,
+				season_id bigint(20) unsigned NOT NULL,
+				team_id bigint(20) unsigned NOT NULL,
+				block tinyint(3) unsigned NOT NULL DEFAULT 1,
+				goal_code varchar(8) NOT NULL,
+				seen_ex tinyint(1) unsigned NOT NULL DEFAULT 0,
+				seen_form tinyint(1) unsigned NOT NULL DEFAULT 0,
+				seen_match tinyint(1) unsigned NOT NULL DEFAULT 0,
+				more_time tinyint(1) unsigned NOT NULL DEFAULT 0,
+				note varchar(400) DEFAULT NULL,
+				updated_by bigint(20) unsigned DEFAULT NULL,
+				created_at datetime NOT NULL,
+				updated_at datetime NOT NULL,
+				PRIMARY KEY  (id),
+				KEY team_block (club_id,team_id,season_id,block)
+			) {$c};"
+		);
+		dbDelta(
+			"CREATE TABLE {$p}season_handovers (
+				id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+				club_id bigint(20) unsigned NOT NULL,
+				season_id bigint(20) unsigned NOT NULL,
+				team_id bigint(20) unsigned NOT NULL,
+				mentaal text DEFAULT NULL,
+				toegewijd text DEFAULT NULL,
+				note text DEFAULT NULL,
+				updated_by bigint(20) unsigned DEFAULT NULL,
+				created_at datetime NOT NULL,
+				updated_at datetime NOT NULL,
+				PRIMARY KEY  (id),
+				KEY team (club_id,team_id,season_id)
+			) {$c};"
+		);
+	}
+
 	public static function tables(): array {
-		return [ 'clubs', 'club_memberships', 'seasons', 'categories', 'teams', 'persons', 'trainer_assignments', 'team_sessions', 'plans', 'plan_chapters', 'plan_skill_types', 'plan_skills', 'plan_acks', 'skill_library', 'season_skills', 'season_marks', 'season_notes', 'exercises', 'trainings', 'plays', 'playbooks', 'audit_events', 'locations', 'wiki_pages', 'diagram_templates', 'lrn_versions', 'season_goals', 'videos', 'video_comments' ];
+		return [ 'clubs', 'club_memberships', 'seasons', 'categories', 'teams', 'persons', 'trainer_assignments', 'team_sessions', 'plans', 'plan_chapters', 'plan_skill_types', 'plan_skills', 'plan_acks', 'skill_library', 'season_skills', 'season_marks', 'season_notes', 'exercises', 'trainings', 'plays', 'playbooks', 'audit_events', 'locations', 'wiki_pages', 'diagram_templates', 'lrn_versions', 'season_goals', 'videos', 'video_comments', 'season_evals', 'season_handovers' ];
 	}
 
 	/**
