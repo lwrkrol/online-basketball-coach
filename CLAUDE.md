@@ -98,7 +98,7 @@ Maakt de commit, tag `v1.2.0`, en in `dist/` de zip en een patch. Versies in dez
   (`Leerlijn\Pillars`, `HandoverPrint`). Leerdoelkaarten `LrnGoalLinks`/`GcSkill` van TC (zonder accent per blok).
   Niet overgenomen (alleen voor clubs): runbook, eigen vaardigheden en accenten, TC-overzicht van de blokevaluaties,
   modules, licentiecheck.
-  Daarna (TC `v1.17.2`, nog uit te brengen): één schrijfwijze per tag, `ExerciseService::TAG_SAME` in `tags_in()` (alleen
+  Daarna TC `v1.17.2` → OBC (nog niet uitgebracht): één schrijfwijze per tag, `ExerciseService::TAG_SAME` in `tags_in()` (alleen
   op een Nederlandse site, `ContentI18n::lang() === ''`), migratie v33 voor alle oefeningen (vingerafdrukken blijven
   kloppen), `python3 tools/tags_een_schrijfwijze.py` voor `data/exercises/*.json.gz`; de vaste vormen staan in
   `data/i18n/content-en.json.gz` (tags) met hun Engels. Lijst wijzigen: in TC en hier gelijk houden.
