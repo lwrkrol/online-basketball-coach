@@ -12045,3 +12045,19 @@ msgstr "How to coach this age"
 
 msgid "• aangepast: deze leeftijd wijkt af van de teksten in de plugin."
 msgstr "• changed: this age differs from the plugin texts."
+
+msgid "%d oefening verwijderd."
+msgstr "%d drill removed."
+
+msgid "%d oefeningen verwijderd."
+msgstr "%d drills removed."
+
+msgid ""
+"Alle startpakket-oefeningen uit de oefeningenbank verwijderen? Ze verdwijnen"
+" ook uit de trainingen waarin ze staan. Daarna kun je ze opnieuw toevoegen."
+msgstr ""
+"Remove all starter pack drills from the drill bank? They also disappear from"
+" the practices they are in. You can add them again afterwards."
+
+msgid "Oefeningen resetten"
+msgstr "Reset drills"

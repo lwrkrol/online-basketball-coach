@@ -212,6 +212,7 @@ final class Router {
 		self::route( "$c/exercises/tags", 'POST', static fn( $r, $x ) => $ex( $x )->tags_update( $b( $r ) ) );
 		self::route( "$c/exercises/startpakket", 'GET', static fn( $r, $x ) => ( new \OBC\Domain\Plans\StartpakketImport( $x ) )->status() );
 		self::route( "$c/exercises/startpakket", 'POST', static fn( $r, $x ) => ( new \OBC\Domain\Plans\StartpakketImport( $x ) )->import( $b( $r ) ) );
+		self::route( "$c/exercises/startpakket", 'DELETE', static fn( $r, $x ) => ( new \OBC\Domain\Plans\StartpakketImport( $x ) )->reset() ); // testing only
 		self::route( "$c/exercises/import-obc", 'GET', static fn( $r, $x ) => ( new \OBC\Domain\Plans\ExerciseImport( $x ) )->preview() );
 		self::route( "$c/exercises/import-obc", 'POST', static fn( $r, $x ) => ( new \OBC\Domain\Plans\ExerciseImport( $x ) )->import( $b( $r ) ) );
 		self::route( "$c/exercises/translate", 'POST', static fn( $r, $x ) => ( new \OBC\Domain\Plans\ExerciseTranslator( $x ) )->translate( $r->get_json_params() ?: $r->get_params() ) );

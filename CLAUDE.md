@@ -86,7 +86,7 @@ Maakt de commit, tag `v1.2.0`, en in `dist/` de zip en een patch. Versies in dez
   voorstellen, correcties, seizoensplanning, voordrachten, zip-import en Opnieuw beginnen), de Leerlijnen-schermen van
   TC (alle weergaven, leerdoelscherm met oefeningen per fase, opent bij de leeftijd van je team; `lrnHash` i.p.v.
   sessionStorage), en de 538 startpakket-oefeningen in de centrale bank (`data/exercises/startpakket.json.gz`,
-  `StartpakketImport`, knop Startpakket-oefeningen in Oefeningen; `Exchange` met `own_only`). wp-admin → Leerlijn toont
+  `StartpakketImport`, knop Startpakket-oefeningen in Oefeningen; `Exchange` met `own_only`). **Tijdelijk, om te testen** (dec. 2026, gaat er later weer uit): knop Oefeningen resetten in dat scherm (`DELETE exercises/startpakket`, `StartpakketImport::reset`) haalt de startpakket-oefeningen (op naam) uit de centrale bank, in stukken van 100. wp-admin → Leerlijn toont
   alleen nog de stand en de indeling van oefeningen. Niet overgenomen: koppelingen van video's en plays aan de leerlijn
   (OBC-video's en plays hebben geen `lrn_skills`).
   Release 3 → OBC `1.6.0`: seizoensplanning per team zoals in TC (migratie v32: `role` in `season_goals`, tabellen
