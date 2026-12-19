@@ -777,6 +777,12 @@
  ],
  "changelog": [
   {
+   "version": "1.6.4",
+   "items": [
+    "Importeren: staat een vaardigheid uit het bestand niet in je bibliotheek (bijvoorbeeld op een Engelse site of met een andere vertaling), dan wordt de oefening via haar leerlijncodes gekoppeld aan de vaardigheden die daarbij horen."
+   ]
+  },
+  {
    "version": "1.6.3",
    "items": [
     "Oefeningen resetten (tijdelijk, om te testen) haalt nu alle oefeningen uit de oefeningenbank, niet alleen de startpakket-oefeningen. Oefeningen die coaches zelf hebben gemaakt, blijven staan."
