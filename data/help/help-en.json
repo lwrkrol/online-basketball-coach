@@ -600,6 +600,12 @@
  ],
  "changelog": [
   {
+   "version": "1.6.3",
+   "items": [
+    "Reset drills (temporary, for testing) now removes all drills from the drill bank, not just the starter pack drills. Drills coaches made themselves stay."
+   ]
+  },
+  {
    "version": "1.6.2",
    "items": [
     "Starter pack drills: where the player has to choose, the choice is now written as \"If …, then: …\" at the top of What to look for? (as in the Masterplan).",

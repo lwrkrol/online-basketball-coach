@@ -777,6 +777,12 @@
  ],
  "changelog": [
   {
+   "version": "1.6.3",
+   "items": [
+    "Oefeningen resetten (tijdelijk, om te testen) haalt nu alle oefeningen uit de oefeningenbank, niet alleen de startpakket-oefeningen. Oefeningen die coaches zelf hebben gemaakt, blijven staan."
+   ]
+  },
+  {
    "version": "1.6.2",
    "items": [
     "Startpakket-oefeningen: waar de speler moet kiezen, staat de keuze nu als \"Als …, dan: …\" bovenaan Waar let je op? (zoals in het Masterplan).",
