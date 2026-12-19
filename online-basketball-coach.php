@@ -6,7 +6,7 @@
  * Version:           1.6.0
  * Requires at least: 6.5
  * Requires PHP:      8.1
- * Author:            De NAK
+ * Author:            INCITE
  * License:           GPL-2.0-or-later
  * Text Domain:       online-basketball-coach
  * Domain Path:       /languages

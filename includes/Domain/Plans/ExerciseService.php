@@ -569,12 +569,66 @@ final class ExerciseService {
 		return self::tags_in( $list );
 	}
 
-	/** Tags from a list or a "a, b" text: cleaned, without #, unique (case-insensitive), at most 1000 characters. */
+	/**
+	 * One spelling per tag (dec. 2026): other spellings and longer or shorter forms of the same tag (lower case) and the
+	 * tag they become. Saving and importing (Dutch site only) and
+	 * migration v33 use it; Spelvorm/Partijvorm/Wedstrijdje stay apart.
+	 */
+	public const TAG_SAME = [
+		'screens' => 'Screen',
+		'downscreen' => 'Down screen',
+		'backscreen' => 'Back screen',
+		'give-and-go' => 'Give & go',
+		'give and go' => 'Give & go',
+		'closeout' => 'Close-out',
+		'rebound' => 'Rebounden',
+		'fastbreak' => 'Fast break',
+		'dribbel' => 'Dribbelen',
+		'lay-up' => 'Lay-ups',
+		'pick-and-roll' => 'Pick & roll',
+		'pick-and-pop' => 'Pick & pop',
+		'drive-and-kick' => 'Drive & kick',
+		'catch-and-shoot' => 'Catch & shoot',
+		'pass-and-cut' => 'Pass & cut',
+		'pass en beweeg' => 'Pass & cut',
+		'box-out' => 'Uitboxen',
+		'box-out & positioning' => 'Uitboxen',
+		'postspel' => 'Post',
+		'richtingsverandering' => 'Richtingverandering',
+		'driepuntsschot' => 'Driepunter',
+		'denial' => 'Deny',
+		'flare' => 'Flare cut',
+		'flash' => 'Flash cut',
+		'curl' => 'Curl cut',
+		'backdoor' => 'Backdoor cut',
+		'kick-out pass' => 'Kick-out',
+		'outlet pass' => 'Outlet',
+		'uithouding' => 'Uithoudingsvermogen',
+		'pass vanuit dribbel' => 'Pass uit de dribbel',
+		'terugrennen' => 'Terugsprinten',
+		'spin' => 'Spin dribble',
+		'pivot' => 'Pivoteren',
+		'sprongstop' => 'Jump stop',
+		'helpverdediging' => 'Help',
+		'hook' => 'Hook shot',
+		'hand-off' => 'Dribble hand-off',
+		'2-1' => '2-tegen-1',
+		'3-2' => '3-tegen-2',
+		'4-3' => '4-tegen-3',
+		'romp' => 'Rompstabiliteit',
+		'tussen man en basket' => 'Tussen man en basket blijven',
+	];
+
+	/** Tags from a list or a "a, b" text: cleaned, without #, one spelling (TAG_SAME, Dutch site), unique (case-insensitive), at most 1000 characters. */
 	public static function tags_in( $raw ): ?string {
 		$list = is_array( $raw ) ? $raw : preg_split( '/[,;]+/', (string) $raw );
 		$out  = [];
+		$same = '' === ContentI18n::lang(); // the fixed spellings are Dutch; a site in another language keeps its own tags
 		foreach ( $list as $t ) {
 			$t = mb_substr( trim( ltrim( sanitize_text_field( html_entity_decode( (string) $t, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) ), '#' ) ), 0, 60 );
+			if ( $same ) {
+				$t = self::TAG_SAME[ mb_strtolower( $t ) ] ?? $t;
+			}
 			if ( '' !== $t && ! in_array( mb_strtolower( $t ), array_map( 'mb_strtolower', $out ), true ) ) {
 				$out[] = $t;
 			}
