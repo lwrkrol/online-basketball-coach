@@ -764,6 +764,16 @@
  ],
  "changelog": [
   {
+   "version": "1.5.0",
+   "items": [
+    "De nieuwe leerlijn (versie 4.2): 17 thema's, 37 leerdoelen en 191 vaardigheden, met spelprincipes en per leeftijd de fase.",
+    "Leerlijn heeft vijf weergaven: Leerdoelen, Met vaardigheden, Per fase, Per spelprincipe en Alle leeftijden. Hij opent bij de leeftijd van je team.",
+    "Bij een leerdoel zie je de vaardigheden met uitleg en de oefeningen per fase (aanleren, toepassen, verbeteren); een oefening opent in de leerlijn zelf.",
+    "538 nieuwe oefeningen bij de leerlijn in de oefeningenbank, met tekeningen en oefenkaart.",
+    "Voor de redactie: Leerlijn beheren in de app (concept, publiceren, versies terugzetten, uitleg en beelden per vaardigheid)."
+   ]
+  },
+  {
    "version": "1.4.0",
    "items": [
     "Oefenkaart: één A4 per oefening voor in de zaal, met QR-code, leerdoel, fase per leeftijd en makkelijker/moeilijker. Knop bij de oefening en \"Oefenkaarten\" bij een training.",

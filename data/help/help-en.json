@@ -587,6 +587,16 @@
  ],
  "changelog": [
   {
+   "version": "1.5.0",
+   "items": [
+    "The new learning pathway (version 4.2): 17 themes, 37 learning goals and 191 skills, with game principles and the phase per age.",
+    "Learning pathway has five views: Learning goals, With skills, Per phase, Per game principle and All ages. It opens at the age of your team.",
+    "With a learning goal you see the skills with their explanation and the drills per phase (learn, apply, improve); a drill opens within the learning pathway.",
+    "538 new drills for the learning pathway in the drill bank, with diagrams and drill card.",
+    "For the editors: Manage learning pathway in the app (draft, publish, restore versions, explanation and images per skill)."
+   ]
+  },
+  {
    "version": "1.4.0",
    "items": [
     "Drill card: one A4 page per drill for the gym, with QR code, learning goal, phase per age and easier/harder. Button on the drill and \"Drill cards\" on a practice.",
