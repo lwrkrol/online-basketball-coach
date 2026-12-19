@@ -777,6 +777,13 @@
  ],
  "changelog": [
   {
+   "version": "1.6.0",
+   "items": [
+    "Seizoensplanning per team: geef een leerdoel per blok een rol (Accent, Doorlopend of Herhaling) en zie per blok wat je spelers moeten laten zien in elk spelmoment.",
+    "Wedstrijdkaart en coachkaart per blok (één A4), een voorbeeldtraining op je zaaltijd, blokevaluatie per leerdoel en een overdracht voor de volgende trainer."
+   ]
+  },
+  {
    "version": "1.5.0",
    "items": [
     "De nieuwe leerlijn (versie 4.2): 17 thema's, 37 leerdoelen en 191 vaardigheden, met spelprincipes en per leeftijd de fase.",

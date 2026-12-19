@@ -4,7 +4,7 @@ Tags: basketball, coach, training, opleidingsplan, playbook
 Requires at least: 6.5
 Tested up to: 6.8
 Requires PHP: 8.1
-Stable tag: 1.5.0
+Stable tag: 1.6.0
 License: GPLv2 or later
 
 Remake van onlinebasketballcoach.nl als WordPress-plugin, gebouwd op de modules van TC Manager.
@@ -30,6 +30,10 @@ Elke coach maakt na het inloggen zijn eigen omgeving aan, met teams per seizoen.
 3. Ga naar Basketball Coach in wp-admin voor de instellingen en het overzicht van coaches.
 
 == Changelog ==
+
+= 1.6.0 =
+* Seizoensplanning per team: geef een leerdoel per blok een rol (Accent, Doorlopend of Herhaling) en zie per blok wat je spelers moeten laten zien in elk spelmoment.
+* Wedstrijdkaart en coachkaart per blok (één A4), een voorbeeldtraining op je zaaltijd, blokevaluatie per leerdoel en een overdracht voor de volgende trainer.
 
 = 1.5.0 =
 * De nieuwe leerlijn (versie 4.2): 17 thema's, 37 leerdoelen en 191 vaardigheden, met spelprincipes en per leeftijd de fase.
