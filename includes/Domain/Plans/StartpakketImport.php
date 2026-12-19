@@ -3,6 +3,8 @@ namespace OBC\Domain\Plans;
 
 use OBC\Domain\Core\ClubService;
 use OBC\Infrastructure\ApiException;
+use OBC\Infrastructure\AttachmentStore;
+use OBC\Infrastructure\Audit\AuditLogger;
 use OBC\Infrastructure\Authorization\Policy;
 use OBC\Infrastructure\Context;
 
@@ -66,6 +68,35 @@ final class StartpakketImport {
 			}
 		}
 		return [ 'total' => count( self::data()['exercises'] ), 'present' => $in, 'batch' => self::BATCH ];
+	}
+
+	/**
+	 * DELETE exercises/startpakket: take the startpakket exercises out of the central bank again (by name), so a new
+	 * version of the file can be imported. For testing only; this goes out again later. In parts: returns how many
+	 * are left.
+	 */
+	public function reset(): array {
+		$this->need();
+		$want = [];
+		foreach ( self::data()['exercises'] as $e ) {
+			$want[ mb_strtolower( trim( preg_replace( '/\s+/u', ' ', (string) ( $e['title'] ?? '' ) ) ) ) ] = true;
+		}
+		$rows = array_values( array_filter( $this->ctx->repo( 'exercises' )->all(), static fn( $r ) => isset( $want[ mb_strtolower( trim( preg_replace( '/\s+/u', ' ', (string) $r['title'] ) ) ) ] ) ) );
+		$done = 0;
+		foreach ( array_slice( $rows, 0, 100 ) as $r ) {
+			foreach ( SkillMedia::decode( $r['media'] ) as $m ) {
+				if ( 'image' === $m['k'] ) {
+					AttachmentStore::remove( $this->ctx->club, [ 'kind' => 'file', 'path' => $m['path'] ] );
+				}
+			}
+			TrainingService::forget_exercise( $this->ctx, $r );
+			$this->ctx->repo( 'exercises' )->delete( (int) $r['id'] );
+			++$done;
+		}
+		if ( $done ) {
+			AuditLogger::log( $this->ctx->club, 'exercise.startpakket_reset', 'club', (int) $this->ctx->club, [ 'deleted' => $done ] );
+		}
+		return [ 'deleted' => $done, 'left' => count( $rows ) - $done ];
 	}
 
 	/** POST exercises/startpakket {offset}: the next part of the file into the bank. */
