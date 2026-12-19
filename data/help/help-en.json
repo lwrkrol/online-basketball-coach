@@ -600,6 +600,13 @@
  ],
  "changelog": [
   {
+   "version": "1.6.1",
+   "items": [
+    "Exercise tags now have a single spelling on Dutch sites (for example screens becomes Screen); existing exercises are converted when you update. Tags in the exercise bank show in English as before.",
+    "The plugin developer is now called INCITE."
+   ]
+  },
+  {
    "version": "1.6.0",
    "items": [
     "Season plan per team: give a learning goal a role per block (Focus, Ongoing or Repetition) and see per block what your players should show in each game moment.",
