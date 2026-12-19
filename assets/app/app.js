@@ -6800,6 +6800,44 @@
 			showDetail ? detailView : overview));
 	}
 
+	/** Leerlijn beheren → Voordrachten: own skills clubs nominated for the standard. */
+	/** Leerlijn beheren → Oefeningen: placement of the exercises, onlinebasketballcoach.nl counting or not, resetting a club's bank. */
+	/** Leerlijn beheren → Coachkaart: the fixed texts of the coach card per age (platform administrator). */
+	function LrnCoachTab() {
+		const [s, , set] = useLoad(() => api('/leerlijn/beheer/coachkaart'), []);
+		const [age, setAge] = useState('U12');
+		const [f, setF] = useState(null);
+		const [busy, setBusy] = useState(false);
+		const [err, setErr] = useState(null);
+		const [note, setNote] = useState(null);
+		useEffect(() => { if (s.data) setF(JSON.parse(JSON.stringify(s.data.ages[age].texts))); }, [s.data, age]);
+		const d = s.data;
+		if (s.error) return h(ErrorNote, { error: s.error });
+		if (!d || !f) return h(Loading);
+		const put = (texts) => { setBusy(true); setErr(null); setNote(null); return api('/leerlijn/beheer/coachkaart', { method: 'PUT', data: { age, texts } }).then((r) => { set(r); setNote(texts ? __('Opgeslagen. De coachkaarten gebruiken de nieuwe teksten.', 'online-basketball-coach') : __('De teksten van de plugin staan er weer.', 'online-basketball-coach')); }, setErr).finally(() => setBusy(false)); };
+		const upd = (path, v) => setF((o) => { const n = JSON.parse(JSON.stringify(o)); let x = n; for (let i = 0; i < path.length - 1; i++) x = x[path[i]]; x[path[path.length - 1]] = v; return n; });
+		const area = (label, path, rows) => h(Field, { key: path.join('.'), label }, h('textarea', { className: 'obc-input', rows: rows || 2, value: path.reduce((x, k) => x[k], f), onChange: (e) => upd(path, e.target.value) }));
+		return h('div', { className: 'obc-stack' },
+			h('p', { className: 'obc-hint', style: { margin: 0 } }, __('De vaste teksten van de coachkaart per leeftijd: hoe je deze leeftijd coacht, wat de coach in iedere training doet en per blok een doel in de woorden van de speler. Het voorbeeld van een vaardigheid komt vanzelf uit de leerdoelen van het blok. Wijzigingen gelden direct voor alle coaches.', 'online-basketball-coach')),
+			h(ErrorNote, { error: err, onClose: () => setErr(null) }),
+			note && h(Alert, { tone: 'success' }, note),
+			h('div', { className: 'obc-inline', style: { flexWrap: 'wrap', gap: '6px' } }, LRN_AGES.map((a) => h('button', { key: a, type: 'button', className: cx('obc-exage', a === age && 'is-on'), 'aria-pressed': a === age, onClick: () => { setAge(a); setNote(null); } }, a + (d.ages[a].own ? ' •' : '')))),
+			d.ages[age].own && h('span', { className: 'obc-muted obc-small' }, __('• aangepast: deze leeftijd wijkt af van de teksten in de plugin.', 'online-basketball-coach')),
+			h(Card, { title: sprintf(__('Coachkaart %s', 'online-basketball-coach'), age) },
+				h('div', { className: 'obc-stack' },
+					area(__('Zo coach je deze leeftijd', 'online-basketball-coach'), ['intro']),
+					h('div', { className: 'obc-excard-f__vars' }, area(__('Wel', 'online-basketball-coach'), ['wel']), area(__('Nog niet', 'online-basketball-coach'), ['niet'])),
+					h('h3', { className: 'obc-dialog__label' }, __('Iedere training: wat doet de coach?', 'online-basketball-coach')),
+					CC_ROWS.map(([k, l]) => area(l, ['rows', k])),
+					area(__('Bijsturen (bij het voorbeeld van een vaardigheid)', 'online-basketball-coach'), ['bijsturen']),
+					h('h3', { className: 'obc-dialog__label' }, __('Doelen in de woorden van de speler, per blok', 'online-basketball-coach')),
+					CC_PILLARS.map(([k, l]) => h('fieldset', { key: k, className: 'obc-cc-edit__pillar' }, h('legend', null, l),
+						h('div', { className: 'obc-cc-edit__ik' }, [0, 1, 2, 3].map((i) => h('input', { key: i, className: 'obc-input', maxLength: 200, value: f.ik[k][i] || '', placeholder: sprintf(__('Blok %d', 'online-basketball-coach'), i + 1), 'aria-label': sprintf(__('%1$s, blok %2$d', 'online-basketball-coach'), l, i + 1), onChange: (e) => upd(['ik', k, i], e.target.value) }))))),
+					h('div', { className: 'obc-inline', style: { gap: '8px', flexWrap: 'wrap' } },
+						h(Btn, { kind: 'primary', disabled: busy, onClick: () => put(f) }, __('Opslaan', 'online-basketball-coach')),
+						d.ages[age].own && h(Btn, { kind: 'ghost', disabled: busy, onClick: () => window.confirm(sprintf(__('De teksten van %s terugzetten naar die van de plugin?', 'online-basketball-coach'), age)) && put(null) }, __('Teksten van de plugin terugzetten', 'online-basketball-coach'))))));
+	}
+
 	const LRN_NEXT = { '': 'A', A: 'T', T: 'V', V: '' };
 	const clone = (x) => JSON.parse(JSON.stringify(x));
 	/** A goal's phase per age: the least advanced phase of its skills (as on the server). */
@@ -7535,7 +7573,7 @@
 		const onRaw = (raw) => setD((prev) => { const n = clone(prev); const k = (n.skills || []).find((x) => x.code === raw.code); if (k) { ['desc', 'teach'].forEach((f) => { if (raw[f]) k[f] = raw[f]; else delete k[f]; }); if (raw.media && raw.media.length) k.media = raw.media; else delete k.media; if (raw.ages) k.ages = raw.ages; } return n; });
 		// The Vaardigheden and Seizoensplanning tabs save into the concept on the server: unsaved changes go first.
 		const toTab = (k) => { if (dirty && draft && (k === 'vaardigheden' || k === 'seizoen' || k === 'voordrachten' || k === 'oefeningen')) save().then(() => setTab(k), () => {}); else setTab(k); };
-		const tabs = [['doelen', __('Thema’s en leerdoelen', 'online-basketball-coach')], ['vaardigheden', __('Vaardigheden', 'online-basketball-coach')], ['leeftijden', __('Leeftijden', 'online-basketball-coach')], ['principes', __('Spelprincipes', 'online-basketball-coach')], ['versies', __('Versies', 'online-basketball-coach')]];
+		const tabs = [['doelen', __('Thema’s en leerdoelen', 'online-basketball-coach')], ['vaardigheden', __('Vaardigheden', 'online-basketball-coach')], ['leeftijden', __('Leeftijden', 'online-basketball-coach')], ['principes', __('Spelprincipes', 'online-basketball-coach')], ['coachkaart', __('Coachkaart', 'online-basketball-coach')], ['versies', __('Versies', 'online-basketball-coach')]];
 		return h(Page, {
 			title: __('Leerlijn beheren', 'online-basketball-coach'), eyebrow: __('Redactie', 'online-basketball-coach') + ' · ' + (draft ? __('Concept in bewerking', 'online-basketball-coach') : __('Gepubliceerde versie', 'online-basketball-coach')),
 			actions: draft
@@ -7564,6 +7602,7 @@
 			tab === 'leeftijden' && agesTab,
 			tab === 'principes' && h('div', { style: gridVars }, principlesTab),
 			tab === 'versies' && versionsTab,
+			tab === 'coachkaart' && h(LrnCoachTab),
 			tab === 'vaardigheden' && h(LrnSkillsTab, { onRaw, ro: !draft, ver: draft ? 'd' + draft.id : 'p', open: openSkill }),
 			tab !== 'versies' && tab !== 'seizoen' && tab !== 'voordrachten' && tab !== 'oefeningen' && changes));
 	}

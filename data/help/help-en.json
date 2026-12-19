@@ -167,6 +167,19 @@
       "Click a week in the week strip to make it a holiday week. Holiday weeks don't count; the blocks move on.",
       "Under Settings you choose the number of blocks, the first practice week and a theme per block."
      ]
+    },
+    {
+     "h": "Per block: role, cards, review and handover"
+    },
+    {
+     "ul": [
+      "Give a learning goal in a block a role: Focus (gets extra time in this block), Ongoing (comes back in every later block) or Repetition (an earlier learning goal that comes back on purpose). Ongoing learning goals are shown at the bottom of later blocks.",
+      "Per team you see for the block what your players should show in each game moment (offense, transition to offense, defense, transition to defense), with a coaching question.",
+      "Print game card gives one A4 for the game: the focus points of the block, what you do in the time-out and afterwards. Print coach card gives one A4 with what you do as a coach in every practice of this block.",
+      "Below the learning goals there is a sample practice that fits your gym time: a small-sided game, drills for the learning goal, another small-sided game and a short review. Use it as a practice and change it.",
+      "In the block review you tick per learning goal whether you saw it in a drill, a small-sided game or a game. If a learning goal needs more time, add it as Repetition in the next block with one click.",
+      "At the end of the season you fill in the handover: per pillar how far the team got, what is still open and your notes for the next coach. Print it on A4."
+     ]
     }
    ]
   },

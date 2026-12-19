@@ -11503,3 +11503,545 @@ msgstr "Skill \"%s\" does not belong to an existing learning goal."
 
 msgid "Vaardigheid %s heeft geen naam."
 msgstr "Skill %s has no name."
+
+msgid "%1$d van %2$d leerdoelen gezien"
+msgstr "%1$d of %2$d learning goals seen"
+
+msgid "%1$s bij %2$s"
+msgstr "%1$s at %2$s"
+
+msgid "%s dichtklappen"
+msgstr "Collapse %s"
+
+msgid "%s is een keuze; maak er een vast doel van"
+msgstr "%s is optional; make it a fixed goal"
+
+msgid "%s is een vast doel; maak er een keuze van"
+msgstr "%s is a fixed goal; make it optional"
+
+msgid "%s openklappen"
+msgstr "Expand %s"
+
+msgid ""
+"Aan het eind van het seizoen: per pijler hoever het team kwam, wat nog open "
+"staat en jouw aandachtspunten voor de volgende trainer."
+msgstr ""
+"At the end of the season: per pillar how far the team got, what is still "
+"open and your notes for the next coach."
+
+msgid "Aandachtspunten voor de volgende trainer"
+msgstr "Notes for the next coach"
+
+msgid "Aanwijzing"
+msgstr "Tip"
+
+msgid "Alle vaardigheden even zwaar"
+msgstr "All skills equally weighted"
+
+msgid "Basketbal toegewijd"
+msgstr "Committed to basketball"
+
+msgid "Behandeld in %d training"
+msgstr "Covered in %d practice"
+
+msgid "Behandeld in %d trainingen"
+msgstr "Covered in %d practices"
+
+msgid "Behandeld in een training, nog niet gezien"
+msgstr "Covered in a practice, not seen yet"
+
+msgid ""
+"Behandeld komt uit je gegeven trainingen. Vink aan waar je het de spelers "
+"zag doen. Heeft een leerdoel meer tijd nodig, zet het dan als Herhaling in "
+"het volgende blok."
+msgstr ""
+"Covered comes from the practices you gave. Tick where you saw the players do"
+" it. If a learning goal needs more time, add it as Repetition in the next "
+"block."
+
+msgid "Bewegen"
+msgstr "Movement"
+
+msgid ""
+"Bij deze leeftijd horen geen vaardigheden van de leerlijn bij dit leerdoel."
+msgstr ""
+"At this age no skills of the learning pathway belong to this learning goal."
+
+msgid "Bijsturen"
+msgstr "Adjust"
+
+msgid "Bijvoorbeeld: hoe gaan de spelers om met fouten en tegenslag?"
+msgstr "For example: how do the players deal with mistakes and setbacks?"
+
+msgid "Bijvoorbeeld: inzet, plezier, op tijd, helpen elkaar."
+msgstr "For example: effort, fun, on time, help each other."
+
+msgid "Bijvoorbeeld: linkerhand nog zwak, in de wedstrijd nog niet gezien."
+msgstr "For example: left hand still weak, not seen in a game yet."
+
+msgid "Bijvoorbeeld: speel 3-tegen-3 en laat de rebounder vooruitkijken."
+msgstr "For example: play 3-on-3 and have the rebounder look up the court."
+
+msgid "Blokevaluatie blok %d"
+msgstr "Block review block %d"
+
+msgid "Coachkaart"
+msgstr "Coach card"
+
+msgid "Coachkaart %s"
+msgstr "Coach card %s"
+
+msgid "Coachkaart (1 A4)"
+msgstr "Coach card (1 A4)"
+
+msgid "Coachkaart afdrukken"
+msgstr "Print coach card"
+
+msgid "Coachkaart · versie %s"
+msgstr "Coach card · version %s"
+
+msgid "Datum:"
+msgstr "Date:"
+
+msgid "Doorlopend"
+msgstr "Ongoing"
+
+msgid "Doorlopend uit eerdere blokken"
+msgstr "Ongoing from earlier blocks"
+
+msgid "Doorlopend vanaf blok %d: komt in elk volgend blok terug."
+msgstr "Ongoing from block %d: comes back in every later block."
+
+msgid "Een eerder leerdoel dat in dit blok gericht terugkomt."
+msgstr "An earlier learning goal that comes back on purpose in this block."
+
+msgid ""
+"Een training die past bij jullie zaaltijd: beginnen met een spelvorm, "
+"oefenen op het leerdoel, weer een spelvorm en afsluiten met een korte "
+"terugblik. Neem hem over en pas hem aan zoals je wilt."
+msgstr ""
+"A practice that fits your gym time: start with a small-sided game, drill the"
+" learning goal, another small-sided game and end with a short review. Take "
+"it over and change it as you like."
+
+msgid "Extra tijd nodig"
+msgstr "Needs more time"
+
+msgid ""
+"Eén A4 voor de wedstrijd, en één A4 met wat je als coach doet in iedere "
+"training van dit blok."
+msgstr ""
+"One A4 for the game, and one A4 with what you do as a coach in every "
+"practice of this block."
+
+msgid ""
+"Eén A4 voor de wedstrijd: aandachtspunten van dit blok, wat je doet in de "
+"time-out en na afloop."
+msgstr ""
+"One A4 for the game: focus points of this block, what you do in the time-out"
+" and afterwards."
+
+msgid "Fase bij %1$s: %2$s."
+msgstr "Phase at %1$s: %2$s."
+
+msgid "Fysiek robuust"
+msgstr "Physically robust"
+
+msgid ""
+"Geef korte aanwijzingen. Benoem een goede keuze ook als de speler mist. Kijk"
+" of de spelers zelfstandig beslissen."
+msgstr ""
+"Give short cues. Name a good choice even when the player misses. Watch "
+"whether the players decide on their own."
+
+msgid "Geen"
+msgstr "None"
+
+msgid "Geen leerdoel van dit blok. Laat het terugkomen in de spelvormen."
+msgstr ""
+"No learning goal of this block. Let it come back in the small-sided games."
+
+msgid "Geen: alle leerdoelen uit de blokken tot nu zijn behandeld."
+msgstr "None: all learning goals of the blocks so far have been covered."
+
+msgid "Gezien in een oefening"
+msgstr "Seen in a drill"
+
+msgid "Gezien in een spelvorm"
+msgstr "Seen in a small-sided game"
+
+msgid "Gezien in een wedstrijd"
+msgstr "Seen in a game"
+
+msgid "Gezien in oefening"
+msgstr "Seen in drill"
+
+msgid "Gezien in spelvorm"
+msgstr "Seen in small-sided game"
+
+msgid "Gezien in wedstrijd"
+msgstr "Seen in game"
+
+msgid "Herhalen in het volgende blok"
+msgstr "Repeat in the next block"
+
+msgid "Het blok is nog niet begonnen"
+msgstr "The block has not started yet"
+
+msgid "Hoever"
+msgstr "Progress"
+
+msgid "Iedere training: wat doet de coach?"
+msgstr "Every practice: what does the coach do?"
+
+msgid "In elk spelmoment: "
+msgstr "In every game moment: "
+
+msgid "Ingevuld door %s"
+msgstr "Filled in by %s"
+
+msgid ""
+"Kennismaking, keuze of verdieping. Klik om er een vast doel van te maken."
+msgstr "Introduction, option or extra depth. Click to make it a fixed goal."
+
+msgid ""
+"Kennismaking, keuze of verdieping: geen vast doel van deze leeftijd. De "
+"trainer kiest of het bij het team past."
+msgstr ""
+"Introduction, option or extra depth: not a fixed goal at this age. The coach"
+" decides whether it suits the team."
+
+msgid ""
+"Kies maximaal twee aandachtspunten. Vraag spelers wat ze willen proberen en "
+"hoe ze elkaar kunnen helpen."
+msgstr ""
+"Choose two focus points at most. Ask players what they want to try and how "
+"they can help each other."
+
+msgid "Komt vanaf dit blok in elk volgend blok terug."
+msgstr "Comes back from this block in every later block."
+
+msgid "Krijgt in dit blok extra tijd."
+msgstr "Gets extra time in this block."
+
+msgid "Laat het terugkomen in het spel."
+msgstr "Let it come back in the game."
+
+msgid "Leerdoel van dit blok"
+msgstr "Learning goal of this block"
+
+msgid "Leerdoelen van dit blok"
+msgstr "Learning goals of this block"
+
+msgid "Mentaal sterk"
+msgstr "Mentally strong"
+
+msgid "Mijn aantekeningen"
+msgstr "My notes"
+
+msgid "Moment"
+msgstr "Moment"
+
+msgid "Na afloop"
+msgstr "Afterwards"
+
+msgid "Naar blok %d"
+msgstr "To block %d"
+
+msgid "Nadruk in dit blok"
+msgstr "Emphasis in this block"
+
+msgid "Nieuw in %s"
+msgstr "New in %s"
+
+msgid "Nog niet behandeld"
+msgstr "Not covered yet"
+
+msgid "Nog niet behandeld in een training"
+msgstr "Not covered in a practice yet"
+
+msgid "Nog niet bij %s"
+msgstr "Not yet at %s"
+
+msgid "Nog open"
+msgstr "Still open"
+
+msgid "Nog open of extra tijd nodig"
+msgstr "Still open or needs more time"
+
+msgid "Notities tijdens de wedstrijd"
+msgstr "Notes during the game"
+
+msgid "Observeren"
+msgstr "Observe"
+
+msgid "Onze aandachtspunten vandaag"
+msgstr "Our focus points today"
+
+msgid "Ook in dit spelmoment: %s"
+msgstr "Also in this game moment: %s"
+
+msgid "Opmerking"
+msgstr "Note"
+
+msgid "Opmerking bij %s"
+msgstr "Note on %s"
+
+msgid "Opmerking toevoegen"
+msgstr "Add note"
+
+msgid "Opmerking wijzigen"
+msgstr "Edit note"
+
+msgid "Overdracht"
+msgstr "Handover"
+
+msgid "Overdracht (A4)"
+msgstr "Handover (A4)"
+
+msgid "Overdracht invullen en afdrukken"
+msgstr "Fill in and print handover"
+
+msgid "Overdracht van %1$s naar %2$s"
+msgstr "Handover from %1$s to %2$s"
+
+msgid "Overdracht van %s"
+msgstr "Handover of %s"
+
+msgid "Overnemen als training"
+msgstr "Use as practice"
+
+msgid "Overnemen als training op %s"
+msgstr "Use as practice on %s"
+
+msgid ""
+"Per spelmoment: de spelprincipes waar de leerdoelen van dit blok aan werken,"
+" waar je in de wedstrijd op let en een vraag om het gedrag te herkennen."
+msgstr ""
+"Per game moment: the game principles the learning goals of this block work "
+"on, what you look for in the game and a question to recognise the behaviour."
+
+msgid "Samenspel"
+msgstr "Teamwork"
+
+msgid "Tijdens het spel"
+msgstr "During play"
+
+msgid "Time-out"
+msgstr "Time-out"
+
+msgid "Trainingsdag"
+msgstr "Practice day"
+
+msgid "Vaardige technicus"
+msgstr "Skilled technician"
+
+msgid ""
+"Vast doel van deze leeftijd. Klik om er een kennismaking, keuze of "
+"verdieping van te maken."
+msgstr ""
+"Fixed goal at this age. Click to make it an introduction, option or extra "
+"depth."
+
+msgid "Versie %s"
+msgstr "Version %s"
+
+msgid "Vijf doelen in de woorden van de speler · blok %d"
+msgstr "Five goals in the player's words · block %d"
+
+msgid ""
+"Voor de volgende trainer: hoever het team kwam met de leerdoelen van dit "
+"seizoen (uit de blokevaluaties en de gegeven trainingen) en waar je op moet "
+"letten."
+msgstr ""
+"For the next coach: how far the team got with the learning goals of this "
+"season (from the block reviews and the practices given) and what to look out"
+" for."
+
+msgid ""
+"Voor dit blok staan nog geen leerdoelen gepland. Kies ze bij Planning per "
+"leeftijd."
+msgstr ""
+"No learning goals are planned for this block yet. Choose them under Planning"
+" per age."
+
+msgid "Vooraf"
+msgstr "Before"
+
+msgid "Voorbeeldtraining voor dit blok"
+msgstr "Sample practice for this block"
+
+msgid "Voordoen"
+msgstr "Demonstrate"
+
+msgid ""
+"Vraag wat er gebeurt, waar ruimte ligt en hoe spelers elkaar kunnen helpen. "
+"Laat ze één oplossing kiezen."
+msgstr ""
+"Ask what is happening, where the space is and how players can help each "
+"other. Let them choose one solution."
+
+msgid ""
+"Vraag wat goed ging, wat spelers geleerd hebben en wat ze volgende week "
+"willen oefenen."
+msgstr ""
+"Ask what went well, what players learned and what they want to practise next"
+" week."
+
+msgid "Vul de blokevaluatie van de leerdoelen in."
+msgstr "Fill in the block review of the learning goals."
+
+msgid "Waar let je op? En wat vraag je in de time-out?"
+msgstr "What do you look for? And what do you ask in the time-out?"
+
+msgid "Wat doet de coach?"
+msgstr "What does the coach do?"
+
+msgid "Wat hebben we geleerd?"
+msgstr "What did we learn?"
+
+msgid "Wat is %s in dit blok?"
+msgstr "What is %s in this block?"
+
+msgid "Wat moet de volgende trainer weten over dit team?"
+msgstr "What should the next coach know about this team?"
+
+msgid "Wat oefenen we volgende week?"
+msgstr "What do we practise next week?"
+
+msgid "Wat wil je spelers zien doen?"
+msgstr "What do you want to see your players do?"
+
+msgid "Wedstrijd"
+msgstr "Game"
+
+msgid "Wedstrijd:"
+msgstr "Game:"
+
+msgid "Wedstrijdbewust"
+msgstr "Game aware"
+
+msgid "Wedstrijdkaart"
+msgstr "Game card"
+
+msgid "Wedstrijdkaart (1 A4)"
+msgstr "Game card (1 A4)"
+
+msgid "Wedstrijdkaart afdrukken"
+msgstr "Print game card"
+
+msgid "Wedstrijdkaart voor de coach"
+msgstr "Game card for the coach"
+
+msgid "Wel bij %s"
+msgstr "At %s"
+
+msgid "Zelfvertrouwen"
+msgstr "Confidence"
+
+msgid "Zo leer je een vaardigheid aan · voorbeeld uit dit blok"
+msgstr "How to teach a skill · example from this block"
+
+msgid "doorlopend"
+msgstr "ongoing"
+
+msgid "extra tijd nodig"
+msgstr "needs more time"
+
+msgid "keuze"
+msgstr "optional"
+
+msgid "leerdoel %s"
+msgstr "learning goal %s"
+
+msgid "nadruk: %s"
+msgstr "emphasis: %s"
+
+msgid "uit blok %d"
+msgstr "from block %d"
+
+msgid "Coach op: %s"
+msgstr "Coach on: %s"
+
+msgid "Dit is het laatste blok van het seizoen."
+msgstr "This is the last block of the season."
+
+msgid "Kies Accent, Doorlopend of Herhaling."
+msgstr "Choose Focus, Ongoing or Repetition."
+
+msgid "Kies een leeftijd."
+msgstr "Choose an age."
+
+msgid "Laat spelen en kijk wat al lukt bij %s."
+msgstr "Let them play and see what already works with %s."
+
+msgid "Oefenen: %s"
+msgstr "Drill: %s"
+
+msgid "Openen met een spelvorm"
+msgstr "Open with a small-sided game"
+
+msgid "Speel %1$s. Een extra punt als het team laat zien: %2$s."
+msgstr "Play %1$s. An extra point when the team shows: %2$s."
+
+msgid "Speel %s op een halve baan. Weinig regels, veel balcontact."
+msgstr "Play %s on a half court. Few rules, lots of ball contact."
+
+msgid "Spelvorm %s"
+msgstr "Small-sided game %s"
+
+msgid "Terugblik"
+msgstr "Review"
+
+msgid ""
+"Terugblik op %s: wat lukte vandaag al goed, en wat oefen je de volgende "
+"keer?"
+msgstr ""
+"Review of %s: what went well today, and what will you practise next time?"
+
+msgid "Voorbeeldtraining: %s"
+msgstr "Sample practice: %s"
+
+msgid "%1$s, blok %2$d"
+msgstr "%1$s, block %2$d"
+
+msgid "Bijsturen (bij het voorbeeld van een vaardigheid)"
+msgstr "Adjust (with the example of a skill)"
+
+msgid "De teksten van %s terugzetten naar die van de plugin?"
+msgstr "Reset the texts of %s to those of the plugin?"
+
+msgid "De teksten van de plugin staan er weer."
+msgstr "The plugin texts are back."
+
+msgid ""
+"De vaste teksten van de coachkaart per leeftijd: hoe je deze leeftijd "
+"coacht, wat de coach in iedere training doet en per blok een doel in de "
+"woorden van de speler. Het voorbeeld van een vaardigheid komt vanzelf uit de"
+" leerdoelen van het blok. Wijzigingen gelden direct voor alle coaches."
+msgstr ""
+"The fixed texts of the coach card per age: how you coach this age, what the "
+"coach does in every practice and per block a goal in the player's words. The"
+" example of a skill comes from the learning goals of the block. Changes "
+"apply to all coaches straight away."
+
+msgid "Doelen in de woorden van de speler, per blok"
+msgstr "Goals in the player's words, per block"
+
+msgid "Nog niet"
+msgstr "Not yet"
+
+msgid "Opgeslagen. De coachkaarten gebruiken de nieuwe teksten."
+msgstr "Saved. The coach cards use the new texts."
+
+msgid "Teksten van de plugin terugzetten"
+msgstr "Reset to the plugin texts"
+
+msgid "Wel"
+msgstr "Yes"
+
+msgid "Zo coach je deze leeftijd"
+msgstr "How to coach this age"
+
+msgid "• aangepast: deze leeftijd wijkt af van de teksten in de plugin."
+msgstr "• changed: this age differs from the plugin texts."
