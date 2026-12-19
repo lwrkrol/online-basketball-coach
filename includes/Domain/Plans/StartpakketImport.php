@@ -67,21 +67,16 @@ final class StartpakketImport {
 				++$in;
 			}
 		}
-		return [ 'total' => count( self::data()['exercises'] ), 'present' => $in, 'batch' => self::BATCH ];
+		return [ 'total' => count( self::data()['exercises'] ), 'present' => $in, 'bank' => count( $this->ctx->repo( 'exercises' )->all() ), 'batch' => self::BATCH ];
 	}
 
 	/**
-	 * DELETE exercises/startpakket: take the startpakket exercises out of the central bank again (by name), so a new
-	 * version of the file can be imported. For testing only; this goes out again later. In parts: returns how many
-	 * are left.
+	 * DELETE exercises/startpakket: take every exercise out of the central bank, so the startpakket can be imported
+	 * again into an empty bank. For testing only; this goes out again later. In parts: returns how many are left.
 	 */
 	public function reset(): array {
 		$this->need();
-		$want = [];
-		foreach ( self::data()['exercises'] as $e ) {
-			$want[ mb_strtolower( trim( preg_replace( '/\s+/u', ' ', (string) ( $e['title'] ?? '' ) ) ) ) ] = true;
-		}
-		$rows = array_values( array_filter( $this->ctx->repo( 'exercises' )->all(), static fn( $r ) => isset( $want[ mb_strtolower( trim( preg_replace( '/\s+/u', ' ', (string) $r['title'] ) ) ) ] ) ) );
+		$rows = $this->ctx->repo( 'exercises' )->all();
 		$done = 0;
 		foreach ( array_slice( $rows, 0, 100 ) as $r ) {
 			foreach ( SkillMedia::decode( $r['media'] ) as $m ) {
