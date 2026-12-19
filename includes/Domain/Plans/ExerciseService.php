@@ -117,7 +117,7 @@ final class ExerciseService {
 	}
 
 	/** All exercises the user sees, over all workspaces, by title. */
-	private static function rows_visible( Context $ctx ): array {
+	public static function rows_visible( Context $ctx ): array {
 		global $wpdb;
 		$t = Db::table( 'exercises' );
 		if ( self::site_admin( $ctx ) ) {
@@ -302,6 +302,44 @@ final class ExerciseService {
 		];
 	}
 
+	/** What an easier or harder variant changes (as TC Portaal: the evaluation of the U12 runbook, p. 8). */
+	public const CARD_LEVERS = [ 'materiaal', 'ruimte', 'startpositie', 'regels', 'tegenstander' ];
+	private const CARD_TEXT  = [ 'material' => 200, 'space' => 200, 'baskets' => 200, 'groups' => 200, 'wait' => 200, 'easier' => 600, 'harder' => 600 ];
+
+	/**
+	 * The exercise card from input: {minutes, material, space, baskets, groups, wait, easier, easier_by[], harder,
+	 * harder_by[]}; plain text, unknown keys and empty values left out. Null when nothing is left.
+	 */
+	public static function card_in( $in ): ?array {
+		if ( ! is_array( $in ) ) {
+			return null;
+		}
+		$out = [];
+		$min = $in['minutes'] ?? null;
+		if ( is_numeric( $min ) && (int) $min >= 1 && (int) $min <= 180 ) {
+			$out['minutes'] = (int) $min;
+		}
+		foreach ( self::CARD_TEXT as $k => $max ) {
+			$v = is_scalar( $in[ $k ] ?? null ) ? trim( (string) preg_replace( '/[ \t]+/', ' ', wp_strip_all_tags( (string) $in[ $k ] ) ) ) : '';
+			if ( '' !== $v ) {
+				$out[ $k ] = mb_substr( $v, 0, $max );
+			}
+		}
+		foreach ( [ 'easier_by', 'harder_by' ] as $k ) {
+			$list = array_values( array_intersect( self::CARD_LEVERS, array_map( 'strval', is_array( $in[ $k ] ?? null ) ? $in[ $k ] : [] ) ) );
+			if ( $list ) {
+				$out[ $k ] = $list;
+			}
+		}
+		return $out ?: null;
+	}
+
+	/** The stored card as an object for the app (empty object when there is none). */
+	public static function card_out( $json ): array {
+		$d = is_string( $json ) && '' !== $json ? json_decode( $json, true ) : null;
+		return self::card_in( $d ) ?? [];
+	}
+
 	private static function diagrams_out( $json ): array {
 		$list = is_string( $json ) && '' !== $json ? json_decode( $json, true ) : [];
 		return is_array( $list ) ? array_values( array_filter( $list, 'is_array' ) ) : [];
@@ -372,6 +410,10 @@ final class ExerciseService {
 				}
 			}
 		}
+		if ( array_key_exists( 'card', $in ) ) {
+			$card        = self::card_in( $in['card'] );
+			$out['card'] = $card ? wp_json_encode( $card ) : null;
+		}
 		if ( array_key_exists( 'videos', $in ) ) {
 			$list = [];
 			foreach ( is_array( $in['videos'] ) ? $in['videos'] : [] as $v ) {
@@ -416,6 +458,7 @@ final class ExerciseService {
 			'phase'        => in_array( $r['phase'], self::PHASES, true ) ? $r['phase'] : 'all',
 			'min_players'  => (int) ( $r['min_players'] ?? 0 ) ?: null,
 			'intensity'    => (int) ( $r['intensity'] ?? 0 ) ?: null,
+			'card'         => (object) self::card_out( $r['card'] ?? null ),
 			'goal'         => (string) $r['goal'],
 			'description'  => $full ? (string) $r['description'] : '',
 			'variation'    => $full ? (string) $r['variation'] : '',
@@ -496,6 +539,34 @@ final class ExerciseService {
 		/* translators: %d: number of exercises */
 		$notice = $del ? sprintf( _n( 'Tag verwijderd bij %d oefening.', 'Tag verwijderd bij %d oefeningen.', $n, 'online-basketball-coach' ), $n ) : sprintf( _n( 'Tag aangepast bij %d oefening.', 'Tag aangepast bij %d oefeningen.', $n, 'online-basketball-coach' ), $n );
 		return $this->tags() + [ 'notice' => $notice, 'bank' => $this->list() ];
+	}
+
+	/** The fixed tag of a small sided game: a game with few players per side (2-tegen-2, 3-tegen-3, 4-tegen-4), as in TC Portaal. */
+	public const SSG_TAG = 'Small sided game';
+
+	/** Other spellings of the fixed tag, and tags that make an exercise a small sided game. */
+	private const SSG_SAME  = [ 'small sided game', 'small-sided game', 'small sided games', 'small-sided games', 'ssg' ];
+	private const SSG_HINTS = [ '2-tegen-2', '3-tegen-3', '4-tegen-4', '2 tegen 2', '3 tegen 3', '4 tegen 4', '2v2', '3v3', '4v4', '2 vs 2', '3 vs 3', '4 vs 4', '2-vs-2', '3-vs-3', '4-vs-4' ];
+
+	/** Is this a small sided game: the fixed tag or one of its spellings, a game-form tag, or 2–4 against as many in the title? */
+	public static function is_ssg( ?string $tags, string $title ): bool {
+		foreach ( array_filter( explode( ',', (string) $tags ), 'strlen' ) as $t ) {
+			$t = mb_strtolower( trim( $t ) );
+			if ( in_array( $t, self::SSG_SAME, true ) || in_array( $t, self::SSG_HINTS, true ) ) {
+				return true;
+			}
+		}
+		return (bool) preg_match( '/(?<![\d.])([2-4])\s*-?\s*(?:tegen|vs?\.?|on|x)\s*-?\s*\1(?![\d.])/iu', $title );
+	}
+
+	/** The tags with the fixed tag for a small sided game (other spellings replaced); unchanged for anything else. */
+	public static function ssg_tags( ?string $tags, string $title ): ?string {
+		if ( ! self::is_ssg( $tags, $title ) ) {
+			return $tags;
+		}
+		$list = array_filter( explode( ',', (string) $tags ), static fn( $t ) => '' !== trim( $t ) && ! in_array( mb_strtolower( trim( $t ) ), self::SSG_SAME, true ) );
+		array_unshift( $list, self::SSG_TAG );
+		return self::tags_in( $list );
 	}
 
 	/** Tags from a list or a "a, b" text: cleaned, without #, unique (case-insensitive), at most 1000 characters. */
@@ -680,6 +751,7 @@ final class ExerciseService {
 				}
 			}
 			$f['shared'] = $this->is_central() || self::flag( $in, 'shared', false ) ? 1 : 0;
+			$f['tags']   = self::ssg_tags( $f['tags'] ?? null, (string) $f['title'] );
 			$id = $repo->insert( $f + [ 'created_by' => $this->ctx->user ?: null, 'updated_by' => $this->ctx->user ?: null ] );
 			self::classify( $id );
 			AuditLogger::log( $this->ctx->club, 'exercise.created', 'exercise', $id, $from ? [ 'copy_of' => $from ] : [] );
@@ -716,6 +788,7 @@ final class ExerciseService {
 		$media       = array_slice( array_merge( $images, $videos ), 0, SkillMedia::MAX );
 		$f['media']  = $media ? SkillMedia::encode( $media ) : null;
 		$f['shared'] = $this->is_central() ? 1 : 0;
+		$f['tags']   = self::ssg_tags( $f['tags'] ?? null, (string) $f['title'] );
 		$id          = $this->ctx->repo( 'exercises' )->insert( $f + [ 'created_by' => $this->ctx->user ?: null, 'updated_by' => $this->ctx->user ?: null ] );
 		self::classify( $id );
 		AuditLogger::log( $this->ctx->club, 'exercise.imported', 'exercise', $id, [ 'title' => $f['title'] ] );

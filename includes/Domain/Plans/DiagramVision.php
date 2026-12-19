@@ -10,13 +10,13 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Turns a picture of a drawn exercise (e.g. from an imported pdf) into an editable diagram with Claude (Anthropic API).
- * The platform admin sets the API key (Platformbeheer → Instellingen, or the constant OBC_ANTHROPIC_KEY). Only the
+ * The platform admin sets the API key (wp-admin → Basketball Coach, or the constant OBC_ANTHROPIC_KEY). Only the
  * picture is sent; the answer is cleaned like any diagram. At most DAILY pictures per club per day.
  */
 final class DiagramVision {
 
 	public const DAILY         = 100;
-	public const DEFAULT_MODEL = 'claude-sonnet-4-5';
+	public const DEFAULT_MODEL = 'claude-sonnet-5-5';
 
 	public function __construct( private Context $ctx ) {}
 
@@ -30,6 +30,39 @@ final class DiagramVision {
 
 	public static function configured(): bool {
 		return '' !== trim( self::key() );
+	}
+
+	/**
+	 * What went wrong at Claude, in plain Dutch, for an error answer of the API (code >= 400). Known causes get their
+	 * own text (key, credit, model, busy); otherwise the fallback with Claude's own message, so the cause is visible
+	 * without the server log.
+	 */
+	public static function api_message( int $code, string $raw, string $fallback ): string {
+		$err  = json_decode( $raw, true );
+		$type = (string) ( $err['error']['type'] ?? '' );
+		$msg  = trim( (string) ( $err['error']['message'] ?? '' ) );
+		$low  = strtolower( $msg );
+		if ( 401 === $code || 'authentication_error' === $type ) {
+			return __( 'De API-sleutel klopt niet. De sitebeheerder vult een geldige sleutel in onder Basketball Coach in wp-admin.', 'online-basketball-coach' );
+		}
+		if ( str_contains( $low, 'credit balance' ) || 'billing_error' === $type ) {
+			return __( 'Er is geen tegoed meer op het account bij Anthropic. Zet tegoed op het account (console.anthropic.com → Billing) en probeer het opnieuw.', 'online-basketball-coach' );
+		}
+		if ( 404 === $code || 'not_found_error' === $type || str_contains( $low, 'model' ) && str_contains( $low, 'not' ) ) {
+			/* translators: %s: model name */
+			return sprintf( __( 'Het model "%s" is niet beschikbaar. Kies een ander model onder Basketball Coach in wp-admin, of laat het veld leeg voor het standaardmodel.', 'online-basketball-coach' ), self::model() );
+		}
+		if ( 403 === $code || 'permission_error' === $type ) {
+			return __( 'Deze API-sleutel mag dit niet gebruiken. Controleer de sleutel en het model onder Basketball Coach in wp-admin.', 'online-basketball-coach' );
+		}
+		if ( 429 === $code || 'rate_limit_error' === $type ) {
+			return __( 'Er gaan nu te veel verzoeken naar Claude. Probeer het over een minuut opnieuw.', 'online-basketball-coach' );
+		}
+		if ( $code >= 500 || 'overloaded_error' === $type || 'api_error' === $type ) {
+			return __( 'Claude is even overbelast. Probeer het over een paar minuten opnieuw.', 'online-basketball-coach' );
+		}
+		/* translators: %s: error message from Claude (English) */
+		return '' !== $msg ? $fallback . ' ' . sprintf( __( '(Melding van Claude: %s)', 'online-basketball-coach' ), mb_substr( $msg, 0, 200 ) ) : $fallback;
 	}
 
 	private static function prompt(): string {
@@ -63,7 +96,7 @@ TXT;
 			throw ApiException::invalid( 'diagrams_unavailable', __( 'Diagrammen zijn voorlopig alleen beschikbaar voor basketbal.', 'online-basketball-coach' ) );
 		}
 		if ( ! self::configured() ) {
-			throw ApiException::invalid( 'ai_unavailable', __( 'Tekeningen herkennen is niet ingesteld. De platformbeheerder zet een API-sleutel onder Platformbeheer → Instellingen.', 'online-basketball-coach' ) );
+			throw ApiException::invalid( 'ai_unavailable', __( 'Tekeningen herkennen is niet ingesteld. De sitebeheerder zet een API-sleutel onder Basketball Coach in wp-admin.', 'online-basketball-coach' ) );
 		}
 		$img = (string) ( $in['image'] ?? '' );
 		if ( strlen( $img ) > ExerciseService::MAX_UNDERLAY || ! preg_match( '#^data:image/(png|jpeg);base64,([A-Za-z0-9+/=]+)$#', $img, $m ) ) {
@@ -80,12 +113,12 @@ TXT;
 		$res = wp_remote_post(
 			'https://api.anthropic.com/v1/messages',
 			[
-				'timeout' => 90,
+				'timeout' => 150,
 				'headers' => [ 'x-api-key' => self::key(), 'anthropic-version' => '2023-06-01', 'content-type' => 'application/json' ],
 				'body'    => wp_json_encode(
 					[
 						'model'      => self::model(),
-						'max_tokens' => 4000,
+						'max_tokens' => 12000,
 						'messages'   => [
 							[
 								'role'    => 'user',
@@ -100,14 +133,14 @@ TXT;
 			]
 		);
 		if ( is_wp_error( $res ) ) {
-			error_log( '[tc-manager] anthropic: ' . $res->get_error_message() ); // phpcs:ignore
+			error_log( '[online-basketball-coach] anthropic: ' . $res->get_error_message() ); // phpcs:ignore
 			throw ApiException::invalid( 'ai_unreachable', __( 'De herkenning is niet bereikbaar. Probeer het over een paar minuten opnieuw.', 'online-basketball-coach' ) );
 		}
 		$code = (int) wp_remote_retrieve_response_code( $res );
 		$body = json_decode( (string) wp_remote_retrieve_body( $res ), true );
 		if ( $code >= 400 || ! is_array( $body ) ) {
-			error_log( '[tc-manager] anthropic ' . $code . ': ' . substr( (string) wp_remote_retrieve_body( $res ), 0, 500 ) ); // phpcs:ignore
-			throw ApiException::invalid( 'ai_error', 401 === $code ? __( 'De API-sleutel voor het herkennen klopt niet. Neem contact op met de platformbeheerder.', 'online-basketball-coach' ) : __( 'Het herkennen is niet gelukt. Probeer het opnieuw of teken het diagram zelf.', 'online-basketball-coach' ) );
+			error_log( '[online-basketball-coach] anthropic ' . $code . ': ' . substr( (string) wp_remote_retrieve_body( $res ), 0, 500 ) ); // phpcs:ignore
+			throw ApiException::invalid( 'ai_error', self::api_message( $code, (string) wp_remote_retrieve_body( $res ), __( 'Het herkennen is niet gelukt. Probeer het opnieuw of teken het diagram zelf.', 'online-basketball-coach' ) ) );
 		}
 		$text = '';
 		foreach ( (array) ( $body['content'] ?? [] ) as $part ) {

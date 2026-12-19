@@ -73,7 +73,15 @@ Maakt de commit, tag `v1.2.0`, en in `dist/` de zip en een patch. Versies in dez
 
 ## Gelijktrekken met TC Portaal
 
-- **Laatst gelijkgetrokken**: TC Portaal `v0.72.1` ↔ OBC `1.3.0`: Leerdoel,
+- **Laatst gelijkgetrokken (deels)**: TC Portaal `v1.17.1` → OBC `1.4.0` (release 1 van 3, met
+  `port_js.py --only` en met de hand): Claude-model `claude-sonnet-5-5` en fouten in gewone taal (`DiagramVision::api_message`),
+  meer vaste termen (migratie v27), vaste tag Small sided game + knop Alleen spelvormen (v28), periode bij Toegevoegd,
+  oefenkaart met QR-code (`card`, v29, `ExerciseCards` zonder voorbeeldtrainingen: de drie vormen komen uit oefeningen bij
+  hetzelfde leerdoel), `printPage()`/`printLogo()` (logo: werkruimte, site of `logo-print.svg`), oefening openen via
+  `#/oefeningen/<id>`, video-transcript en -samenvatting met zoeken (v30), navigatie terug (`NAV`/`navOrigin`/`useBackState`)
+  en `lockScroll`/`ownScroll`. Nog niet: leerlijn 4.2 "één lijst" en de 538 startpakket-oefeningen (release 2),
+  seizoensplanning per team, voorbeeldtraining, wedstrijd-/coachkaart, blokevaluatie, overdracht (release 3).
+- Daarvoor: TC Portaal `v0.72.1` ↔ OBC `1.3.0`: Leerdoel,
   diagram afspelen (verdediging en aanval spelen mee), termen "maakt een drive", video's met meerdere vaardigheden
   (`skill_ids` + `skill_titles`, migratie v26), opmaak bij "Waar let je op", video vanaf een startmoment in de
   training, klikbare links in trainingen, tekeningen in de spelerslink van het playbook. Daarvoor: TC `v0.69.1` ↔

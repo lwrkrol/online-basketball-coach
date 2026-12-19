@@ -5,7 +5,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * The preferred basketball terms of the woordenboek (as in TC Portaal): "Dish-pass" instead of "dump-off pass" and
- * "finishen" instead of "afwerken" (with "finish" for "afwerking"), "maakt een drive" instead of "drijft". Used for the bundled libraries, for the update
+ * "finishen" instead of "afwerken" (with "finish" for "afwerking"), "maakt een drive" instead of "drijft", "transitie"
+ * instead of "omschakeling", "fast break" instead of "snelle aanval", "pivotvoet" instead of "draaivoet". Used for the bundled libraries, for the update
  * of existing texts (v59) and for exercises that come in through an import or a pdf.
  */
 final class Terms {
@@ -32,10 +33,20 @@ final class Terms {
 		[ '/\bdrijven\b(?! (?:de|het|hem|haar|zijn|hun|je) )/i', 'een drive maken' ],
 		[ '/\bdrijft\b(?! (?:de|het|hem|haar|zijn|hun|je) )(?: in(?= en\b|[,.;:]|$))?/i', 'maakt een drive' ],
 		[ '/\bdrijf\b(?! (?:de|het|hem|haar|zijn|hun|je) )(?: in(?= en\b|[,.;:]|$))?/i', 'maak een drive' ],
+		// v62: transitie, fast break, pivotvoet, man-meer- en man-minder-situatie. Only nouns: the verbs
+		// "omschakelen" and "doorbewegen" depend on the sentence and stay as they are.
+		[ '/omschakelingen/i', 'transities' ],
+		[ '/omschakeling/i', 'transitie' ],
+		[ '/omschakelspel/i', 'transitiespel' ],
+		[ '/\bsnelle aanvallen\b/i', 'fast breaks' ],
+		[ '/\bsnelle aanval\b/i', 'fast break' ],
+		[ '/draaivoet/i', 'pivotvoet' ],
+		[ '/\bovertal-?situatie(s?)\b/i', 'man-meer-situatie$1' ],
+		[ '/\bondertal-?situatie(s?)\b/i', 'man-minder-situatie$1' ],
 	];
 
 	public static function apply( string $text ): string {
-		if ( '' === $text || ! preg_match( '/dump[- ]off|afwerk|af te werken|afgewerkt|werken af|werkt af|drij[fv]/i', $text ) ) {
+		if ( '' === $text || ! preg_match( '/dump[- ]off|afwerk|af te werken|afgewerkt|werken af|werkt af|drij[fv]|omschakel|snelle aanval|draaivoet|overtal|ondertal/i', $text ) ) {
 			return $text;
 		}
 		foreach ( self::MAP as [ $re, $to ] ) {

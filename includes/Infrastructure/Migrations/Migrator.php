@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Migrator {
 
-	public const VERSION = 26;
+	public const VERSION = 30;
 
 	public static function maybe_migrate(): void {
 		if ( (int) get_option( 'obc_db_version', 0 ) >= self::VERSION ) {
@@ -58,6 +58,10 @@ final class Migrator {
 			24 => [ self::class, 'v24_videos' ],
 			25 => [ self::class, 'v25_drive_terms' ],
 			26 => [ self::class, 'v26_video_skills' ],
+			27 => [ self::class, 'v27_more_terms' ],
+			28 => [ self::class, 'v28_small_sided_games' ],
+			29 => [ self::class, 'v29_exercise_card' ],
+			30 => [ self::class, 'v30_video_transcript' ],
 		];
 	}
 
@@ -149,6 +153,70 @@ final class Migrator {
 		foreach ( (array) $wpdb->get_results( "SELECT id, skill_id, skill_title FROM {$t} WHERE skill_title IS NOT NULL AND skill_title <> '' AND ( skill_ids IS NULL OR skill_ids = '' )", ARRAY_A ) as $r ) { // phpcs:ignore
 			$wpdb->update( $t, [ 'skill_ids' => (string) (int) $r['skill_id'], 'skill_titles' => wp_json_encode( [ (string) $r['skill_title'] ] ) ], [ 'id' => (int) $r['id'] ] );
 		}
+	}
+
+	/** v30: a transcript and a summary per video (as TC Portaal v80), for search and for Claude's summary. */
+	public static function v30_video_transcript(): void {
+		global $wpdb;
+		$t = $wpdb->prefix . 'obc_videos';
+		if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $t ) ) !== $t ) {
+			return;
+		}
+		$have = (array) $wpdb->get_col( "SHOW COLUMNS FROM {$t}" ); // phpcs:ignore
+		if ( ! in_array( 'transcript', $have, true ) ) {
+			$wpdb->query( "ALTER TABLE {$t} ADD COLUMN transcript mediumtext DEFAULT NULL AFTER chapters" ); // phpcs:ignore
+		}
+		if ( ! in_array( 'summary', $have, true ) ) {
+			$wpdb->query( "ALTER TABLE {$t} ADD COLUMN summary text DEFAULT NULL AFTER transcript" ); // phpcs:ignore
+		}
+	}
+
+	/**
+	 * v29: what an exercise card needs besides the texts (as TC Portaal v76): minutes, material, space, baskets, groups,
+	 * waiting time and an easier and a harder variant, as one JSON object.
+	 */
+	public static function v29_exercise_card(): void {
+		global $wpdb;
+		$t = $wpdb->prefix . 'obc_exercises';
+		if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $t ) ) === $t && ! in_array( 'card', (array) $wpdb->get_col( "SHOW COLUMNS FROM {$t}" ), true ) ) { // phpcs:ignore
+			$wpdb->query( "ALTER TABLE {$t} ADD COLUMN card text DEFAULT NULL AFTER intensity" ); // phpcs:ignore
+		}
+	}
+
+	/**
+	 * v28: small sided games get the fixed tag "Small sided game" (as TC Portaal v70). A copy that matched its fingerprint
+	 * (plan template or central bank) keeps matching, so it keeps following.
+	 */
+	public static function v28_small_sided_games(): void {
+		global $wpdb;
+		$t = $wpdb->prefix . 'obc_exercises';
+		if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $t ) ) !== $t ) {
+			return;
+		}
+		$last = 0;
+		do {
+			$rows = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$t} WHERE id > %d ORDER BY id LIMIT 500", $last ), ARRAY_A ) ?: []; // phpcs:ignore
+			foreach ( $rows as $r ) {
+				$last = (int) $r['id'];
+				$new  = \OBC\Domain\Plans\ExerciseService::ssg_tags( $r['tags'], (string) $r['title'] );
+				if ( $new === $r['tags'] ) {
+					continue;
+				}
+				$u   = [ 'tags' => $new ];
+				$old = \OBC\Domain\Plans\ExerciseService::content_hash( $r );
+				foreach ( [ 'origin_hash', 'central_hash' ] as $h ) {
+					if ( ! empty( $r[ $h ] ) && $old === (string) $r[ $h ] ) {
+						$u[ $h ] = \OBC\Domain\Plans\ExerciseService::content_hash( array_merge( $r, $u ) );
+					}
+				}
+				$wpdb->update( $t, $u, [ 'id' => $last ] );
+			}
+		} while ( count( $rows ) === 500 );
+	}
+
+	/** v27: transitie, fast break, pivotvoet, man-meer- en man-minder-situatie (as TC Portaal v62), in the same places as v23. */
+	public static function v27_more_terms(): void {
+		self::rewrite_terms( [ 'omschakel', 'snelle aanval', 'draaivoet', 'overtal', 'ondertal' ] );
 	}
 
 	/** Applies Terms to the texts that contain one of the fragments (SQL LIKE, % allowed). */
@@ -944,6 +1012,7 @@ final class Migrator {
 				shared tinyint(1) unsigned NOT NULL DEFAULT 1,
 				min_players smallint(5) unsigned DEFAULT NULL,
 				intensity tinyint(3) unsigned DEFAULT NULL,
+				card text DEFAULT NULL,
 				created_by bigint(20) unsigned DEFAULT NULL,
 				updated_by bigint(20) unsigned DEFAULT NULL,
 				created_at datetime NOT NULL,

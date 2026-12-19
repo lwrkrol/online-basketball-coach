@@ -134,6 +134,7 @@ final class VideoService {
 			'skills'     => $skills,
 			'can_post'   => true,
 			'can_pin'    => $this->admin(),
+			'ai'         => \OBC\Domain\Plans\DiagramVision::configured(),
 			'is_central' => (int) $this->ctx->club === $this->central(),
 			'me'         => (int) $this->ctx->user,
 		];
@@ -308,6 +309,20 @@ final class VideoService {
 			usort( $ch, static fn( $a, $b ) => $a['at'] <=> $b['at'] );
 			$out['chapters'] = $ch ? wp_json_encode( $ch ) : null;
 		}
+		if ( array_key_exists( 'transcript', $in ) ) {
+			$tx = self::transcript_text( is_scalar( $in['transcript'] ) ? (string) $in['transcript'] : '' );
+			if ( mb_strlen( $tx ) > self::MAX_TRANSCRIPT ) {
+				throw ApiException::invalid( 'too_long', __( 'Het transcript is te lang.', 'online-basketball-coach' ), [ 'field' => 'transcript' ] );
+			}
+			$out['transcript'] = '' === $tx ? null : $tx;
+		}
+		if ( array_key_exists( 'summary', $in ) ) {
+			$sum = self::clean_summary( is_scalar( $in['summary'] ) ? (string) $in['summary'] : '' );
+			if ( mb_strlen( $sum ) > 8000 ) {
+				throw ApiException::invalid( 'too_long', __( 'De samenvatting is te lang.', 'online-basketball-coach' ), [ 'field' => 'summary' ] );
+			}
+			$out['summary'] = '' === $sum ? null : $sum;
+		}
 		if ( array_key_exists( 'pinned', $in ) ) {
 			if ( ! $this->admin() ) {
 				throw ApiException::forbidden();
@@ -325,6 +340,230 @@ final class VideoService {
 			return array_map( static fn( $i, $t ) => [ $i, (string) $t ], $ids, $titles );
 		}
 		return ! empty( $r['skill_title'] ) ? [ [ (int) $r['skill_id'], (string) $r['skill_title'] ] ] : [];
+	}
+
+	public const MAX_TRANSCRIPT = 150000;
+
+	/**
+	 * A transcript as stored: plain text, or subtitles (SRT or WebVTT) made into one line per caption with its start
+	 * time ("2:31 Kijk eerst naar de verdediger."), repeated lines of rolling captions left out.
+	 */
+	public static function transcript_text( string $raw ): string {
+		$raw = str_replace( [ "\r\n", "\r" ], "\n", $raw );
+		$raw = preg_replace( '/^\xEF\xBB\xBF/', '', $raw );
+		$cue = '/^\s*(?:(\d{1,2}):)?(\d{1,2}):(\d{2})[.,]\d{1,3}\s*-->/';
+		$lines = explode( "\n", $raw );
+		if ( ! array_filter( $lines, static fn( $l ) => preg_match( $cue, $l ) ) ) {
+			$text = trim( sanitize_textarea_field( $raw ) );
+			return (string) preg_replace( "/\n{3,}/", "\n\n", $text );
+		}
+		$out  = [];
+		$at   = null;
+		$buf  = [];
+		$last = '';
+		$flush = static function () use ( &$out, &$at, &$buf, &$last ): void {
+			$t = trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( implode( ' ', $buf ) ) ) );
+			$t = html_entity_decode( $t, ENT_QUOTES, 'UTF-8' );
+			if ( null !== $at && '' !== $t && $t !== $last ) {
+				$out[] = self::clock( $at ) . ' ' . $t;
+				$last  = $t;
+			}
+			$at  = null;
+			$buf = [];
+		};
+		foreach ( $lines as $l ) {
+			if ( preg_match( $cue, $l, $m ) ) {
+				$flush();
+				$at = (int) $m[1] * 3600 + (int) $m[2] * 60 + (int) $m[3];
+			} elseif ( '' === trim( $l ) ) {
+				$flush();
+			} elseif ( null !== $at && ! preg_match( '/^\d+$/', trim( $l ) ) ) {
+				$buf[] = preg_replace( '/<[^>]*>/', '', $l ); // vtt styling such as <c> and <00:00:01.000>
+			}
+		}
+		$flush();
+		return sanitize_textarea_field( implode( "\n", $out ) );
+	}
+
+	/** Tags a summary may have (the editor: bold, italic, lists, subheading). */
+	private const SUMMARY_TAGS = [ 'p' => [], 'br' => [], 'strong' => [], 'b' => [], 'em' => [], 'i' => [], 'u' => [], 'ul' => [], 'ol' => [], 'li' => [], 'h4' => [], 'a' => [ 'href' => [], 'target' => [], 'rel' => [] ] ];
+
+	/**
+	 * A summary as saved: html from the editor is cleaned; plain text (older summaries, the API) stays plain text.
+	 *
+	 * @param string $v Raw value.
+	 */
+	public static function clean_summary( string $v ): string {
+		$v = trim( $v );
+		if ( ! preg_match( '/<[a-z]/i', $v ) ) {
+			return trim( sanitize_textarea_field( $v ) );
+		}
+		$v = force_balance_tags( wp_kses( $v, self::SUMMARY_TAGS ) );
+		$v = trim( preg_replace( '#^(<p>(\s|&nbsp;|<br\s*/?>)*</p>)+|(<p>(\s|&nbsp;|<br\s*/?>)*</p>)+$#', '', $v ) );
+		return '' === trim( wp_strip_all_tags( $v ) ) ? '' : $v;
+	}
+
+	/**
+	 * Claude's answer (light markdown: "## kop", "- punt", "1. punt", **vet**, *schuin*) as html for the summary.
+	 *
+	 * @param string $text Answer.
+	 */
+	public static function summary_html( string $text ): string {
+		$text = trim( preg_replace( '/^```[a-z]*\s*|\s*```$/i', '', trim( $text ) ) );
+		// Claude sometimes answers in html (whole or partly): keep the allowed tags instead of showing them as text.
+		if ( preg_match( '#<(p|ul|ol|li|h[1-6]|div)\b#i', $text ) ) {
+			$text = preg_replace( [ '#<(/?)h[1-6]\b[^>]*>#i', '#>\s+<#' ], [ '<$1h4>', '><' ], $text );
+			return self::clean_summary( preg_replace( '#\*\*(.+?)\*\*#u', '<strong>$1</strong>', $text ) );
+		}
+		$inline = static function ( string $t ): string {
+			$t = wp_kses( trim( $t ), [ 'strong' => [], 'b' => [], 'em' => [], 'i' => [], 'u' => [], 'br' => [] ] ); // inline tags stay, the rest goes
+			$t = preg_replace( '/\*\*(.+?)\*\*/u', '<strong>$1</strong>', $t );
+			return preg_replace( '/(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])/u', '<em>$1</em>', $t );
+		};
+		$out  = '';
+		$list = '';
+		$para = [];
+		$flush = static function () use ( &$out, &$list, &$para ) {
+			if ( $para ) {
+				$out .= '<p>' . implode( '<br>', $para ) . '</p>';
+				$para = [];
+			}
+			if ( '' !== $list ) {
+				$out .= '</' . $list . '>';
+				$list = '';
+			}
+		};
+		foreach ( preg_split( '/\R/u', str_replace( "\r", '', $text ) ) as $line ) {
+			if ( '' === trim( $line ) ) {
+				$flush();
+				continue;
+			}
+			if ( preg_match( '/^\s*#{1,6}\s+(.+)$/u', $line, $m ) ) {
+				$flush();
+				$out .= '<h4>' . $inline( trim( $m[1], " *\t" ) ) . '</h4>';
+				continue;
+			}
+			$kind = preg_match( '/^\s*[-•*]\s+(.+)$/u', $line, $m ) ? 'ul' : ( preg_match( '/^\s*\d+[.)]\s+(.+)$/u', $line, $m ) ? 'ol' : '' );
+			if ( '' !== $kind ) {
+				if ( $para ) {
+					$out .= '<p>' . implode( '<br>', $para ) . '</p>';
+					$para = [];
+				}
+				if ( $list !== $kind ) {
+					if ( '' !== $list ) {
+						$out .= '</' . $list . '>';
+					}
+					$out .= '<' . $kind . '>';
+					$list = $kind;
+				}
+				$out .= '<li>' . $inline( $m[1] ) . '</li>';
+				continue;
+			}
+			if ( '' !== $list ) {
+				$out .= '</' . $list . '>';
+				$list = '';
+			}
+			$para[] = $inline( $line );
+		}
+		$flush();
+		return self::clean_summary( $out );
+	}
+
+	/** A saved summary for the app; one with escaped tags (1.16.2, Claude answered in html) is shown as html again. */
+	private static function summary_out( string $v ): string {
+		if ( ! preg_match( '#&lt;/?(p|ul|ol|li|h[1-6]|strong|em|b|i|u|br)\s*/?&gt;#i', $v ) ) {
+			return $v;
+		}
+		$v = preg_replace( '#&lt;(/?)h[1-6]\s*&gt;#i', '<$1h4>', $v );
+		$v = preg_replace( '#&lt;(/?)(p|ul|ol|li|strong|em|b|i|u|br)\s*/?&gt;#i', '<$1$2>', $v );
+		$v = preg_replace( '#<p>\s*(<(?:p|ul|ol|h4)>)#i', '$1', $v ); // a block that ended up inside a paragraph
+		$v = preg_replace( '#(</(?:p|ul|ol|h4)>)\s*</p>#i', '$1', $v );
+		return self::clean_summary( $v );
+	}
+
+	/** GET videos/zoek?q=: ids of the videos you see whose transcript or summary has every word. */
+	public function search( array $q ): array {
+		$this->need_view();
+		$words = array_filter( preg_split( '/\s+/', mb_strtolower( trim( (string) ( $q['q'] ?? '' ) ) ) ) ?: [], static fn( $w ) => mb_strlen( $w ) > 1 );
+		if ( ! $words ) {
+			return [ 'ids' => [] ];
+		}
+		global $wpdb;
+		$ids = [];
+		foreach ( (array) $wpdb->get_results( 'SELECT id, club_id, visibility, transcript, summary FROM ' . self::table() . " WHERE transcript IS NOT NULL OR summary IS NOT NULL", ARRAY_A ) as $r ) { // phpcs:ignore
+			$hay = mb_strtolower( (string) $r['transcript'] . ' ' . wp_strip_all_tags( (string) $r['summary'] ) );
+			if ( $this->sees( $r ) && ! array_filter( $words, static fn( $w ) => false === mb_strpos( $hay, $w ) ) ) {
+				$ids[] = (int) $r['id'];
+			}
+		}
+		return [ 'ids' => $ids ];
+	}
+
+	public const DAILY_SUMMARIES = 30;
+
+	/**
+	 * POST videos/{id}/samenvatting: Claude writes a summary from the transcript (the poster or the site administrator); it is saved
+	 * as the video's summary, which they can change afterwards.
+	 */
+	public function summarize( int $id ): array {
+		$r = $this->row( $id );
+		if ( ! $this->may_edit( $r ) ) {
+			throw ApiException::forbidden();
+		}
+		$tx = trim( (string) $r['transcript'] );
+		if ( '' === $tx ) {
+			throw ApiException::invalid( 'no_transcript', __( 'Voeg eerst een transcript toe.', 'online-basketball-coach' ) );
+		}
+		if ( ! \OBC\Domain\Plans\DiagramVision::configured() ) {
+			throw ApiException::invalid( 'ai_off', __( 'Samenvatten staat niet aan: de sitebeheerder zet hiervoor een API-sleutel onder Basketball Coach in wp-admin.', 'online-basketball-coach' ) );
+		}
+		$key   = 'obc_video_sum_' . (int) $this->ctx->club . '_' . gmdate( 'Ymd' );
+		$count = (int) get_transient( $key );
+		if ( $count >= self::DAILY_SUMMARIES ) {
+			/* translators: %d: maximum per day */
+			throw ApiException::invalid( 'ai_limit', sprintf( __( 'Maximaal %d samenvattingen per dag. Probeer het morgen opnieuw.', 'online-basketball-coach' ), self::DAILY_SUMMARIES ) );
+		}
+		set_transient( $key, $count + 1, DAY_IN_SECONDS );
+		$prompt = "Je schrijft voor basketbalcoaches, ook jonge en beginnende coaches. Hieronder staat het transcript van de video \"" . $r['title'] . "\".\n\n"
+			. "Schrijf in gewoon Nederlands een samenvatting van hoogstens 200 woorden, in deze opbouw:\n- eerst in één of twee zinnen waar de video over gaat;\n- dan de regel \"## Belangrijkste punten\" met daaronder de punten voor de training als korte regels die met \"- \" beginnen; zet het kernwoord van elk punt tussen ** (vet);\n- dan de regel \"## Mee naar de training\" met één of twee zinnen over hoe je het in een training gebruikt.\nGebruik deze termen: finishen (niet afwerken), transitie (niet omschakeling), fast break, pivotvoet, het screen, Dish-pass, druk op de bal, spacing, Help & Recover. Geen inleiding of afsluiting, alleen de samenvatting. Schrijf gewone tekst met deze tekens, geen html-codes.\n\n"
+			. "Transcript:\n" . mb_substr( $tx, 0, 60000 );
+		$res = wp_remote_post(
+			'https://api.anthropic.com/v1/messages',
+			[
+				'timeout' => 150,
+				'headers' => [ 'x-api-key' => \OBC\Domain\Plans\DiagramVision::key(), 'anthropic-version' => '2023-06-01', 'content-type' => 'application/json' ],
+				'body'    => wp_json_encode(
+					[
+						'model'      => \OBC\Domain\Plans\DiagramVision::model(),
+						'max_tokens' => 6000,
+						'messages'   => [ [ 'role' => 'user', 'content' => $prompt ] ],
+					]
+				),
+			]
+		);
+		if ( is_wp_error( $res ) ) {
+			error_log( '[online-basketball-coach] anthropic: ' . $res->get_error_message() ); // phpcs:ignore
+			throw ApiException::invalid( 'ai_unreachable', __( 'Samenvatten is nu niet bereikbaar. Probeer het over een paar minuten opnieuw.', 'online-basketball-coach' ) );
+		}
+		$code = (int) wp_remote_retrieve_response_code( $res );
+		$body = json_decode( (string) wp_remote_retrieve_body( $res ), true );
+		$text = '';
+		foreach ( (array) ( is_array( $body ) ? ( $body['content'] ?? [] ) : [] ) as $part ) {
+			if ( 'text' === ( $part['type'] ?? '' ) ) {
+				$text .= (string) $part['text'];
+			}
+		}
+		$text = self::summary_html( \OBC\Domain\Plans\Terms::apply( $text ) );
+		if ( $code >= 400 ) {
+			error_log( '[online-basketball-coach] anthropic ' . $code . ': ' . substr( (string) wp_remote_retrieve_body( $res ), 0, 500 ) ); // phpcs:ignore
+			throw ApiException::invalid( 'ai_error', \OBC\Domain\Plans\DiagramVision::api_message( $code, (string) wp_remote_retrieve_body( $res ), __( 'Het samenvatten is niet gelukt. Probeer het opnieuw of schrijf de samenvatting zelf.', 'online-basketball-coach' ) ) );
+		}
+		if ( '' === $text ) {
+			throw ApiException::invalid( 'ai_error', __( 'Claude gaf geen samenvatting terug. Probeer het opnieuw of schrijf de samenvatting zelf.', 'online-basketball-coach' ) );
+		}
+		Repository::for( 'videos', (int) $r['club_id'] )->update( $id, [ 'summary' => mb_substr( $text, 0, 8000 ) ] );
+		AuditLogger::log( $this->ctx->club, 'video.summarized', 'video', $id );
+		return $this->get( $id ) + [ 'notice' => __( 'Samenvatting gemaakt. Lees hem na en pas hem zo nodig aan.', 'online-basketball-coach' ) ];
 	}
 
 	/** 150 => "2:30", 3725 => "1:02:05". */
@@ -412,8 +651,11 @@ final class VideoService {
 		];
 		if ( $full ) {
 			$out['notes']    = (string) $r['notes'];
-			$out['chapters'] = json_decode( (string) $r['chapters'], true ) ?: [];
+			$out['chapters']   = json_decode( (string) $r['chapters'], true ) ?: [];
+			$out['transcript'] = (string) $r['transcript'];
 		}
+		$out['summary']        = self::summary_out( (string) $r['summary'] );
+		$out['has_transcript'] = '' !== trim( (string) $r['transcript'] );
 		return $out;
 	}
 

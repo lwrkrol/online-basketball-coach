@@ -88,7 +88,7 @@ final class ExerciseTranslator {
 		$body = json_decode( (string) wp_remote_retrieve_body( $res ), true );
 		if ( $code >= 400 || ! is_array( $body ) ) {
 			error_log( '[obc] anthropic translate ' . $code . ': ' . substr( (string) wp_remote_retrieve_body( $res ), 0, 500 ) ); // phpcs:ignore
-			throw ApiException::invalid( 'ai_error', 401 === $code ? __( 'De API-sleutel klopt niet. Neem contact op met de sitebeheerder.', 'online-basketball-coach' ) : __( 'Vertalen is niet gelukt. Probeer het opnieuw.', 'online-basketball-coach' ) );
+			throw ApiException::invalid( 'ai_error', DiagramVision::api_message( $code, (string) wp_remote_retrieve_body( $res ), __( 'Vertalen is niet gelukt. Probeer het opnieuw.', 'online-basketball-coach' ) ) );
 		}
 		$text = '';
 		foreach ( (array) ( $body['content'] ?? [] ) as $part ) {
@@ -140,7 +140,7 @@ Rules:
 - Write the way a Dutch basketball coach talks to coaches: short, concrete and natural, not word for word. Address players and coaches as "je" / "hij" like a coaching sheet does.
 - Keep the HTML exactly: the same tags (<p>, <ul>, <ol>, <li>, <strong>, <em>, <br>, <h3>) around the translated text. Do not add or remove paragraphs or list items. "Opstelling:" and "Zo gaat het:" stay as they are.
 - Keep the English basketball terms Dutch coaches use: wing, corner, top, helpside, weakside, close-out, drive, kick-out pass, cut, backdoor, screen, pick-and-roll, box-out, fastbreak, outlet pass, rebound, lay-up, floater, hook shot, jumpshot, crossover, pivot, shell drill, lane.
-- Use these Dutch terms: schot, schutter, aanval, verdediging, verdediger, aanvaller, bucket (not paint), achterlijn (not baseline), zijlijn, middenlijn, balverlies (not turnover), transitie (not omschakeling), man-meer-situatie / man-minder-situatie (not overtal / ondertal), halve veld / hele veld, verdedigende rebound, aanvallende rebound, vrije worp, vrijeworplijn, elleboog, het screen, Dish-pass (not dump-off pass), finishen / de finish (not afwerken / afwerking), "een drive maken". Players in numbers: 1-tegen-1, 3-tegen-2, 5-tegen-5.
+- Use these Dutch terms: schot, schutter, aanval, verdediging, verdediger, aanvaller, bucket (not paint), achterlijn (not baseline), zijlijn, middenlijn, balverlies (not turnover), transitie (not omschakeling), transitie naar aanval / transitie naar verdediging, fast break (not snelle aanval), man-meer-situatie / man-minder-situatie (not overtal / ondertal), uitboxen (box-out), Help & Recover, druk op de bal, opvullen (filling a spot after a pass), stance, triple threat, pivoteren / pivotvoet (not draaivoet), spacing, help (help defense), switch, halve veld / hele veld, verdedigende rebound, aanvallende rebound, vrije worp, vrijeworplijn, elleboog, het screen, Dish-pass (not dump-off pass), finishen / de finish (not afwerken / afwerking), "een drive maken". Players in numbers: 1-tegen-1, 3-tegen-2, 5-tegen-5.
 - The title: a short Dutch name; keep a recognisable original drill name (such as "Mikan drill", "Shell drill") as it is.
 - Leave names of people, numbers, letters and player labels (1, 2, X1, C) unchanged. A text that is already Dutch stays as it is; an empty text stays empty.
 - Do not add explanations or content that is not in the original.

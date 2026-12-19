@@ -115,7 +115,7 @@ final class Repository {
 			'ts'       => [ 'created_at', 'updated_at' ],
 		],
 		'exercises'            => [
-			'writable' => [ 'title', 'tags', 'phase', 'goal', 'description', 'variation', 'question', 'coaching', 'effect', 'skill_ids', 'category_ids', 'media', 'diagrams', 'shared', 'min_players', 'intensity', 'created_by', 'updated_by', 'origin_plan_id', 'origin_hash', 'lrn_skills', 'lrn_ages', 'lrn_mode' ],
+			'writable' => [ 'title', 'tags', 'phase', 'goal', 'description', 'variation', 'question', 'coaching', 'effect', 'skill_ids', 'category_ids', 'media', 'diagrams', 'shared', 'min_players', 'intensity', 'card', 'created_by', 'updated_by', 'origin_plan_id', 'origin_hash', 'lrn_skills', 'lrn_ages', 'lrn_mode' ],
 			'filters'  => [ 'phase', 'origin_plan_id' ],
 			'sort'     => [ 'title', 'id' ],
 			'ts'       => [ 'created_at', 'updated_at' ],
@@ -145,7 +145,7 @@ final class Repository {
 			'ts'       => [ 'created_at', 'updated_at' ],
 		],
 		'videos'               => [
-			'writable' => [ 'topic', 'title', 'url', 'notes', 'chapters', 'skill_id', 'skill_title', 'skill_ids', 'skill_titles', 'category_codes', 'visibility', 'pinned', 'created_by' ],
+			'writable' => [ 'topic', 'title', 'url', 'notes', 'chapters', 'skill_id', 'skill_title', 'skill_ids', 'skill_titles', 'category_codes', 'visibility', 'pinned', 'transcript', 'summary', 'created_by' ],
 			'filters'  => [ 'topic', 'created_by' ],
 			'sort'     => [ 'id' ],
 			'ts'       => [ 'created_at', 'updated_at' ],
