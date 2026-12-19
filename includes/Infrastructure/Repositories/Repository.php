@@ -68,9 +68,21 @@ final class Repository {
 			'ts'       => [ 'created_at', 'updated_at' ],
 		],
 		'season_goals'         => [
-			'writable' => [ 'season_id', 'category_id', 'goal_code', 'block', 'sort' ],
+			'writable' => [ 'season_id', 'category_id', 'goal_code', 'block', 'sort', 'role' ],
 			'filters'  => [ 'season_id', 'category_id', 'block', 'goal_code' ],
 			'sort'     => [ 'sort', 'id' ],
+			'ts'       => [ 'created_at', 'updated_at' ],
+		],
+		'season_evals'         => [
+			'writable' => [ 'season_id', 'team_id', 'block', 'goal_code', 'seen_ex', 'seen_form', 'seen_match', 'more_time', 'note', 'updated_by' ],
+			'filters'  => [ 'season_id', 'team_id', 'block', 'goal_code' ],
+			'sort'     => [ 'id' ],
+			'ts'       => [ 'created_at', 'updated_at' ],
+		],
+		'season_handovers'     => [
+			'writable' => [ 'season_id', 'team_id', 'mentaal', 'toegewijd', 'note', 'updated_by' ],
+			'filters'  => [ 'season_id', 'team_id' ],
+			'sort'     => [ 'id' ],
 			'ts'       => [ 'created_at', 'updated_at' ],
 		],
 		'season_skills'        => [

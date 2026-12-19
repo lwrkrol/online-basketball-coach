@@ -24,6 +24,7 @@ final class SeasonPlanService {
 
 	public const WEEKS  = 10;
 	public const BLOCKS = 4;
+	public const GOAL_ROLES = [ 'accent', 'doorlopend', 'herhaling' ];
 
 	/** Block names of the first Masterplan template; seasons that still have them get the names of the Masterplan text. */
 	private const OLD_THEMES = [ 'Fundament & Oriëntatie', 'Intensivering & Decision-Making', 'Wedstrijdtoepassing & Peakfase', 'Competitie & Consolidatie' ];
@@ -743,15 +744,321 @@ final class SeasonPlanService {
 			$notes[] = [ 'week' => $n['week'], 'note' => (string) $n['note'], 'by' => $u ? $u->display_name : null, 'at' => $n['updated_at'] ];
 		}
 		$items = array_map( static fn( $it ) => $it + [ 'done' => $marks[ $it['id'] ] ?? null ], $this->items( $sid, (int) $team['category_id'] ) );
+		$goals = \OBC\Domain\Leerlijn\Leerlijn::enabled() ? $this->goal_items( $sid, (int) $team['category_id'], true, true ) : [];
+		$age   = $cat ? self::lrn_age( (string) $cat['code'] ) : null;
 		return $base + [
 			'team'     => [ 'id' => $tid, 'name' => $team['name'], 'category' => $cat ? $cat['name'] : null ],
 			'items'    => $items,
-			'goals'    => \OBC\Domain\Leerlijn\Leerlijn::enabled() ? $this->goal_items( $sid, (int) $team['category_id'] ) : [],
-			'age'      => $cat ? self::lrn_age( (string) $cat['code'] ) : null,
+			'goals'    => $goals,
+			'moments'  => (object) \OBC\Domain\Leerlijn\Moments::per_block( (int) $this->ctx->club, $age, $goals ),
+			'coach'    => $goals ? \OBC\Domain\Leerlijn\CoachCard::texts( $age ) : null,
+			'evals'    => (object) ( $goals ? $this->evals( $sid, $tid ) : [] ),
+			'treated'  => (object) ( $goals ? $this->treated( $sid, $tid, $age, $blocks ) : [] ),
+			'can_plan' => $this->edits() && 'closed' !== $s['status'],
+			'age'      => $age,
 			'notes'    => $notes,
 			'can_mark' => $this->may_mark( $tid ) && 'closed' !== $s['status'],
 			'pdf_url'  => $this->pdf_url( [ 'season_id' => $sid, 'team_id' => $tid ] ),
 		] + $extra;
+	}
+
+	/* ---------- block evaluation ---------- */
+
+	public const EVAL_FLAGS = [ 'ex' => 'seen_ex', 'form' => 'seen_form', 'match' => 'seen_match', 'more' => 'more_time' ];
+
+	/** The block evaluation of a team: ["2:L008" => {ex, form, match, more, note, by, at}]. */
+	private function evals( int $sid, int $tid ): array {
+		$out = [];
+		foreach ( $this->ctx->repo( 'season_evals' )->all( [ 'season_id' => $sid, 'team_id' => $tid ] ) as $r ) {
+			$out[ (int) $r['block'] . ':' . $r['goal_code'] ] = self::eval_row( $r );
+		}
+		return $out;
+	}
+
+	private static function eval_row( array $r ): array {
+		$u   = ! empty( $r['updated_by'] ) ? get_userdata( (int) $r['updated_by'] ) : null;
+		$out = [];
+		foreach ( self::EVAL_FLAGS as $k => $col ) {
+			$out[ $k ] = (bool) (int) $r[ $col ];
+		}
+		return $out + [ 'note' => (string) ( $r['note'] ?? '' ), 'by' => $u ? $u->display_name : null, 'at' => $r['updated_at'] ];
+	}
+
+	/**
+	 * How often each learning goal was treated in a given training of the team within each block (by date):
+	 * ["2:L008" => 3]. A training outside every block does not count.
+	 */
+	private function treated( int $sid, int $tid, ?string $age, array $blocks ): array {
+		$out = [];
+		foreach ( $this->given_by_team( $sid, $tid )[ $tid ] ?? [] as $r ) {
+			$d  = substr( (string) $r['date'], 0, 10 );
+			$no = 0;
+			foreach ( $blocks as $b ) {
+				if ( $b['from'] && $b['from'] <= $d && $d <= $b['to'] ) {
+					$no = (int) $b['no'];
+					break;
+				}
+			}
+			if ( ! $no ) {
+				continue;
+			}
+			foreach ( array_keys( \OBC\Domain\Leerlijn\Trained::of_training( $r, $age ) ) as $c ) {
+				$out[ $no . ':' . $c ] = ( $out[ $no . ':' . $c ] ?? 0 ) + 1;
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * PUT season-plan/team/{id}/evaluation {block, goal, ex?, form?, match?, more?, note?}: the trainer's evaluation of
+	 * a learning goal in a block (planned or doorlopend there). Only the fields sent change; all empty removes the row.
+	 */
+	public function set_evaluation( int $tid, array $in ): array {
+		$this->need_available();
+		$t     = $this->team_for_write( $tid );
+		$sid   = (int) $t['season_id'];
+		$block = Input::int( $in, 'block' );
+		$goal  = strtoupper( Input::str( $in, 'goal', 8 ) );
+		$in_block = $block && array_filter( $this->goal_items( $sid, (int) $t['category_id'], false, true ), static fn( $g ) => $g['block'] === $block && $g['goal'] === $goal );
+		if ( ! $in_block ) {
+			throw ApiException::not_found();
+		}
+		$repo  = $this->ctx->repo( 'season_evals' );
+		$where = [ 'season_id' => $sid, 'team_id' => $tid, 'block' => $block, 'goal_code' => $goal ];
+		$row   = current( $repo->all( $where ) ) ?: null;
+		$data  = [];
+		foreach ( self::EVAL_FLAGS as $k => $col ) {
+			$data[ $col ] = array_key_exists( $k, $in ) ? ( in_array( $in[ $k ], [ false, 0, '0', 'false', '', null ], true ) ? 0 : 1 ) : (int) ( $row[ $col ] ?? 0 );
+		}
+		$data['note'] = array_key_exists( 'note', $in ) ? Input::text( $in, 'note', 400 ) : (string) ( $row['note'] ?? '' );
+		$empty = ! array_filter( array_intersect_key( $data, array_flip( self::EVAL_FLAGS ) ) ) && '' === trim( $data['note'] );
+		if ( $row && $empty ) {
+			$repo->delete( (int) $row['id'] );
+		} elseif ( $row ) {
+			$repo->update( (int) $row['id'], $data + [ 'updated_by' => $this->ctx->user ?: null ] );
+		} elseif ( ! $empty ) {
+			$repo->insert( $where + $data + [ 'updated_by' => $this->ctx->user ?: null ] );
+		}
+		return $this->team( [ 'season_id' => $sid, 'team_id' => $tid ] );
+	}
+
+	/**
+	 * POST season-plan/team/{id}/herhaling {block, goal}: the goal needs extra time, so it comes back as Herhaling in
+	 * the next block of the planning of the team's age category (added, or a plain goal there gets the role).
+	 */
+	public function repeat_next( int $tid, array $in ): array {
+		$this->need_available();
+		$this->need_edit();
+		$t     = $this->ctx->repo( 'teams' )->get( $tid );
+		$s     = SeasonService::assert_writable( $this->ctx, (int) $t['season_id'] );
+		$sid   = (int) $s['id'];
+		$cid   = (int) $t['category_id'];
+		$block = $this->block_no( $s, Input::int( $in, 'block' ) );
+		$goal  = strtoupper( Input::str( $in, 'goal', 8 ) );
+		if ( $block >= (int) $this->settings( $s )['blocks'] ) {
+			throw ApiException::invalid( 'last_block', __( 'Dit is het laatste blok van het seizoen.', 'online-basketball-coach' ) );
+		}
+		if ( ! $cid || ! isset( \OBC\Domain\Leerlijn\Leerlijn::goals()[ $goal ] ) ) {
+			throw ApiException::not_found();
+		}
+		$repo = $this->ctx->repo( 'season_goals' );
+		$row  = current( $repo->all( [ 'season_id' => $sid, 'category_id' => $cid, 'block' => $block + 1, 'goal_code' => $goal ] ) ) ?: null;
+		if ( ! $row ) {
+			$sort = count( $repo->all( [ 'season_id' => $sid, 'category_id' => $cid, 'block' => $block + 1 ] ) ) + 1;
+			$id   = $repo->insert( [ 'season_id' => $sid, 'category_id' => $cid, 'block' => $block + 1, 'goal_code' => $goal, 'sort' => $sort, 'role' => 'herhaling' ] );
+		} elseif ( '' === self::role( $row ) ) {
+			$id = (int) $row['id'];
+			$repo->update( $id, [ 'role' => 'herhaling' ] );
+		} else {
+			$id = (int) $row['id'];
+		}
+		AuditLogger::log( $this->ctx->club, 'season_plan.goal_repeated', 'season_goal', $id, [ 'goal' => $goal, 'block' => $block + 1 ] );
+		return $this->team( [ 'season_id' => $sid, 'team_id' => $tid ] );
+	}
+
+	/* ---------- handover (fase 9) ---------- */
+
+	public const HANDOVER_MAX = 2000;
+
+	/**
+	 * The handover of a team: per pillar the learning goals of the season with how far the team got (from the block
+	 * evaluation and the trainings), the goals that are still open, what is new in the next age, and the texts of the
+	 * trainer. status: match (seen in a match), form, ex, treated (only trained), open, later (block not started); more: the last evaluation asked
+	 * for extra time.
+	 */
+	public function handover_of( array $team, array $blocks ): array {
+		$sid   = (int) $team['season_id'];
+		$tid   = (int) $team['id'];
+		$age   = $this->cat_age( (int) $team['category_id'] );
+		$items = $this->goal_items( $sid, (int) $team['category_id'] );
+		$ev    = $this->evals( $sid, $tid );
+		$tr    = $this->treated( $sid, $tid, $age, $blocks );
+		$today = current_time( 'Y-m-d' );
+		$start = array_column( array_filter( $blocks, static fn( $b ) => $b['from'] && $b['from'] <= $today ), 'no' );
+		$goals = [];
+		foreach ( $items as $g ) {
+			$c          = $g['goal'];
+			$goals[ $c ] ??= [ 'goal' => $c, 'name' => $g['name'], 'theme' => $g['theme'], 'blocks' => [], 'treated' => 0, 'ex' => false, 'form' => false, 'match' => false, 'more' => false, 'notes' => [] ];
+			$goals[ $c ]['blocks'][] = $g['block'];
+		}
+		$last = [];
+		foreach ( $ev as $k => $e ) {
+			[ $b, $c ] = explode( ':', $k, 2 );
+			if ( ! isset( $goals[ $c ] ) ) {
+				continue;
+			}
+			foreach ( [ 'ex', 'form', 'match' ] as $f ) {
+				$goals[ $c ][ $f ] = $goals[ $c ][ $f ] || $e[ $f ];
+			}
+			if ( '' !== $e['note'] ) {
+				$goals[ $c ]['notes'][] = $e['note'];
+			}
+			if ( (int) $b >= ( $last[ $c ] ?? 0 ) ) {
+				$last[ $c ]            = (int) $b;
+				$goals[ $c ]['more'] = $e['more'];
+			}
+		}
+		foreach ( $tr as $k => $n ) {
+			$c = explode( ':', $k, 2 )[1];
+			if ( isset( $goals[ $c ] ) ) {
+				$goals[ $c ]['treated'] += $n;
+			}
+		}
+		$pillars = [];
+		foreach ( \OBC\Domain\Leerlijn\Pillars::all() as $p ) {
+			$pillars[ $p['key'] ] = $p + [ 'goals' => [] ];
+		}
+		$open = [];
+		foreach ( $goals as $g ) {
+			$g['status'] = $g['match'] ? 'match' : ( $g['form'] ? 'form' : ( $g['ex'] ? 'ex' : ( $g['treated'] ? 'treated' : 'open' ) ) );
+			$g['blocks'] = array_values( array_unique( $g['blocks'] ) );
+			$started     = (bool) array_intersect( $g['blocks'], $start );
+			if ( ! $started && 'open' === $g['status'] ) {
+				$g['status'] = 'later'; // its block has not started yet
+			}
+			if ( $started && ( $g['more'] || 'open' === $g['status'] ) ) {
+				$open[] = [ 'goal' => $g['goal'], 'name' => $g['name'], 'more' => $g['more'], 'status' => $g['status'] ];
+			}
+			$pillars[ \OBC\Domain\Leerlijn\Pillars::of_theme( (string) $g['theme'] ) ]['goals'][] = $g;
+		}
+		// The next age of the leerlijn and the goals that start there (no phase in this age yet).
+		$ages = \OBC\Domain\Leerlijn\Dataset::AGES;
+		$i    = $age ? array_search( $age, $ages, true ) : false;
+		$next = false !== $i && isset( $ages[ $i + 1 ] ) ? $ages[ $i + 1 ] : null;
+		$new  = [];
+		if ( $next ) {
+			foreach ( \OBC\Domain\Leerlijn\Leerlijn::current()['data']['goals'] ?? [] as $g ) {
+				if ( ! empty( $g['ages'][ $next ] ) && empty( $g['ages'][ $age ] ) ) {
+					$new[] = [ 'goal' => $g['code'], 'name' => $g['name'], 'phase' => $g['ages'][ $next ] ];
+				}
+			}
+		}
+		$row = current( $this->ctx->repo( 'season_handovers' )->all( [ 'season_id' => $sid, 'team_id' => $tid ] ) ) ?: [];
+		$u   = ! empty( $row['updated_by'] ) ? get_userdata( (int) $row['updated_by'] ) : null;
+		return [
+			'team'    => [ 'id' => $tid, 'name' => (string) $team['name'] ],
+			'age'     => $age,
+			'next'    => $next,
+			'pillars' => array_values( $pillars ),
+			'open'    => $open,
+			'new'     => $new,
+			'texts'   => [ 'mentaal' => (string) ( $row['mentaal'] ?? '' ), 'toegewijd' => (string) ( $row['toegewijd'] ?? '' ), 'note' => (string) ( $row['note'] ?? '' ) ],
+			'by'      => $u ? $u->display_name : null,
+			'at'      => $row['updated_at'] ?? null,
+		];
+	}
+
+	/** GET season-plan/team/{id}/overdracht: the handover of one team (trainers of the team and the TC). */
+	public function handover( int $tid ): array {
+		$this->need_available();
+		$t = $this->ctx->repo( 'teams' )->get( $tid );
+		if ( ! $this->may_mark( $tid ) && ! $this->ctx->can( 'team.read' ) && ! $this->edits() ) {
+			throw ApiException::forbidden();
+		}
+		$s = $this->season( (int) $t['season_id'] );
+		[ , , $blocks ] = $this->frame( $s );
+		return $this->handover_of( $t, $blocks ) + [ 'season' => SeasonService::present( $s ), 'can_edit' => $this->may_mark( $tid ) && 'closed' !== $s['status'] ];
+	}
+
+	/**
+	 * GET season-plan/team/{id}/voorbeeldtraining {block?}: the example trainings of a block for this team (fase 7),
+	 * one per training day in the schedule, as long as that session; about the goals of the block, accents first. Without a block: the current one (else the first with goals).
+	 */
+	public function example_training( int $tid, array $q ): array {
+		$this->need_available();
+		$t = $this->ctx->repo( 'teams' )->get( $tid );
+		if ( ! $this->may_mark( $tid ) && ! $this->ctx->can( 'team.read' ) && ! $this->edits() ) {
+			throw ApiException::forbidden();
+		}
+		$s   = $this->season( (int) $t['season_id'] );
+		$sid = (int) $s['id'];
+		$cid = (int) $t['category_id'];
+		[ , , $blocks ] = $this->frame( $s );
+		$goals = \OBC\Domain\Leerlijn\Leerlijn::enabled() && $cid ? $this->goal_items( $sid, $cid, true, true ) : [];
+		$with  = array_values( array_unique( array_column( array_filter( $goals, static fn( $g ) => empty( $g['from'] ) ), 'block' ) ) );
+		$today = current_time( 'Y-m-d' );
+		$no    = Input::int( $q, 'block' );
+		if ( ! $no ) {
+			foreach ( $blocks as $b ) {
+				if ( $b['from'] && $b['from'] <= $today && $today <= $b['to'] ) {
+					$no = (int) $b['no'];
+				}
+			}
+			$no = in_array( $no, $with, true ) ? $no : ( $with ? min( $with ) : 0 );
+		}
+		$block = current( array_filter( $blocks, static fn( $b ) => (int) $b['no'] === $no ) ) ?: null;
+		$age   = $this->cat_age( $cid );
+		$base  = [ 'team' => [ 'id' => $tid, 'name' => (string) $t['name'] ], 'block' => $block, 'blocks' => $with, 'age' => $age, 'can_take' => $this->may_mark( $tid ) && 'closed' !== $s['status'], 'trainings' => [] ];
+		$mine  = array_values( array_filter( $goals, static fn( $g ) => (int) $g['block'] === $no ) );
+		if ( ! $block || ! $mine ) {
+			return $base;
+		}
+
+		// Training days of the team: one per weekday, the main schedule first.
+		$days = [];
+		$ses  = $this->ctx->repo( 'team_sessions' )->all( [ 'team_id' => $tid ] );
+		usort( $ses, static fn( $a, $b ) => [ 'hall' === ( $a['schedule'] ?? '' ), (int) $a['weekday'], $a['start_time'] ] <=> [ 'hall' === ( $b['schedule'] ?? '' ), (int) $b['weekday'], $b['start_time'] ] );
+		foreach ( $ses as $x ) {
+			$days[ (int) $x['weekday'] ] ??= [ 'weekday' => (int) $x['weekday'], 'from' => substr( (string) $x['start_time'], 0, 5 ), 'to' => substr( (string) $x['end_time'], 0, 5 ) ];
+		}
+		ksort( $days );
+		$days = array_slice( array_values( $days ), 0, 4 ) ?: [ [ 'weekday' => null, 'from' => null, 'to' => null ] ];
+
+		$moments = \OBC\Domain\Leerlijn\Moments::per_block( (int) $this->ctx->club, $age, $goals )[ $no ] ?? null;
+		$maker   = new ExampleTraining( $this->ctx );
+		$start   = max( $today, (string) $block['from'] );
+		foreach ( $days as $i => $d ) {
+			$min = $d['from'] ? ExampleTraining::span( $d['from'], $d['to'] ) : 0;
+			$tr  = $maker->build( $mine, $age, $cid, $min ?: ExampleTraining::default_minutes( $age ), $i, null, $moments );
+			if ( $tr ) {
+				$date = null;
+				if ( $d['weekday'] ) { // the first date on this weekday from the start of the block (or today)
+					$ts   = strtotime( $start . ' 12:00:00' );
+					$date = gmdate( 'Y-m-d', $ts + ( ( $d['weekday'] - (int) gmdate( 'N', $ts ) + 7 ) % 7 ) * DAY_IN_SECONDS );
+				}
+				$base['trainings'][] = $d + [ 'day' => $i, 'date' => $date ] + $tr;
+			}
+		}
+		return $base;
+	}
+
+	/** PUT season-plan/team/{id}/overdracht {mentaal?, toegewijd?, note?}: the texts of the trainer. */
+	public function set_handover( int $tid, array $in ): array {
+		$this->need_available();
+		$t    = $this->team_for_write( $tid );
+		$repo = $this->ctx->repo( 'season_handovers' );
+		$row  = current( $repo->all( [ 'season_id' => (int) $t['season_id'], 'team_id' => $tid ] ) ) ?: null;
+		$data = [];
+		foreach ( [ 'mentaal', 'toegewijd', 'note' ] as $k ) {
+			$data[ $k ] = array_key_exists( $k, $in ) ? Input::text( $in, $k, self::HANDOVER_MAX ) : (string) ( $row[ $k ] ?? '' );
+		}
+		$data['updated_by'] = $this->ctx->user ?: null;
+		if ( $row ) {
+			$repo->update( (int) $row['id'], $data );
+		} else {
+			$repo->insert( [ 'season_id' => (int) $t['season_id'], 'team_id' => $tid ] + $data );
+		}
+		return $this->handover( $tid );
 	}
 
 	private function team_for_write( int $tid ): array {
@@ -1003,17 +1310,59 @@ final class SeasonPlanService {
 	}
 
 	/** Goals planned for a category: [id, block, sort, goal, name, theme, phase]. */
-	private function goal_items( int $sid, int $cid ): array {
+	public function goal_items( int $sid, int $cid, bool $skills = false, bool $carry = false ): array {
 		$age   = $this->cat_age( $cid );
 		$goals = \OBC\Domain\Leerlijn\Leerlijn::goals();
-		$out   = [];
+		$under = [];
+		if ( $skills && $age ) {
+			foreach ( \OBC\Domain\Leerlijn\Leerlijn::skills_for( (int) $this->ctx->club ) as $k ) {
+				if ( ! empty( $k['ages'][ $age ] ) ) {
+					$under[ $k['goal'] ][] = [ 'code' => $k['code'], 'name' => $k['name'], 'phase' => $k['ages'][ $age ], 'desc' => (string) ( $k['desc'] ?? '' ), 'teach' => (string) ( $k['teach'] ?? '' ) ];
+				}
+			}
+		}
+		$out = [];
 		foreach ( $this->ctx->repo( 'season_goals' )->all( [ 'season_id' => $sid, 'category_id' => $cid ] ) as $r ) {
 			$g = $goals[ $r['goal_code'] ] ?? null;
 			if ( $g ) {
-				$out[] = [ 'id' => (int) $r['id'], 'block' => (int) $r['block'], 'sort' => (int) $r['sort'], 'goal' => $g['code'], 'name' => $g['name'], 'theme' => $g['theme'], 'phase' => $age ? ( $g['ages'][ $age ] ?? null ) : null ];
+				$out[] = [ 'id' => (int) $r['id'], 'block' => (int) $r['block'], 'sort' => (int) $r['sort'], 'goal' => $g['code'], 'name' => $g['name'], 'theme' => $g['theme'], 'phase' => $age ? ( $g['ages'][ $age ] ?? null ) : null, 'role' => self::role( $r ), 'desc' => (string) ( $g['desc'] ?? '' ), 'look' => (string) ( $g['look'] ?? '' ) ] + ( $skills ? [ 'skills' => $under[ $g['code'] ] ?? [] ] : [] );
 			}
 		}
-		usort( $out, static fn( $a, $b ) => [ $a['block'], $a['sort'], $a['id'] ] <=> [ $b['block'], $b['sort'], $b['id'] ] );
+		if ( $carry ) {
+			$season = $this->ctx->repo( 'seasons' )->find( $sid );
+			$out    = array_merge( $out, self::carried( $out, $season ? (int) $this->settings( $season )['blocks'] : self::BLOCKS ) );
+		}
+		usort( $out, static fn( $a, $b ) => [ $a['block'], ! empty( $a['from'] ), $a['sort'], $a['id'] ] <=> [ $b['block'], ! empty( $b['from'] ), $b['sort'], $b['id'] ] );
+		return $out;
+	}
+
+	/** The role of a planned goal row (accent, doorlopend, herhaling or ''). */
+	public static function role( array $r ): string {
+		$role = (string) ( $r['role'] ?? '' );
+		return in_array( $role, self::GOAL_ROLES, true ) ? $role : '';
+	}
+
+	/**
+	 * A doorlopend goal comes back in every later block of the season: one entry per later block where the goal is not
+	 * planned itself, with id 0 and "from" (the block it is doorlopend from). These are not rows of the planning.
+	 */
+	public static function carried( array $items, int $blocks ): array {
+		$from = [];
+		$here = [];
+		foreach ( $items as $it ) {
+			$here[ $it['block'] . ':' . $it['goal'] ] = true;
+			if ( 'doorlopend' === $it['role'] && ( ! isset( $from[ $it['goal'] ] ) || $it['block'] < $from[ $it['goal'] ]['block'] ) ) {
+				$from[ $it['goal'] ] = $it;
+			}
+		}
+		$out = [];
+		foreach ( $from as $code => $it ) {
+			for ( $b = $it['block'] + 1; $b <= $blocks; $b++ ) {
+				if ( ! isset( $here[ $b . ':' . $code ] ) ) {
+					$out[] = [ 'id' => 0, 'block' => $b, 'sort' => $it['sort'], 'role' => 'doorlopend', 'from' => $it['block'] ] + array_diff_key( $it, [ 'id' => 0, 'block' => 0, 'sort' => 0, 'role' => 0 ] );
+				}
+			}
+		}
 		return $out;
 	}
 
@@ -1021,16 +1370,26 @@ final class SeasonPlanService {
 		$cur   = \OBC\Domain\Leerlijn\Leerlijn::current();
 		$age   = $this->cat_age( $cid );
 		$lib   = [];
+		$mix   = [];
+		foreach ( \OBC\Domain\Leerlijn\Leerlijn::skills_for( (int) $this->ctx->club ) as $k ) {
+			$p = $age ? ( $k['ages'][ $age ] ?? null ) : null;
+			if ( $p ) {
+				$mix[ $k['goal'] ] ??= [ 'A' => 0, 'T' => 0, 'V' => 0 ];
+				$mix[ $k['goal'] ][ $p ] = ( $mix[ $k['goal'] ][ $p ] ?? 0 ) + 1;
+			}
+		}
 		foreach ( $cur['data']['goals'] as $g ) {
 			if ( $age && ! empty( $g['ages'][ $age ] ) ) {
-				$lib[] = [ 'goal' => $g['code'], 'name' => $g['name'], 'theme' => $g['theme'], 'phase' => $g['ages'][ $age ] ];
+				// mix: how many of the goal's skills are in each phase at this age.
+				$lib[] = [ 'goal' => $g['code'], 'name' => $g['name'], 'theme' => $g['theme'], 'phase' => $g['ages'][ $age ], 'mix' => $mix[ $g['code'] ] ?? null ];
 			}
 		}
 		return [
 			'leerlijn' => true,
 			'age'      => $age,
 			'themes'   => array_map( static fn( $t ) => [ 'code' => $t['code'], 'name' => $t['name'] ], $cur['data']['themes'] ),
-			'goals'    => $cid ? $this->goal_items( $sid, $cid ) : [],
+			'goals'    => $cid ? $this->goal_items( $sid, $cid, true ) : [],
+			'carried'  => $cid ? array_values( array_filter( $this->goal_items( $sid, $cid, false, true ), static fn( $g ) => ! empty( $g['from'] ) ) ) : [],
 			'goal_lib' => $lib,
 		];
 	}
@@ -1052,7 +1411,8 @@ final class SeasonPlanService {
 			throw ApiException::conflict( 'exists', sprintf( __( '%1$s staat al in blok %2$d.', 'online-basketball-coach' ), $goals[ $code ]['name'], $block ) );
 		}
 		$sort = count( $repo->all( [ 'season_id' => (int) $s['id'], 'category_id' => $cat, 'block' => $block ] ) ) + 1;
-		$id   = $repo->insert( [ 'season_id' => (int) $s['id'], 'category_id' => $cat, 'block' => $block, 'goal_code' => $code, 'sort' => $sort ] );
+		$role = Input::enum( $in, 'role', self::GOAL_ROLES ) ?? '';
+		$id   = $repo->insert( [ 'season_id' => (int) $s['id'], 'category_id' => $cat, 'block' => $block, 'goal_code' => $code, 'sort' => $sort, 'role' => $role ] );
 		AuditLogger::log( $this->ctx->club, 'season_plan.goal_added', 'season_goal', $id, [ 'goal' => $code, 'block' => $block ] );
 		return $this->overview( [ 'season_id' => (int) $s['id'], 'category_id' => $cat ] );
 	}
@@ -1063,6 +1423,16 @@ final class SeasonPlanService {
 		$repo  = $this->ctx->repo( 'season_goals' );
 		$it    = $repo->get( $id );
 		$s     = SeasonService::assert_writable( $this->ctx, (int) $it['season_id'] );
+		if ( array_key_exists( 'role', $in ) ) { // accent, doorlopend, herhaling or '' (a goal of the block)
+			$role = '' === (string) $in['role'] || null === $in['role'] ? '' : Input::enum( $in, 'role', self::GOAL_ROLES );
+			if ( null === $role ) {
+				throw ApiException::invalid( 'invalid_role', __( 'Kies Accent, Doorlopend of Herhaling.', 'online-basketball-coach' ) );
+			}
+			$repo->update( $id, [ 'role' => $role ] );
+			if ( ! array_key_exists( 'block', $in ) && ! array_key_exists( 'position', $in ) ) {
+				return $this->overview( [ 'season_id' => (int) $it['season_id'], 'category_id' => (int) $it['category_id'] ] );
+			}
+		}
 		$block = array_key_exists( 'block', $in ) ? $this->block_no( $s, Input::int( $in, 'block' ) ) : (int) $it['block'];
 		$where = [ 'season_id' => (int) $it['season_id'], 'category_id' => (int) $it['category_id'], 'block' => $block ];
 		if ( $block !== (int) $it['block'] && $repo->count( $where + [ 'goal_code' => $it['goal_code'] ] ) ) {

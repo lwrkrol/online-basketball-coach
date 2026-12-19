@@ -45,6 +45,8 @@ final class Router {
 		self::user_route( '/leerlijn/beheer/versies/(?P<id>\d+)/terugzetten', 'POST', static fn( $r ) => $le::restore( (int) $r['id'] ) );
 		self::user_route( '/leerlijn/beheer/uit-plugin', 'POST', static fn( $r ) => $le::from_plugin( self::body( $r ) ) );
 		$ls = \OBC\Domain\Leerlijn\SkillEditor::class;
+		self::user_route( '/leerlijn/beheer/coachkaart', 'GET', static fn() => \OBC\Domain\Leerlijn\CoachCard::view() );
+		self::user_route( '/leerlijn/beheer/coachkaart', 'PUT', static fn( $r ) => \OBC\Domain\Leerlijn\CoachCard::save( self::body( $r ) ) );
 		$lv = '/leerlijn/beheer/vaardigheden';
 		$lk = '(?P<code>[A-Za-z0-9-]+)';
 		self::user_route( $lv, 'GET', static fn() => $ls::overview() );
@@ -110,6 +112,11 @@ final class Router {
 		self::route( "$c/season-plan/team", 'GET', static fn( $r, $x ) => $sp( $x )->team( $q( $r ) ) );
 		self::route( "$c/season-plan/team/$i/marks", 'POST', static fn( $r, $x ) => $sp( $x )->mark( (int) $r['id'], $b( $r ) ) );
 		self::route( "$c/season-plan/team/$i/notes", 'PUT', static fn( $r, $x ) => $sp( $x )->note( (int) $r['id'], $b( $r ) ) );
+		self::route( "$c/season-plan/team/$i/evaluation", 'PUT', static fn( $r, $x ) => $sp( $x )->set_evaluation( (int) $r['id'], $b( $r ) ) );
+		self::route( "$c/season-plan/team/$i/herhaling", 'POST', static fn( $r, $x ) => $sp( $x )->repeat_next( (int) $r['id'], $b( $r ) ) );
+		self::route( "$c/season-plan/team/$i/voorbeeldtraining", 'GET', static fn( $r, $x ) => $sp( $x )->example_training( (int) $r['id'], $q( $r ) ) );
+		self::route( "$c/season-plan/team/$i/overdracht", 'GET', static fn( $r, $x ) => $sp( $x )->handover( (int) $r['id'] ) );
+		self::route( "$c/season-plan/team/$i/overdracht", 'PUT', static fn( $r, $x ) => $sp( $x )->set_handover( (int) $r['id'], $b( $r ) ) );
 		self::route( "$c/season-plan/pdf", 'GET', static fn( $r, $x ) => $sp( $x )->pdf( $q( $r ) ) );
 		self::route( "$c/season-plan/skills/$i", 'GET', static fn( $r, $x ) => $sp( $x )->skill( (int) $r['id'] ) );
 		self::route( "$c/season-plan/skills/$i/media/(?P<n>\d+)", 'GET', static fn( $r, $x ) => $sp( $x )->media( (int) $r['id'], (int) $r['n'] ) );
