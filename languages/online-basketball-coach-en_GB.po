@@ -12061,3 +12061,15 @@ msgstr ""
 
 msgid "Oefeningen resetten"
 msgstr "Reset drills"
+
+msgid ""
+"Alle oefeningen uit de oefeningenbank verwijderen, ook de oefeningen die "
+"niet uit het startpakket komen? Ze verdwijnen ook uit de trainingen waarin "
+"ze staan. Daarna kun je het startpakket opnieuw toevoegen."
+msgstr ""
+"Remove all drills from the drill bank, including the drills that are not "
+"from the starter pack? They also disappear from the practices they are in. "
+"You can add the starter pack again afterwards."
+
+msgid "%d oefening in de bank"
+msgstr "%d drill in the bank"

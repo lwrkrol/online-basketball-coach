@@ -4286,7 +4286,7 @@
 		};
 		// Testing only (goes out again later): take the startpakket exercises out of the bank, so they can be added again.
 		const wipe = () => {
-			if (!window.confirm(__('Alle startpakket-oefeningen uit de oefeningenbank verwijderen? Ze verdwijnen ook uit de trainingen waarin ze staan. Daarna kun je ze opnieuw toevoegen.', 'online-basketball-coach'))) return;
+			if (!window.confirm(__('Alle oefeningen uit de oefeningenbank verwijderen, ook de oefeningen die niet uit het startpakket komen? Ze verdwijnen ook uit de trainingen waarin ze staan. Daarna kun je het startpakket opnieuw toevoegen.', 'online-basketball-coach'))) return;
 			const st = { wipe: true, n: 0, done: false, errors: [] };
 			setRun(Object.assign({}, st));
 			const step = () => api(ctx.base + '/exercises/startpakket', { method: 'DELETE' }).then((r) => {
@@ -4302,7 +4302,8 @@
 					h('p', { style: { margin: 0 } }, __('Oefeningen die bij leerlijn 4 horen: elke vaardigheid heeft bij elke leeftijd een oefening in de goede fase (aanleren, toepassen, verbeteren). Met opstellings- en verloopdiagram, coachingspunten en de gegevens voor de oefenkaart. Ze komen in de oefeningenbank en zijn dus voor alle coaches zichtbaar.', 'online-basketball-coach')),
 					h('div', { style: { display: 'flex', gap: '8px', flexWrap: 'wrap' } },
 						h(Badge, { tone: 'info' }, plural(d.total, __('%d oefening in het startpakket', 'online-basketball-coach'), __('%d oefeningen in het startpakket', 'online-basketball-coach'))),
-						h(Badge, { tone: d.present ? 'neutral' : 'ok' }, plural(d.present, __('%d staat al in de bank', 'online-basketball-coach'), __('%d staan al in de bank', 'online-basketball-coach')))),
+						h(Badge, { tone: d.present ? 'neutral' : 'ok' }, plural(d.present, __('%d staat al in de bank', 'online-basketball-coach'), __('%d staan al in de bank', 'online-basketball-coach'))),
+						d.bank > d.present && h(Badge, { tone: 'neutral' }, plural(d.bank, __('%d oefening in de bank', 'online-basketball-coach'), __('%d oefeningen in de bank', 'online-basketball-coach')))),
 					run && !run.wipe && h('progress', { max: run.total || 1, value: run.n, style: { width: '100%' } }),
 					run && !run.wipe && h('p', { style: { margin: 0 } }, sprintf(__('%1$d van %2$d verwerkt: %3$d toegevoegd, %4$d stonden er al.', 'online-basketball-coach'), run.n, run.total, run.added, run.existed)),
 					run && run.wipe && h('p', { style: { margin: 0 } }, plural(run.n, __('%d oefening verwijderd.', 'online-basketball-coach'), __('%d oefeningen verwijderd.', 'online-basketball-coach')) + (run.done ? '' : ' …')),
@@ -4311,7 +4312,7 @@
 					h('div', { className: 'obc-form__actions' },
 						run && run.done && !run.wipe ? h(Btn, { kind: 'primary', onClick: onClose }, __('Naar de oefeningenbank', 'online-basketball-coach'))
 							: h(Btn, { kind: 'primary', disabled: (run && !run.done) || d.present >= d.total, onClick: start }, d.present ? __('Ontbrekende oefeningen toevoegen', 'online-basketball-coach') : __('Oefeningen toevoegen', 'online-basketball-coach')),
-						d.present > 0 && h(Btn, { kind: 'danger', disabled: run && !run.done, onClick: wipe }, __('Oefeningen resetten', 'online-basketball-coach'))))));
+						d.bank > 0 && h(Btn, { kind: 'danger', disabled: run && !run.done, onClick: wipe }, __('Oefeningen resetten', 'online-basketball-coach'))))));
 	}
 
 	/* ---------- central bank: exercises of onlinebasketballcoach.nl (site administrator) ---------- */
