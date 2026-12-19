@@ -697,6 +697,7 @@ final class ExerciseService {
 			'items'      => array_values( array_map( fn( $r ) => $this->present( $r, $skills, $cats, isset( $full[ (int) $r['id'] ] ) ), $rows ) ),
 			'is_central' => $central,
 			'can_import_obc' => $central && Policy::is_platform_admin( (int) $this->ctx->user ) && ExerciseImport::available(),
+			'can_import_start' => $central && Policy::is_platform_admin( (int) $this->ctx->user ) && StartpakketImport::available(),
 			'site_admin' => self::site_admin( $this->ctx ),
 			'content_lang' => ExerciseTranslator::language(),
 			'translate'  => ExerciseTranslator::available( $this->ctx ),

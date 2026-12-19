@@ -195,6 +195,8 @@ final class App {
 			'tcPortaal'   => '' === \OBC\Domain\Plans\ContentI18n::lang(),
 			'nbb'         => \OBC\Domain\Plans\ContentI18n::nbb(),
 			'leerlijn'    => \OBC\Domain\Leerlijn\Leerlijn::enabled(),
+			// The site administrator edits the leerlijn in the app (Leerlijn beheren, in the central bank's menu).
+			'lrnAdmin'    => \OBC\Domain\Plans\ContentI18n::nbb() && \OBC\Infrastructure\Authorization\Policy::is_platform_admin( get_current_user_id() ),
 			'brand'       => obc_brand(),
 			'logo'        => obc_site_logo_url(),
 			'logoDark'    => obc_site_logo_id( true ) !== obc_site_logo_id() ? obc_site_logo_url( true ) : null,

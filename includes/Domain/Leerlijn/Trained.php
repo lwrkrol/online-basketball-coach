@@ -67,10 +67,11 @@ final class Trained {
 	 * A part counts for a goal when its exercise is classified for the age and has an active skill of that goal there
 	 * (the same rule as the leerlijn page). Free parts and unclassified exercises go to 'none'.
 	 */
-	public static function from_blocks( array $blocks, ?string $age ): array {
-		$skills = Leerlijn::skills();
+	public static function from_blocks( array $blocks, ?string $age, int $club = 0 ): array {
+		$skills = Leerlijn::skills_for( $club );
 		$by     = [];
 		$none   = [];
+		$sk     = [];
 		foreach ( $blocks as $b ) {
 			foreach ( (array) ( $b['items'] ?? [] ) as $it ) {
 				if ( ! is_array( $it ) ) {
@@ -90,6 +91,7 @@ final class Trained {
 							$s = $skills[ $sc ] ?? null;
 							if ( $s && ! empty( $s['ages'][ $age ] ) ) {
 								$hit[ $s['goal'] ] = true;
+								$sk[ $sc ]         = $s['goal'];
 							}
 						}
 					}
@@ -103,7 +105,7 @@ final class Trained {
 				}
 			}
 		}
-		return [ 'goals' => array_map( static fn( $t ) => array_values( array_unique( $t ) ), $by ), 'none' => array_values( array_unique( $none ) ) ];
+		return [ 'goals' => array_map( static fn( $t ) => array_values( array_unique( $t ) ), $by ), 'none' => array_values( array_unique( $none ) ), 'skills' => $sk ];
 	}
 
 	/**
@@ -111,7 +113,16 @@ final class Trained {
 	 * were kept (lrn_goals empty) counts with the goals found in its exercises.
 	 */
 	public static function of_training( array $r, ?string $age ): array {
-		$found = self::from_blocks( json_decode( (string) $r['blocks'], true ) ?: [], $age )['goals'];
+		return self::of_training_with_skills( $r, $age )[0];
+	}
+
+	/**
+	 * The goals of one given training and the skills its exercises trained: [goals, [skill code => true]]. A skill only
+	 * counts when its goal is one of the training's goals (a goal taken off at "Training gegeven" does not count).
+	 */
+	public static function of_training_with_skills( array $r, ?string $age, int $club = 0 ): array {
+		$all   = self::from_blocks( json_decode( (string) $r['blocks'], true ) ?: [], $age, $club );
+		$found = $all['goals'];
 		$set   = null === ( $r['lrn_goals'] ?? null ) ? [ 'auto' => array_keys( $found ), 'manual' => [] ] : self::codes_in( $r['lrn_goals'] );
 		$out = [];
 		foreach ( $set['auto'] as $c ) {
@@ -120,6 +131,12 @@ final class Trained {
 		foreach ( $set['manual'] as $c ) {
 			$out[ $c ] = [ 'parts' => [], 'manual' => true ];
 		}
-		return $out;
+		$skills = [];
+		foreach ( $all['skills'] as $sc => $g ) {
+			if ( isset( $out[ $g ] ) ) {
+				$skills[ $sc ] = true;
+			}
+		}
+		return [ $out, $skills ];
 	}
 }

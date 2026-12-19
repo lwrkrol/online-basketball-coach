@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Migrator {
 
-	public const VERSION = 30;
+	public const VERSION = 31;
 
 	public static function maybe_migrate(): void {
 		if ( (int) get_option( 'obc_db_version', 0 ) >= self::VERSION ) {
@@ -62,6 +62,7 @@ final class Migrator {
 			28 => [ self::class, 'v28_small_sided_games' ],
 			29 => [ self::class, 'v29_exercise_card' ],
 			30 => [ self::class, 'v30_video_transcript' ],
+			31 => [ self::class, 'v31_leerlijn_een_lijst' ],
 		];
 	}
 
@@ -376,6 +377,17 @@ final class Migrator {
 
 	public static function v17_leerlijn_masterplan(): void {
 		\OBC\Domain\Leerlijn\Classifier::refresh_all();
+	}
+
+	/**
+	 * v31: the standard leerlijn 4.2 "één lijst" (data/leerlijn/leerlijn.json) replaces leerlijn 3: published on a new
+	 * site, and on a site with an older leerlijn (without a concept), with the merged codes moved along.
+	 */
+	public static function v31_leerlijn_een_lijst(): void {
+		\OBC\Domain\Leerlijn\Leerlijn::forget();
+		\OBC\Domain\Leerlijn\Leerlijn::install_bundled();
+		\OBC\Domain\Leerlijn\Leerlijn::forget();
+		\OBC\Domain\Leerlijn\Leerlijn::adopt_bundled();
 	}
 
 	public static function tables(): array {

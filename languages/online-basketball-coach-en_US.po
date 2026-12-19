@@ -10258,3 +10258,1248 @@ msgstr ""
 
 msgid "Voeg eerst een transcript toe."
 msgstr "Add a transcript first."
+
+msgid "%1$d afbeeldingen en %2$d videolinks toegevoegd bij %3$d vaardigheden."
+msgstr "%1$d images and %2$d video links added to %3$d skills."
+
+msgid "%1$d leerdoelen in %2$d thema's"
+msgstr "%1$d learning goals in %2$d themes"
+
+msgid "%1$d thema’s · %2$d leerdoelen · %3$d vaardigheden · sinds %4$s"
+msgstr "%1$d themes · %2$d learning goals · %3$d skills · since %4$s"
+
+msgid ""
+"%1$d thema’s · %2$d leerdoelen · %3$d vaardigheden. De plugin heeft een "
+"andere leerlijn dan deze site. Neem hem als concept: je ziet wat er "
+"verandert en publiceert zelf. Codes die zijn samengevoegd, gaan bij "
+"publiceren mee in oefeningen, trainingen en planningen."
+msgstr ""
+"%1$d themes · %2$d learning goals · %3$d skills. The plugin has a different "
+"learning pathway than this site. Take it as a draft: you see what changes "
+"and publish it yourself. Merged codes are carried over into drills, "
+"practices and plans when you publish."
+
+msgid "%1$d van %2$d bij %3$s"
+msgstr "%1$d of %2$d at %3$s"
+
+msgid "%1$d van %2$d verwerkt: %3$d toegevoegd, %4$d stonden er al."
+msgstr "%1$d of %2$d processed: %3$d added, %4$d were already there."
+
+msgid "%1$s, %2$s: geldt nog niet"
+msgstr "%1$s, %2$s: does not apply yet"
+
+msgid "%1$s: %2$s → %3$s"
+msgstr "%1$s: %2$s → %3$s"
+
+msgid "%d afbeeldingen en video’s"
+msgstr "%d images and videos"
+
+msgid "%d gekoppelde vaardigheden"
+msgstr "%d linked skills"
+
+msgid "%d gekoppelde vaardigheid"
+msgstr "%d linked skill"
+
+msgid "%d kernvaardigheden"
+msgstr "%d core skills"
+
+msgid "%d kernvaardigheid"
+msgstr "%d core skill"
+
+msgid "%d oefening in het startpakket"
+msgstr "%d drill in the starter pack"
+
+msgid "%d oefeningen in het startpakket"
+msgstr "%d drills in the starter pack"
+
+msgid "%d ondersteunende vaardigheden"
+msgstr "%d supporting skills"
+
+msgid "%d ondersteunende vaardigheid"
+msgstr "%d supporting skill"
+
+msgid "%d overkoepelend principe"
+msgstr "%d overarching principle"
+
+msgid "%d overkoepelende principes"
+msgstr "%d overarching principles"
+
+msgid "%d speler"
+msgstr "%d player"
+
+msgid "%d spelers"
+msgstr "%d players"
+
+msgid "%d spelprincipe"
+msgstr "%d game principle"
+
+msgid "%d spelprincipes"
+msgstr "%d game principles"
+
+msgid "%d staan al in de bank"
+msgstr "%d are already in the bank"
+
+msgid "%d staat al in de bank"
+msgstr "%d is already in the bank"
+
+msgid "%d thema"
+msgstr "%d theme"
+
+msgid "%d thema's"
+msgstr "%d themes"
+
+msgid "%d wijziging"
+msgstr "%d change"
+
+msgid "%d wijzigingen"
+msgstr "%d changes"
+
+msgid "%s koppelen aan een spelprincipe"
+msgstr "Link %s to a game principle"
+
+msgid "%s loskoppelen"
+msgstr "Unlink %s"
+
+msgid "%s openen"
+msgstr "Open %s"
+
+msgid "(nieuw leerdoel)"
+msgstr "(new learning goal)"
+
+msgid "(zonder naam)"
+msgstr "(no name)"
+
+msgid ""
+"1 thema heeft bij %s nog geen leerdoelen en staat daarom niet in de lijst."
+msgstr ""
+"1 theme has no learning goals at %s yet and is therefore not in the list."
+
+msgid "Aandachtspunten voor de trainer, één per regel."
+msgstr "Points of attention for the coach, one per line."
+
+msgid ""
+"Afbeeldingen en videolinks uit de vaardighedenbank van Online Basketball "
+"Coach overnemen bij de passende vaardigheden? Wat er al staat blijft staan; "
+"niets wordt dubbel toegevoegd. Het komt in het concept; coaches zien het na "
+"publiceren."
+msgstr ""
+"Copy images and video links from the Online Basketball Coach skills bank to "
+"the matching skills? What is already there stays; nothing is added twice. It"
+" goes into the draft; coaches see it after publishing."
+
+msgid "Alle %d oefeningen van dit leerdoel"
+msgstr "All %d drills for this learning goal"
+
+msgid "Alle %d vaardigheden tonen"
+msgstr "Show all %d skills"
+
+msgid "Alle fasen"
+msgstr "All phases"
+
+msgid "Alle fasen (%d)"
+msgstr "All phases (%d)"
+
+msgid "Alle thema’s"
+msgstr "All themes"
+
+msgid ""
+"Alle vaardigheden van de gepubliceerde leerlijn. Om ze te bewerken maak je "
+"eerst een concept."
+msgstr ""
+"All skills of the published learning pathway. To edit them, first create a "
+"draft."
+
+msgid ""
+"Alle vaardigheden van het concept. Klik op een vaardigheid om de fasen, de "
+"uitleg, afbeeldingen en video’s aan te passen. Elke wijziging wordt meteen "
+"in het concept bewaard; coaches zien het pas na publiceren. Naam en leerdoel"
+" pas je aan op het tabblad Thema’s en leerdoelen."
+msgstr ""
+"All skills of the draft. Click a skill to change the phases, the "
+"explanation, images and videos. Every change is saved in the draft right "
+"away; coaches only see it after publishing. Change the name and learning "
+"goal on the tab Themes and learning goals."
+
+msgid "Alleen %s tonen"
+msgstr "Show only %s"
+
+msgid "Alleen de %1$d vaardigheden in de fase %2$s"
+msgstr "Only the %1$d skills in the phase %2$s"
+
+msgid ""
+"Alleen op de demosite. Verwijdert alle versies en het concept, zet de "
+"standaard-seizoensplanning en de werkwijze terug naar die uit de plugin en "
+"leest de leerlijn uit de plugin opnieuw in, alsof de plugin net is "
+"geïnstalleerd. Oefeningen, planningen en trainingen van verenigingen blijven"
+" staan."
+msgstr ""
+"Demo site only. Deletes all versions and the draft, resets the default "
+"season plan and the way of working to those of the plugin and reads in the "
+"plugin's learning pathway again, as if the plugin had just been installed. "
+"Drills, plans and practices of clubs remain."
+
+msgid "Alleen voor de redactie."
+msgstr "For the editors only."
+
+msgid "Alleen wat bij %s speelt"
+msgstr "Only what applies at %s"
+
+msgid "Alles"
+msgstr "All"
+
+msgid "Alles tonen"
+msgstr "Show all"
+
+msgid "Alles uit de vaardighedenbank stond er al bij."
+msgstr "Everything from the skills bank was already there."
+
+msgid "Als"
+msgstr "If"
+
+msgid "Als concept nemen…"
+msgstr "Take as draft…"
+
+msgid "Als …"
+msgstr "If …"
+
+msgid "Als … dan …"
+msgstr "If … then …"
+
+msgid "Als … dan, coachvragen en spelsituaties bij %s"
+msgstr "If … then, coaching questions and game situations at %s"
+
+msgid "Andere oefening"
+msgstr "Other drill"
+
+msgid "Basis"
+msgstr "Basics"
+
+msgid "Basis bij %1$s: %2$s"
+msgstr "Basics at %1$s: %2$s"
+
+msgid "Basis: %d vaardigheden, bewust zonder spelprincipe"
+msgstr "Basics: %d skills, deliberately without a game principle"
+
+msgid "Beeld"
+msgstr "Image"
+
+msgid "Beeld uit de vaardighedenbank overnemen"
+msgstr "Copy images from the skills bank"
+
+msgid "Beginopstelling"
+msgstr "Starting position"
+
+msgid "Begint bij %s."
+msgstr "Starts at %s."
+
+msgid "Bewerken in Leerlijn beheren"
+msgstr "Edit in Manage learning pathway"
+
+msgid "Bewerkt in de app"
+msgstr "Edited in the app"
+
+msgid ""
+"Bij %1$d coaches: %2$d oefeningen, %3$d trainingen, %4$d keer in een "
+"seizoensplanning."
+msgstr ""
+"With %1$d coaches: %2$d drills, %3$d practices, %4$d times in a season plan."
+
+msgid "Bij %1$s staat niets in de fase %2$s."
+msgstr "At %1$s there is nothing in the phase %2$s."
+
+msgid "Bij %d leerdoelen komt “Waar let de trainer op?” erbij."
+msgstr "For %d learning goals “What does the coach look for?” is added."
+
+msgid "Bij %d leerdoelen: waar let de trainer op in de wedstrijd."
+msgstr "For %d learning goals: what the coach looks for in the game."
+
+msgid ""
+"Bij %s worden “Wat is het” en “Zo leer je het aan” vervangen door de "
+"verbeterde tekst."
+msgstr ""
+"For %s, “What is it” and “How to teach it” are replaced by the improved "
+"text."
+
+msgid "Bijv. Snel en langzaam dribbelen"
+msgstr "E.g. Dribbling fast and slow"
+
+msgid "Coachvragen"
+msgstr "Coaching questions"
+
+msgid "Concept gemaakt. Coaches zien je wijzigingen pas na publiceren."
+msgstr "Draft created. Coaches only see your changes after publishing."
+
+msgid "Concept in bewerking"
+msgstr "Draft being edited"
+
+msgid "Concept maken"
+msgstr "Create draft"
+
+msgid "Concept weggegooid."
+msgstr "Draft discarded."
+
+msgid "Concept weggooien"
+msgstr "Discard draft"
+
+msgid "De correcties in het concept zetten?"
+msgstr "Put the corrections in the draft?"
+
+msgid ""
+"De correcties staan in het concept. Lees ze na onder Vaardigheden en bij de "
+"leerdoelen (Waar let de trainer op?) en publiceer als het goed is."
+msgstr ""
+"The corrections are in the draft. Check them under Skills and with the "
+"learning goals (What does the coach look for?) and publish when it is right."
+
+msgid "De gepubliceerde leerlijn is gedownload."
+msgstr "The published learning pathway has been downloaded."
+
+msgid ""
+"De leerlijn uit de plugin (%s) als concept nemen? Afbeeldingen en videolinks"
+" die je zelf bij vaardigheden hebt gezet, blijven staan bij de vaardigheden "
+"die blijven. Je kunt het concept daarna bekijken en publiceren."
+msgstr ""
+"Take the plugin's learning pathway (%s) as a draft? Images and video links "
+"you added to skills stay with the skills that remain. You can then review "
+"and publish the draft."
+
+msgid ""
+"De leerlijn uit de plugin (%s) als concept nemen? Het huidige concept (%s) "
+"wordt vervangen. Afbeeldingen en videolinks die je bij vaardigheden hebt "
+"gezet, gaan mee naar de vaardigheden die blijven. Je kunt het nieuwe concept"
+" daarna bekijken en publiceren."
+msgstr ""
+"Take the plugin's learning pathway (%s) as a draft? The current draft (%s) "
+"is replaced. Images and video links you added to skills move to the skills "
+"that remain. You can then review and publish the new draft."
+
+msgid ""
+"De leerlijn uit de plugin staat in het concept. Bekijk de wijzigingen en "
+"publiceer als het goed is."
+msgstr ""
+"The plugin's learning pathway is in the draft. Review the changes and "
+"publish when it is right."
+
+msgid ""
+"De rest van de leerlijn blijft zoals hij is. Je kunt alles nalezen en "
+"aanpassen voor je publiceert."
+msgstr ""
+"The rest of the learning pathway stays as it is. You can review and adjust "
+"everything before you publish."
+
+msgid "Details bekijken"
+msgstr "View details"
+
+msgid "Details sluiten"
+msgstr "Close details"
+
+msgid ""
+"Dit leerdoel heeft geen vaardigheden en wordt nog niet gebruikt. Je kunt het"
+" verwijderen of samenvoegen."
+msgstr ""
+"This learning goal has no skills and is not used yet. You can delete or "
+"merge it."
+
+msgid "Dit moet nog worden opgelost voor je kunt publiceren:"
+msgstr "This must be solved before you can publish:"
+
+msgid "Dit thema heeft nog geen leerdoelen."
+msgstr "This theme has no learning goals yet."
+
+msgid ""
+"Downloaden geeft een bestand met de gepubliceerde leerlijn, met wat er is "
+"samengevoegd. Daarmee kan deze leerlijn de standaard in de plugin worden."
+msgstr ""
+"Downloading gives a file with the published learning pathway, including what"
+" was merged. With it, this learning pathway can become the default in the "
+"plugin."
+
+msgid ""
+"Een streepje betekent dat dit leerdoel bij %s geen vaardigheid in die fase "
+"heeft."
+msgstr "A dash means this learning goal has no skill in that phase at %s."
+
+msgid "Eenvoudige coachtaal"
+msgstr "Simple coaching language"
+
+msgid "Eerder gepubliceerd"
+msgstr "Published earlier"
+
+msgid "Elke vaardigheid hoort bij een spelprincipe of is Basis."
+msgstr "Every skill belongs to a game principle or is Basics."
+
+msgid "En nog %d wijzigingen."
+msgstr "And %d more changes."
+
+msgid ""
+"Er is al een concept. Dat wordt vervangen door de leerlijn uit de plugin; "
+"afbeeldingen en videolinks uit het concept gaan mee naar de vaardigheden die"
+" blijven."
+msgstr ""
+"There is already a draft. It is replaced by the plugin's learning pathway; "
+"images and video links from the draft move to the skills that remain."
+
+msgid "Er is nog geen oefening ingedeeld die bij %s past."
+msgstr "No drill that fits %s has been classified yet."
+
+msgid ""
+"Er staan %d voorstellen klaar voor de leerlijn: nieuwe namen en "
+"beschrijvingen, nieuwe leerdoelen en vaardigheden, en leeftijden volgens het"
+" Masterplan."
+msgstr ""
+"There are %d proposals ready for the learning pathway: new names and "
+"descriptions, new learning goals and skills, and ages according to the "
+"Masterplan."
+
+msgid "Er staat %d voorstel klaar voor de leerlijn."
+msgstr "There is %d proposal ready for the learning pathway."
+
+msgid ""
+"Eén leerlijn voor alle coaches. Je werkt in een concept; coaches zien je "
+"wijzigingen pas als je het concept publiceert. Een eerdere versie kun je "
+"altijd terugzetten."
+msgstr ""
+"One learning pathway for all coaches. You work in a draft; coaches only see "
+"your changes when you publish the draft. You can always restore an earlier "
+"version."
+
+msgid "Fase"
+msgstr "Phase"
+
+msgid "Fase in %s"
+msgstr "Phase at %s"
+
+msgid "Fase in een van de leeftijden"
+msgstr "Phase at one of the ages"
+
+msgid "Fase per leeftijd"
+msgstr "Phase per age"
+
+msgid "Fase van het leerdoel"
+msgstr "Phase of the learning goal"
+
+msgid "Fasen"
+msgstr "Phases"
+
+msgid "Filter op fase"
+msgstr "Filter by phase"
+
+msgid "Gearchiveerd: staat niet meer in de leerlijn"
+msgstr "Archived: no longer in the learning pathway"
+
+msgid ""
+"Gedrag dat je in een wedstrijd kunt zien, in één of twee zinnen. Bijv.: De "
+"speler stopt in balans en draait de bal weg van de verdediger."
+msgstr ""
+"Behaviour you can see in a game, in one or two sentences. E.g.: The player "
+"stops in balance and turns the ball away from the defender."
+
+msgid "Geen basis"
+msgstr "No basics"
+
+msgid "Geen oefeningen met deze zoekterm of fase."
+msgstr "No drills with this search term or phase."
+
+msgid "Geen resultaat"
+msgstr "No result"
+
+msgid "Geen vaardigheden die hierbij passen."
+msgstr "No skills that fit here."
+
+msgid "Geen vaardigheid in deze fase"
+msgstr "No skill in this phase"
+
+msgid "Geen."
+msgstr "None."
+
+msgid "Gemaakt"
+msgstr "Created"
+
+msgid ""
+"Gepubliceerd. %d oefeningen, trainingen of seizoensplanningen zijn overgezet"
+" naar het samengevoegde leerdoel of de samengevoegde vaardigheid."
+msgstr ""
+"Published. %d drills, practices or season plans were moved to the merged "
+"learning goal or skill."
+
+msgid "Gepubliceerd. Alle coaches zien nu de nieuwe leerlijn."
+msgstr "Published. All coaches now see the new learning pathway."
+
+msgid "Gepubliceerde leerlijn downloaden"
+msgstr "Download published learning pathway"
+
+msgid "Gevonden:"
+msgstr "Found:"
+
+msgid "Half veld"
+msgstr "Half court"
+
+msgid "Het concept weggooien? Al je wijzigingen in dit concept zijn dan weg."
+msgstr "Discard the draft? All your changes in this draft will be lost."
+
+msgid ""
+"Het voorstel staat in het concept. Loop het na onder Spelprincipes en "
+"publiceer als het goed is."
+msgstr ""
+"The proposal is in the draft. Check it under Game principles and publish "
+"when it is right."
+
+msgid ""
+"Het voorstel “spelprincipes met inhoud” in het concept zetten? Per "
+"vaardigheid komen de spelprincipes met hun rol (kern of ondersteunend) of "
+"Basis, per spelprincipe de teksten per leeftijd, de nieuwe vaardigheid "
+"Ruimte houden en de Dish-pass vanaf U16. De rest van de leerlijn blijft "
+"zoals hij is. Je kunt alles nalezen en aanpassen voor je publiceert."
+msgstr ""
+"Put the proposal “game principles with content” in the draft? Each skill "
+"gets its game principles with their role (core or supporting) or Basics, "
+"each game principle its texts per age, the new skill Keeping space and the "
+"Dish pass from U16. The rest of the learning pathway stays as it is. You can"
+" review and adjust everything before you publish."
+
+msgid ""
+"Het voorstel “spelprincipes met inhoud” staat klaar: per vaardigheid de rol "
+"bij elk spelprincipe (kern of ondersteunend) of Basis, per spelprincipe Als-"
+"Dan-voorbeelden, coachvragen en spelsituaties per leeftijd, de nieuwe "
+"vaardigheid Ruimte houden en de Dish-pass vanaf U16."
+msgstr ""
+"The proposal “game principles with content” is ready: per skill the role in "
+"each game principle (core or supporting) or Basics, per game principle If-"
+"Then examples, coaching questions and game situations per age, the new skill"
+" Keeping space and the Dish pass from U16."
+
+msgid "In 2 of 3 zinnen: wat de vaardigheid is en waarom je hem nodig hebt."
+msgstr "In 2 or 3 sentences: what the skill is and why you need it."
+
+msgid "In gebruik"
+msgstr "In use"
+
+msgid "In het concept zetten…"
+msgstr "Put in the draft…"
+
+msgid "Intensiteit %d/10"
+msgstr "Intensity %d/10"
+
+msgid "Jaren (circa)"
+msgstr "Years (approx.)"
+
+msgid ""
+"Je bekijkt de gepubliceerde leerlijn. Om te bewerken maak je eerst een "
+"concept met Concept maken."
+msgstr ""
+"You are viewing the published learning pathway. To edit, first create a "
+"draft with Create draft."
+
+msgid "Je team"
+msgstr "Your team"
+
+msgid "Je teams"
+msgstr "Your teams"
+
+msgid "Je ziet alleen de fase bij %s. Grijs: hoort niet bij %s."
+msgstr "You only see the phase at %s. Grey: does not belong to %s."
+
+msgid ""
+"Je ziet en wijzigt alleen de fase bij %1$s. Grijs: hoort (nog) niet bij "
+"%1$s; klik op de fase om het toe te voegen."
+msgstr ""
+"You only see and change the phase at %1$s. Grey: does not (yet) belong to "
+"%1$s; click the phase to add it."
+
+msgid "Kern (%d)"
+msgstr "Core (%d)"
+
+msgid "Kern van…"
+msgstr "Core of…"
+
+msgid "Kernvaardigheden (%d)"
+msgstr "Core skills (%d)"
+
+msgid "Kies bij minstens één leeftijd een fase."
+msgstr "Choose a phase for at least one age."
+
+msgid ""
+"Kies een fase voor oefeningen. Een streepje betekent dat dit leerdoel voor "
+"die leeftijd nog niet geldt."
+msgstr ""
+"Choose a phase for drills. A dash means this learning goal does not apply to"
+" that age yet."
+
+msgid ""
+"Kies een leeftijd om de leerlijn voor één leeftijd na te lopen en aan te "
+"passen."
+msgstr "Choose an age to review and adjust the learning pathway for one age."
+
+msgid "Kies een leerdoel of vaardigheid voor uitleg, tips en oefeningen."
+msgstr "Choose a learning goal or skill for explanation, tips and drills."
+
+msgid "Kies een leerdoel om de vaardigheden te zien."
+msgstr "Choose a learning goal to see the skills."
+
+msgid "Kies een leerdoel om het te bewerken."
+msgstr "Choose a learning goal to edit it."
+
+msgid "Kies een leerdoel voor uitleg, tips en oefeningen."
+msgstr "Choose a learning goal for explanation, tips and drills."
+
+msgid ""
+"Kies het leerdoel waarmee je dit samenvoegt. De vaardigheden gaan mee, en "
+"bij het publiceren krijgen trainingen en seizoensplanningen van coaches het "
+"nieuwe leerdoel."
+msgstr ""
+"Choose the learning goal to merge this with. The skills move along, and when"
+" publishing, coaches' practices and season plans get the new learning goal."
+
+msgid "Klik op een fase om die te wijzigen: – → A → T → V → –."
+msgstr "Click a phase to change it: – → A → T → V → –."
+
+msgid "Komt in het concept; coaches zien het na publiceren."
+msgstr "Goes into the draft; coaches see it after publishing."
+
+msgid ""
+"Laat dit scherm open tot het klaar is. Stop je eerder, dan start je later "
+"gewoon opnieuw: wat al in de bank staat, wordt overgeslagen."
+msgstr ""
+"Keep this screen open until it is finished. If you stop earlier, just start "
+"again later: what is already in the bank is skipped."
+
+msgid "Leeftijden"
+msgstr "Ages"
+
+msgid "Leerdoel bewerken"
+msgstr "Edit learning goal"
+
+msgid "Leerdoelen bij %s"
+msgstr "Learning goals at %s"
+
+msgid "Leerdoelen · %s"
+msgstr "Learning goals · %s"
+
+msgid "Leerlijn %s"
+msgstr "Learning pathway %s"
+
+msgid ""
+"Leerlijn %s publiceren? Alle coaches zien direct de nieuwe leerlijn. De "
+"huidige versie blijft bewaard en kun je terugzetten."
+msgstr ""
+"Publish learning pathway %s? All coaches see the new learning pathway right "
+"away. The current version is kept and you can restore it."
+
+msgid "Leerlijn %s tonen"
+msgstr "Show learning pathway %s"
+
+msgid "Leerlijn beheren"
+msgstr "Manage learning pathway"
+
+msgid "Leerlijn uit de plugin: %s"
+msgstr "Learning pathway from the plugin: %s"
+
+msgid "Loskoppelen"
+msgstr "Unlink"
+
+msgid "Makkelijker of moeilijker maken"
+msgstr "Make it easier or harder"
+
+msgid "Meer oefeningen, in een andere fase"
+msgstr "More drills, in another phase"
+
+msgid "Met vaardigheden"
+msgstr "With skills"
+
+msgid "Naam in het Masterplan"
+msgstr "Name in the Masterplan"
+
+msgid "Naam van de versie"
+msgstr "Name of the version"
+
+msgid "Naam van thema %s"
+msgstr "Name of theme %s"
+
+msgid "Niet bij deze leeftijd"
+msgstr "Not at this age"
+
+msgid "Niet opnieuw begonnen: je typte geen RESET."
+msgstr "Not started over: you did not type RESET."
+
+msgid "Niet toegevoegd"
+msgstr "Not added"
+
+msgid "Niets gevonden met deze zoekterm of filters."
+msgstr "Nothing found with this search term or filters."
+
+msgid "Nieuw leerdoel: nog nergens gebruikt."
+msgstr "New learning goal: not used anywhere yet."
+
+msgid "Nieuw thema"
+msgstr "New theme"
+
+msgid "Nog bij geen leeftijd."
+msgstr "Not at any age yet."
+
+msgid "Nog geen kernvaardigheid."
+msgstr "No core skill yet."
+
+msgid "Nog geen leerlijn gepubliceerd"
+msgstr "No learning pathway published yet"
+
+msgid "Nog geen oefeningen gekoppeld."
+msgstr "No drills linked yet."
+
+msgid "Nog geen oefeningen voor deze vaardigheid"
+msgstr "No drills for this skill yet"
+
+msgid "Nog geen uitleg bij deze vaardigheid."
+msgstr "No explanation for this skill yet."
+
+msgid "Nog geen uitleg bij deze vaardigheid. Hieronder de oefeningen."
+msgstr "No explanation for this skill yet. Below are the drills."
+
+msgid "Nog geen vaardigheden gekoppeld."
+msgstr "No skills linked yet."
+
+msgid ""
+"Nog geen vaardigheden. Zonder vaardigheden met een fase is het leerdoel bij "
+"geen enkele leeftijd te zien."
+msgstr ""
+"No skills yet. Without skills with a phase, the learning goal is not visible"
+" at any age."
+
+msgid "Nog geen wijzigingen ten opzichte van de gepubliceerde leerlijn."
+msgstr "No changes compared to the published learning pathway yet."
+
+msgid "Nog niet gebruikt in oefeningen, trainingen of seizoensplanningen."
+msgstr "Not used in drills, practices or season plans yet."
+
+msgid "Nog niet ingedeeld (%d)"
+msgstr "Not classified yet (%d)"
+
+msgid "Nog niet ingedeeld bij %1$s: %2$s"
+msgstr "Not classified yet at %1$s: %2$s"
+
+msgid "Nog niet ingevuld."
+msgstr "Not filled in yet."
+
+msgid "Nog niets."
+msgstr "Nothing yet."
+
+msgid "Oefening %1$d van %2$d"
+msgstr "Drill %1$d of %2$d"
+
+msgid "Oefeningen (%d)"
+msgstr "Drills (%d)"
+
+msgid ""
+"Oefeningen die bij leerlijn 4 horen: elke vaardigheid heeft bij elke "
+"leeftijd een oefening in de goede fase (aanleren, toepassen, verbeteren). "
+"Met opstellings- en verloopdiagram, coachingspunten en de gegevens voor de "
+"oefenkaart. Ze komen in de oefeningenbank en zijn dus voor alle coaches "
+"zichtbaar."
+msgstr ""
+"Drills that belong to learning pathway 4: every skill has a drill at every "
+"age in the right phase (learn, apply, improve). With setup and flow diagram,"
+" coaching points and the details for the drill card. They go into the drill "
+"bank and are therefore visible to all coaches."
+
+msgid "Oefeningen toevoegen"
+msgstr "Add drills"
+
+msgid "Oefeningen voor %s"
+msgstr "Drills for %s"
+
+msgid "Ondersteunend"
+msgstr "Supporting"
+
+msgid "Ondersteunend (%d)"
+msgstr "Supporting (%d)"
+
+msgid "Ontbrekende oefeningen toevoegen"
+msgstr "Add missing drills"
+
+msgid "Ontwikkelingsaccent"
+msgstr "Development focus"
+
+msgid "Opgeslagen in het concept."
+msgstr "Saved in the draft."
+
+msgid "Opnieuw beginnen"
+msgstr "Start over"
+
+msgid ""
+"Opnieuw beginnen? Alle versies en het concept worden verwijderd, de "
+"standaard-seizoensplanning en de werkwijze gaan terug naar die uit de "
+"plugin, en de leerlijn uit de plugin wordt opnieuw ingelezen en "
+"gepubliceerd. Dit kan niet ongedaan worden gemaakt. Typ RESET om door te "
+"gaan."
+msgstr ""
+"Start over? All versions and the draft are deleted, the default season plan "
+"and the way of working go back to those of the plugin, and the plugin's "
+"learning pathway is read in and published again. This cannot be undone. Type"
+" RESET to continue."
+
+msgid "Opnieuw beginnen…"
+msgstr "Start over…"
+
+msgid ""
+"Opnieuw begonnen. De leerlijn uit de plugin is ingelezen en gepubliceerd."
+msgstr ""
+"Started over. The plugin's learning pathway has been read in and published."
+
+msgid "Opslaan in concept"
+msgstr "Save in draft"
+
+msgid "Overkoepelende principes"
+msgstr "Overarching principles"
+
+msgid "Per fase"
+msgstr "Per phase"
+
+msgid "Per spelprincipe"
+msgstr "Per game principle"
+
+msgid "Publiceren…"
+msgstr "Publish…"
+
+msgid "Rol van %s"
+msgstr "Role of %s"
+
+msgid "Samenvoegen"
+msgstr "Merge"
+
+msgid "Samenvoegen of verwijderen…"
+msgstr "Merge or delete…"
+
+msgid "Sneller en effectiever uitvoeren onder druk."
+msgstr "Execute faster and more effectively under pressure."
+
+msgid "Spelprincipe “%s” verwijderen?"
+msgstr "Delete game principle “%s”?"
+
+msgid "Spelsituatie"
+msgstr "Game situation"
+
+msgid "Spelsituaties"
+msgstr "Game situations"
+
+msgid "Startpakket-oefeningen"
+msgstr "Starter pack drills"
+
+msgid "Startpakket-oefeningen voor de leerlijn"
+msgstr "Starter pack drills for the learning pathway"
+
+msgid "Tekeningen"
+msgstr "Diagrams"
+
+msgid "Ten opzichte van de gepubliceerde leerlijn"
+msgstr "Compared to the published learning pathway"
+
+msgid "Terug naar %s"
+msgstr "Back to %s"
+
+msgid "Terug naar oefeningen"
+msgstr "Back to drills"
+
+msgid "Terugzetten"
+msgstr "Restore"
+
+msgid "Thema"
+msgstr "Theme"
+
+msgid "Thema verwijderen"
+msgstr "Delete theme"
+
+msgid "Thema’s"
+msgstr "Themes"
+
+msgid "Thema’s en leerdoelen"
+msgstr "Themes and learning goals"
+
+msgid "Trainingsdoel"
+msgstr "Practice goal"
+
+msgid "U22 volgt U20. Beide kolommen tonen dezelfde fasen."
+msgstr "U22 follows U20. Both columns show the same phases."
+
+msgid ""
+"U22 volgt de leerlijn van U20: dit zijn de fasen en oefeningen van U20."
+msgstr ""
+"U22 follows the learning pathway of U20: these are the phases and drills of "
+"U20."
+
+msgid "Uitleg ontbreekt"
+msgstr "Explanation missing"
+
+msgid "Uitleg tonen"
+msgstr "Show explanation"
+
+msgid "Vaardigheden (%1$d, %2$d bij %3$s)"
+msgstr "Skills (%1$d, %2$d at %3$s)"
+
+msgid "Vaardigheden (%d)"
+msgstr "Skills (%d)"
+
+msgid "Vaardigheden bij %s"
+msgstr "Skills at %s"
+
+msgid "Vaardigheden die je bij %1$s traint voor %2$s"
+msgstr "Skills you train at %1$s for %2$s"
+
+msgid "Vaardigheden en teksten: %1$d kern · %2$d helpt · %3$d teksten"
+msgstr "Skills and texts: %1$d core · %2$d supporting · %3$d texts"
+
+msgid "Vaardigheden zonder spelprincipe die ook geen Basis zijn"
+msgstr "Skills without a game principle that are not Basics either"
+
+msgid "Vaardigheid koppelen"
+msgstr "Link skill"
+
+msgid "Vaardigheid koppelen…"
+msgstr "Link skill…"
+
+msgid "Vaardigheid van een ander leerdoel hierheen halen…"
+msgstr "Bring a skill from another learning goal here…"
+
+msgid "Variaties"
+msgstr "Variations"
+
+msgid "Verbeterde uitleg voor %s."
+msgstr "Improved explanation for %s."
+
+msgid "Vergroot tekening"
+msgstr "Enlarge diagram"
+
+msgid "Verplaats of verwijder eerst de leerdoelen van dit thema."
+msgstr "First move or delete the learning goals of this theme."
+
+msgid "Versie %s is teruggezet."
+msgstr "Version %s has been restored."
+
+msgid "Versie %s terugzetten? Die wordt dan de leerlijn voor alle coaches."
+msgstr ""
+"Restore version %s? It then becomes the learning pathway for all coaches."
+
+msgid "Volgende oefening"
+msgstr "Next drill"
+
+msgid ""
+"Volgt vanzelf uit de vaardigheden: per leeftijd de laagste fase van de "
+"vaardigheden eronder. Pas dus de fases van de vaardigheden aan."
+msgstr ""
+"Follows from the skills: per age the lowest phase of the skills below it. So"
+" adjust the phases of the skills."
+
+msgid "Voorbeeld"
+msgstr "Example"
+
+msgid "Voorbeelden"
+msgstr "Examples"
+
+msgid "Voorstellen invullen"
+msgstr "Fill in proposals"
+
+msgid "Vorige oefening"
+msgstr "Previous drill"
+
+msgid ""
+"Vul ze in, lees ze na en pas ze aan waar nodig. Coaches zien ze pas na "
+"publiceren."
+msgstr ""
+"Fill them in, review them and adjust where needed. Coaches only see them "
+"after publishing."
+
+msgid "Waar je bent"
+msgstr "Where you are"
+
+msgid "Waar let de trainer op?"
+msgstr "What does the coach look for?"
+
+msgid "Waar let de trainer op? "
+msgstr "What does the coach look for? "
+
+msgid "Waar let je op?"
+msgstr "What to look for?"
+
+msgid ""
+"Wat de speler aan het eind kan en waar je als trainer op let. Trainers zien "
+"dit onder het leerdoel."
+msgstr ""
+"What the player can do at the end and what you look for as a coach. Coaches "
+"see this under the learning goal."
+
+msgid "Wat is het"
+msgstr "What is it"
+
+msgid "Wat ontbreekt"
+msgstr "What is missing"
+
+msgid "Weghalen bij dit leerdoel"
+msgstr "Remove from this learning goal"
+
+msgid "Wijzigingen in concept %s"
+msgstr "Changes in draft %s"
+
+msgid "Zo leer je het aan"
+msgstr "How to teach it"
+
+msgid "Zo leer je het aan (één punt per regel)"
+msgstr "How to teach it (one point per line)"
+
+msgid "Zoek op naam, code of leerdoel"
+msgstr "Search by name, code or learning goal"
+
+msgid "Zoek op spelprincipe, leerdoel of vaardigheid"
+msgstr "Search by game principle, learning goal or skill"
+
+msgid "Zoek op titel of trainingsdoel"
+msgstr "Search by title or practice goal"
+
+msgid "Zonder afbeelding of video"
+msgstr "Without image or video"
+
+msgid ""
+"Zonder leeftijden geldt een tekst voor elke leeftijd waarbij het "
+"spelprincipe speelt. Trainers zien bij een leeftijd alleen de teksten die "
+"daarbij horen."
+msgstr ""
+"Without ages a text applies to every age at which the game principle plays a"
+" role. At an age, coaches only see the texts that belong to it."
+
+msgid "Zonder spelprincipe bij %1$s: %2$s"
+msgstr "Without game principle at %1$s: %2$s"
+
+msgid "Zonder “Wat is het”"
+msgstr "Without “What is it”"
+
+msgid "Zonder “Zo leer je het aan”"
+msgstr "Without “How to teach it”"
+
+msgid "aanleren"
+msgstr "learn"
+
+msgid "alle fasen"
+msgstr "all phases"
+
+msgid "alleen %s"
+msgstr "only %s"
+
+msgid "alleen zichtbaar voor de redactie"
+msgstr "only visible to the editors"
+
+msgid "ander leerdoel: %1$s → %2$s"
+msgstr "other learning goal: %1$s → %2$s"
+
+msgid "ander thema: %1$s → %2$s"
+msgstr "other theme: %1$s → %2$s"
+
+msgid "beschrijving of waar de trainer op let gewijzigd"
+msgstr "description or what the coach looks for changed"
+
+msgid ""
+"bewegen, voetenwerk en balgevoel: nodig voor alles, niet voor één "
+"spelprincipe"
+msgstr ""
+"movement, footwork and ball feel: needed for everything, not for one game "
+"principle"
+
+msgid "dan"
+msgstr "then"
+
+msgid "dan …"
+msgstr "then …"
+
+msgid "gewijzigd"
+msgstr "changed"
+
+msgid "in %d oefening"
+msgstr "in %d drill"
+
+msgid "in %d oefeningen"
+msgstr "in %d drills"
+
+msgid "ingevuld"
+msgstr "filled in"
+
+msgid "klik om te wijzigen"
+msgstr "click to change"
+
+msgid "naam was “%s”"
+msgstr "name was “%s”"
+
+msgid "niet bij deze leeftijd"
+msgstr "not at this age"
+
+msgid "niet in de leerlijn"
+msgstr "not in the learning pathway"
+
+msgid "niet opgeslagen"
+msgstr "not saved"
+
+msgid "nog leeg"
+msgstr "still empty"
+
+msgid "samengevoegd met “%s”"
+msgstr "merged with “%s”"
+
+msgid "spelprincipes of rol gewijzigd"
+msgstr "game principles or role changed"
+
+msgid "teksten gewijzigd"
+msgstr "texts changed"
+
+msgid "toepassen"
+msgstr "apply"
+
+msgid "uitleg"
+msgstr "explanation"
+
+msgid "uitleg gewijzigd"
+msgstr "explanation changed"
+
+msgid "vanaf %s"
+msgstr "from %s"
+
+msgid "verbeteren"
+msgstr "improve"
+
+msgid "verwijderd"
+msgstr "deleted"
+
+msgid "volgt uit vaardigheden"
+msgstr "follows from skills"
+
+msgid ""
+"– = niet bij deze leeftijd. De fase van het leerdoel is per leeftijd de "
+"laagste fase van zijn vaardigheden."
+msgstr ""
+"– = not at this age. The phase of the learning goal is per age the lowest "
+"phase of its skills."
+
+msgid "— alleen verwijderen —"
+msgstr "— delete only —"
+
+msgid "— geen vervanger —"
+msgstr "— no replacement —"
+
+msgid "— kies een leerdoel —"
+msgstr "— choose a learning goal —"
+
+msgid ""
+"“%1$s” zit in %2$d oefeningen van coaches. Kies de vaardigheid die er "
+"voortaan bij die oefeningen staat, of haal hem zonder vervanger weg."
+msgstr ""
+"“%1$s” is in %2$d drills of coaches. Choose the skill that will be with "
+"those drills from now on, or remove it without a replacement."
+
+msgid "(concept)"
+msgstr "(draft)"
+
+msgid ""
+"De leerlijn bepaalt wat coaches onder Leerlijn zien: thema's, leerdoelen en "
+"per leeftijd de fase (A aanleren, T toepassen, V verbeteren). Je past hem "
+"aan en publiceert hem in de app onder Leerlijn beheren; daar zet je ook een "
+"eerdere versie terug. Bestaande trainingen en plannen veranderen niet."
+msgstr ""
+"The learning pathway determines what coaches see under Learning pathway: "
+"themes, learning goals and per age the phase (A learn, T apply, V improve). "
+"You edit and publish it in the app under Manage learning pathway; there you "
+"also restore an earlier version. Existing practices and plans do not change."
+
+msgid "De leerlijn ontbreekt."
+msgstr "The learning pathway is missing."
+
+msgid ""
+"De leerlijn uit de plugin kon niet worden ingelezen. Er staat nu geen "
+"leerlijn."
+msgstr ""
+"The plugin's learning pathway could not be read in. There is no learning "
+"pathway now."
+
+msgid "De plugin heeft geen bruikbare leerlijn."
+msgstr "The plugin has no usable learning pathway."
+
+msgid ""
+"Een oefening verschijnt bij een leerdoel als ze een vaardigheid van dat "
+"leerdoel traint en geschikt is voor de leeftijd. De plugin stelt dat voor op"
+" basis van de gekoppelde vaardigheden en leeftijdscategorieën; coaches zien "
+"dat voorstel direct. Een auteur past het aan in de oefening (Leerlijn); dan "
+"blijft die keuze staan."
+msgstr ""
+"A drill appears with a learning goal when it trains a skill of that learning"
+" goal and suits the age. The plugin proposes this based on the linked skills"
+" and age groups; coaches see that proposal right away. An author adjusts it "
+"in the drill (Learning pathway); then that choice stays."
+
+msgid ""
+"Er is al een concept. Publiceer het of gooi het weg en probeer het opnieuw."
+msgstr "There is already a draft. Publish it or discard it and try again."
+
+msgid "Er is geen concept om te publiceren."
+msgstr "There is no draft to publish."
+
+msgid "Er is geen concept. Maak eerst een concept."
+msgstr "There is no draft. Create a draft first."
+
+msgid ""
+"Er is nog geen gepubliceerde leerlijn om van uit te gaan. Neem eerst de "
+"leerlijn uit de plugin over."
+msgstr ""
+"There is no published learning pathway to start from yet. First take over "
+"the plugin's learning pathway."
+
+msgid "Het concept heeft nog fouten en kan niet worden gepubliceerd."
+msgstr "The draft still has errors and cannot be published."
+
+msgid ""
+"Leerdoel \"%s\" heeft geen vaardigheden met een fase en is bij geen enkele "
+"leeftijd te zien."
+msgstr ""
+"Learning goal \"%s\" has no skills with a phase and is not visible at any "
+"age."
+
+msgid "Leerdoel \"%s\" hoort niet bij een bestaand thema."
+msgstr "Learning goal \"%s\" does not belong to an existing theme."
+
+msgid "Leerdoel %s heeft geen naam."
+msgstr "Learning goal %s has no name."
+
+msgid "Leerlijn beheren openen"
+msgstr "Open Manage learning pathway"
+
+msgid ""
+"Maak eerst een concept. Wijzigingen in de leerlijn komen in het concept; "
+"coaches zien ze na publiceren."
+msgstr ""
+"Create a draft first. Changes to the learning pathway go into the draft; "
+"coaches see them after publishing."
+
+msgid "Ongeldig of dubbel nummer van een spelprincipe."
+msgstr "Invalid or duplicate number of a game principle."
+
+msgid "Ongeldige fasen."
+msgstr "Invalid phases."
+
+msgid "Ongeldige of dubbele leerdoel-code \"%s\"."
+msgstr "Invalid or duplicate learning goal code \"%s\"."
+
+msgid "Ongeldige of dubbele thema-code \"%s\"."
+msgstr "Invalid or duplicate theme code \"%s\"."
+
+msgid "Ongeldige of dubbele vaardigheid-code \"%s\"."
+msgstr "Invalid or duplicate skill code \"%s\"."
+
+msgid "Spelprincipe %d heeft geen naam."
+msgstr "Game principle %d has no name."
+
+msgid "Thema \"%s\" heeft geen leerdoelen."
+msgstr "Theme \"%s\" has no learning goals."
+
+msgid "Thema %s heeft geen naam."
+msgstr "Theme %s has no name."
+
+msgid "Typ RESET om opnieuw te beginnen."
+msgstr "Type RESET to start over."
+
+msgid "Vaardigheid \"%s\" hoort niet bij een bestaand leerdoel."
+msgstr "Skill \"%s\" does not belong to an existing learning goal."
+
+msgid "Vaardigheid %s heeft geen naam."
+msgstr "Skill %s has no name."

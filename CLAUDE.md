@@ -79,8 +79,17 @@ Maakt de commit, tag `v1.2.0`, en in `dist/` de zip en een patch. Versies in dez
   oefenkaart met QR-code (`card`, v29, `ExerciseCards` zonder voorbeeldtrainingen: de drie vormen komen uit oefeningen bij
   hetzelfde leerdoel), `printPage()`/`printLogo()` (logo: werkruimte, site of `logo-print.svg`), oefening openen via
   `#/oefeningen/<id>`, video-transcript en -samenvatting met zoeken (v30), navigatie terug (`NAV`/`navOrigin`/`useBackState`)
-  en `lockScroll`/`ownScroll`. Nog niet: leerlijn 4.2 "één lijst" en de 538 startpakket-oefeningen (release 2),
-  seizoensplanning per team, voorbeeldtraining, wedstrijd-/coachkaart, blokevaluatie, overdracht (release 3).
+  en `lockScroll`/`ownScroll`.
+  Release 2 → OBC `1.5.0`: leerlijn 4.2 "één lijst" (`data/leerlijn/leerlijn.json`, zelfde formaat als TC;
+  `Leerlijn::bundled()`/`install_bundled()`/`adopt_bundled()`, migratie v31), Leerlijn beheren in de app voor de redactie
+  (`LeerlijnEditor`, `SkillEditor`, routes `/leerlijn/beheer…`, `CFG.lrnAdmin`, route `#/leerlijnbeheer`; zonder
+  voorstellen, correcties, seizoensplanning, voordrachten, zip-import en Opnieuw beginnen), de Leerlijnen-schermen van
+  TC (alle weergaven, leerdoelscherm met oefeningen per fase, opent bij de leeftijd van je team; `lrnHash` i.p.v.
+  sessionStorage), en de 538 startpakket-oefeningen in de centrale bank (`data/exercises/startpakket.json.gz`,
+  `StartpakketImport`, knop Startpakket-oefeningen in Oefeningen; `Exchange` met `own_only`). wp-admin → Leerlijn toont
+  alleen nog de stand en de indeling van oefeningen. Niet overgenomen: koppelingen van video's en plays aan de leerlijn
+  (OBC-video's en plays hebben geen `lrn_skills`). Nog niet: seizoensplanning per team, voorbeeldtraining,
+  wedstrijd-/coachkaart, blokevaluatie, overdracht (release 3).
 - Daarvoor: TC Portaal `v0.72.1` ↔ OBC `1.3.0`: Leerdoel,
   diagram afspelen (verdediging en aanval spelen mee), termen "maakt een drive", video's met meerdere vaardigheden
   (`skill_ids` + `skill_titles`, migratie v26), opmaak bij "Waar let je op", video vanaf een startmoment in de

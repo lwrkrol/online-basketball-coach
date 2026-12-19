@@ -25,6 +25,10 @@
    "intro": "Wat je per leeftijd traint. Kies een leeftijd, een thema en een leerdoel: je ziet welke vaardigheden erbij horen en welke oefeningen passen bij de leeftijd en de fase (aanleren, toepassen of verbeteren).",
    "guide": "leerlijn"
   },
+  "leerlijnbeheer": {
+   "title": "Leerlijn beheren",
+   "intro": "Alleen voor de redactie. Hier pas je de leerlijn aan die coaches onder Leerlijn zien: thema's, leerdoelen, vaardigheden met hun fase per leeftijd, uitleg, beelden en spelprincipes. Je werkt in een concept; coaches zien de wijzigingen pas na Publiceren. Onder Versies zet je een eerdere versie terug of neem je de leerlijn uit de plugin over."
+  },
   "planbord": {
    "title": "Planbord",
    "intro": "Welke leerdoelen je per leeftijdscategorie in welk blok van het seizoen traint, en wat je team al heeft getraind. Sleep leerdoelen naar een blok; met Vaardigheden zie je de vaardigheden. De oranje rand markeert deze week.",
@@ -163,7 +167,7 @@
    "title": "De leerlijn",
    "blocks": [
     {
-     "p": "De leerlijn beschrijft wat spelers per leeftijd leren, in 12 thema’s (zoals Dribbelen, Schieten en Verdedigen) en 37 leerdoelen. Per leeftijd heeft een leerdoel een fase:"
+     "p": "De leerlijn beschrijft wat spelers per leeftijd leren, in 17 thema’s (zoals Dribbelen, Schieten en Verdedigen) en 37 leerdoelen. Per leeftijd heeft een leerdoel een fase:"
     },
     {
      "ul": [

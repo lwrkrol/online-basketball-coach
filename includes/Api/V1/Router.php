@@ -34,6 +34,26 @@ final class Router {
 		self::user_route( '/me', 'GET', static fn() => ClubService::me( get_current_user_id() ) );
 		self::user_route( '/me', 'PATCH', static fn( $r ) => ClubService::update_me( get_current_user_id(), self::body( $r ) ) );
 		self::user_route( '/me/club', 'POST', static fn( $r ) => ClubService::set_current( get_current_user_id(), (int) ( self::body( $r )['club_id'] ?? 0 ) ) );
+		// Editing the leerlijn (site administrator; checked in LeerlijnEditor and SkillEditor).
+		$le = \OBC\Domain\Leerlijn\LeerlijnEditor::class;
+		self::user_route( '/leerlijn/beheer', 'GET', static fn() => $le::view() );
+		self::user_route( '/leerlijn/beheer/concept', 'POST', static fn() => $le::start() );
+		self::user_route( '/leerlijn/beheer/concept', 'PUT', static fn( $r ) => $le::save( self::body( $r ) ) );
+		self::user_route( '/leerlijn/beheer/concept', 'DELETE', static fn() => $le::discard() );
+		self::user_route( '/leerlijn/beheer/publiceren', 'POST', static fn() => $le::publish() );
+		self::user_route( '/leerlijn/beheer/export', 'GET', static fn() => $le::export() );
+		self::user_route( '/leerlijn/beheer/versies/(?P<id>\d+)/terugzetten', 'POST', static fn( $r ) => $le::restore( (int) $r['id'] ) );
+		self::user_route( '/leerlijn/beheer/uit-plugin', 'POST', static fn( $r ) => $le::from_plugin( self::body( $r ) ) );
+		$ls = \OBC\Domain\Leerlijn\SkillEditor::class;
+		$lv = '/leerlijn/beheer/vaardigheden';
+		$lk = '(?P<code>[A-Za-z0-9-]+)';
+		self::user_route( $lv, 'GET', static fn() => $ls::overview() );
+		self::user_route( "$lv/uit-bank", 'POST', static fn() => $ls::from_bank() );
+		self::user_route( "$lv/$lk", 'PUT', static fn( $r ) => $ls::save( null, (string) $r['code'], self::body( $r ) ) );
+		self::user_route( "$lv/$lk/media", 'POST', static fn( $r ) => $ls::add_media( null, (string) $r['code'], $r->get_file_params()['file'] ?? null, self::body( $r ) ) );
+		self::user_route( "$lv/$lk/media/(?P<n>\d+)", 'GET', static fn( $r ) => $ls::admin_media( (string) $r['code'], (int) $r['n'] ) );
+		self::user_route( "$lv/$lk/media/(?P<n>\d+)", 'PATCH', static fn( $r ) => $ls::move_media( null, (string) $r['code'], (int) $r['n'], self::body( $r ) ) );
+		self::user_route( "$lv/$lk/media/(?P<n>\d+)", 'DELETE', static fn( $r ) => $ls::remove_media( null, (string) $r['code'], (int) $r['n'] ) );
 		self::user_route( '/subscription', 'GET', static fn() => \OBC\Domain\Billing\Subscription::state( get_current_user_id() ) );
 		self::user_route( '/subscription/pay', 'POST', static fn() => \OBC\Domain\Billing\Subscription::pay( get_current_user_id() ) );
 		self::user_route( '/subscription/check', 'POST', static fn() => \OBC\Domain\Billing\Subscription::check( get_current_user_id() ) );
@@ -183,6 +203,8 @@ final class Router {
 		self::route( "$c/exercises/kaarten", 'GET', static fn( $r, $x ) => ( new \OBC\Domain\Plans\ExerciseCards( $x ) )->cards( explode( ',', (string) $r->get_param( 'ids' ) ), $r->get_param( 'age' ) ? (string) $r->get_param( 'age' ) : null ) );
 		self::route( "$c/exercises/tags", 'GET', static fn( $r, $x ) => $ex( $x )->tags() );
 		self::route( "$c/exercises/tags", 'POST', static fn( $r, $x ) => $ex( $x )->tags_update( $b( $r ) ) );
+		self::route( "$c/exercises/startpakket", 'GET', static fn( $r, $x ) => ( new \OBC\Domain\Plans\StartpakketImport( $x ) )->status() );
+		self::route( "$c/exercises/startpakket", 'POST', static fn( $r, $x ) => ( new \OBC\Domain\Plans\StartpakketImport( $x ) )->import( $b( $r ) ) );
 		self::route( "$c/exercises/import-obc", 'GET', static fn( $r, $x ) => ( new \OBC\Domain\Plans\ExerciseImport( $x ) )->preview() );
 		self::route( "$c/exercises/import-obc", 'POST', static fn( $r, $x ) => ( new \OBC\Domain\Plans\ExerciseImport( $x ) )->import( $b( $r ) ) );
 		self::route( "$c/exercises/translate", 'POST', static fn( $r, $x ) => ( new \OBC\Domain\Plans\ExerciseTranslator( $x ) )->translate( $r->get_json_params() ?: $r->get_params() ) );
@@ -215,6 +237,7 @@ final class Router {
 		self::route( "$c/trainings/$i/copy", 'POST', static fn( $r, $x ) => self::created( $tr( $x )->copy( (int) $r['id'], $b( $r ) ) ) );
 		self::route( "$c/trainings/$i/exercises", 'POST', static fn( $r, $x ) => $tr( $x )->add_exercise( (int) $r['id'], $b( $r ) ) );
 		self::route( "$c/trainings/$i/given", 'POST', static fn( $r, $x ) => $tr( $x )->given( (int) $r['id'], $b( $r ) ) );
+		self::route( "$c/leerlijn/skills/$lk/media/(?P<n>\d+)", 'GET', static fn( $r, $x ) => $ls::media( (string) $r['code'], (int) $r['n'] ) );
 		self::route( "$c/leerlijn/suggest", 'POST', static fn( $r, $x ) => \OBC\Domain\Leerlijn\LeerlijnService::suggest( $x, $b( $r ) ) );
 	}
 
