@@ -4,7 +4,7 @@ Tags: basketball, coach, training, opleidingsplan, playbook
 Requires at least: 6.5
 Tested up to: 6.8
 Requires PHP: 8.1
-Stable tag: 1.3.0
+Stable tag: 1.4.0
 License: GPLv2 or later
 
 Remake van onlinebasketballcoach.nl als WordPress-plugin, gebouwd op de modules van TC Manager.
@@ -30,6 +30,14 @@ Elke coach maakt na het inloggen zijn eigen omgeving aan, met teams per seizoen.
 3. Ga naar Basketball Coach in wp-admin voor de instellingen en het overzicht van coaches.
 
 == Changelog ==
+
+= 1.4.0 =
+* Oefenkaart: één A4 per oefening voor in de zaal, met QR-code, leerdoel, fase per leeftijd en makkelijker/moeilijker. Knop bij de oefening en "Oefenkaarten" bij een training.
+* Oefeningen: vaste tag "Small sided game" met de knop "Alleen spelvormen", en bij "Toegevoegd" een periode van/t/m.
+* Video's: transcript (ook uit een .srt- of .vtt-bestand) en samenvatting; Claude kan de samenvatting maken; zoeken op wat er in de video gezegd wordt.
+* Afdrukken zonder kop en voet van de browser, altijd met logo en paginanummer.
+* Terug brengt je naar waar je vandaan kwam; filters in Oefeningen blijven staan.
+* Claude gebruikt het nieuwe model en geeft fouten in gewone taal; meer vaste basketbaltermen (transitie, fast break, pivotvoet).
 
 = 1.3.0 =
 * Diagram afspelen: met de knop Afspelen onder een diagram zie je de oefening bewegen. De lijnen komen één voor één in beeld, spelers en bal bewegen mee, en verdedigers en aanvallers zonder eigen lijn spelen vanzelf mee.
