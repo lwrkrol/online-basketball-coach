@@ -69,7 +69,7 @@ Test als sitebeheerder (centrale bank) én als coach: maak een coach met `wp_cre
 python3 tools/release.py 1.2.0 nl.txt en.txt     # één changelogregel per regel, NL en EN in dezelfde volgorde
 ```
 
-Maakt de commit, tag `v1.2.0`, en in `dist/` de zip en een patch. Versies in deze repo: v1.0.0 (start), v1.1.0, v1.2.0 (video's), v1.2.1, v1.2.2, v1.3.0 (gelijk met TC 0.72.1), v1.4.0 (deels gelijk met TC 1.17.1: oefenkaart, small sided games, video-transcript, navigatie), v1.5.0 (leerlijn 4.2, Leerlijnen-schermen, Leerlijn beheren voor de redactie, 538 startpakket-oefeningen), v1.6.0 (seizoensplanning per team: rollen, spelmomenten, kaarten, voorbeeldtraining, blokevaluatie, overdracht).
+Maakt de commit, tag `v1.2.0`, en in `dist/` de zip en een patch. Versies in deze repo: v1.0.0 (start), v1.1.0, v1.2.0 (video's), v1.2.1, v1.2.2, v1.3.0 (gelijk met TC 0.72.1), v1.4.0 (deels gelijk met TC 1.17.1: oefenkaart, small sided games, video-transcript, navigatie), v1.5.0 (leerlijn 4.2, Leerlijnen-schermen, Leerlijn beheren voor de redactie, 538 startpakket-oefeningen), v1.6.0 (seizoensplanning per team: rollen, spelmomenten, kaarten, voorbeeldtraining, blokevaluatie, overdracht), v1.6.1 (één schrijfwijze per tag, auteur INCITE).
 
 ## Gelijktrekken met TC Portaal
 
@@ -98,7 +98,7 @@ Maakt de commit, tag `v1.2.0`, en in `dist/` de zip en een patch. Versies in dez
   (`Leerlijn\Pillars`, `HandoverPrint`). Leerdoelkaarten `LrnGoalLinks`/`GcSkill` van TC (zonder accent per blok).
   Niet overgenomen (alleen voor clubs): runbook, eigen vaardigheden en accenten, TC-overzicht van de blokevaluaties,
   modules, licentiecheck.
-  Daarna TC `v1.17.2` → OBC (nog niet uitgebracht): één schrijfwijze per tag, `ExerciseService::TAG_SAME` in `tags_in()` (alleen
+  Daarna TC `v1.17.2` → OBC `1.6.1`: één schrijfwijze per tag, `ExerciseService::TAG_SAME` in `tags_in()` (alleen
   op een Nederlandse site, `ContentI18n::lang() === ''`), migratie v33 voor alle oefeningen (vingerafdrukken blijven
   kloppen), `python3 tools/tags_een_schrijfwijze.py` voor `data/exercises/*.json.gz`; de vaste vormen staan in
   `data/i18n/content-en.json.gz` (tags) met hun Engels. Lijst wijzigen: in TC en hier gelijk houden.
