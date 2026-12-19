@@ -777,6 +777,13 @@
  ],
  "changelog": [
   {
+   "version": "1.6.2",
+   "items": [
+    "Startpakket-oefeningen: waar de speler moet kiezen, staat de keuze nu als \"Als …, dan: …\" bovenaan Waar let je op? (zoals in het Masterplan).",
+    "Tijdelijk, om te testen: knop Oefeningen resetten bij de startpakket-oefeningen. Daarmee haal je ze uit de oefeningenbank en voeg je de nieuwste versie opnieuw toe."
+   ]
+  },
+  {
    "version": "1.6.1",
    "items": [
     "Tags van oefeningen hebben nu één schrijfwijze: bijvoorbeeld screens wordt Screen, lay-up wordt Lay-ups en box-out wordt Uitboxen. Bestaande oefeningen worden bij het bijwerken omgezet; nieuwe en geïmporteerde oefeningen krijgen het vanzelf.",

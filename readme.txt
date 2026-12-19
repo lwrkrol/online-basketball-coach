@@ -4,7 +4,7 @@ Tags: basketball, coach, training, opleidingsplan, playbook
 Requires at least: 6.5
 Tested up to: 6.8
 Requires PHP: 8.1
-Stable tag: 1.6.1
+Stable tag: 1.6.2
 License: GPLv2 or later
 
 Remake van onlinebasketballcoach.nl als WordPress-plugin, gebouwd op de modules van TC Manager.
@@ -30,6 +30,10 @@ Elke coach maakt na het inloggen zijn eigen omgeving aan, met teams per seizoen.
 3. Ga naar Basketball Coach in wp-admin voor de instellingen en het overzicht van coaches.
 
 == Changelog ==
+
+= 1.6.2 =
+* Startpakket-oefeningen: waar de speler moet kiezen, staat de keuze nu als "Als …, dan: …" bovenaan Waar let je op? (zoals in het Masterplan).
+* Tijdelijk, om te testen: knop Oefeningen resetten bij de startpakket-oefeningen. Daarmee haal je ze uit de oefeningenbank en voeg je de nieuwste versie opnieuw toe.
 
 = 1.6.1 =
 * Tags van oefeningen hebben nu één schrijfwijze: bijvoorbeeld screens wordt Screen, lay-up wordt Lay-ups en box-out wordt Uitboxen. Bestaande oefeningen worden bij het bijwerken omgezet; nieuwe en geïmporteerde oefeningen krijgen het vanzelf.

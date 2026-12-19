@@ -600,6 +600,13 @@
  ],
  "changelog": [
   {
+   "version": "1.6.2",
+   "items": [
+    "Starter pack drills: where the player has to choose, the choice is now written as \"If …, then: …\" at the top of What to look for? (as in the Masterplan).",
+    "Temporary, for testing: a Reset drills button with the starter pack drills. It removes them from the drill bank so you can add the latest version again."
+   ]
+  },
+  {
    "version": "1.6.1",
    "items": [
     "Exercise tags now have a single spelling on Dutch sites (for example screens becomes Screen); existing exercises are converted when you update. Tags in the exercise bank show in English as before.",
