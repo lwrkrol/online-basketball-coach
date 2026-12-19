@@ -69,7 +69,7 @@ Test als sitebeheerder (centrale bank) én als coach: maak een coach met `wp_cre
 python3 tools/release.py 1.2.0 nl.txt en.txt     # één changelogregel per regel, NL en EN in dezelfde volgorde
 ```
 
-Maakt de commit, tag `v1.2.0`, en in `dist/` de zip en een patch. Versies in deze repo: v1.0.0 (start), v1.1.0, v1.2.0 (video's), v1.2.1, v1.2.2, v1.3.0 (gelijk met TC 0.72.1).
+Maakt de commit, tag `v1.2.0`, en in `dist/` de zip en een patch. Versies in deze repo: v1.0.0 (start), v1.1.0, v1.2.0 (video's), v1.2.1, v1.2.2, v1.3.0 (gelijk met TC 0.72.1), v1.4.0 (deels gelijk met TC 1.17.1: oefenkaart, small sided games, video-transcript, navigatie).
 
 ## Gelijktrekken met TC Portaal
 
