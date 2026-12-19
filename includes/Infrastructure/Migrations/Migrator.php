@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Migrator {
 
-	public const VERSION = 32;
+	public const VERSION = 33;
 
 	public static function maybe_migrate(): void {
 		if ( (int) get_option( 'obc_db_version', 0 ) >= self::VERSION ) {
@@ -64,6 +64,7 @@ final class Migrator {
 			30 => [ self::class, 'v30_video_transcript' ],
 			31 => [ self::class, 'v31_leerlijn_een_lijst' ],
 			32 => [ self::class, 'v32_season_roles_evals_handover' ],
+			33 => [ self::class, 'v33_tags_one_spelling' ],
 		];
 	}
 
@@ -389,6 +390,41 @@ final class Migrator {
 		\OBC\Domain\Leerlijn\Leerlijn::install_bundled();
 		\OBC\Domain\Leerlijn\Leerlijn::forget();
 		\OBC\Domain\Leerlijn\Leerlijn::adopt_bundled();
+	}
+
+	/**
+	 * v33: one spelling per tag (as TC Portaal 1.17.2): the tags of every exercise, the central bank and the coaches' own,
+	 * through ExerciseService::tags_in(). Only on a Dutch site; elsewhere the tags are in the site language.
+	 */
+	public static function v33_tags_one_spelling(): void {
+		global $wpdb;
+		if ( '' !== \OBC\Domain\Plans\ContentI18n::lang() ) {
+			return;
+		}
+		$t    = $wpdb->prefix . 'obc_exercises';
+		$last = 0;
+		do {
+			$rows = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$t} WHERE id > %d ORDER BY id LIMIT 500", $last ), ARRAY_A ) ?: []; // phpcs:ignore
+			foreach ( $rows as $r ) {
+				$last = (int) $r['id'];
+				if ( null === $r['tags'] || '' === $r['tags'] ) {
+					continue;
+				}
+				$new = \OBC\Domain\Plans\ExerciseService::tags_in( explode( ',', (string) $r['tags'] ) );
+				if ( $new === $r['tags'] ) {
+					continue;
+				}
+				// A fingerprint that matched before still matches: the exercise does not count as changed by its owner.
+				$u   = [ 'tags' => $new ];
+				$old = \OBC\Domain\Plans\ExerciseService::content_hash( $r );
+				foreach ( [ 'origin_hash', 'central_hash' ] as $h ) {
+					if ( ! empty( $r[ $h ] ) && $old === (string) $r[ $h ] ) {
+						$u[ $h ] = \OBC\Domain\Plans\ExerciseService::content_hash( array_merge( $r, $u ) );
+					}
+				}
+				$wpdb->update( $t, $u, [ 'id' => $last ] );
+			}
+		} while ( count( $rows ) === 500 );
 	}
 
 	/**

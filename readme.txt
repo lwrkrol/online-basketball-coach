@@ -1,5 +1,5 @@
 === Online Basketball Coach ===
-Contributors: denak
+Contributors: incite
 Tags: basketball, coach, training, opleidingsplan, playbook
 Requires at least: 6.5
 Tested up to: 6.8

@@ -4,7 +4,7 @@ WordPress-plugin achter onlinebasketballcoach.nl: een remake van die site voor *
 modules van TC Manager (TC Portaal). Elke coach heeft een eigen omgeving (opleidingsplan, vaardigheden, oefeningen
 met tekentool, trainingen, playbooks, wiki, planbord). De sitebeheerder beheert de **centrale oefeningenbank** en de
 centrale vaardigheden; coaches krijgen kopieën die de bank volgen zolang ze die niet zelf aanpassen. Abonnementen via
-Mollie. Eigenaar: Luit (De NAK). Clubcoaches gebruiken TC Portaal (repository `tc-manager`).
+Mollie. Eigenaar: Luit (INCITE). Clubcoaches gebruiken TC Portaal (repository `tc-manager`).
 
 Communiceer in het **Nederlands**. Code-commentaar Engels; teksten in de app Nederlands, met Engelse vertalingen.
 
@@ -98,6 +98,10 @@ Maakt de commit, tag `v1.2.0`, en in `dist/` de zip en een patch. Versies in dez
   (`Leerlijn\Pillars`, `HandoverPrint`). Leerdoelkaarten `LrnGoalLinks`/`GcSkill` van TC (zonder accent per blok).
   Niet overgenomen (alleen voor clubs): runbook, eigen vaardigheden en accenten, TC-overzicht van de blokevaluaties,
   modules, licentiecheck.
+  Daarna (TC `v1.17.2`, nog uit te brengen): één schrijfwijze per tag, `ExerciseService::TAG_SAME` in `tags_in()` (alleen
+  op een Nederlandse site, `ContentI18n::lang() === ''`), migratie v33 voor alle oefeningen (vingerafdrukken blijven
+  kloppen), `python3 tools/tags_een_schrijfwijze.py` voor `data/exercises/*.json.gz`; de vaste vormen staan in
+  `data/i18n/content-en.json.gz` (tags) met hun Engels. Lijst wijzigen: in TC en hier gelijk houden.
 - Daarvoor: TC Portaal `v0.72.1` ↔ OBC `1.3.0`: Leerdoel,
   diagram afspelen (verdediging en aanval spelen mee), termen "maakt een drive", video's met meerdere vaardigheden
   (`skill_ids` + `skill_titles`, migratie v26), opmaak bij "Waar let je op", video vanaf een startmoment in de
