@@ -600,12 +600,6 @@
  ],
  "changelog": [
   {
-   "version": "1.6.4",
-   "items": [
-    "Importing: when a skill in the file isn't in your library (for example on an English site or with a different translation), the drill is linked through its learning pathway codes to the skills that go with them."
-   ]
-  },
-  {
    "version": "1.6.3",
    "items": [
     "Reset drills (temporary, for testing) now removes all drills from the drill bank, not just the starter pack drills. Drills coaches made themselves stay."
