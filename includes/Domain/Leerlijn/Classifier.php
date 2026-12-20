@@ -37,27 +37,6 @@ final class Classifier {
 		return self::$map;
 	}
 
-	/** Leerlijn codes of a library skill by its title (Dutch or the site language), from data/leerlijn/skill-map.json. */
-	public static function codes_of_title( string $title ): array {
-		return array_values( (array) ( self::map()[ self::norm( $title ) ] ?? [] ) );
-	}
-
-	/** Leerlijn skill code => code of its learning goal (the site's leerlijn, else the one in the plugin). */
-	public static function goal_of_codes(): array {
-		$skills = Leerlijn::skills();
-		if ( ! $skills ) {
-			$b      = Leerlijn::bundled();
-			$skills = array_column( (array) ( $b['data']['skills'] ?? [] ), null, 'code' );
-		}
-		$out = [];
-		foreach ( $skills as $code => $s ) {
-			if ( ! empty( $s['goal'] ) ) {
-				$out[ (string) $code ] = (string) $s['goal'];
-			}
-		}
-		return $out;
-	}
-
 	/** skill_library id → title (own title, and that of the central skill it was copied from). */
 	private static function titles(): array {
 		if ( null === self::$titles ) {
