@@ -4,7 +4,7 @@ Tags: basketball, coach, training, opleidingsplan, playbook
 Requires at least: 6.5
 Tested up to: 6.8
 Requires PHP: 8.1
-Stable tag: 1.6.3
+Stable tag: 1.7.0
 License: GPLv2 or later
 
 Remake van onlinebasketballcoach.nl als WordPress-plugin, gebouwd op de modules van TC Manager.
@@ -30,6 +30,12 @@ Elke coach maakt na het inloggen zijn eigen omgeving aan, met teams per seizoen.
 3. Ga naar Basketball Coach in wp-admin voor de instellingen en het overzicht van coaches.
 
 == Changelog ==
+
+= 1.7.0 =
+* Oefeningen eenvoudiger: Opstelling, Makkelijker en Moeilijker zijn eigen velden, de Als-dan-regels staan als Decision-making accent en de oefening bewerken gaat in vier stappen (Naam, Uitvoering, Kenmerken, Diagrammen). De fase per leeftijd volgt vanzelf uit de leerlijn. De oefenkaart is weg; afdrukken gaat via PDF / afdrukken.
+* Leerlijn 4.3: nagelopen teksten bij de leerdoelen, Als-dan-regels als één zin, en Postpositie innemen vanaf U16.
+* Leerlijnen: per leerdoel alle fasen van de vaardigheden (bijv. A/V), een leeraccent per leeftijd en het label "nieuw" bij vaardigheden die bij die leeftijd beginnen.
+* Vaste termen bijgewerkt (ballhandler, boxed uit, half veld, gap), de startpakket-oefeningen in de nieuwe vorm, en een importbestand mag nu tot 1000 oefeningen hebben.
 
 = 1.6.3 =
 * Oefeningen resetten (tijdelijk, om te testen) haalt nu alle oefeningen uit de oefeningenbank, niet alleen de startpakket-oefeningen. Oefeningen die coaches zelf hebben gemaakt, blijven staan.

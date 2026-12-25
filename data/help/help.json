@@ -777,6 +777,15 @@
  ],
  "changelog": [
   {
+   "version": "1.7.0",
+   "items": [
+    "Oefeningen eenvoudiger: Opstelling, Makkelijker en Moeilijker zijn eigen velden, de Als-dan-regels staan als Decision-making accent en de oefening bewerken gaat in vier stappen (Naam, Uitvoering, Kenmerken, Diagrammen). De fase per leeftijd volgt vanzelf uit de leerlijn. De oefenkaart is weg; afdrukken gaat via PDF / afdrukken.",
+    "Leerlijn 4.3: nagelopen teksten bij de leerdoelen, Als-dan-regels als één zin, en Postpositie innemen vanaf U16.",
+    "Leerlijnen: per leerdoel alle fasen van de vaardigheden (bijv. A/V), een leeraccent per leeftijd en het label \"nieuw\" bij vaardigheden die bij die leeftijd beginnen.",
+    "Vaste termen bijgewerkt (ballhandler, boxed uit, half veld, gap), de startpakket-oefeningen in de nieuwe vorm, en een importbestand mag nu tot 1000 oefeningen hebben."
+   ]
+  },
+  {
    "version": "1.6.3",
    "items": [
     "Oefeningen resetten (tijdelijk, om te testen) haalt nu alle oefeningen uit de oefeningenbank, niet alleen de startpakket-oefeningen. Oefeningen die coaches zelf hebben gemaakt, blijven staan."

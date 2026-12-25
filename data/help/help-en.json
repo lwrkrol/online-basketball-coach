@@ -600,6 +600,15 @@
  ],
  "changelog": [
   {
+   "version": "1.7.0",
+   "items": [
+    "Simpler drills: Set-up, Easier and Harder are separate fields, the If-then rules are shown as the Decision-making accent and editing a drill takes four steps (Name, How it goes, Features, Diagrams). The phase per age follows from the learning pathway. The drill card is gone; print via PDF / print.",
+    "Learning pathway 4.3: reviewed texts for the learning goals, If-then rules as one sentence, and Taking post position from U16.",
+    "Learning pathways: per learning goal all phases of its skills (e.g. A/V), a learning focus per age and the label \"new\" for skills that start at that age.",
+    "Fixed terms updated (ballhandler, boxed out, half court, gap), the starter-pack drills in the new form, and an import file may now hold up to 1000 drills."
+   ]
+  },
+  {
    "version": "1.6.3",
    "items": [
     "Reset drills (temporary, for testing) now removes all drills from the drill bank, not just the starter pack drills. Drills coaches made themselves stay."
