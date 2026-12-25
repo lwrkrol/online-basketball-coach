@@ -428,7 +428,10 @@ final class TrainingService {
 		}
 	}
 
-	/** POST trainings: {team_id, date, start_time?, end_time?, title?, from_id?} — from_id copies the blocks of a training or template. */
+	/**
+	 * POST trainings: {team_id, date, start_time?, end_time?, title?, from_id?, blocks?} — from_id copies the blocks of a
+	 * training or template; blocks gives the build-up itself (e.g. a training of the week plan).
+	 */
 	public function create( array $in ): array {
 		$team = $this->team_for_write( Input::int( $in, 'team_id' ) );
 		$f    = [ 'season_id' => (int) $team['season_id'], 'team_id' => (int) $team['id'], 'date' => $this->date_in( $in, true ), 'title' => Input::str( $in, 'title', 160 ), 'status' => 'planned', 'is_template' => 0 ];
@@ -448,7 +451,7 @@ final class TrainingService {
 			$f['location_id'] = ( $match[0] ?? $slots[0] ?? [] )['location_id'] ?? null;
 		}
 		$from        = Input::int( $in, 'from_id' );
-		$blocks      = $from ? self::blocks_out( $this->row( $from )['blocks'] ) : self::default_blocks();
+		$blocks      = $from ? self::blocks_out( $this->row( $from )['blocks'] ) : ( is_array( $in['blocks'] ?? null ) ? $this->blocks( $in['blocks'] ) : self::default_blocks() );
 		// The times of the blocks follow the length of the training, e.g. 75 minutes instead of the 90 of the default.
 		if ( ! empty( $f['start_time'] ) && ! empty( $f['end_time'] ) ) {
 			$blocks = self::fit_blocks( $blocks, (int) ( ( strtotime( '2000-01-01 ' . $f['end_time'] ) - strtotime( '2000-01-01 ' . $f['start_time'] ) ) / 60 ) );
