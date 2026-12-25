@@ -600,6 +600,15 @@
  ],
  "changelog": [
   {
+   "version": "1.8.0",
+   "items": [
+    "Planbord → Per week: the planbord now opens on the week. You see this week's training goals and, for each training day, the training that is ready (training 1 learn and improve, training 2 apply and decide).",
+    "With To the main goal you first read the learning goal in five steps: game principle, what your players should be able to do, the skills with how far your team is, the drills and your training.",
+    "Tick the drills you want to do and make that day's training in one go; you can still change it afterwards under Trainings.",
+    "Taking over an example training now really brings along the build-up and the drills."
+   ]
+  },
+  {
    "version": "1.7.0",
    "items": [
     "Simpler drills: Set-up, Easier and Harder are separate fields, the If-then rules are shown as the Decision-making accent and editing a drill takes four steps (Name, How it goes, Features, Diagrams). The phase per age follows from the learning pathway. The drill card is gone; print via PDF / print.",

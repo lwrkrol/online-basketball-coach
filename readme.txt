@@ -4,7 +4,7 @@ Tags: basketball, coach, training, opleidingsplan, playbook
 Requires at least: 6.5
 Tested up to: 6.8
 Requires PHP: 8.1
-Stable tag: 1.7.0
+Stable tag: 1.8.0
 License: GPLv2 or later
 
 Remake van onlinebasketballcoach.nl als WordPress-plugin, gebouwd op de modules van TC Manager.
@@ -30,6 +30,12 @@ Elke coach maakt na het inloggen zijn eigen omgeving aan, met teams per seizoen.
 3. Ga naar Basketball Coach in wp-admin voor de instellingen en het overzicht van coaches.
 
 == Changelog ==
+
+= 1.8.0 =
+* Planbord → Per week: het Planbord opent nu op de week. Je ziet de trainingsdoelen van deze week en per trainingsdag welke training er klaarstaat (training 1 leren en verbeteren, training 2 toepassen en beslissen).
+* Met Naar het hoofddoel lees je eerst het leerdoel in vijf stappen: spelprincipe, wat je spelers moeten kunnen, de vaardigheden met hoever je team is, de oefeningen en je training.
+* Vink de oefeningen aan die je wilt doen en maak de training van die dag in één keer; daarna pas je hem nog aan onder Trainingen.
+* Een voorbeeldtraining overnemen neemt nu ook echt de opbouw en de oefeningen mee.
 
 = 1.7.0 =
 * Oefeningen eenvoudiger: Opstelling, Makkelijker en Moeilijker zijn eigen velden, de Als-dan-regels staan als Decision-making accent en de oefening bewerken gaat in vier stappen (Naam, Uitvoering, Kenmerken, Diagrammen). De fase per leeftijd volgt vanzelf uit de leerlijn. De oefenkaart is weg; afdrukken gaat via PDF / afdrukken.
