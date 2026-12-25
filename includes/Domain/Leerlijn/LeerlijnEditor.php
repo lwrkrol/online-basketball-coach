@@ -377,6 +377,17 @@ final class LeerlijnEditor {
 			}
 			$goals[ $code ] = [ 'code' => $code, 'theme' => $theme, 'name' => $name, 'desc' => mb_substr( trim( sanitize_textarea_field( (string) ( is_scalar( $g['desc'] ?? '' ) ? ( $g['desc'] ?? '' ) : '' ) ) ), 0, 600 ), 'ages' => array_fill_keys( Dataset::AGES, null ) ]
 				+ array_filter( [ 'look' => mb_substr( trim( sanitize_textarea_field( (string) ( is_scalar( $g['look'] ?? '' ) ? ( $g['look'] ?? '' ) : '' ) ) ), 0, 400 ) ], 'strlen' ); // "Waar let de trainer op?": behaviour you can see in a game
+			// Leeraccent per age, only where the editor wrote one (otherwise the app makes it from the skills).
+			$acc = [];
+			foreach ( is_array( $g['accent'] ?? null ) ? $g['accent'] : [] as $a => $t ) {
+				$t = is_scalar( $t ) ? mb_substr( trim( sanitize_textarea_field( (string) $t ) ), 0, 300 ) : '';
+				if ( in_array( $a, Dataset::AGES, true ) && '' !== $t ) {
+					$acc[ $a ] = $t;
+				}
+			}
+			if ( $acc ) {
+				$goals[ $code ]['accent'] = $acc;
+			}
 		}
 
 		$skills = [];
@@ -677,6 +688,8 @@ final class LeerlijnEditor {
 
 	/** "3.0" → "3.1"; "Leerlijn v3" → "Leerlijn v4"; otherwise " (concept)". */
 	public static function next_label( string $label ): string {
+		// A trailing date in brackets ("Leerlijn 4.2 (16 december 2026)") is not the version number: drop it.
+		$label = trim( (string) preg_replace( '/\s*\([^()]*\d{4}[^()]*\)\s*$/', '', $label ) );
 		// A trailing date in brackets ("Leerlijn 4.2 (16 december 2026)") is not the version number: drop it.
 		$label = trim( (string) preg_replace( '/\s*\([^()]*\d{4}[^()]*\)\s*$/', '', $label ) );
 		if ( preg_match( '/^(.*?)(\d+)(\D*)$/', $label, $m ) ) {

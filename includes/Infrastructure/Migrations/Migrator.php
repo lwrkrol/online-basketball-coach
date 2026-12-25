@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Migrator {
 
-	public const VERSION = 33;
+	public const VERSION = 36;
 
 	public static function maybe_migrate(): void {
 		if ( (int) get_option( 'obc_db_version', 0 ) >= self::VERSION ) {
@@ -65,6 +65,9 @@ final class Migrator {
 			31 => [ self::class, 'v31_leerlijn_een_lijst' ],
 			32 => [ self::class, 'v32_season_roles_evals_handover' ],
 			33 => [ self::class, 'v33_tags_one_spelling' ],
+			34 => [ self::class, 'v34_exercise_fields' ],
+			35 => [ self::class, 'v35_terms_ballhandler' ],
+			36 => [ self::class, 'v36_leerlijn_4_3' ],
 		];
 	}
 
@@ -178,6 +181,75 @@ final class Migrator {
 	 * v29: what an exercise card needs besides the texts (as TC Portaal v76): minutes, material, space, baskets, groups,
 	 * waiting time and an easier and a harder variant, as one JSON object.
 	 */
+	/**
+	 * v34 (as TC Portaal v87/v88): one place to write an exercise. New fields wedstrijdsituatie (situation), opstelling
+	 * (setup), makkelijker (easier) and moeilijker (harder), filled from the description ("Opstelling: …"), the variation
+	 * and the old card texts; the card keeps only minutes and material. The question becomes the decision-making accent:
+	 * "Als …, dan …" lines move there from the coaching points, an old question to the players goes. A copy that matched
+	 * its fingerprint (plan template) keeps matching.
+	 */
+	public static function v34_exercise_fields(): void {
+		global $wpdb;
+		$t = $wpdb->prefix . 'obc_exercises';
+		if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $t ) ) !== $t ) {
+			return;
+		}
+		$have = (array) $wpdb->get_col( "SHOW COLUMNS FROM {$t}" ); // phpcs:ignore
+		foreach ( [ 'situation' => 'phase', 'setup' => 'effect', 'easier' => 'description', 'harder' => 'easier' ] as $col => $after ) {
+			if ( ! in_array( $col, $have, true ) ) {
+				$wpdb->query( "ALTER TABLE {$t} ADD COLUMN {$col} text DEFAULT NULL AFTER {$after}" ); // phpcs:ignore
+			}
+		}
+		$new_keys = [ 'setup', 'easier', 'harder', 'situation' ];
+		$last     = 0;
+		while ( true ) {
+			$rows = (array) $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$t} WHERE id > %d ORDER BY id LIMIT 200", $last ), ARRAY_A ); // phpcs:ignore
+			if ( ! $rows ) {
+				break;
+			}
+			foreach ( $rows as $r ) {
+				$last = (int) $r['id'];
+				$new  = \OBC\Domain\Plans\ExerciseService::upgrade( array_diff_key( $r, array_flip( $new_keys ) ) + array_filter( array_intersect_key( $r, array_flip( $new_keys ) ), static fn( $v ) => null !== $v && '' !== $v ) );
+				$card = \OBC\Domain\Plans\ExerciseService::card_in( is_string( $r['card'] ?? null ) ? json_decode( $r['card'], true ) : null );
+				$new['card'] = $card ? wp_json_encode( $card ) : null;
+				// The decision-making accent: only the rules (upgrade() already moved those of the coaching points).
+				$rules           = \OBC\Domain\Plans\ExerciseService::split_rules( (string) ( $new['question'] ?? '' ) )[0];
+				$new['question'] = $rules ? '<ul><li>' . implode( '</li><li>', $rules ) . '</li></ul>' : null;
+				$set = [];
+				foreach ( [ 'situation', 'setup', 'description', 'easier', 'harder', 'variation', 'card', 'question', 'coaching' ] as $k ) {
+					$v = $new[ $k ] ?? null;
+					$v = null === $v || '' === trim( wp_strip_all_tags( (string) $v ) ) ? ( 'card' === $k ? $v : null ) : $v;
+					if ( (string) $v !== (string) ( $r[ $k ] ?? '' ) ) {
+						$set[ $k ] = $v;
+					}
+				}
+				if ( ! $set ) {
+					continue;
+				}
+				if ( ! empty( $r['origin_hash'] ) && \OBC\Domain\Plans\ExerciseService::content_hash( $r ) === (string) $r['origin_hash'] ) {
+					$set['origin_hash'] = \OBC\Domain\Plans\ExerciseService::content_hash( array_merge( $r, $set ) );
+				}
+				$wpdb->update( $t, $set, [ 'id' => (int) $r['id'] ] );
+			}
+		}
+	}
+
+	/** v35 (woordenboek 1.3, as TC Portaal v86): "ballhandler" (not balbezitter/balhouder), "boxed uit", "half veld" and "gap". */
+	public static function v35_terms_ballhandler(): void {
+		self::rewrite_terms( [ 'balbezit', 'houder', 'boxt uit', 'halve ba', 'gat' ] );
+	}
+
+	/**
+	 * v36: the standard leerlijn 4.3 of TC Portaal (Spin dribble and Help the helper from U16, Kick-out pass and Push pass
+	 * from U14, coordination up to U20, the reviewed texts of the learning goals, the Als-dan rules as one sentence),
+	 * published on a site whose leerlijn has no concept.
+	 */
+	public static function v36_leerlijn_4_3(): void {
+		\OBC\Domain\Leerlijn\Leerlijn::forget();
+		\OBC\Domain\Leerlijn\Leerlijn::adopt_bundled();
+		\OBC\Domain\Leerlijn\Leerlijn::forget();
+	}
+
 	public static function v29_exercise_card(): void {
 		global $wpdb;
 		$t = $wpdb->prefix . 'obc_exercises';
@@ -227,7 +299,7 @@ final class Migrator {
 		global $wpdb;
 		$where = static fn( array $cols ) => implode( ' OR ', array_merge( ...array_map( static fn( $c ) => array_map( static fn( $f ) => "{$c} LIKE '%" . esc_sql( $f ) . "%'", $fragments ), $cols ) ) );
 		$tables = [
-			'exercises'     => [ 'title', 'tags', 'goal', 'description', 'variation', 'question', 'coaching', 'effect', 'diagrams', 'media' ],
+			'exercises'     => [ 'title', 'tags', 'situation', 'goal', 'setup', 'description', 'easier', 'harder', 'variation', 'question', 'coaching', 'effect', 'diagrams', 'media' ],
 			'skill_library' => [ 'title', 'tags', 'description', 'points', 'media' ],
 			'plan_skills'   => [ 'title', 'tags', 'description', 'points', 'media', 'accent' ],
 		];

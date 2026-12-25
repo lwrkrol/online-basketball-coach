@@ -17,7 +17,7 @@ final class ExerciseTranslator {
 
 	public const DAILY  = 60;
 	public const MAX    = 20;
-	public const FIELDS = [ 'title', 'goal', 'description', 'variation', 'coaching', 'effect', 'question' ];
+	public const FIELDS = [ 'title', 'situation', 'goal', 'setup', 'description', 'easier', 'harder', 'variation', 'coaching', 'effect', 'question' ];
 
 	public function __construct( private Context $ctx ) {}
 

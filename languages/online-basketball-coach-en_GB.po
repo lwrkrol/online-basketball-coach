@@ -12073,3 +12073,132 @@ msgstr ""
 
 msgid "%d oefening in de bank"
 msgstr "%d drill in the bank"
+
+msgid "+ Vaardigheid zoeken"
+msgstr "+ Find a skill"
+
+msgid "Bij %1$s zitten de vaardigheden van dit leerdoel in de fasen %2$s."
+msgstr "At %1$s the skills of this learning goal are in the phases %2$s."
+
+msgid ""
+"De fase (aanleren, toepassen, verbeteren) per leeftijd komt vanzelf uit de "
+"leerlijn."
+msgstr ""
+"The phase (learn, apply, refine) per age follows from the learning pathway."
+
+msgid "De keuzes van de speler, één per regel: Als …, dan: …"
+msgstr "The player's choices, one per line: If …, then: …"
+
+msgid "Decision-making accent"
+msgstr "Decision-making accent"
+
+msgid ""
+"Het verloop. Werkt de oefening in stappen, begin dan elke alinea vet met de "
+"stap (bijv. Aanleren:)."
+msgstr ""
+"How it goes. If the drill works in steps, start each paragraph with the step"
+" in bold (e.g. Learn:)."
+
+msgid "Hoe heet de oefening en wat leert de speler?"
+msgstr "What is the drill called and what does the player learn?"
+
+msgid "Hoe maak je het makkelijker?"
+msgstr "How do you make it easier?"
+
+msgid "Hoe maak je het moeilijker?"
+msgstr "How do you make it harder?"
+
+msgid ""
+"Kies een fase voor oefeningen. Twee of drie kleuren naast elkaar (zoals "
+"A/V): bij die leeftijd zitten de vaardigheden van het leerdoel in "
+"verschillende fasen, bijvoorbeeld een nieuwe vaardigheid aanleren naast een "
+"bekende verbeteren. Een streepje betekent dat dit leerdoel voor die leeftijd"
+" nog niet geldt."
+msgstr ""
+"Choose a phase for drills. Two or three colours side by side (such as A/V): "
+"at that age the skills of the learning goal are in different phases, for "
+"example learning a new skill next to refining a known one. A dash means this"
+" learning goal does not apply to that age yet."
+
+msgid "Kies het leerdoel dat deze oefening traint en de vaardigheden ervan."
+msgstr "Choose the learning goal this drill trains and its skills."
+
+msgid "Leeraccent %s"
+msgstr "Learning focus %s"
+
+msgid "Leeraccent %s:"
+msgstr "Learning focus %s:"
+
+msgid "Leeraccent per leeftijd"
+msgstr "Learning focus per age"
+
+msgid "Makkelijker en moeilijker"
+msgstr "Easier and harder"
+
+msgid "Nieuw bij %1$s: bij %2$s kwam deze vaardigheid nog niet voor."
+msgstr "New at %1$s: this skill did not appear at %2$s."
+
+msgid ""
+"Oefeningen die bij leerlijn 4 horen: elke vaardigheid heeft bij elke "
+"leeftijd een oefening in de goede fase (aanleren, toepassen, verbeteren). "
+"Met opstellings- en verloopdiagram, coachingspunten en Als-dan-regels. Ze "
+"komen in de oefeningenbank en zijn dus voor alle coaches zichtbaar."
+msgstr ""
+"Drills that belong to learning pathway 4: every skill has a drill at every "
+"age in the right phase (learn, apply, refine). With set-up and progression "
+"diagrams, coaching points and If-then rules. They go into the drill bank, so"
+" all coaches can see them."
+
+msgid ""
+"Trainers zien dit bovenaan het leerdoel in Leerlijnen. Leeg laten = de zin "
+"die vanzelf uit de vaardigheden volgt (grijs in het veld). Schrijf alleen "
+"iets als je het anders wilt zeggen."
+msgstr ""
+"Coaches see this at the top of the learning goal in Learning pathways. Leave"
+" empty = the sentence that follows from the skills (grey in the field). Only"
+" write something if you want to say it differently."
+
+msgid "Vaardigheid uit de leerlijn zoeken"
+msgstr "Find a skill from the learning pathway"
+
+msgid "Veld, rijen of groepen, materiaal; en met meer spelers?"
+msgstr "Court, lines or groups, equipment; and with more players?"
+
+msgid ""
+"Volgt vanzelf uit de vaardigheden: per leeftijd de laagste fase van de "
+"vaardigheden eronder. Pas dus de fases van de vaardigheden aan. De "
+"seizoensplanning gebruikt deze fase; Leerlijnen toont alle fasen van de "
+"vaardigheden (bijv. A/V)."
+msgstr ""
+"Follows from the skills: per age the lowest phase of the skills below it. So"
+" change the phases of the skills. The season plan uses this phase; Learning "
+"pathways shows all phases of the skills (e.g. A/V)."
+
+msgid "Waar let je als coach op? Eén punt per regel."
+msgstr "What do you look for as a coach? One point per line."
+
+msgid "Wedstrijdsituatie"
+msgstr "Game situation"
+
+msgid "Wedstrijdsituatie (optioneel)"
+msgstr "Game situation (optional)"
+
+msgid ""
+"Zelf gekozen: deze vaardigheden blijven staan, ook als de leeftijden "
+"veranderen."
+msgstr "Chosen by hand: these skills stay, even if the ages change."
+
+msgid "en"
+msgstr "and"
+
+msgid "nog %d vaardigheden"
+msgstr "%d more skills"
+
+msgid "vaardigheden in de fasen %s"
+msgstr "skills in the phases %s"
+
+msgid "Vaardigheid %1$s heet al \"%2$s\"."
+msgstr "Skill %1$s is already called \"%2$s\"."
+
+msgid "Welk probleem uit de wedstrijd leert de speler oplossen?"
+msgstr "Which game problem does the player learn to solve?"

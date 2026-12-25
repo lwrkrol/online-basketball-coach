@@ -1,12 +1,51 @@
 {
  "format": "tcm-leerlijn",
  "version": 1,
- "plugin": "1.15.0",
- "exported_at": "2026-12-16T09:38:12+00:00",
- "label": "Leerlijn 4.2 (16 december 2026)",
- "published_at": "2026-12-16 09:38:04",
+ "plugin": "1.24.0",
+ "exported_at": "2026-12-23T15:46:57+00:00",
+ "label": "Leerlijn 4.3 (23 december 2026)",
+ "published_at": "2026-12-20 19:08:09",
+ "counts": {
+  "themes": 17,
+  "goals": 37,
+  "skills": 191,
+  "principles": 27,
+  "cross": 0,
+  "per_age": {
+   "U10": {
+    "goals": 19,
+    "skills": 50,
+    "principles": 5
+   },
+   "U12": {
+    "goals": 27,
+    "skills": 81,
+    "principles": 17
+   },
+   "U14": {
+    "goals": 30,
+    "skills": 119,
+    "principles": 24
+   },
+   "U16": {
+    "goals": 35,
+    "skills": 147,
+    "principles": 27
+   },
+   "U18": {
+    "goals": 35,
+    "skills": 174,
+    "principles": 27
+   },
+   "U20": {
+    "goals": 35,
+    "skills": 176,
+    "principles": 27
+   }
+  }
+ },
  "data": {
-  "label": "Leerlijn 4.2 (16 december 2026)",
+  "label": "Leerlijn 4.3 (23 december 2026)",
   "ages": [
    {
     "code": "U10",
@@ -131,7 +170,7 @@
     "code": "L002",
     "theme": "T01",
     "name": "Stoppen en pivoteren",
-    "desc": "De speler stopt zonder extra stappen en draait daarna op zijn pivotvoet om de bal te beschermen of een medespeler te zien.\nLet op: laag stoppen, de pivotvoet blijft op de grond.",
+    "desc": "De speler met de bal stopt in een ritme van 1 of 2 tellen en draait op zijn pivotvoet om de bal te beschermen of een medespeler te zien.\nLet op: door je knieën, de pivotvoet blijft op de grond.",
     "ages": {
      "U10": "A",
      "U12": "A",
@@ -140,13 +179,13 @@
      "U18": "V",
      "U20": "V"
     },
-    "look": "De speler stopt in balans en draait de bal weg van de verdediger."
+    "look": "De speler stopt in balans en draait met de bal weg van de verdediger."
    },
    {
     "code": "L003",
     "theme": "T02",
     "name": "De bal controleren en beschermen",
-    "desc": "De speler houdt de bal vast en onder controle, ook als een tegenstander de bal wil afpakken.\nLet op: de bal stevig vast met de vingers, ellebogen naar buiten, lichaam tussen de bal en de tegenstander.",
+    "desc": "De speler houdt de bal stevig vast en onder controle zodat de tegenstander de bal niet kan afpakken.\nLet op: de bal stevig vast met de vingers, ellebogen naar buiten, lichaam tussen de bal en de tegenstander.",
     "ages": {
      "U10": "A",
      "U12": "T",
@@ -176,7 +215,7 @@
     "code": "L005",
     "theme": "T03",
     "name": "Snel en langzaam dribbelen",
-    "desc": "De speler dribbelt met wisselend tempo: rustig dribbelen en dan ineens versnellen.\nLet op: bij snel dribbelen de bal voor je uit duwen, bij langzaam de bal dicht bij je houden.",
+    "desc": "De speler dribbelt met wisselend tempo: rustig dribbelend en dan ineens versnellen zonder naar de bal te kijken.\nLet op: bij snel dribbelen de bal voor je uit duwen, bij langzaam dribbelen de bal dichter bij je houden.",
     "ages": {
      "U10": "A",
      "U12": "T",
@@ -185,13 +224,13 @@
      "U18": "V",
      "U20": "V"
     },
-    "look": "De speler versnelt als er ruimte is en vertraagt als de weg dicht is, en houdt in beide gevallen de bal onder controle."
+    "look": "De speler versnelt als er ruimte is en vertraagt als er geen ruimte is en houdt in beide gevallen de bal onder controle."
    },
    {
     "code": "L006",
     "theme": "T03",
-    "name": "Van richting veranderen",
-    "desc": "De speler verandert al dribbelend van richting om een tegenstander te passeren.\nLet op: de bal laag van de ene naar de andere hand, en na de wissel meteen versnellen.",
+    "name": "Dribbelend van richting veranderen",
+    "desc": "De speler verandert al dribbelend van richting om een tegenstander te passeren.\nLet op: de bal laag van de ene naar de andere hand, en daarna direct versnellen.",
     "ages": {
      "U10": "A",
      "U12": "A",
@@ -205,8 +244,8 @@
    {
     "code": "L007",
     "theme": "T04",
-    "name": "De bal vangen en klaar zijn om te spelen",
-    "desc": "De speler vangt de bal en staat meteen klaar om te schieten, te passen of te dribbelen (triple threat).\nLet op: met de handen om de bal vragen, vangen met twee handen en direct naar de basket kijken.",
+    "name": "De bal vangen en in triple threat staan",
+    "desc": "De speler vangt de bal en staat meteen klaar om te schieten, te passen of te dribbelen (triple threat).\nLet op: vragen om de bal, vangen met twee handen, de bal in schotpositie houden en direct naar de basket kijken.",
     "ages": {
      "U10": "A",
      "U12": "A",
@@ -221,7 +260,7 @@
     "code": "L008",
     "theme": "T04",
     "name": "Een medespeler aanspelen",
-    "desc": "De speler geeft een pass die een medespeler makkelijk kan vangen.\nLet op: kijk eerst, en pass naar de handen die je medespeler laat zien.",
+    "desc": "De speler geeft een pass die een medespeler makkelijk met beide handen kan vangen.\nLet op: kijk eerst, en pass de bal in de handen van de medespeler die vraagt om de bal.",
     "ages": {
      "U10": "A",
      "U12": "T",
@@ -235,8 +274,8 @@
    {
     "code": "L009",
     "theme": "T05",
-    "name": "De bal klaarhouden voor een schot",
-    "desc": "De speler houdt de bal zo vast dat hij meteen kan schieten.\nLet op: de bal bij de borst of heup, schiethand achter de bal en ogen op de ring.",
+    "name": "De bal goed vasthouden voor een schot",
+    "desc": "De speler houdt de bal zo vast dat hij meteen kan schieten.\nLet op: de bal bij de borst of heup, schothand achter de bal en ogen op de ring.",
     "ages": {
      "U10": "A",
      "U12": "T",
@@ -250,8 +289,8 @@
    {
     "code": "L010",
     "theme": "T05",
-    "name": "Een goed schot kiezen onder druk",
-    "desc": "De speler schiet als hij vrij staat, en speelt anders de bal door of maakt een drive.\nLet op: vraag jezelf af: sta ik vrij, kan ik dit schot maken, staat er iemand beter voor?",
+    "name": "Schotselectie onder druk",
+    "desc": "De speler schiet als hij vrij staat, maakt een drive of passt de bal door.\nLet op: afhankelijk van de verdediger schieten, een drive maken of de bal passen.",
     "ages": {
      "U10": null,
      "U12": "A",
@@ -260,13 +299,13 @@
      "U18": "V",
      "U20": "V"
     },
-    "look": "De speler schiet als hij vrij staat en binnen zijn bereik is; staat er een verdediger op hem, dan passt hij of maakt hij een drive."
+    "look": "De speler schiet als hij vrij staat, wordt hij te goed verdedigd, dan maakt hij een drive of passt de bal naar een medespeler."
    },
    {
     "code": "L011",
     "theme": "T05",
     "name": "Schieten vanuit balans",
-    "desc": "De speler schiet vanuit een stabiele houding (stance).\nLet op: voeten naar de basket, elleboog onder de bal, onder de bal door naar de ring kijken en nawijzen.",
+    "desc": "De speler schiet vanuit een stabiele houding (stance).\nLet op: voeten naar de basket, hand onder de bal, onder de bal door naar de ring kijken en nawijzen na het schot.",
     "ages": {
      "U10": "A",
      "U12": "A",
@@ -280,7 +319,7 @@
    {
     "code": "L012",
     "theme": "T05",
-    "name": "Vangen, bewegen en schieten",
+    "name": "Schieten vanuit beweging of dribbel",
     "desc": "De speler vangt de bal in beweging en schiet in één vloeiende beweging.\nLet op: voeten richting de basket, bal vangen en kijken voor het schot.",
     "ages": {
      "U10": null,
@@ -320,7 +359,7 @@
      "U18": "A",
      "U20": "T"
     },
-    "look": "De speler past zijn finish aan de verdediger aan: om hem heen, eroverheen of met de bal weg van de verdediger."
+    "look": "De speler finisht afhankelijk van de verdediger."
    },
    {
     "code": "L017",
@@ -340,8 +379,8 @@
    {
     "code": "L015",
     "theme": "T14",
-    "name": "Positie kiezen en de bal krijgen in de post",
-    "desc": "De speler zoekt een goede plek dicht bij de basket, houdt zijn verdediger met zijn lichaam weg en vraagt om de bal. Een medespeler speelt de bal goed in.\nLet op: breed staan, handen als doel.",
+    "name": "Positie kiezen en de bal vangen op postpositie",
+    "desc": "De speler neemt positie in op een postpositie, houdt zijn verdediger bij hem weg en vraagt om de bal.\nLet op: breed staan en met hand vragen om de bal.",
     "ages": {
      "U10": null,
      "U12": null,
@@ -350,13 +389,13 @@
      "U18": "A",
      "U20": "T"
     },
-    "look": "De postspeler houdt zijn verdediger met het lichaam weg en geeft een duidelijk doel met de handen; de pass komt aan de kant weg van de verdediger."
+    "look": "De postspeler houdt zijn verdediger met zijn lichaam bij hem weg en geeft met zijn hand aan waar hij de bal wil hebben."
    },
    {
     "code": "L043",
     "theme": "T14",
     "name": "Scoren en passen vanuit de post",
-    "desc": "De speler die in de post de bal heeft, kijkt eerst wat de verdediger doet en kiest dan: zelf scoren met een draai of dribbel, of de bal terugspelen naar een vrije medespeler.\nLet op: eerst over de schouder kijken, de bal beschermen.",
+    "desc": "De speler die in de post de bal krijgt, kijkt eerst wat zijn verdediger doet en kiest dan: zelf scoren met een move of dribbel, of de bal terugspelen naar een vrije medespeler.\nLet op: eerst over de schouder kijken, de bal beschermen.",
     "ages": {
      "U10": null,
      "U12": null,
@@ -365,17 +404,17 @@
      "U18": "A",
      "U20": "T"
     },
-    "look": "De postspeler kijkt eerst over de schouder en kiest dan: zelf scoren of de bal uitspelen naar een vrije medespeler."
+    "look": "De postspeler kijkt eerst over de schouder en kiest dan: zelf scoren of de bal afspelen naar een vrije medespeler."
    },
    {
     "code": "L019",
     "theme": "T08",
     "name": "Na een drive een vrije speler vinden",
-    "desc": "De speler dribbelt naar de basket en speelt de bal naar een open speler als een verdediger help geeft.\nLet op: tijdens de drive kijken waar de help vandaan komt, en de bal op tijd passen.",
+    "desc": "De speler maakt een drive naar de basket en passt de bal naar een vrije medespeler als hij wordt verdedigd.\nLet op: tijdens de drive kijken waar de help vandaan komt, zelf finishen of passen naar een vrije medespeler.",
     "ages": {
      "U10": null,
-     "U12": "A",
-     "U14": "T",
+     "U12": null,
+     "U14": "A",
      "U16": "A",
      "U18": "T",
      "U20": "V"
@@ -385,8 +424,8 @@
    {
     "code": "L020",
     "theme": "T08",
-    "name": "Passen en opvullen",
-    "desc": "De speler blijft na een pass niet staan, maar vult op naar een nieuwe positie.\nLet op: na de pass snijden naar de basket of een open plek opvullen.",
+    "name": "Passen, snijden en opvullen",
+    "desc": "De speler passt, snijdt naar de basket en vult daarna een lege plek op.\nLet op: na de pass snijden naar de basket en als je de bal niet krijgt, een lege plek opvullen.",
     "ages": {
      "U10": "A",
      "U12": "T",
@@ -395,7 +434,7 @@
      "U18": "V",
      "U20": "V"
     },
-    "look": "De speler blijft na een pass niet staan: hij snijdt naar de basket of vult een lege plek op."
+    "look": "De speler snijdt na een pass naar de basket en vult een lege plek op als hij de bal niet krijgt."
    },
    {
     "code": "L022",
@@ -410,13 +449,13 @@
      "U18": "A",
      "U20": "T"
     },
-    "look": "De speler komt op een plaats waar de balbezitter een pass kan geven."
+    "look": "De speler snijdt naar een open plek waar hij een bal kan krijgen van de ballhandler."
    },
    {
     "code": "L018",
     "theme": "T15",
     "name": "Een screen zetten",
-    "desc": "De speler zet een screen dat klopt: stilstaan, de goede hoek en op het juiste moment.\nLet op: voeten breed, armen voor de borst, niet bewegen bij contact.",
+    "desc": "De speler zet technisch een goed screen: 2 voeten stabiel op de vloer, onder de juiste hoek en op het juiste moment.\nLet op: voeten breed, armen voor de borst, niet bewegen bij contact.",
     "ages": {
      "U10": null,
      "U12": null,
@@ -425,13 +464,13 @@
      "U18": "T",
      "U20": "V"
     },
-    "look": "De speler zet een screen stil en breed, op het moment dat zijn medespeler er gebruik van kan maken."
+    "look": "De speler zet een screen, staat stabiel en breed, op het moment dat zijn medespeler er gebruik van kan maken."
    },
    {
     "code": "L023",
     "theme": "T15",
-    "name": "Vrijlopen met een off-ball screen",
-    "desc": "De speler zonder bal loopt vrij met behulp van een screen en kiest de cut die de verdediger hem geeft.\nLet op: de verdediger eerst op het verkeerde been zetten.",
+    "name": "Vrijkomen door een off-ball screen",
+    "desc": "De speler zonder bal komt vrij door een screen van een medespeler en reageert op de actie van de verdediger.\nLet op: de verdediger eerst op het verkeerde been zetten.",
     "ages": {
      "U10": null,
      "U12": null,
@@ -440,13 +479,13 @@
      "U18": "A",
      "U20": "T"
     },
-    "look": "De speler wacht tot het screen staat, loopt er schouder langs schouder langs en kiest de cut die de verdediger hem geeft."
+    "look": "De speler wacht tot het screen staat, loopt er schouder langs schouder langs en kiest de actie die de verdediger hem geeft."
    },
    {
     "code": "L044",
     "theme": "T15",
-    "name": "Spelen met een on-ball screen",
-    "desc": "De speler met de bal gebruikt een screen van een medespeler, en samen lezen ze wat de verdediging doet (pick & roll, pick & pop, hand-off).\nLet op: wachten tot het screen staat, schouder langs schouder.",
+    "name": "Een screen voor de ballhandler benutten",
+    "desc": "De speler met de bal benut een screen van een medespeler, en beiden reageren op wat de verdediging doet (pick & roll, pick & pop, hand-off).\nLet op: wachten tot het screen staat, schouder langs schouder.",
     "ages": {
      "U10": null,
      "U12": null,
@@ -455,13 +494,13 @@
      "U18": "A",
      "U20": "T"
     },
-    "look": "De balbezitter wacht op het screen en leest de verdediging; de screener rolt of popt naar de vrije ruimte."
+    "look": "De ballhandler wacht op het screen en leest de verdediging; de screener rolt of popt naar de vrije ruimte."
    },
    {
     "code": "L030",
     "theme": "T11",
-    "name": "De bal snel vooruit spelen",
-    "desc": "Na het veroveren van de bal speelt het team de bal snel naar voren, liefst met een lange pass.\nLet op: na de rebound meteen naar voren kijken; een pass gaat sneller dan een dribbel.",
+    "name": "Snel aanvallen door de bal snel vooruit te spelen",
+    "desc": "Na het veroveren van de bal speelt het team de bal snel naar voren, liefst met een lange pass.\nLet op: na de rebound kijken voor de lange bal naar voren.",
     "ages": {
      "U10": null,
      "U12": "A",
@@ -470,13 +509,13 @@
      "U18": "T",
      "U20": "V"
     },
-    "look": "Na de rebound kijkt de speler meteen vooruit en speelt de bal naar een vrije medespeler."
+    "look": "Na de rebound kijkt de speler direct naar de andere basket en speelt de bal naar een vrije medespeler."
    },
    {
     "code": "L034",
     "theme": "T11",
     "name": "Fast break en secondary break",
-    "desc": "Na het veroveren van de bal gaat het team snel naar voren om te scoren voordat de verdediging staat. Lukt dat niet, dan spelen ze vloeiend door in de secondary break.\nLet op: breedte houden, de bal snel vooruit.",
+    "desc": "Na het veroveren van de bal gaat het team snel naar voren om te scoren voordat de verdediging staat. Lukt dat niet, dan wordt de aanval opgezet (secondary break).\nLet op: het veld breed houden, bal snel vooruit spelen.",
     "ages": {
      "U10": null,
      "U12": null,
@@ -485,13 +524,13 @@
      "U18": "T",
      "U20": "V"
     },
-    "look": "Na balwinst rent het team naar voren met breedte, en de bal gaat snel vooruit voordat de verdediging staat."
+    "look": "Na het veroveren van de bal rent iedereen met spacing naar voren en valt aan voordat de verdediging staat."
    },
    {
     "code": "L045",
     "theme": "T16",
     "name": "Verdedigend voetenwerk",
-    "desc": "De verdediger staat laag in stance en beweegt met kleine, snelle passen mee zonder de benen te kruisen.\nLet op: gewicht op de voorvoeten, hoofd stil.",
+    "desc": "De verdediger staat in ready stance en beweegt met kleine, snelle passen mee met de aanvaller zonder de benen te kruisen.\nLet op: gewicht op de voorvoeten, hoofd stil.",
     "ages": {
      "U10": "A",
      "U12": "A",
@@ -506,7 +545,7 @@
     "code": "L024",
     "theme": "T09",
     "name": "Druk op de bal",
-    "desc": "De verdediger zet druk op de speler met de bal.\nLet op: dichtbij staan met een hand omhoog, actieve handen en voeten.",
+    "desc": "De verdediger zet druk op de speler met de bal.\nLet op: armlengte afstand van de aanvaller, actieve handen en voeten.",
     "ages": {
      "U10": null,
      "U12": "A",
@@ -521,16 +560,16 @@
     "code": "L025",
     "theme": "T09",
     "name": "Help & Recover",
-    "desc": "De verdedigers helpen elkaar als iemand voorbij is, en gaan daarna terug naar hun eigen man.\nLet op: elkaar roepen, de basket eerst beschermen en dan snel terug.",
+    "desc": "De verdedigers helpen elkaar als iemand gepasseerd is, en gaan daarna terug naar hun eigen man.\nLet op: communiceren, snel terug en als eerste de basket beschermen.",
     "ages": {
      "U10": null,
      "U12": "A",
      "U14": "A",
-     "U16": "T",
-     "U18": "V",
+     "U16": "A",
+     "U18": "T",
      "U20": "V"
     },
-    "look": "De speler ziet een doorbraak, helpt en keert terug naar de eigen tegenstander."
+    "look": "De speler ziet een doorbrekende aanvaller, helpt en keert terug naar de eigen aanvaller."
    },
    {
     "code": "L027",
@@ -551,7 +590,7 @@
     "code": "L038",
     "theme": "T09",
     "name": "Je man zonder bal verdedigen",
-    "desc": "De verdediger staat zo dat zijn man moeilijk de bal krijgt, en helpt als de bal naar de basket gaat.\nLet op: altijd bal en man kunnen zien (ball-you-man), en bij elke pass meebewegen.",
+    "desc": "De verdediger positioneert zich zodanig dat zijn man de bal niet aangespeeld kan krijgen en geeft help op een drive indien nodig.\nLet op: altijd bal en man kunnen zien (ball-you-man), en bij elke pass meebewegen.",
     "ages": {
      "U10": null,
      "U12": "A",
@@ -560,13 +599,13 @@
      "U18": "V",
      "U20": "V"
     },
-    "look": "De verdediger ziet bal en man tegelijk en beweegt bij elke pass mee: dicht bij zijn man als die dichtbij de bal is, naar de help als de bal ver weg is."
+    "look": "De verdediger ziet bal en man tegelijk en beweegt met elke pass mee: dicht op zijn man als die de bal krijgt en naar helppositie als de bal aan de andere kant van het veld is."
    },
    {
     "code": "L039",
     "theme": "T09",
-    "name": "De post verdedigen",
-    "desc": "De verdediger houdt een aanvaller die met de rug naar de basket staat weg van de bal en de basket.\nLet op: voor of naast de postspeler staan (fronten), en als team helpen zodra de bal in de post komt.",
+    "name": "De postspeler verdedigen",
+    "desc": "De verdediger houdt een aanvaller die op een postpositie staat weg van de bal en de basket.\nLet op: voor of naast de postspeler staan (fronten), en als team help geven zodra de bal in de post komt.",
     "ages": {
      "U10": null,
      "U12": null,
@@ -575,13 +614,13 @@
      "U18": "T",
      "U20": "V"
     },
-    "look": "De verdediger staat voor of naast de postspeler en maakt het inspelen moeilijk; zijn medespelers helpen zodra de bal in de post komt."
+    "look": "De verdediger staat voor of naast de postspeler en maakt het aanspelen moeilijk; zijn medespelers helpen zodra de bal in de post komt."
    },
    {
     "code": "L040",
     "theme": "T09",
     "name": "Verdedigen met press en zone",
-    "desc": "Het team verdedigt samen op een afgesproken manier: druk over het hele veld (press) of een gebied verdedigen (zone).\nLet op: volgens het Masterplan pas vanaf U20 (traps vanaf U18). Eerst de man-verdediging goed beheersen.",
+    "desc": "Het team verdedigt samen op een afgesproken manier: druk over het hele veld (press) of een gebied verdedigen (zone).\nLet op: eerst de man-to-man goed kunnen beheersen.",
     "ages": {
      "U10": null,
      "U12": null,
@@ -590,13 +629,13 @@
      "U18": "A",
      "U20": "A"
     },
-    "look": "Het team verdedigt samen volgens de afspraak: iedereen weet waar hij staat en wanneer hij gaat trappen."
+    "look": "Het team verdedigt samen volgens de afspraak: iedereen weet waar hij moet staan en wanneer we gaan trappen."
    },
    {
     "code": "L026",
     "theme": "T17",
     "name": "Screens communiceren en oplossen",
-    "desc": "De verdedigers roepen naar elkaar als er een screen wordt gezet, en lossen het samen op.\nLet op: communiceren (\"screen links!\") en vooraf afspreken wie wat doet (\"switch!\").",
+    "desc": "Verdedigers waarschuwen hun teamgenoten als er een screen wordt gezet en lossen het op.\nLet op: communiceren (\"screen links!\") en vooraf afspreken wie wat doet (\"switch!\").",
     "ages": {
      "U10": null,
      "U12": null,
@@ -605,13 +644,13 @@
      "U18": "A",
      "U20": "T"
     },
-    "look": "De verdedigers roepen het screen af en lossen het samen op zoals afgesproken, zonder dat er een speler vrijkomt."
+    "look": "De verdedigers communiceren het screen en lossen het samen op zoals afgesproken, zonder dat er een speler vrijkomt."
    },
    {
     "code": "L031",
     "theme": "T13",
-    "name": "Direct terug en de bal stoppen",
-    "desc": "Na balverlies sprinten de spelers meteen terug, beschermen de basket en stoppen of vertragen de bal.\nLet op: blik op de bal, eerst de basket, dan de bal.",
+    "name": "Snel terug in de verdediging en de bal afstoppen",
+    "desc": "Na balverlies sprinten de spelers meteen terug, beschermen de basket en stoppen of vertragen de bal.\nLet op: kijk waar de bal is, eerst de basket beschermen en daarna de bal verdedigen.",
     "ages": {
      "U10": "A",
      "U12": "A",
@@ -626,7 +665,7 @@
     "code": "L028",
     "theme": "T10",
     "name": "Uitboxen en de rebound pakken",
-    "desc": "Na een schot houdt de speler zijn tegenstander weg van de basket en pakt daarna de bal op het hoogste punt.\nLet op: eerst contact, dan de bal, met twee handen.",
+    "desc": "Na een schot houdt de speler zijn tegenstander weg van de basket, pakt de bal op het hoogste punt en landt op 2 voeten terwijl hij de bal beschermt.\nLet op: eerst contact, dan de bal, met twee handen.",
     "ages": {
      "U10": "A",
      "U12": "A",
@@ -635,35 +674,35 @@
      "U18": "A",
      "U20": "T"
     },
-    "look": "Na het schot zoekt de speler de tegenstander op, boxt uit en gaat voor de bal."
+    "look": "Na het schot zoekt de speler de tegenstander op, boxed uit en probeert de bal te veroveren."
    },
    {
     "code": "L036",
     "theme": "T12",
     "name": "Balans en coördinatie ontwikkelen",
-    "desc": "De speler leert zijn lichaam goed te laten reageren: in balans blijven, springen, rennen en op tijd stoppen.\nLet op: veel verschillende bewegingen maken in spelvorm; plezier staat voorop.",
+    "desc": "De speler leert zijn lichaam goed te laten reageren: in balans blijven, springen, rennen en op tijd stoppen.\nLet op: veel verschillende bewegingen maken in spelvorm; plezier staat voorop.\nVanaf U16 onderhouden we alleen evenwicht en koppelingsvermogen, in de warming-up en de blessurepreventie. De andere coördinatievaardigheden zijn dan aangeleerd; kracht, romp en conditie staan bij Fit, sterk en lenig.",
     "ages": {
      "U10": "A",
      "U12": "T",
      "U14": "V",
-     "U16": null,
-     "U18": null,
-     "U20": null
+     "U16": "V",
+     "U18": "V",
+     "U20": "V"
     },
     "look": "De speler blijft in balans bij starten, remmen, springen en landen, ook als het snel gaat."
    },
    {
     "code": "L037",
     "theme": "T12",
-    "name": "Snel reageren en wenden",
-    "desc": "De speler reageert snel op een signaal of op wat er gebeurt, en draait snel de andere kant op.\nLet op: laag staan, klaar om te bewegen, en kijken in plaats van wachten.",
+    "name": "Snel reageren en wisselen van snelheid en richting",
+    "desc": "De speler reageert snel op een signaal of op wat er gebeurt, en draait snel de andere kant op.\nLet op: laag staan, klaar om te bewegen, en kijken in plaats van wachten.\nVanaf U16 blijven wendbaarheid, acceleratie en deceleratie terugkomen (Fysiek robuust in het Masterplan: snelheid, explosiviteit, wendbaarheid). Reactievermogen zit dan in de spelvormen.",
     "ages": {
      "U10": "A",
      "U12": "T",
      "U14": "V",
-     "U16": null,
-     "U18": null,
-     "U20": null
+     "U16": "V",
+     "U18": "V",
+     "U20": "V"
     },
     "look": "De speler reageert meteen als de bal wordt veroverd of verloren en draait snel naar de andere kant."
    },
@@ -971,7 +1010,7 @@
      "U12": null,
      "U14": null,
      "U16": "A",
-     "U18": "V",
+     "U18": "T",
      "U20": "V"
     },
     "desc": "Op je pivotvoet draaien in de post om ruimte te maken voor een schot of pass. Je houdt de bal beschermd terwijl je je draait.",
@@ -1677,7 +1716,7 @@
      "U18": "V",
      "U20": "V"
     },
-    "desc": "Een fake pass is een aanvallende vaardigheid waarbij de balbezitter met een geloofwaardige schijnpass de verdediging misleidt om ruimte, tijd of een betere passlijn te creëren.",
+    "desc": "Een fake pass is een aanvallende vaardigheid waarbij de ballhandler met een geloofwaardige schijnpass de verdediging misleidt om ruimte, tijd of een betere passlijn te creëren.",
     "teach": "Kijkrichting: ogen en hoofd bewust gebruiken om de verdediging te sturen.\nLichaamstaal: schouders en romp meedraaien met de schijnpass.\nHandactie: bal kort en scherp bewegen alsof er echt gepasst wordt.\nBalcontrole: fake compact houden; bal blijft beschermd.\nTiming: fake inzetten wanneer de verdediger helpt of in de passlijn staat.\nOvergang: direct door naar echte pass, drive of schot na de fake.",
     "media": [
      {
@@ -1752,10 +1791,10 @@
     "goal": "L008",
     "pr": "20,2",
     "ages": {
-     "U10": "A",
-     "U12": "T",
-     "U14": "V",
-     "U16": "V",
+     "U10": null,
+     "U12": null,
+     "U14": "A",
+     "U16": "T",
      "U18": "V",
      "U20": "V"
     },
@@ -1882,7 +1921,7 @@
      "U20": "V"
     },
     "kern": "4",
-    "desc": "Veranderen van richting al dribbelend is een aanvallende dribbelvaardigheid waarbij de balbezitter met een gecontroleerde beweging van loop- en dribbelrichting wisselt om een verdediger uit balans te brengen.",
+    "desc": "Veranderen van richting al dribbelend is een aanvallende dribbelvaardigheid waarbij de ballhandler met een gecontroleerde beweging van loop- en dribbelrichting wisselt om een verdediger uit balans te brengen.",
     "teach": "Lichaamshouding: laag zwaartepunt, knieën gebogen.\nBalhoogte: lage, gecontroleerde dribbel tijdens de richtingsverandering.\nVoetenwerk: scherpe afzet met de buitenste voet.\nBalbescherming: lichaam tussen bal en verdediger plaatsen.\nRitme: duidelijke vertraging gevolgd door versnelling.\nOgen: hoofd omhoog; overzicht houden.\nOvergang: na de richtingsverandering direct versnellen naar voordeel.",
     "media": [
      {
@@ -1906,7 +1945,7 @@
      "U20": "V"
     },
     "kern": "4,26",
-    "desc": "Veranderen van snelheid tijdens de dribbel is een aanvallende dribbelvaardigheid waarbij de balbezitter bewust afwisselt tussen vertragen en versnellen om de verdediger uit balans te brengen. Het doel is om reacties uit te lokken, ruimte te creëren en voordeel te behalen voor een drive, een pass of een shot.",
+    "desc": "Veranderen van snelheid tijdens de dribbel is een aanvallende dribbelvaardigheid waarbij de ballhandler bewust afwisselt tussen vertragen en versnellen om de verdediger uit balans te brengen. Het doel is om reacties uit te lokken, ruimte te creëren en voordeel te behalen voor een drive, een pass of een shot.",
     "teach": "Lichaamshouding: laag zwaartepunt bij vertragen, licht voorover bij versnellen.\nDribbelhoogte: lager bij vertragen, iets hoger bij versnellen.\nRitme: duidelijk verschil tussen langzaam en snel; overtuigende pauze.\nVoetenwerk: explosieve eerste stap bij versnellen.\nBalbescherming: lichaam tussen bal en verdediger houden.\nOgen: hoofd omhoog; verdediger en ruimte lezen.\nOvergang: na versnelling direct door naar drive, pass of een shot.",
     "media": [
      {
@@ -2044,7 +2083,7 @@
      "U18": "V",
      "U20": "V"
     },
-    "desc": "De hesitation dribble is een dribbelvaardigheid waarbij de balbezitter kort vertraagt of “bevriest” om de verdediger te laten reageren, waarna direct wordt versneld. Het doel is om de verdediger uit balans te brengen en ruimte te creëren voor een drive, pull-up schot of vervolgaanval.",
+    "desc": "De hesitation dribble is een dribbelvaardigheid waarbij de ballhandler kort vertraagt of “bevriest” om de verdediger te laten reageren, waarna direct wordt versneld. Het doel is om de verdediger uit balans te brengen en ruimte te creëren voor een drive, pull-up schot of vervolgaanval.",
     "teach": "Lichaamshouding: kort rechtop komen of vertragen, daarna weer laag bij de versnelling.\nDribbelhoogte: iets hoger tijdens de hesitation, direct laag bij de explosieve start.\nRitme: duidelijk verschil tussen vertragen en versnellen.\nOgen: hoofd omhoog; verdediger lezen tijdens de hesitation.\nEerste stap: explosief en recht richting basket na de hesitation.\nBalbescherming: lichaam tussen bal en verdediger houden bij de drive.",
     "media": [
      {
@@ -2091,7 +2130,7 @@
      "U20": "V"
     },
     "kern": "3,4",
-    "desc": "Dribble drive is een aanvallende vaardigheid en concept waarbij de balbezitter agressief de basket aanvalt vanuit de dribbel met als doel een voordeel te creëren. Dat voordeel kan een score zijn, een helpende verdediger forceren of ruimte openen voor medespelers.",
+    "desc": "Dribble drive is een aanvallende vaardigheid en concept waarbij de ballhandler agressief de basket aanvalt vanuit de dribbel met als doel een voordeel te creëren. Dat voordeel kan een score zijn, een helpende verdediger forceren of ruimte openen voor medespelers.",
     "teach": "Startpositie: sterke triple threat of dynamische catch, laag zwaartepunt.\nEerste stap: explosief en recht richting basket; geen brede boog.\nDribbel: laag en krachtig, bal naast het lichaam.\nLichaamsgebruik: schouder en heup inzetten om verdediger te passeren.\nBalbescherming: lichaam tussen bal en verdediger houden.\nHoofd omhoog: lezen van helpverdediging tijdens de drive.\nFinish: beslissen in één tel (finish, floater, kick-out).",
     "media": [
      {
@@ -2137,7 +2176,7 @@
      "U18": "V",
      "U20": "V"
     },
-    "desc": "De pull back dribble is een dribbelvaardigheid waarbij de balbezitter bewust ruimte terugneemt door zich met de dribbel van de verdediger af te bewegen. Het doel is om controle te behouden, het tempo te resetten en opnieuw voordeel te creëren.",
+    "desc": "De pull back dribble is een dribbelvaardigheid waarbij de ballhandler bewust ruimte terugneemt door zich met de dribbel van de verdediger af te bewegen. Het doel is om controle te behouden, het tempo te resetten en opnieuw voordeel te creëren.",
     "teach": "Lichaamshouding: laag zwaartepunt, in balans tijdens de terugbeweging.\nDribbeltechniek: sterke, lage dribbel met de buitenste hand.\nVoetenwerk: achterwaartse of schuine stap, geen sprong.\nBalbescherming: lichaam tussen bal en verdediger houden.\nOgen: hoofd omhoog; verdediger en teamgenoten blijven zien.\nRitme: duidelijk verschil tussen aanvallen en terugtrekken.\nOvergang: na de pull back direct klaar voor nieuwe actie (drive, pass of een shot).",
     "media": [
      {
@@ -2161,7 +2200,7 @@
      "U20": "V"
     },
     "kern": "20,22",
-    "desc": "De speed dribble is een dribbelvaardigheid waarbij de balbezitter met maximale gecontroleerde snelheid over het veld beweegt. Het doel is om snel terrein te winnen, numeriek voordeel te benutten in transitie en de verdediging onder tijdsdruk te zetten.",
+    "desc": "De speed dribble is een dribbelvaardigheid waarbij de ballhandler met maximale gecontroleerde snelheid over het veld beweegt. Het doel is om snel terrein te winnen, numeriek voordeel te benutten in transitie en de verdediging onder tijdsdruk te zetten.",
     "teach": "Lichaamshouding: licht voorover, in sprintpositie.\nDribbelhoogte: hoger dan bij beschermende dribbel, maar onder heuphoogte.\nBalpositie: bal vóór het lichaam, in looprichting.\nHandgebruik: dribbelen met de buitenste hand t.o.v. eventuele verdediger.\nRitme: dribbel in pas met de loopfrequentie.\nOgen: hoofd omhoog; overzicht op teamgenoten en verdediging.\nOvergang: tijdig afremmen voor pass, lay-up of een shot.",
     "media": [
      {
@@ -2179,12 +2218,12 @@
     "ages": {
      "U10": null,
      "U12": null,
-     "U14": "A",
-     "U16": "T",
-     "U18": "V",
+     "U14": null,
+     "U16": "A",
+     "U18": "T",
      "U20": "V"
     },
-    "desc": "De reverse dribble en spin dribble zijn aanvallende dribbelvaardigheden waarbij de balbezitter van richting verandert om druk op de bal te ontwijken en opnieuw voordeel te creëren. Beide technieken worden gebruikt om een verdediger die te agressief verdedigt of in de juiste positie staat, te misleiden en te passeren.",
+    "desc": "De reverse dribble en spin dribble zijn aanvallende dribbelvaardigheden waarbij de ballhandler van richting verandert om druk op de bal te ontwijken en opnieuw voordeel te creëren. Beide technieken worden gebruikt om een verdediger die te agressief verdedigt of in de juiste positie staat, te misleiden en te passeren.",
     "teach": "Herkenning: verdediger zet veel druk op de bal of snijdt de drive af.\nLichaamshouding: laag zwaartepunt vóór en tijdens de draai.\nBalbescherming: bal dicht bij het lichaam houden; lichaam tussen bal en verdediger.\nVoetenwerk: korte, krachtige stap bij de inzet van de draai.\nHandwissel: bal gecontroleerd overnemen met de andere hand.\nRitme: duidelijke overgang van aanvallen → draaien → opnieuw aanvallen.\nOvergang: na de dribbel direct klaar voor drive, pass of een shot.",
     "media": [
      {
@@ -2484,8 +2523,8 @@
      "U20": "T"
     },
     "kern": "23",
-    "desc": "Een screen voor de balbezitter in de transitie, nog voor de aanval goed staat. De verdediging is nog niet georganiseerd, dus het screen werkt extra goed.",
-    "teach": "Trailer (laatste speler) loopt naar de balbezitter\nScreen staat vroeg, op het middenveld of bij de driepuntslijn\nBalbezitter gebruikt het screen direct\nScreener rolt of popt daarna\nOefen vanuit fast break-situaties",
+    "desc": "Een screen voor de ballhandler in de transitie, nog voor de aanval goed staat. De verdediging is nog niet georganiseerd, dus het screen werkt extra goed.",
+    "teach": "Trailer (laatste speler) loopt naar de ballhandler\nScreen staat vroeg, op het middenveld of bij de driepuntslijn\nBallhandler gebruikt het screen direct\nScreener rolt of popt daarna\nOefen vanuit fast break-situaties",
     "media": [
      {
       "k": "video",
@@ -2507,7 +2546,7 @@
      "U18": "V",
      "U20": "V"
     },
-    "desc": "De balbezitter dribbelt naar jou toe; jij snijdt dan achter je verdediger langs naar de basket of vervangt de plek. Zo ontstaat er beweging zonder een screen.",
+    "desc": "De ballhandler dribbelt naar jou toe; jij snijdt dan achter je verdediger langs naar de basket of vervangt de plek. Zo ontstaat er beweging zonder een screen.",
     "teach": "Dribbelaar wijst met de dribbel de richting aan\nVerdediger in de passlijn: backdoor cut naar de basket\nVerdediger los: kom naar de bal voor een hand-off\nSnijder en dribbelaar maken oogcontact\nAndere spelers vullen de lege plekken op",
     "media": [
      {
@@ -2531,7 +2570,7 @@
      "U20": "V"
     },
     "desc": "De bal overhandigen aan een langs lopende teamgenoot, die daarmee een voorsprong op de verdediger krijgt.",
-    "teach": "Afstand: juiste spacing tussen balbezitter en ontvanger (niet te dicht, niet te ver).\nLichaamspositie: balbezitter positioneert zijn lichaam tussen verdediger en bal.\nBaloverdracht: bal stevig en dicht bij het lichaam aanbieden; geen losse handoff.\nTiming: ontvanger start pas wanneer de balbezitter klaarstaat.\nSnelheid ontvanger: vol tempo door de handoff; geen vertraging.\nOgen omhoog: beide spelers lezen de verdediging tijdens de actie.\nOvergang: direct door naar drive, schot of short roll na de handoff.",
+    "teach": "Afstand: juiste spacing tussen ballhandler en ontvanger (niet te dicht, niet te ver).\nLichaamspositie: ballhandler positioneert zijn lichaam tussen verdediger en bal.\nBaloverdracht: bal stevig en dicht bij het lichaam aanbieden; geen losse handoff.\nTiming: ontvanger start pas wanneer de ballhandler klaarstaat.\nSnelheid ontvanger: vol tempo door de handoff; geen vertraging.\nOgen omhoog: beide spelers lezen de verdediging tijdens de actie.\nOvergang: direct door naar drive, schot of short roll na de handoff.",
     "media": [
      {
       "k": "video",
@@ -2688,9 +2727,9 @@
     "pr": "3,7",
     "ages": {
      "U10": null,
-     "U12": "A",
-     "U14": "T",
-     "U16": "V",
+     "U12": null,
+     "U14": "A",
+     "U16": "T",
      "U18": "V",
      "U20": "V"
     },
@@ -2781,8 +2820,14 @@
      "U18": "T",
      "U20": "V"
     },
-    "desc": "Een screen zetten voor de medespeler die de bal heeft. Zo komt de balbezitter los van zijn verdediger voor een drive, pass of schot.",
-    "teach": "Sprint naar de balbezitter en zet het screen tegen zijn verdediger\nStilstaan, breed, armen tegen je lichaam\nBalbezitter wacht tot het screen staat\nBalbezitter loopt schouder langs schouder langs het screen\nScreener rolt of popt daarna weg"
+    "desc": "Een screen zetten voor de medespeler die de bal heeft. Zo komt de ballhandler los van zijn verdediger voor een drive, pass of schot.",
+    "teach": "Sprint naar de ballhandler en zet het screen tegen zijn verdediger\nStilstaan, breed, armen tegen je lichaam\nBallhandler wacht tot het screen staat\nBallhandler loopt schouder langs schouder langs het screen\nScreener rolt of popt daarna weg",
+    "media": [
+     {
+      "k": "video",
+      "url": "https://youtu.be/N24W0Rm4trk?si=5LHAO9rdfUv5kDJr"
+     }
+    ]
    },
    {
     "code": "ZBL-015",
@@ -2799,8 +2844,8 @@
      "U20": "V"
     },
     "kern": "2,1",
-    "desc": "Zo gaan staan dat er een vrije lijn is tussen de balbezitter en jou, zonder verdediger ertussen. Alleen dan kan je medespeler je de bal geven.",
-    "teach": "Kijk of er een verdediger tussen jou en de bal staat\nZet een stap opzij of naar de bal om de lijn vrij te maken\nHand omhoog aan de kant weg van je verdediger\nOogcontact met de balbezitter\nSpeel balbezitspelletjes (bijv. 3-tegen-2 zonder dribbel)"
+    "desc": "Zo gaan staan dat er een vrije lijn is tussen de ballhandler en jou, zonder verdediger ertussen. Alleen dan kan je medespeler je de bal geven.",
+    "teach": "Kijk of er een verdediger tussen jou en de bal staat\nZet een stap opzij of naar de bal om de lijn vrij te maken\nHand omhoog aan de kant weg van je verdediger\nOogcontact met de ballhandler\nSpeel balbezitspelletjes (bijv. 3-tegen-2 zonder dribbel)"
    },
    {
     "code": "SCR-007",
@@ -2816,8 +2861,14 @@
      "U18": "A",
      "U20": "T"
     },
-    "desc": "Na een screen voor de balbezitter beweeg je als screener naar buiten (vaak achter de driepuntslijn) in plaats van naar de basket. Je staat dan klaar voor een schot.",
-    "teach": "Zet een goed screen, stil en breed\nNa het contact naar buiten stappen (pop)\nHanden en voeten klaar voor catch & shoot\nKies pop als jouw verdediger bij de balbezitter helpt\nOefen naast de pick & roll, zodat spelers leren kiezen"
+    "desc": "Na een screen voor de ballhandler beweeg je als screener naar buiten (vaak achter de driepuntslijn) in plaats van naar de basket. Je staat dan klaar voor een schot.",
+    "teach": "Zet een goed screen, stil en breed\nNa het contact naar buiten stappen (pop)\nHanden en voeten klaar voor catch & shoot\nKies pop als jouw verdediger bij de ballhandler helpt\nOefen naast de pick & roll, zodat spelers leren kiezen",
+    "media": [
+     {
+      "k": "video",
+      "url": "https://youtu.be/3nLtk77JoGY"
+     }
+    ]
    },
    {
     "code": "SCR-006",
@@ -2833,8 +2884,14 @@
      "U18": "T",
      "U20": "V"
     },
-    "desc": "De pick & roll, ook wel ball screen genoemd, is een aanvallende samenwerkingsvaardigheid waarbij een screener een screen zet voor de balbezitter om een verdedigend voordeel te creëren.",
-    "teach": "Screener – positie: stabiel staan, voeten stil, screen op de looplijn van de verdediger.\nScreener – timing: screen staat vóórdat de balbezitter het gebruikt.\nBalbezitter – setup: verdediger dwingen het screen te gebruiken (tempo en hoek).\nBalbezitter – gebruik: schouder langs schouder over het screen; defender “meenemen”.\nAfstand: voldoende ruimte tussen screener en balbezitter om contact te forceren.\nLezen van defense: herkennen van hedge, switch, under of drop.\nVervolgactie: roll, pop of short roll door de screener; drive, pass of een shot door de balbezitter.\nSpacing teamgenoten: breed staan en klaar zijn voor catch-and-shoot."
+    "desc": "De pick & roll, ook wel ball screen genoemd, is een aanvallende samenwerkingsvaardigheid waarbij een screener een screen zet voor de ballhandler om een verdedigend voordeel te creëren.",
+    "teach": "Screener – positie: stabiel staan, voeten stil, screen op de looplijn van de verdediger.\nScreener – timing: screen staat vóórdat de ballhandler het gebruikt.\nBallhandler – setup: verdediger dwingen het screen te gebruiken (tempo en hoek).\nBallhandler – gebruik: schouder langs schouder over het screen; defender “meenemen”.\nAfstand: voldoende ruimte tussen screener en ballhandler om contact te forceren.\nLezen van defense: herkennen van hedge, switch, under of drop.\nVervolgactie: roll, pop of short roll door de screener; drive, pass of een shot door de ballhandler.\nSpacing teamgenoten: breed staan en klaar zijn voor catch-and-shoot.",
+    "media": [
+     {
+      "k": "video",
+      "url": "https://youtu.be/3nLtk77JoGY"
+     }
+    ]
    },
    {
     "code": "SCR-012",
@@ -2851,7 +2908,13 @@
      "U20": "T"
     },
     "desc": "Een screen van boven naar beneden, vlak bij de baseline, zodat een medespeler vanuit de bucket omhoog naar de vleugel of hoek kan komen voor een schot.",
-    "teach": "Screener loopt naar beneden, naar de verdediger van de snijder\nSnijder loopt zijn verdediger eerst naar de basket\nSnijder komt strak langs het screen naar buiten\nSnijder vangt met handen en voeten klaar\nScreener draait na het screen naar de basket"
+    "teach": "Screener loopt naar beneden, naar de verdediger van de snijder\nSnijder loopt zijn verdediger eerst naar de basket\nSnijder komt strak langs het screen naar buiten\nSnijder vangt met handen en voeten klaar\nScreener draait na het screen naar de basket",
+    "media": [
+     {
+      "k": "video",
+      "url": "https://youtu.be/M2O9ikIFRYc?si=vjq1zzMzsKdgNdLA"
+     }
+    ]
    },
    {
     "code": "ZBL-010",
@@ -2868,7 +2931,7 @@
      "U20": "V"
     },
     "kern": "1",
-    "desc": "Opnieuw een goede plek innemen als je medespeler dribbelt of de verdediging verschuift. Zo blijf je in het zicht van de balbezitter.",
+    "desc": "Opnieuw een goede plek innemen als je medespeler dribbelt of de verdediging verschuift. Zo blijf je in het zicht van de ballhandler.",
     "teach": "Zie waar de dribbelaar naartoe gaat\nBeweeg mee naar een vrije plek in zijn kijklijn\nHoud afstand: ga niet naar de bal toe staan\nHanden klaar om te vangen en te schieten\nOefen in 3-tegen-3 en 4-tegen-4",
     "media": [
      {
@@ -2933,7 +2996,13 @@
      "U20": "T"
     },
     "desc": "Je gaat een screen zetten, maar voordat het contact er is glip je al weg naar de basket. Dit werkt goed als de verdedigers te vroeg gaan wisselen of helpen.",
-    "teach": "Loop richting het screen alsof je het gaat zetten\nZie dat de verdedigers al vroeg reageren\nGlip dan meteen weg naar de basket\nHand omhoog voor de pass\nOefen alleen als de gewone pick & roll al goed gaat"
+    "teach": "Loop richting het screen alsof je het gaat zetten\nZie dat de verdedigers al vroeg reageren\nGlip dan meteen weg naar de basket\nHand omhoog voor de pass\nOefen alleen als de gewone pick & roll al goed gaat",
+    "media": [
+     {
+      "k": "video",
+      "url": "https://youtu.be/1BxkFgr_e0M?si=rZBYXU3cfv7y4flf"
+     }
+    ]
    },
    {
     "code": "SCR-013",
@@ -3026,7 +3095,7 @@
    {
     "code": "ZBL-022",
     "cat": "Bewegen zonder bal",
-    "name": "Ruimte houden",
+    "name": "Spacing",
     "goal": "L022",
     "pr": "1",
     "ages": {
@@ -3039,7 +3108,7 @@
     },
     "kern": "1",
     "desc": "Niet allemaal naar de bal lopen, maar uit elkaar blijven staan, zodat je aanspeelbaar bent en één verdediger jullie niet allebei kan bewaken.",
-    "teach": "Kijk waar de bal is en waar je medespelers staan\nLoopt de balhouder naar je toe? Zoek een vrije plek\nNiet dicht bij een medespeler gaan staan\nHand omhoog op de plek waar je de bal kunt krijgen\nSpeel 2-tegen-2 en 3-tegen-3 en vraag: waar kan je staan?"
+    "teach": "Kijk waar de bal is en waar je medespelers staan\nLoopt de ballhandler naar je toe? Zoek een vrije plek\nNiet dicht bij een medespeler gaan staan\nHand omhoog op de plek waar je de bal kunt krijgen\nSpeel 2-tegen-2 en 3-tegen-3 en vraag: waar kan je staan?"
    },
    {
     "code": "SCR-017",
@@ -3057,7 +3126,13 @@
     },
     "kern": "5",
     "desc": "Zien hoe de verdediging een screen verdedigt (wisselen, over het screen gaan, onder het screen door) en daar je actie op aanpassen.",
-    "teach": "Kijk naar de verdediger van de screener en van de gebruiker\nGaat de verdediger onder het screen door? Schiet\nVolgt hij strak? Krul naar de basket\nWisselen ze? Zoek de mismatch\nLaat de verdediging in de oefening verschillende keuzes maken"
+    "teach": "Kijk naar de verdediger van de screener en van de gebruiker\nGaat de verdediger onder het screen door? Schiet\nVolgt hij strak? Krul naar de basket\nWisselen ze? Zoek de mismatch\nLaat de verdediging in de oefening verschillende keuzes maken",
+    "media": [
+     {
+      "k": "video",
+      "url": "https://youtu.be/x9HW1nkINuQ"
+     }
+    ]
    },
    {
     "code": "SCR-014",
@@ -3074,7 +3149,13 @@
      "U20": "T"
     },
     "desc": "Een screen waarbij een speler vanuit de bucket recht omhoog naar de top loopt, langs een medespeler die voor hem screent. Vaak gebruikt om een guard de bal te laten ontvangen.",
-    "teach": "Snijder begint laag bij het blok\nScreener staat bij de elleboog (hoek van de vrijeworplijn)\nSnijder sprint strak langs het screen omhoog\nVang met het gezicht naar de basket\nScreener draait daarna naar binnen"
+    "teach": "Snijder begint laag bij het blok\nScreener staat bij de elleboog (hoek van de vrijeworplijn)\nSnijder sprint strak langs het screen omhoog\nVang met het gezicht naar de basket\nScreener draait daarna naar binnen",
+    "media": [
+     {
+      "k": "video",
+      "url": "https://youtu.be/KgNmbbCb-T0?si=PS5PyhaM8YRRjZL4"
+     }
+    ]
    },
    {
     "code": "FIN-011",
@@ -3091,7 +3172,13 @@
      "U20": "T"
     },
     "desc": "Een lay-up met twee stappen in verschillende richtingen: de eerste stap de ene kant op, de tweede de andere kant op. Zo ontwijk je een verdediger die voor je staat.",
-    "teach": "Eerste stap duidelijk naar één kant, de verdediger volgt\nTweede stap schuin de andere kant op\nBal meenemen naar de kant van de tweede stap, weg van de verdediger\nLaag blijven en in balans finishen\nLet op de pasregel: twee stappen na het oppakken"
+    "teach": "Eerste stap duidelijk naar één kant, de verdediger volgt\nTweede stap schuin de andere kant op\nBal meenemen naar de kant van de tweede stap, weg van de verdediger\nLaag blijven en in balans finishen\nLet op de pasregel: twee stappen na het oppakken",
+    "media": [
+     {
+      "k": "video",
+      "url": "https://youtu.be/QeNnU22IVE0"
+     }
+    ]
    },
    {
     "code": "FIN-020",
@@ -3113,7 +3200,7 @@
    {
     "code": "FIN-018",
     "cat": "Finishing",
-    "name": "Finishkeuze op basis van verdediger",
+    "name": "Finishkeuze op basis van de verdediging",
     "goal": "L014",
     "pr": "7,25",
     "ages": {
@@ -3126,7 +3213,13 @@
     },
     "kern": "7",
     "desc": "Kiezen welke finish je maakt aan de hand van waar de verdediger staat. Je kijkt tijdens je drive naar de verdediger en past je finish aan.",
-    "teach": "Hoofd omhoog tijdens de drive: waar is de verdediger?\nVerdediger naast je: finish met de hand weg van hem\nVerdediger voor je: floater, eurostep of reverse lay-up\nGeen verdediger: de makkelijkste lay-up\nLaat de verdediger pas op het laatste moment kiezen in de oefening"
+    "teach": "Hoofd omhoog tijdens de drive: waar is de verdediger?\nVerdediger naast je: finish met de hand weg van hem\nVerdediger voor je: floater, eurostep of reverse lay-up\nGeen verdediger: de makkelijkste lay-up\nLaat de verdediger pas op het laatste moment kiezen in de oefening",
+    "media": [
+     {
+      "k": "video",
+      "url": "https://youtu.be/r6Et3RFTQyY?si=zKFsglZ4F_8KQKw7"
+     }
+    ]
    },
    {
     "code": "FIN-010",
@@ -3299,7 +3392,13 @@
      "U20": "V"
     },
     "desc": "De onderhandse lay-up is een finishvaardigheid waarbij een speler met een onderhandse beweging dicht bij de basket finisht. Deze finish wordt gebruikt om een verdediger of shotblocker te omzeilen, vooral wanneer deze hoog springt of van de zijkant of achterkant komt.",
-    "teach": "Aanloop: gecontroleerd tempo richting basket, in balans.\nAfzet: éénbenige afzet met de voet tegenover de finishhand.\nLichaamspositie: lichaam tussen verdediger en bal houden.\nHandkeuze: finishen met de buitenste hand.\nBalbeweging: onderhandse, vloeiende armbeweging met zachte polsactie.\nReleasepunt: laag loslaten om block te vermijden.\nTouch: zachte finish via het bord of direct in de ring.\nLanding: gecontroleerd, klaar voor herstel."
+    "teach": "Aanloop: gecontroleerd tempo richting basket, in balans.\nAfzet: éénbenige afzet met de voet tegenover de finishhand.\nLichaamspositie: lichaam tussen verdediger en bal houden.\nHandkeuze: finishen met de buitenste hand.\nBalbeweging: onderhandse, vloeiende armbeweging met zachte polsactie.\nReleasepunt: laag loslaten om block te vermijden.\nTouch: zachte finish via het bord of direct in de ring.\nLanding: gecontroleerd, klaar voor herstel.",
+    "media": [
+     {
+      "k": "video",
+      "url": "https://youtu.be/3noGvqHdoRE?si=HoP50s7O1QEZVnHQ"
+     }
+    ]
    },
    {
     "code": "FIN-006",
@@ -3339,7 +3438,13 @@
      "U20": "T"
     },
     "desc": "Na de dribbel met een sprongetje op twee voeten landen en dan krachtig omhoog finishen. Je komt zo in balans dicht bij de basket en kunt beide kanten op.",
-    "teach": "Pak de bal op met twee handen\nSprong van één voet naar twee voeten tegelijk (een kleine hop)\nLand laag en breed, bal beschermd\nKrachtig omhoog vanaf twee benen\nKies na de landing de kant waar de verdediger niet staat"
+    "teach": "Pak de bal op met twee handen\nSprong van één voet naar twee voeten tegelijk (een kleine hop)\nLand laag en breed, bal beschermd\nKrachtig omhoog vanaf twee benen\nKies na de landing de kant waar de verdediger niet staat",
+    "media": [
+     {
+      "k": "video",
+      "url": "https://youtu.be/TYTlsuDwydE"
+     }
+    ]
    },
    {
     "code": "FIN-007",
@@ -3379,7 +3484,13 @@
      "U20": "T"
     },
     "desc": "De up and under is een aanvallende finishvaardigheid waarbij een speler eerst een schotbeweging faked, de verdediger laat springen en vervolgens onder de verdediger doorstapt om te finishen. Het doel is om shot blocks te vermijden en dicht bij de basket gecontroleerd een shot te nemen.",
-    "teach": "Startpositie: sterke post- of triple threat-houding.\nShot fake: overtuigend omhoog brengen van bal en ogen naar de ring.\nPivotvoet: pivotvoet blijft op de grond tijdens de fake.\nGeduld: wachten tot de verdediger springt of reageert.\nStap onderdoor: gecontroleerde stap langs of onder de verdediger.\nBalbescherming: bal laag en dicht bij het lichaam tijdens de stap.\nFinish: gecontroleerd finishen met een shot dicht bij de basket."
+    "teach": "Startpositie: sterke post- of triple threat-houding.\nShot fake: overtuigend omhoog brengen van bal en ogen naar de ring.\nPivotvoet: pivotvoet blijft op de grond tijdens de fake.\nGeduld: wachten tot de verdediger springt of reageert.\nStap onderdoor: gecontroleerde stap langs of onder de verdediger.\nBalbescherming: bal laag en dicht bij het lichaam tijdens de stap.\nFinish: gecontroleerd finishen met een shot dicht bij de basket.",
+    "media": [
+     {
+      "k": "video",
+      "url": "https://youtu.be/GCrch3Fl1lw"
+     }
+    ]
    },
    {
     "code": "FIN-021",
@@ -3419,8 +3530,8 @@
      "U20": "V"
     },
     "kern": "12",
-    "desc": "Sturen is een verdedigende vaardigheid waarbij een verdediger de balbezitter bewust naar een vooraf bepaalde richting dwingt. Het doel is om sterke kanten weg te nemen, penetratie naar het midden te voorkomen en de aanval te leiden naar helpverdediging, de zijlijn of een minder gevaarlijke zone.",
-    "teach": "Verdedigende stance: laag, in balans, klaar voor verdedigend voetenwerk.\nLichaamshoek: borst en heupen zo positioneren dat de gewenste richting open blijft.\nVoetenwerk: zijwaartse slides; geen kruispassen.\nDruk op de bal: actief maar gecontroleerd; afstand bewaken.\nHandplaatsing: binnenste hand actief om het midden te sluiten.\nZicht: ogen op heupen van de balbezitter.\nSamenwerking: sturen richting help; communiceren met teamgenoten.",
+    "desc": "Sturen is een verdedigende vaardigheid waarbij een verdediger de ballhandler bewust naar een vooraf bepaalde richting dwingt. Het doel is om sterke kanten weg te nemen, penetratie naar het midden te voorkomen en de aanval te leiden naar helpverdediging, de zijlijn of een minder gevaarlijke zone.",
+    "teach": "Verdedigende stance: laag, in balans, klaar voor verdedigend voetenwerk.\nLichaamshoek: borst en heupen zo positioneren dat de gewenste richting open blijft.\nVoetenwerk: zijwaartse slides; geen kruispassen.\nDruk op de bal: actief maar gecontroleerd; afstand bewaken.\nHandplaatsing: binnenste hand actief om het midden te sluiten.\nZicht: ogen op heupen van de ballhandler.\nSamenwerking: sturen richting help; communiceren met teamgenoten.",
     "media": [
      {
       "k": "video",
@@ -3444,7 +3555,13 @@
     },
     "kern": "15",
     "desc": "Een korte stap naar de aanvaller met je voorste voet, om druk te zetten en hem te laten reageren. Je blijft wel klaar om terug te stappen.",
-    "teach": "Korte, snelle stap met de voorste voet\nVoorste hand naar de bal\nAchterste voet blijft staan, gewicht in het midden\nDaarna direct terug in je stance\nOefen tegen een aanvaller in triple threat"
+    "teach": "Korte, snelle stap met de voorste voet\nVoorste hand naar de bal\nAchterste voet blijft staan, gewicht in het midden\nDaarna direct terug in je stance\nOefen tegen een aanvaller in triple threat",
+    "media": [
+     {
+      "k": "video",
+      "url": "https://youtu.be/4d7NlEdi2gA?si=q3xbva3XdEAStqqu"
+     }
+    ]
    },
    {
     "code": "TVD-001",
@@ -3519,7 +3636,13 @@
      "U20": "V"
     },
     "desc": "Een charge nemen is een verdedigende vaardigheid waarbij een speler op correcte wijze positie inneemt om een aanvallende fout te forceren. Het doel is niet om contact te zoeken, maar om de aanvaller te laten lopen in een verdediger die al stabiel en recht in positie staat.",
-    "teach": "Herkenning: zie de drive vroeg en anticipeer.\nPositie: beide voeten op de grond, buiten de no-charge circle.\nLichaamshouding: rechtop, borst naar de aanvaller, handen beschermen het lichaam.\nStabiliteit: stil staan bij contact; niet bewegen of instappen.\nTiming: positie innemen vóórdat de aanvaller zijn opwaartse beweging start.\nVeiligheid: kin op de borst, gecontroleerd vallen indien nodig."
+    "teach": "Herkenning: zie de drive vroeg en anticipeer.\nPositie: beide voeten op de grond, buiten de no-charge circle.\nLichaamshouding: rechtop, borst naar de aanvaller, handen beschermen het lichaam.\nStabiliteit: stil staan bij contact; niet bewegen of instappen.\nTiming: positie innemen vóórdat de aanvaller zijn opwaartse beweging start.\nVeiligheid: kin op de borst, gecontroleerd vallen indien nodig.",
+    "media": [
+     {
+      "k": "video",
+      "url": "https://youtu.be/XrCvPoE0Mc8"
+     }
+    ]
    },
    {
     "code": "TVD-003",
@@ -3537,7 +3660,13 @@
     },
     "kern": "14",
     "desc": "Close the gap is een verdedigende vaardigheid waarbij een verdediger snel de afstand tot zijn directe tegenstander verkleint om tijd, ruimte en opties weg te nemen. Het doel is om de aanvaller onder druk te zetten voordat hij in ritme komt, zonder daarbij uit balans te raken.",
-    "teach": "Snelheid: afstand snel overbruggen met krachtige eerste stappen.\nAfremmen: tijdig vertragen om controle en balans te behouden.\nLichaamshouding: laag zwaartepunt, knieën gebogen, borst naar de aanvaller.\nAfstand: juiste verdedigende afstand houden (arm-lengte als richtlijn).\nVoetenwerk: korte, snelle stappen bij het afremmen; geen kruisende passen.\nOgen: focus op heupen van de aanvaller, niet op balfakes."
+    "teach": "Snelheid: afstand snel overbruggen met krachtige eerste stappen.\nAfremmen: tijdig vertragen om controle en balans te behouden.\nLichaamshouding: laag zwaartepunt, knieën gebogen, borst naar de aanvaller.\nAfstand: juiste verdedigende afstand houden (arm-lengte als richtlijn).\nVoetenwerk: korte, snelle stappen bij het afremmen; geen kruisende passen.\nOgen: focus op heupen van de aanvaller, niet op balfakes.",
+    "media": [
+     {
+      "k": "video",
+      "url": "https://youtube.com/shorts/MG_UyAINTQ0?si=QiS-10Jteeihc8Yb"
+     }
+    ]
    },
    {
     "code": "IVD-009",
@@ -3597,7 +3726,13 @@
     },
     "kern": "15",
     "desc": "Het schot van de aanvaller storen door een hand omhoog te brengen, zonder te slaan of te springen tegen de schutter aan.",
-    "teach": "Hand recht omhoog, naar de bal\nNiet tegen de schutter aan springen\nAndere hand laag, tegen een pass of drive\nNa het schot: uitboxen\nOefen in close-out- en 1-tegen-1-vormen"
+    "teach": "Hand recht omhoog, naar de bal\nNiet tegen de schutter aan springen\nAndere hand laag, tegen een pass of drive\nNa het schot: uitboxen\nOefen in close-out- en 1-tegen-1-vormen",
+    "media": [
+     {
+      "k": "video",
+      "url": "https://youtube.com/shorts/oj4iGsxOahk?si=cohBO3bVzrmQUf-B"
+     }
+    ]
    },
    {
     "code": "TVD-007",
@@ -3615,7 +3750,13 @@
     },
     "kern": "18",
     "desc": "Als de verdediging verschuift na een drive of een pass, wisselen verdedigers van tegenstander zodat iedereen weer iemand verdedigt. De verdediger dichtst bij de basket gaat eerst.",
-    "teach": "Help stopt de drive, de volgende verdediger neemt de vrije man\nIedereen schuift één plek op\nPraat: roep wie je neemt\nSnel en kort sprinten, daarna close-out\nOefen in de shell drill: vier tegen vier, zonder dribbel"
+    "teach": "Help stopt de drive, de volgende verdediger neemt de vrije man\nIedereen schuift één plek op\nPraat: roep wie je neemt\nSnel en kort sprinten, daarna close-out\nOefen in de shell drill: vier tegen vier, zonder dribbel",
+    "media": [
+     {
+      "k": "video",
+      "url": "https://youtu.be/PGwfUr9VrcQ?si=ghsVZI6zWUIQkpF0"
+     }
+    ]
    },
    {
     "code": "IVD-002",
@@ -3688,8 +3829,14 @@
      "U18": "A",
      "U20": "T"
     },
-    "desc": "Bij een screen voor de balbezitter blijft de verdediger van de screener laag bij de basket staan. Hij beschermt de basket en laat een schot van ver toe.",
-    "teach": "Verdediger van de screener zakt terug naar de vrijeworplijn\nHij houdt zowel de dribbelaar als de screener in de gaten\nVerdediger van de bal volgt over het screen\nSamen houden ze de dribbelaar weg van de basket\nOefen in 2-tegen-2 pick & roll"
+    "desc": "Bij een screen voor de ballhandler blijft de verdediger van de screener laag bij de basket staan. Hij beschermt de basket en laat een schot van ver toe.",
+    "teach": "Verdediger van de screener zakt terug naar de vrijeworplijn\nHij houdt zowel de dribbelaar als de screener in de gaten\nVerdediger van de bal volgt over het screen\nSamen houden ze de dribbelaar weg van de basket\nOefen in 2-tegen-2 pick & roll",
+    "media": [
+     {
+      "k": "video",
+      "url": "https://youtu.be/oZjz3QKb9vg"
+     }
+    ]
    },
    {
     "code": "IVD-003",
@@ -3729,8 +3876,8 @@
      "U20": "V"
     },
     "kern": "10",
-    "desc": "Druk op de bal is een fundamentele verdedigende vaardigheid waarbij de verdediger de balbezitter actief onder druk zet om tijd, ruimte en opties te beperken.",
-    "teach": "Verdedigende houding: laag zwaartepunt, knieën gebogen, borst naar de balbezitter.\nAfstand: dichtbij genoeg om te storen, maar met ruimte om te reageren op de drive.\nVoetenwerk: actieve slides, geen kruisende passen.\nHandpositie: één hand bij de bal, één hand in de passlijn.\nRichting afdwingen: balbezitter sturen naar een afgesproken kant of helpverdediging.\nOgen: focus op heupen van de balbezitter, niet op balfakes.\nContinuïteit: druk vasthouden gedurende de hele actie."
+    "desc": "Druk op de bal is een fundamentele verdedigende vaardigheid waarbij de verdediger de ballhandler actief onder druk zet om tijd, ruimte en opties te beperken.",
+    "teach": "Verdedigende houding: laag zwaartepunt, knieën gebogen, borst naar de ballhandler.\nAfstand: dichtbij genoeg om te storen, maar met ruimte om te reageren op de drive.\nVoetenwerk: actieve slides, geen kruisende passen.\nHandpositie: één hand bij de bal, één hand in de passlijn.\nRichting afdwingen: ballhandler sturen naar een afgesproken kant of helpverdediging.\nOgen: focus op heupen van de ballhandler, niet op balfakes.\nContinuïteit: druk vasthouden gedurende de hele actie."
    },
    {
     "code": "IVD-022",
@@ -3747,7 +3894,13 @@
      "U20": "V"
     },
     "desc": "Fronten is een verdedigende vaardigheid waarbij de verdediger tussen de bal en zijn directe tegenstander gaat staan, meestal tegen een postspeler, om een pass te ontzeggen. Het doel is om de aanval uit de gewenste positie te houden, timing te verstoren en de post catch te voorkomen.",
-    "teach": "Positie: volledig tussen bal en man; borst richting de aanvaller.\nZicht: open stance om bal en man tegelijk te zien.\nLichaamshouding: laag zwaartepunt, knieën gebogen, stabiel in contact.\nContact: constant licht contact houden om positie te voelen.\nHanden: actieve hand in de passlijn; andere hand voor balans.\nVoetenwerk: kleine aanpassingsstappen om voor de aanvaller te blijven.\nCommunicatie: call maken voor help aan de balzijde en backside."
+    "teach": "Positie: volledig tussen bal en man; borst richting de aanvaller.\nZicht: open stance om bal en man tegelijk te zien.\nLichaamshouding: laag zwaartepunt, knieën gebogen, stabiel in contact.\nContact: constant licht contact houden om positie te voelen.\nHanden: actieve hand in de passlijn; andere hand voor balans.\nVoetenwerk: kleine aanpassingsstappen om voor de aanvaller te blijven.\nCommunicatie: call maken voor help aan de balzijde en backside.",
+    "media": [
+     {
+      "k": "video",
+      "url": "https://youtu.be/N-K1SHRoL0k"
+     }
+    ]
    },
    {
     "code": "TVD-012",
@@ -3763,8 +3916,14 @@
      "U18": "A",
      "U20": "T"
     },
-    "desc": "Hedging is een verdedigende teamvaardigheid die wordt toegepast bij een ball screen, waarbij de verdediger van de screener kort en agressief uitstapt richting de balbezitter om diens voortgang te vertragen of te sturen.",
-    "teach": "Timing: hedge inzetten op het moment dat de balbezitter het screen gebruikt.\nHoek: uitstappen in de looplijn van de balbezitter; geen rechte sprint.\nLichaamshouding: laag, breed, in balans; borst naar de balbezitter.\nHanden: actief omhoog en breed om passlijnen te verkleinen.\nAfstand: dichtbij genoeg om te vertragen, zonder over te committeren.\nCommunicatie: duidelijke call (“hedge”, “screen”) vóór en tijdens de actie.\nHerstel: explosief terug naar eigen man na het vertragen."
+    "desc": "Hedging is een verdedigende teamvaardigheid die wordt toegepast bij een ball screen, waarbij de verdediger van de screener kort en agressief uitstapt richting de ballhandler om diens voortgang te vertragen of te sturen.",
+    "teach": "Timing: hedge inzetten op het moment dat de ballhandler het screen gebruikt.\nHoek: uitstappen in de looplijn van de ballhandler; geen rechte sprint.\nLichaamshouding: laag, breed, in balans; borst naar de ballhandler.\nHanden: actief omhoog en breed om passlijnen te verkleinen.\nAfstand: dichtbij genoeg om te vertragen, zonder over te committeren.\nCommunicatie: duidelijke call (“hedge”, “screen”) vóór en tijdens de actie.\nHerstel: explosief terug naar eigen man na het vertragen.",
+    "media": [
+     {
+      "k": "video",
+      "url": "https://youtu.be/k0IQbcjrmuk?si=Dbf5HettFEzyium_"
+     }
+    ]
    },
    {
     "code": "TVD-004",
@@ -3782,7 +3941,7 @@
     },
     "kern": "14",
     "desc": "Help and recover is een fundamentele verdedigende teamvaardigheid waarbij een verdediger tijdelijk helpt op de bal of bij een drive en vervolgens snel herstelt naar zijn eigen man. Het doel is om penetratie te stoppen of te vertragen zonder structureel een vrije speler weg te geven.",
-    "teach": "Startpositie: juiste help position (gap), man en bal kunnen zien.\nTiming: helpen op het moment dat de balbezitter echt voordeel heeft.\nLichaamshouding: laag, in balans, borst naar de bal bij het helpen.\nHanden: handen actief omhoog om schot en pass te verstoren.\nHerstelstap: eerste stap explosief richting eigen man.\nClose-out na herstel: gecontroleerd uitstappen; niet doorlopen.\nCommunicatie: duidelijke calls (“help”, “I’ve got ball”, “recover”).",
+    "teach": "Startpositie: juiste help position (gap), man en bal kunnen zien.\nTiming: helpen op het moment dat de ballhandler echt voordeel heeft.\nLichaamshouding: laag, in balans, borst naar de bal bij het helpen.\nHanden: handen actief omhoog om schot en pass te verstoren.\nHerstelstap: eerste stap explosief richting eigen man.\nClose-out na herstel: gecontroleerd uitstappen; niet doorlopen.\nCommunicatie: duidelijke calls (“help”, “I’ve got ball”, “recover”).",
     "media": [
      {
       "k": "video",
@@ -3799,14 +3958,20 @@
     "ages": {
      "U10": null,
      "U12": null,
-     "U14": "A",
-     "U16": "T",
-     "U18": "V",
+     "U14": null,
+     "U16": "A",
+     "U18": "T",
      "U20": "V"
     },
     "kern": "18",
     "desc": "Help de helper is een verdedigende teamvaardigheid waarbij een speler ondersteuning biedt aan een teamgenoot die helpt op de bal. Het doel is om te voorkomen dat de helpende verdediger een vrije man achterlaat.",
-    "teach": "Herkenning: zien dat een teamgenoot helpt op de bal.\nPositie: direct inschuiven richting de vrije aanvaller of passlijn.\nLichaamshouding: laag en in balans, klaar om meerdere opties te verdedigen.\nZicht: bal en meerdere aanvallers tegelijk kunnen zien.\nVoetenwerk: snelle slides; geen gokken of springen.\nCommunicatie: duidelijke calls (“I’ve got help”, “rotate”).\nHerstel: na de pass of stop direct doorroteren of herstellen."
+    "teach": "Herkenning: zien dat een teamgenoot helpt op de bal.\nPositie: direct inschuiven richting de vrije aanvaller of passlijn.\nLichaamshouding: laag en in balans, klaar om meerdere opties te verdedigen.\nZicht: bal en meerdere aanvallers tegelijk kunnen zien.\nVoetenwerk: snelle slides; geen gokken of springen.\nCommunicatie: duidelijke calls (“I’ve got help”, “rotate”).\nHerstel: na de pass of stop direct doorroteren of herstellen.",
+    "media": [
+     {
+      "k": "video",
+      "url": "https://youtu.be/RXg5BeWD9Jw"
+     }
+    ]
    },
    {
     "code": "TVD-002",
@@ -3864,7 +4029,13 @@
      "U20": "V"
     },
     "desc": "Als je man een screen krijgt, ga je onder het screen door: tussen het screen en de basket langs. Dit gebruik je tegen een speler die niet goed schiet.",
-    "teach": "Hoor het screen aankomen\nStap achter het screen langs (aan de kant van de basket)\nKom aan de andere kant weer voor je man\nLet op: een goede schutter krijgt dan een open schot\nSpreek met het team af tegen wie je onder gaat"
+    "teach": "Hoor het screen aankomen\nStap achter het screen langs (aan de kant van de basket)\nKom aan de andere kant weer voor je man\nLet op: een goede schutter krijgt dan een open schot\nSpreek met het team af tegen wie je onder gaat",
+    "media": [
+     {
+      "k": "video",
+      "url": "https://youtu.be/fpCAf1XJ7UI?si=XDyrSU7a0kBTl5Hn"
+     }
+    ]
    },
    {
     "code": "TVD-023",
@@ -3881,7 +4052,13 @@
      "U20": "V"
     },
     "desc": "Als je man een screen krijgt, ga je erover: je blijft strak achter je man en loopt aan de kant van de bal langs het screen. Zo geef je geen schot weg.",
-    "teach": "Hoor het screen aankomen (je medespeler roept)\nBlijf heel dicht bij je man, 'plak' aan hem vast\nLoop langs de bovenkant van het screen\nMaak je smal om er doorheen te komen\nMedespeler helpt kort tot je terug bent"
+    "teach": "Hoor het screen aankomen (je medespeler roept)\nBlijf heel dicht bij je man, 'plak' aan hem vast\nLoop langs de bovenkant van het screen\nMaak je smal om er doorheen te komen\nMedespeler helpt kort tot je terug bent",
+    "media": [
+     {
+      "k": "video",
+      "url": "https://youtu.be/fpCAf1XJ7UI?si=XDyrSU7a0kBTl5Hn"
+     }
+    ]
    },
    {
     "code": "IVD-023",
@@ -3899,7 +4076,13 @@
     },
     "kern": "13",
     "desc": "Een postspeler verdedigen door achter hem of naast hem te staan, afhankelijk van waar de bal is. Je houdt hem weg van de basket en stoort de pass.",
-    "teach": "Bal boven de vrijeworplijn: erachter staan\nBal aan de zijkant of in de hoek: naast hem (driekwart), hand in de passlijn\nLaag, met contact, voel waar hij naartoe gaat\nDuw hem met je lichaam weg van het blok\nWissel van positie als de bal verplaatst"
+    "teach": "Bal boven de vrijeworplijn: erachter staan\nBal aan de zijkant of in de hoek: naast hem (driekwart), hand in de passlijn\nLaag, met contact, voel waar hij naartoe gaat\nDuw hem met je lichaam weg van het blok\nWissel van positie als de bal verplaatst",
+    "media": [
+     {
+      "k": "video",
+      "url": "https://youtu.be/hrS42V9JV5A?si=fNy7KmUnkvbUcX8_"
+     }
+    ]
    },
    {
     "code": "TVD-020",
@@ -3915,8 +4098,14 @@
      "U18": null,
      "U20": "A"
     },
-    "desc": "Verdedigen over het hele veld, al vanaf de inworp, zodat de tegenstander de bal moeilijk over de middenlijn krijgt. Het vraagt goede afspraken en veel conditie.",
-    "teach": "Druk op de bal vanaf de inworp\nStuur de dribbelaar naar de zijlijn\nAndere verdedigers sluiten passlijnen af\nIs de press gebroken? Direct terugsprinten\nBegin met een eenvoudige man-tot-man press"
+    "desc": "Verdedigen over het hele veld, al vanaf de inworp, zodat de tegenstander de bal moeilijk over de middenlijn krijgt. Het vraagt goede afspraken en goede conditie.",
+    "teach": "Druk op de bal vanaf de inworp\nStuur de dribbelaar naar de zijlijn\nAndere verdedigers sluiten passlijnen af\nIs de press gebroken? Direct terugsprinten\nBegin met een eenvoudige man-tot-man press",
+    "media": [
+     {
+      "k": "video",
+      "url": "https://youtu.be/0toc5X8-kOc?si=BDHw1kXj4Vr-scxY"
+     }
+    ]
    },
    {
     "code": "IVD-024",
@@ -3933,7 +4122,13 @@
      "U20": "V"
     },
     "desc": "Een stap naar achteren met je achterste voet om ruimte te geven als de aanvaller een drive maakt. Je houdt zo afstand en blijft tussen man en basket.",
-    "teach": "Begin in een stance met één voet iets naar voren\nZet de achterste voet naar achteren, in de richting van de drive\nBlijf laag, niet rechtop komen\nDaarna direct sliden\nOefen in combinatie met de attack step"
+    "teach": "Begin in een stance met één voet iets naar voren\nZet de achterste voet naar achteren, in de richting van de drive\nBlijf laag, niet rechtop komen\nDaarna direct sliden\nOefen in combinatie met de attack step",
+    "media": [
+     {
+      "k": "video",
+      "url": "https://youtu.be/Z3i2ZGzfsKc"
+     }
+    ]
    },
    {
     "code": "TVD-021",
@@ -3950,7 +4145,13 @@
      "U20": "A"
     },
     "desc": "Een press-afspraak waarbij een tweede verdediger plotseling op de dribbelaar springt, en de oorspronkelijke verdediger dan wisselt naar een andere aanvaller.",
-    "teach": "Eerste verdediger stuurt de dribbelaar naar de zijlijn\nTweede verdediger springt op het goede moment voor de dribbelaar\nEerste verdediger wisselt naar de man van de tweede\nIedereen roept de wissel\nOefen eerst langzaam, in 2-tegen-2 en 3-tegen-3"
+    "teach": "Eerste verdediger stuurt de dribbelaar naar de zijlijn\nTweede verdediger springt op het goede moment voor de dribbelaar\nEerste verdediger wisselt naar de man van de tweede\nIedereen roept de wissel\nOefen eerst langzaam, in 2-tegen-2 en 3-tegen-3",
+    "media": [
+     {
+      "k": "video",
+      "url": "https://youtube.com/shorts/Mm7xFzDoKiU?si=Ll7XyQ12Z-r81zO0"
+     }
+    ]
    },
    {
     "code": "IVD-019",
@@ -3984,8 +4185,14 @@
      "U20": "V"
     },
     "kern": "14",
-    "desc": "Een korte, snelle beweging naar de balbezitter alsof je gaat helpen, en daarna direct terug naar je eigen man. De balbezitter twijfelt en jij bent nog op tijd terug.",
-    "teach": "Sta in de helppositie, man en bal zien\nDoe een snelle stap naar de dribbelaar, handen actief\nDirect terug naar je man\nTiming: als de dribbelaar je kant op komt\nOefen in 2-tegen-2 en 3-tegen-3"
+    "desc": "Een korte, snelle beweging naar de ballhandler alsof je gaat helpen, en daarna direct terug naar je eigen man. De ballhandler twijfelt en jij bent nog op tijd terug.",
+    "teach": "Sta in de helppositie, man en bal zien\nDoe een snelle stap naar de dribbelaar, handen actief\nDirect terug naar je man\nTiming: als de dribbelaar je kant op komt\nOefen in 2-tegen-2 en 3-tegen-3",
+    "media": [
+     {
+      "k": "video",
+      "url": "https://youtu.be/iEEiFzzNMgI?si=8RX4sY7WzYitoctU"
+     }
+    ]
    },
    {
     "code": "TVD-008",
@@ -4003,7 +4210,13 @@
     },
     "kern": "18",
     "desc": "Switchen is een verdedigende teamvaardigheid waarbij twee verdedigers van tegenstander wisselen na een screen of handoff. Het doel is om de aanval geen direct voordeel te geven, continuïteit in de verdediging te behouden en fouten in communicatie te voorkomen.",
-    "teach": "Communicatie: duidelijke call (“switch”) vóór of tijdens het screen.\nTiming: switch uitvoeren op het moment van contact, niet erna.\nOvername: nieuwe verdediger stapt direct in de looplijn van de aanvaller.\nAfstand: juiste verdedigende afstand na de switch; klaar voor close-out.\nLichaamshouding: laag en in balans bij de overname.\nMismatch-herkenning: direct herkennen en benoemen.\nHerstel: na de switch snel organiseren van help en rotaties."
+    "teach": "Communicatie: duidelijke call (“switch”) vóór of tijdens het screen.\nTiming: switch uitvoeren op het moment van contact, niet erna.\nOvername: nieuwe verdediger stapt direct in de looplijn van de aanvaller.\nAfstand: juiste verdedigende afstand na de switch; klaar voor close-out.\nLichaamshouding: laag en in balans bij de overname.\nMismatch-herkenning: direct herkennen en benoemen.\nHerstel: na de switch snel organiseren van help en rotaties.",
+    "media": [
+     {
+      "k": "video",
+      "url": "https://youtu.be/IXgvpqTnY_M"
+     }
+    ]
    },
    {
     "code": "TVD-014",
@@ -4019,8 +4232,14 @@
      "U18": "A",
      "U20": "T"
     },
-    "desc": "Met twee verdedigers de balbezitter insluiten, zodat hij de bal niet kan dribbelen en een moeilijke pass moet geven. De andere verdedigers dekken de passlijnen af.",
-    "teach": "Sluit de balbezitter in tegen een lijn of in een hoek\nKnie tegen knie, geen gat tussen de twee verdedigers\nHanden omhoog, niet slaan\nAndere verdedigers schuiven naar de dichtstbijzijnde passlijnen\nOefen alleen met oudere spelers en duidelijke afspraken"
+    "desc": "Met twee verdedigers de ballhandler insluiten, zodat hij de bal niet kan dribbelen en een moeilijke pass moet geven. De andere verdedigers dekken de passlijnen af.",
+    "teach": "Sluit de ballhandler in tegen een lijn of in een hoek\nKnie tegen knie, geen gat tussen de twee verdedigers\nHanden omhoog, niet slaan\nAndere verdedigers schuiven naar de dichtstbijzijnde passlijnen\nOefen alleen met oudere spelers en duidelijke afspraken",
+    "media": [
+     {
+      "k": "video",
+      "url": "https://youtube.com/shorts/QFHRp8YVXfA?si=k9xGzgNvn99QFw6Z"
+     }
+    ]
    },
    {
     "code": "IVD-006",
@@ -4055,7 +4274,13 @@
      "U20": "T"
     },
     "desc": "Een screen voor een aanvaller zonder bal verdedigen. Je volgt je man langs het screen of wisselt met je medespeler.",
-    "teach": "Roep het screen aan\nVolg je man: strak achter hem langs het screen\nMedespeler helpt kort om de snijder te vertragen\nSpreek af wanneer jullie wisselen\nOefen in 3-tegen-3 met down screens"
+    "teach": "Roep het screen aan\nVolg je man: strak achter hem langs het screen\nMedespeler helpt kort om de snijder te vertragen\nSpreek af wanneer jullie wisselen\nOefen in 3-tegen-3 met down screens",
+    "media": [
+     {
+      "k": "video",
+      "url": "https://youtu.be/wuLO3zmH5kE?si=K7RYj9AcxyBQf67_"
+     }
+    ]
    },
    {
     "code": "TVD-010",
@@ -4071,8 +4296,14 @@
      "U18": "T",
      "U20": "V"
     },
-    "desc": "Samen een screen voor de balbezitter verdedigen, zodat de aanval er geen voordeel uit haalt. De verdediger van de bal en die van de screener werken samen.",
-    "teach": "Roep het screen aan\nVerdediger van de bal: over het screen of eronder door\nVerdediger van de screener: helpt kort en gaat terug, of wisselt\nNa het screen: iedereen weer bij een man\nOefen in 2-tegen-2 met één afspraak tegelijk"
+    "desc": "Samen een screen voor de ballhandler verdedigen, zodat de aanval er geen voordeel uit haalt. De verdediger van de bal en die van de screener werken samen.",
+    "teach": "Roep het screen aan\nVerdediger van de bal: over het screen of eronder door\nVerdediger van de screener: helpt kort en gaat terug, of wisselt\nNa het screen: iedereen weer bij een man\nOefen in 2-tegen-2 met één afspraak tegelijk",
+    "media": [
+     {
+      "k": "video",
+      "url": "https://youtu.be/IEwYGeUvGG0?si=Vlz7pFIC0oxPRbCV"
+     }
+    ]
    },
    {
     "code": "TVD-022",
@@ -4177,7 +4408,13 @@
      "U20": "T"
     },
     "desc": "De tip-in is een finishvaardigheid waarbij een speler de bal direct na een reboundpoging met één tik in de basket werkt, zonder de bal eerst te vangen. Het doel is om tweede kansen snel om te zetten in een shot voordat de verdediging zich kan organiseren. De tip-in vraagt om timing, positionering en zachte touch.",
-    "teach": "Herkenning: zien dat een shot wordt gemist en de bal 'tip-baar' is.\nPositie: dicht bij de basket, binnen rebounding afstand.\nTiming: springen op het moment dat de bal daalt.\nHandkeuze: finishen met de hand die het dichtst bij de bal is.\nBalcontact: zachte tik met vingertoppen; niet slaan.\nRichting: bal omhoog en richting ring tippen.\nLanding: snel herstellen voor een tweede actie of rebound."
+    "teach": "Herkenning: zien dat een shot wordt gemist en de bal 'tip-baar' is.\nPositie: dicht bij de basket, binnen rebounding afstand.\nTiming: springen op het moment dat de bal daalt.\nHandkeuze: finishen met de hand die het dichtst bij de bal is.\nBalcontact: zachte tik met vingertoppen; niet slaan.\nRichting: bal omhoog en richting ring tippen.\nLanding: snel herstellen voor een tweede actie of rebound.",
+    "media": [
+     {
+      "k": "video",
+      "url": "https://youtu.be/i-gLb9MrUTY"
+     }
+    ]
    },
    {
     "code": "TRD-008",
@@ -4195,7 +4432,13 @@
     },
     "kern": "16",
     "desc": "Met elkaar praten tijdens het terugsprinten, zodat iedereen weet wie de bal neemt en wie de andere aanvallers verdedigt.",
-    "teach": "Roep 'Bal!' als jij de bal stopt\nRoep 'Ik heb nummer 5!' als jij iemand neemt\nWijs naar de vrije aanvallers\nLuid en kort\nGeef in oefeningen een strafpunt als er niet gepraat wordt"
+    "teach": "Roep 'Bal!' als jij de bal stopt\nRoep 'Ik heb nummer 5!' als jij iemand neemt\nWijs naar de vrije aanvallers\nLuid en kort\nGeef in oefeningen een strafpunt als er niet gepraat wordt",
+    "media": [
+     {
+      "k": "video",
+      "url": "https://youtube.com/shorts/r2HZqiWShdA?si=sRNXvefQA2tv_z1D"
+     }
+    ]
    },
    {
     "code": "MOT-010",
@@ -4225,13 +4468,19 @@
      "U10": "A",
      "U12": "T",
      "U14": "V",
-     "U16": null,
-     "U18": null,
-     "U20": null
+     "U16": "V",
+     "U18": "V",
+     "U20": "V"
     },
     "basis": true,
     "desc": "Zo snel mogelijk op topsnelheid komen, vanuit stilstand of rustig lopen. Dit is belangrijk voor de eerste stap in aanval en verdediging.",
-    "teach": "Laag starten, gewicht naar voren\nKorte, krachtige eerste passen\nArmen actief meebewegen\nKorte sprints (5 tot 10 meter) met volledige rust\nGebruik wedstrijdjes en tikspelen"
+    "teach": "Laag starten, gewicht naar voren\nKorte, krachtige eerste passen\nArmen actief meebewegen\nKorte sprints (5 tot 10 meter) met volledige rust\nGebruik wedstrijdjes en tikspelen",
+    "media": [
+     {
+      "k": "video",
+      "url": "https://youtu.be/DQ9Z-CY0Abk?si=u_2aqgFoU-Ovks5o"
+     }
+    ]
    },
    {
     "code": "MOT-019",
@@ -4279,13 +4528,19 @@
      "U10": "A",
      "U12": "T",
      "U14": "V",
-     "U16": null,
-     "U18": null,
-     "U20": null
+     "U16": "V",
+     "U18": "V",
+     "U20": "V"
     },
     "basis": true,
     "desc": "Snel en gecontroleerd afremmen vanuit hoge snelheid. Goed afremmen voorkomt blessures en maakt een snelle volgende actie mogelijk.",
-    "teach": "Laatste passen korter\nZakken door de knieën, billen naar achteren\nKnie boven de voet, niet naar binnen\nEindig in een stance\nOefen sprint – stop – sprint"
+    "teach": "Laatste passen korter\nZakken door de knieën, billen naar achteren\nKnie boven de voet, niet naar binnen\nEindig in een stance\nOefen sprint – stop – sprint",
+    "media": [
+     {
+      "k": "video",
+      "url": "https://youtu.be/DQ9Z-CY0Abk?si=u_2aqgFoU-Ovks5o"
+     }
+    ]
    },
    {
     "code": "MOT-009",
@@ -4315,9 +4570,9 @@
      "U10": "A",
      "U12": "T",
      "U14": "V",
-     "U16": null,
-     "U18": null,
-     "U20": null
+     "U16": "V",
+     "U18": "V",
+     "U20": "V"
     },
     "basis": true,
     "desc": "In evenwicht blijven terwijl je beweegt: stoppen, draaien, springen en landen. Wie dynamisch evenwicht heeft, valt minder en speelt sneller.",
@@ -4333,9 +4588,9 @@
      "U10": "A",
      "U12": "T",
      "U14": "V",
-     "U16": null,
-     "U18": null,
-     "U20": null
+     "U16": "V",
+     "U18": "V",
+     "U20": "V"
     },
     "basis": true,
     "desc": "Verschillende bewegingen soepel aan elkaar koppelen, zoals lopen en dribbelen, of stoppen, draaien en passen. In basketbal doe je bijna altijd meer dingen tegelijk.",
@@ -4477,9 +4732,9 @@
      "U10": "A",
      "U12": "T",
      "U14": "V",
-     "U16": null,
-     "U18": null,
-     "U20": null
+     "U16": "V",
+     "U18": "V",
+     "U20": "V"
     },
     "basis": true,
     "desc": "In evenwicht blijven terwijl je stilstaat, ook op één been of in een moeilijke houding. Dit is de basis voor een stabiel schot en goed landen.",
@@ -4501,7 +4756,13 @@
     },
     "basis": true,
     "desc": "Lang kunnen blijven bewegen zonder dat je techniek of keuzes slechter worden. Basketbal vraagt veel korte sprints achter elkaar.",
-    "teach": "Train in spelvormen in plaats van rondjes lopen\nKorte, intensieve blokken met korte rust\nLet op techniek als spelers moe worden\nBouw de belasting langzaam op in het seizoen\nDrinken en rust horen erbij"
+    "teach": "Train in spelvormen in plaats van rondjes lopen\nKorte, intensieve blokken met korte rust\nLet op techniek als spelers moe worden\nBouw de belasting langzaam op in het seizoen\nDrinken en rust horen erbij",
+    "media": [
+     {
+      "k": "video",
+      "url": "https://youtube.com/shorts/VAbVNeHLHgQ?si=8jStvq1zJfjMfcXK"
+     }
+    ]
    },
    {
     "code": "MOT-012",
@@ -4513,9 +4774,9 @@
      "U10": "A",
      "U12": "T",
      "U14": "V",
-     "U16": null,
-     "U18": null,
-     "U20": null
+     "U16": "V",
+     "U18": "V",
+     "U20": "V"
     },
     "basis": true,
     "desc": "Snel en gecontroleerd van richting en snelheid veranderen. Wendbaarheid helpt je in aanval en verdediging om je tegenstander bij te houden of af te schudden.",
@@ -4537,7 +4798,13 @@
     },
     "kern": "20,21",
     "desc": "Na het veroveren van de bal rent het team zo snel mogelijk naar de andere kant om te scoren voordat de verdediging staat. De bal gaat snel vooruit, de lopers houden de breedte en zoeken de man-meer-situatie.",
-    "teach": "Na de rebound of steal: meteen vooruitkijken.\nOutlet of advance pass, niet te veel dribbelen.\nLopers in de banen langs de zijlijn, één loper naar de basket.\nKies tussen lay-up, pass of stoppen op basis van de laatste verdediger."
+    "teach": "Na de rebound of steal: meteen vooruitkijken.\nOutlet of advance pass, niet te veel dribbelen.\nLopers in de banen langs de zijlijn, één loper naar de basket.\nKies tussen lay-up, pass of stoppen op basis van de laatste verdediger.",
+    "media": [
+     {
+      "k": "video",
+      "url": "https://youtu.be/FTQ64Vd-NQ8?si=e5PsqVo0hD50DrQV"
+     }
+    ]
    },
    {
     "code": "TRO-018",
@@ -4555,7 +4822,13 @@
     },
     "kern": "23",
     "desc": "Doorspelen na de eerste fast break, als die niet direct tot een score leidt. Met vaste afspraken (een pass, een screen) blijf je in beweging terwijl de verdediging nog niet goed staat.",
-    "teach": "Geen kans in de eerste golf? Bal naar de trailer\nVaste vervolgactie: switch naar de andere kant of een screen\nBlijf bewegen, niet stilstaan\nSchiet of drive zodra er een voordeel is\nOefen het vervolg stap voor stap"
+    "teach": "Geen kans in de eerste golf? Bal naar de trailer\nVaste vervolgactie: switch naar de andere kant of een screen\nBlijf bewegen, niet stilstaan\nSchiet of drive zodra er een voordeel is\nOefen het vervolg stap voor stap",
+    "media": [
+     {
+      "k": "video",
+      "url": "https://youtu.be/KB3XGEE9YBM?si=NAn8zuc_A6v5zaem"
+     }
+    ]
    },
    {
     "code": "TRD-002",
@@ -4573,7 +4846,13 @@
     },
     "kern": "9,27",
     "desc": "Na balverlies of een schot van je eigen team zo snel mogelijk terugsprinten naar je eigen helft. Wie snel terug is, voorkomt makkelijke scores.",
-    "teach": "Sprint recht naar je eigen basket\nKijk over je schouder naar de bal\nNiet terugwandelen, ook niet als je moe bent\nEerst naar de basket, dan pas je man zoeken\nOefen sprint-vormen na elk schot"
+    "teach": "Sprint recht naar je eigen basket\nKijk over je schouder naar de bal\nNiet terugwandelen, ook niet als je moe bent\nEerst naar de basket, dan pas je man zoeken\nOefen sprint-vormen na elk schot",
+    "media": [
+     {
+      "k": "video",
+      "url": "https://youtube.com/shorts/whnUZ7upKcE?si=nFJza6rcLq11UfVB"
+     }
+    ]
    },
    {
     "code": "TRD-003",
@@ -4591,7 +4870,13 @@
     },
     "kern": "9,11,12",
     "desc": "Bij een fast break van de tegenstander eerst de basket beschermen, zodat er geen makkelijke lay-up komt. Daarna zoek je de rest.",
-    "teach": "Eerste speler terug: naar de basket\nSta in de bucket, tussen bal en basket\nDwing de aanvaller tot een pass of een lastig schot\nWacht op hulp van medespelers\nOefen 1-tegen-2 en 2-tegen-3"
+    "teach": "Eerste speler terug: naar de basket\nSta in de bucket, tussen bal en basket\nDwing de aanvaller tot een pass of een lastig schot\nWacht op hulp van medespelers\nOefen 1-tegen-2 en 2-tegen-3",
+    "media": [
+     {
+      "k": "video",
+      "url": "https://youtube.com/shorts/whnUZ7upKcE?si=nFJza6rcLq11UfVB"
+     }
+    ]
    },
    {
     "code": "TRD-005",
@@ -4630,18 +4915,18 @@
     "en": "Spacing & Positie",
     "alsdan": [
      {
-      "als": "Je medespeler dribbelt naar je toe.",
-      "dan": "Zoek een vrije plek waar je de bal kunt krijgen.",
+      "als": "je teamgenoot naar je toe dribbelt",
+      "dan": "zoek je een vrije plek waar je de bal kunt krijgen",
       "tot": "U12"
      },
      {
-      "als": "Je medespeler dribbelt naar jouw kant.",
-      "dan": "Maak ruimte: loop naar een lege plek (opvullen).",
+      "als": "je teamgenoot naar jouw kant dribbelt",
+      "dan": "maak je ruimte en loop je naar een lege plek (opvullen)",
       "van": "U14"
      },
      {
-      "als": "Twee aanvallers staan dicht bij elkaar.",
-      "dan": "Eén van de twee loopt weg naar een vrije plek."
+      "als": "twee aanvallers dicht bij elkaar staan",
+      "dan": "loopt een van de twee weg naar een vrije plek"
      }
     ],
     "vraag": [
@@ -4682,29 +4967,29 @@
     "en": "Timing & Passinglijnen",
     "alsdan": [
      {
-      "als": "Je verdediger staat tussen jou en de bal.",
-      "dan": "Loop weg van je verdediger tot je de bal kunt krijgen.",
+      "als": "je verdediger tussen jou en de bal staat",
+      "dan": "loop je weg van je verdediger tot je de bal kunt krijgen",
       "tot": "U12"
      },
      {
-      "als": "Je verdediger staat in de passlijn.",
-      "dan": "Maak een V-cut.",
+      "als": "je verdediger in de passlijn staat",
+      "dan": "maak je een V-cut",
       "van": "U14",
       "tot": "U14"
      },
      {
-      "als": "Je verdediger staat in de passlijn.",
-      "dan": "Maak een V-cut, of een backdoor cut als hij te dicht op je staat.",
+      "als": "je verdediger in de passlijn staat",
+      "dan": "maak je een V-cut, of een backdoor cut als hij te dicht op je staat of overspeelt",
       "van": "U16"
      },
      {
-      "als": "De balhouder kijkt je aan en is klaar om te passen.",
-      "dan": "Kom naar de bal en vraag hem met je handen."
+      "als": "de ballhandler je aankijkt en klaar is om te passen",
+      "dan": "kom je naar de bal en vraag je de bal met je handen"
      }
     ],
     "vraag": [
      {
-      "tekst": "Kan de balhouder jou nu aanspelen? Zo niet, wat doe je?"
+      "tekst": "Kan de ballhandler jou nu aanspelen? Zo niet, wat doe je?"
      }
     ],
     "situatie": [
@@ -4730,23 +5015,23 @@
     "en": "Drive & Kick",
     "alsdan": [
      {
-      "als": "De weg naar de basket is vrij.",
-      "dan": "Ga zelf naar de basket en maak het af."
+      "als": "de weg naar de basket vrij is",
+      "dan": "ga je zelf en finish je"
      },
      {
-      "als": "De tweede verdediger stopt je doorbraak.",
-      "dan": "Pass naar buiten als de passlijn open is (kick-out).",
+      "als": "een verdediger je drive stopt",
+      "dan": "geef je een kick-out pass als de passlijn open is",
       "van": "U12",
       "tot": "U14"
      },
      {
-      "als": "De tweede verdediger stopt je doorbraak.",
-      "dan": "Pass naar buiten (kick-out), of onder de basket (Dish-pass) als zijn eigen man daar vrij staat.",
+      "als": "een verdediger je drive stopt",
+      "dan": "geef je een kick-out pass als de passlijn open is, of een Dish-pass naar een inlopende teamgenoot onder de basket",
       "van": "U16"
      },
      {
-      "als": "Jouw verdediger gaat helpen.",
-      "dan": "Beweeg naar een plek waar de driver je ziet (drift of lift).",
+      "als": "jouw verdediger gaat helpen",
+      "dan": "beweeg je naar een plek waar de driver je ziet (drift of lift)",
       "van": "U16"
      }
     ],
@@ -4782,12 +5067,12 @@
     "en": "Create Advantage 1v1",
     "alsdan": [
      {
-      "als": "Je verdediger staat dichtbij.",
-      "dan": "Ga er langs met een drive."
+      "als": "je verdediger dichtbij staat",
+      "dan": "ga je er langs met een drive"
      },
      {
-      "als": "Je verdediger staat ver weg.",
-      "dan": "Schiet, of maak een schijnbeweging en ga dan."
+      "als": "je verdediger ver weg staat",
+      "dan": "schiet je, of maak je een schijnbeweging en ga je er dan langs"
      }
     ],
     "vraag": [
@@ -4818,20 +5103,20 @@
     "en": "Screening (on- en off-ball)",
     "alsdan": [
      {
-      "als": "Met bal: je verdediger gaat onder het screen door.",
-      "dan": "Schiet achter het screen."
+      "als": "je de bal hebt en je verdediger onder het screen door gaat",
+      "dan": "neem je het schot van achter het screen"
      },
      {
-      "als": "Met bal: je verdediger loopt vast op het screen.",
-      "dan": "Ga naar de basket; de screener rolt (roll) naar de basket."
+      "als": "je de bal hebt en je verdediger in het screen loopt",
+      "dan": "ga je naar de basket en rolt de screener mee naar de basket"
      },
      {
-      "als": "Zonder bal: je verdediger volgt je om het screen heen.",
-      "dan": "Draai strak om het screen naar de basket (curl)."
+      "als": "je de bal niet hebt en je verdediger je om het screen heen volgt",
+      "dan": "draai je om het screen heen naar de basket"
      },
      {
-      "als": "Zonder bal: je verdediger gaat onder het screen door.",
-      "dan": "Stap naar buiten voor het schot (pop of flare)."
+      "als": "je de bal niet hebt en je verdediger onder het screen door gaat",
+      "dan": "zoek je de vrije ruimte voor het schot (pop of flare)"
      }
     ],
     "vraag": [
@@ -4870,12 +5155,12 @@
     "en": "Herkennen van mismatch",
     "alsdan": [
      {
-      "als": "Een kleinere speler verdedigt jou.",
-      "dan": "Ga in de post staan en vraag de bal."
+      "als": "een kleinere speler jou verdedigt",
+      "dan": "ga je op een postpositie staan en vraag je om de bal"
      },
      {
-      "als": "Een tragere speler verdedigt jou.",
-      "dan": "Neem hem mee naar buiten en ga er langs met een snelheidswissel."
+      "als": "een tragere speler jou verdedigt",
+      "dan": "trek je hem mee naar de perimeter en versla je hem in de 1-tegen-1 met een explosieve eerste stap"
      }
     ],
     "vraag": [
@@ -4906,12 +5191,12 @@
     "en": "Use of Advantage",
     "alsdan": [
      {
-      "als": "Je staat vrij binnen je schotbereik.",
-      "dan": "Schiet."
+      "als": "je vrij staat binnen je schotbereik",
+      "dan": "schiet je"
      },
      {
-      "als": "Je verdediger komt nog aanlopen (close-out).",
-      "dan": "Pass door (extra pass) of ga er langs."
+      "als": "je verdediger een close-out doet",
+      "dan": "geef je de extra pass of ga je er langs"
      }
     ],
     "vraag": [
@@ -4921,7 +5206,7 @@
     ],
     "situatie": [
      {
-      "tekst": "3-tegen-2 op een halve baan. Een open schot is 2 punten waard, een schot met een hand ervoor 1 punt."
+      "tekst": "3-tegen-2 op een half veld. Een open schot is 2 punten waard, een schot met een hand ervoor 1 punt."
      }
     ]
    },
@@ -4942,17 +5227,17 @@
     "en": "Rebounding, aanvallend",
     "alsdan": [
      {
-      "als": "Er wordt geschoten.",
-      "dan": "Beslis: ga ik naar de rebound of ga ik terug?"
+      "als": "er wordt geschoten",
+      "dan": "ga je rebounden of snel terug"
      },
      {
-      "als": "Je gaat naar de rebound.",
-      "dan": "Zoek een goede plek, vaak aan de andere kant van de basket.",
+      "als": "je gaat rebounden",
+      "dan": "zoek je een goede plek, vaak aan de andere kant van de basket",
       "tot": "U16"
      },
      {
-      "als": "Je gaat naar de rebound.",
-      "dan": "Zoek een goede plek, vaak aan de andere kant van de basket; een tip-in kan als de bal er is.",
+      "als": "je naar de rebound gaat",
+      "dan": "zoek je een goede plek, vaak aan de andere kant van de basket",
       "van": "U18"
      }
     ],
@@ -4984,12 +5269,12 @@
     "en": "Immediate Defensive Transition",
     "alsdan": [
      {
-      "als": "We verliezen de bal of het schot is raak.",
-      "dan": "Sprint terug naar de basket."
+      "als": "we de bal verliezen of het schot raak is",
+      "dan": "sprint je zo snel mogelijk terug naar eigen basket"
      },
      {
-      "als": "Jij bent als eerste terug.",
-      "dan": "Bescherm de basket en wijs de bal aan."
+      "als": "jij als eerste terug bent",
+      "dan": "bescherm je de basket"
      }
     ],
     "vraag": [
@@ -5025,16 +5310,16 @@
     "en": "Stop the Ball Early",
     "alsdan": [
      {
-      "als": "De balhouder dribbelt snel naar voren.",
-      "dan": "Vertraag hem al rond de middenlijn."
+      "als": "de ballhandler snel naar jouw helft dribbelt",
+      "dan": "probeer je hem al rond de middenlijn op te vangen en te vertragen"
      },
      {
-      "als": "Jullie hebben afgesproken de bal naar de zijlijn te sturen.",
-      "dan": "Sta schuin, zodat hij niet door het midden kan."
+      "als": "je de ballhandler naar de zijlijn wilt sturen",
+      "dan": "sta je zo dat hij niet door het midden kan"
      },
      {
-      "als": "Een medespeler stopt de bal.",
-      "dan": "Neem zijn man over en zeg dat hardop."
+      "als": "een teamgenoot de bal stopt",
+      "dan": "neem je zijn man over en communiceer je dat"
      }
     ],
     "vraag": [
@@ -5065,12 +5350,12 @@
     "en": "Defending Numerical Advantages",
     "alsdan": [
      {
-      "als": "Je verdedigt alleen tegen twee aanvallers.",
-      "dan": "Sta tussen de bal en de basket en doe alsof je naar de bal gaat (vertragen)."
+      "als": "je alleen twee aanvallers moet verdedigen",
+      "dan": "sta je tussen de bal en de basket en doe je alsof je naar de bal gaat (vertragen)"
      },
      {
-      "als": "De bal wordt gepasst.",
-      "dan": "Sprint mee en bescherm de basket: geen makkelijke lay-up."
+      "als": "de bal gepasst wordt",
+      "dan": "sprint je mee en bescherm je de basket: geef geen makkelijke lay-up weg"
      }
     ],
     "vraag": [
@@ -5101,12 +5386,12 @@
     "en": "Defending Spatial Advantages",
     "alsdan": [
      {
-      "als": "De aanval heeft een vrije route naar de basket.",
-      "dan": "Sluit die route af, ook als het niet jouw man is."
+      "als": "de aanvaller een vrije weg naar de basket heeft",
+      "dan": "sluit je die af, ook als het niet jouw man is"
      },
      {
-      "als": "Je bent terug.",
-      "dan": "Kijk wie het gevaarlijkst is: dat is niet altijd de aanvaller die het dichtst bij je staat."
+      "als": "je terug bent",
+      "dan": "kijk je wie het gevaarlijkst is: dat is niet altijd de aanvaller die het dichtst bij je staat"
      }
     ],
     "vraag": [
@@ -5137,12 +5422,12 @@
     "en": "Protect the Paint",
     "alsdan": [
      {
-      "als": "De bal is aan de andere kant.",
-      "dan": "Sta zo dat je de bal én je eigen man ziet (bijvoorbeeld met één voet in de bucket, als dat jullie afspraak is)."
+      "als": "je verdedigt",
+      "dan": "zie je altijd de bal en jouw man"
      },
      {
-      "als": "Een aanvaller dribbelt naar de basket.",
-      "dan": "Sta in de weg, armen omhoog."
+      "als": "een aanvaller naar de basket dribbelt",
+      "dan": "stop je hem met je handen hoog"
      }
     ],
     "vraag": [
@@ -5173,16 +5458,16 @@
     "en": "Help & Recover",
     "alsdan": [
      {
-      "als": "De balhouder komt langs zijn verdediger.",
-      "dan": "Help: stap naar de bal."
+      "als": "de ballhandler langs zijn verdediger komt",
+      "dan": "help je en doe je een stap naar de man met de bal"
      },
      {
-      "als": "De oorspronkelijke verdediger neemt het weer over.",
-      "dan": "Ga terug naar je eigen man (recover)."
+      "als": "de oorspronkelijke verdediger het weer overneemt",
+      "dan": "ga je terug naar je eigen man (recover)"
      },
      {
-      "als": "Teruggaan lukt nog niet.",
-      "dan": "Roep het: een medespeler neemt jouw man over.",
+      "als": "je niet snel genoeg terug kunt zijn",
+      "dan": "roep je 'help' naar je teamgenoten",
       "van": "U14"
      }
     ],
@@ -5214,18 +5499,18 @@
     "en": "Close-Out & Contain",
     "alsdan": [
      {
-      "als": "Jouw aanvaller heeft de bal.",
-      "dan": "Blijf tussen hem en de basket.",
+      "als": "jouw aanvaller de bal heeft",
+      "dan": "blijf je tussen hem en de basket",
       "tot": "U10"
      },
      {
-      "als": "Jouw aanvaller krijgt de bal.",
-      "dan": "Loop snel naar hem toe en rem af met kleine pasjes, hand omhoog (close-out).",
+      "als": "jouw aanvaller de bal krijgt",
+      "dan": "doe je een close-out met je handen omhoog en roep je dat jij de man met de bal verdedigt",
       "van": "U12"
      },
      {
-      "als": "Hij begint te dribbelen.",
-      "dan": "Blijf tussen man en basket."
+      "als": "jouw aanvaller begint te dribbelen",
+      "dan": "blijf je altijd tussen man en basket"
      }
     ],
     "vraag": [
@@ -5266,16 +5551,16 @@
     "en": "Communicatie & Assignments",
     "alsdan": [
      {
-      "als": "Jij verdedigt de balhouder.",
-      "dan": "Roep: ik heb de bal!"
+      "als": "jij de ballhandler verdedigt",
+      "dan": "roep je: ik heb de bal!"
      },
      {
-      "als": "Jij gaat helpen.",
-      "dan": "Roep: ik help!"
+      "als": "jij gaat helpen",
+      "dan": "roep je: ik help!"
      },
      {
-      "als": "Er komt een screen.",
-      "dan": "Roep: screen links of screen rechts.",
+      "als": "er een screen komt",
+      "dan": "roep je: screen links of screen rechts",
       "van": "U16"
      }
     ],
@@ -5310,12 +5595,12 @@
     "en": "Box-Out & Positioning",
     "alsdan": [
      {
-      "als": "Er wordt geschoten.",
-      "dan": "Zoek eerst je man, maak contact en houd hem achter je."
+      "als": "er wordt geschoten",
+      "dan": "zoek je eerst je man, maak je contact en houd je hem achter je"
      },
      {
-      "als": "De bal valt van de ring.",
-      "dan": "Ga erheen en pak hem met twee handen."
+      "als": "de bal van de ring valt",
+      "dan": "ga je erheen en pak je hem met twee handen"
      }
     ],
     "vraag": [
@@ -5346,12 +5631,12 @@
     "en": "Switching/Rotations",
     "alsdan": [
      {
-      "als": "Je medespeler is gepasseerd en een ander helpt.",
-      "dan": "Neem de man van de helper over (roteren)."
+      "als": "je teamgenoot gepasseerd is en een ander helpt",
+      "dan": "neem je de man van de helper over (roteren)"
      },
      {
-      "als": "Er komt een screen en jullie hebben wisselen afgesproken.",
-      "dan": "Roep wissel en neem de nieuwe man."
+      "als": "er een screen komt en jullie switchen hebben afgesproken",
+      "dan": "switchen jullie van man"
      }
     ],
     "vraag": [
@@ -5382,17 +5667,17 @@
     "en": "Secure Rebound & Outlet",
     "alsdan": [
      {
-      "als": "Je pakt de verdedigende rebound.",
-      "dan": "Bescherm de bal, draai naar de zijlijn en zoek de vrije medespeler."
+      "als": "je de verdedigende rebound pakt",
+      "dan": "bescherm je de bal, pivoteer je richting de zijlijn en zoek je de outlet"
      },
      {
-      "als": "Een medespeler staat vrij aan de zijlijn.",
-      "dan": "Geef meteen een outlet pass.",
+      "als": "een teamgenoot vrij staat aan de zijlijn",
+      "dan": "geef je meteen een outlet pass",
       "tot": "U12"
      },
      {
-      "als": "Een medespeler staat vrij aan de zijlijn (of de guard, als jullie dat hebben afgesproken).",
-      "dan": "Geef meteen een outlet pass.",
+      "als": "een teamgenoot vrij staat aan de zijlijn (of de guard, als jullie dat hebben afgesproken)",
+      "dan": "geef je meteen een outlet pass",
       "van": "U14"
      }
     ],
@@ -5429,12 +5714,12 @@
     "en": "Fastbreak/Early Offense",
     "alsdan": [
      {
-      "als": "We krijgen de bal.",
-      "dan": "Ren naar voren, in drie banen."
+      "als": "we de bal krijgen",
+      "dan": "rennen we met voldoende ruimte in vaste lijnen naar de andere basket"
      },
      {
-      "als": "Een medespeler loopt voor je.",
-      "dan": "Pass vooruit in plaats van te dribbelen."
+      "als": "een teamgenoot al ver voor je loopt",
+      "dan": "pass je vooruit in plaats van te dribbelen"
      }
     ],
     "vraag": [
@@ -5470,16 +5755,16 @@
     "en": "Exploiting Numerical Advantages",
     "alsdan": [
      {
-      "als": "Je speelt 2-tegen-1 en de verdediger komt naar jou.",
-      "dan": "Pass naar je vrije medespeler."
+      "als": "je 2-tegen-1 speelt en de verdediger naar jou komt",
+      "dan": "pass je naar je vrije teamgenoot"
      },
      {
-      "als": "De verdediger schermt de pass af en de weg is vrij.",
-      "dan": "Ga zelf naar de basket."
+      "als": "de verdediger met denial de pass verdedigt en de weg naar de basket vrij is",
+      "dan": "ga je zelf naar de basket"
      },
      {
-      "als": "Bij 3-tegen-2 komt de bovenste verdediger naar de bal.",
-      "dan": "Pass naar de vleugel.",
+      "als": "bij 3-tegen-2 de bovenste verdediger naar de bal komt",
+      "dan": "pass je naar de wing",
       "van": "U14"
      }
     ],
@@ -5511,16 +5796,16 @@
     "en": "Exploiting Spatial Advantages",
     "alsdan": [
      {
-      "als": "Er staat niemand tussen jou en de basket.",
-      "dan": "Ga met snelheid naar de basket."
+      "als": "er niemand tussen jou en de basket staat",
+      "dan": "ga je zo snel mogelijk naar de basket om te scoren"
      },
      {
-      "als": "Je hebt de bal niet.",
-      "dan": "Vul een vrije baan naar de basket."
+      "als": "je de bal niet hebt",
+      "dan": "loop je in een vrije lijn naar de basket"
      },
      {
-      "als": "De verdediging is terug maar staat nog niet goed.",
-      "dan": "Val meteen aan, voordat ze staan."
+      "als": "de verdediging terug is maar nog niet goed staat",
+      "dan": "val je meteen aan, voordat de verdediging weer op orde is"
      }
     ],
     "vraag": [
@@ -5551,12 +5836,12 @@
     "en": "Secondary Break & Flow",
     "alsdan": [
      {
-      "als": "De fast break levert geen lay-up op.",
-      "dan": "Verplaats de bal en vul de lege plekken op."
+      "als": "de fast break geen lay-up oplevert",
+      "dan": "zetten we onze aanval op"
      },
      {
-      "als": "De trailer komt naar de top.",
-      "dan": "Speel door met een drag screen.",
+      "als": "de trailer naar de top komt",
+      "dan": "speel je door met een drag screen",
       "van": "U18"
      }
     ],
@@ -5593,12 +5878,12 @@
     "en": "Rebounden (O & D)",
     "alsdan": [
      {
-      "als": "Er wordt geschoten.",
-      "dan": "Weet je taak: uitboxen, naar de rebound of terug."
+      "als": "er wordt geschoten",
+      "dan": "weet je je taak: uitboxen, in de rebound of terugrennen"
      },
      {
-      "als": "Je krijgt de bal.",
-      "dan": "Pak hem stevig met twee handen."
+      "als": "je de bal krijgt",
+      "dan": "pak je hem stevig met twee handen"
      }
     ],
     "vraag": [
@@ -5634,16 +5919,16 @@
     "en": "Decision-Making onder druk",
     "alsdan": [
      {
-      "als": "Je krijgt de bal.",
-      "dan": "Kijk eerst naar de basket, dan naar de vrije medespeler."
+      "als": "je de bal krijgt",
+      "dan": "kijk je eerst naar de basket en dan naar de vrije teamgenoot"
      },
      {
-      "als": "Je verdediger zet veel druk.",
-      "dan": "Bescherm de bal en kies de veiligste oplossing."
+      "als": "je verdediger veel druk zet",
+      "dan": "bescherm je de bal en kies je de veiligste oplossing"
      },
      {
-      "als": "In de verdediging: een medespeler is gepasseerd.",
-      "dan": "Kies: help ik, of blijf ik bij mijn eigen speler?"
+      "als": "een teamgenoot in de verdediging gepasseerd is",
+      "dan": "kies je: help ik, of blijf ik bij mijn eigen speler?"
      }
     ],
     "vraag": [
@@ -5677,12 +5962,12 @@
     "en": "Tempo Control / Change of Pace",
     "alsdan": [
      {
-      "als": "De verdediging staat nog niet.",
-      "dan": "Versnel."
+      "als": "de verdediging nog niet staat",
+      "dan": "speel je een fast break"
      },
      {
-      "als": "Je verdediger gaat achteruit.",
-      "dan": "Vertraag, en versnel dan opnieuw (tempowissel)."
+      "als": "je verdediger achteruit verdedigt",
+      "dan": "vertraag je, en versnel je daarna opnieuw"
      }
     ],
     "vraag": [
@@ -5713,12 +5998,12 @@
     "en": "Balance Offense-Defense",
     "alsdan": [
      {
-      "als": "Er wordt geschoten.",
-      "dan": "Een deel van het team gaat naar de rebound, de rest gaat terug."
+      "als": "er wordt geschoten",
+      "dan": "gaat een deel van het team in de rebound en gaat de rest terug"
      },
      {
-      "als": "Jij verliest de bal.",
-      "dan": "Jij bent de eerste die terugrent."
+      "als": "jij de bal verliest",
+      "dan": "ben jij de eerste die terugrent"
      }
     ],
     "vraag": [
