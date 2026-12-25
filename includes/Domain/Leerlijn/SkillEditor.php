@@ -29,17 +29,39 @@ final class SkillEditor {
 		$desc  = $txt( 'desc', 600 );
 		$teach = $txt( 'teach', 1200 );
 		$ages  = array_key_exists( 'ages', $in ) ? self::phases( $in['ages'] ) : null;
+		$name  = array_key_exists( 'name', $in ) ? self::name( $code, $in['name'] ) : null;
 		return self::edit(
 			$ctx,
 			$code,
-			static function ( array $k ) use ( $desc, $teach, $ages ): array {
+			static function ( array $k ) use ( $desc, $teach, $ages, $name, $in ): array {
+				// A field that is not sent stays as it is (only the name, for instance).
+				$desc  = array_key_exists( 'desc', $in ) ? $desc : (string) ( $k['desc'] ?? '' );
+				$teach = array_key_exists( 'teach', $in ) ? $teach : (string) ( $k['teach'] ?? '' );
 				unset( $k['desc'], $k['teach'] );
 				if ( null !== $ages ) {
 					$k['ages'] = $ages;
 				}
+				if ( null !== $name ) {
+					$k['name'] = $name;
+				}
 				return $k + array_filter( [ 'desc' => $desc, 'teach' => $teach ], 'strlen' );
 			}
 		);
+	}
+
+	/** A new name for a skill: required, and no other skill of the draft may have it. */
+	private static function name( string $code, $raw ): string {
+		$name = mb_substr( trim( sanitize_text_field( (string) ( is_scalar( $raw ) ? $raw : '' ) ) ), 0, 120 );
+		if ( '' === $name ) {
+			throw ApiException::invalid( 'name', __( 'Geef de vaardigheid een naam.', 'online-basketball-coach' ), [ 'field' => 'name' ] );
+		}
+		foreach ( ( self::source() ?: [ 'skills' => [] ] )['skills'] as $k ) {
+			if ( ( $k['code'] ?? '' ) !== $code && mb_strtolower( trim( (string) ( $k['name'] ?? '' ) ) ) === mb_strtolower( $name ) ) {
+				/* translators: 1: code, 2: name */
+				throw ApiException::invalid( 'name_taken', sprintf( __( 'Vaardigheid %1$s heet al "%2$s".', 'online-basketball-coach' ), $k['code'], $name ), [ 'field' => 'name' ] );
+			}
+		}
+		return $name;
 	}
 
 	/** {U10: 'A', U12: '', …} → a phase or null for every age; at least one age must have a phase. */
@@ -259,7 +281,7 @@ final class SkillEditor {
 		$all = array_column( $d ? $d['skills'] : [], null, 'code' );
 		return array_values(
 			array_map(
-				static fn( $c ) => [ 'code' => $c, 'desc' => (string) ( $all[ $c ]['desc'] ?? '' ), 'teach' => (string) ( $all[ $c ]['teach'] ?? '' ), 'media' => $all[ $c ]['media'] ?? [], 'ages' => $all[ $c ]['ages'] ?? [] ],
+				static fn( $c ) => [ 'code' => $c, 'name' => (string) ( $all[ $c ]['name'] ?? '' ), 'desc' => (string) ( $all[ $c ]['desc'] ?? '' ), 'teach' => (string) ( $all[ $c ]['teach'] ?? '' ), 'media' => $all[ $c ]['media'] ?? [], 'ages' => $all[ $c ]['ages'] ?? [] ],
 				array_filter( $codes, static fn( $c ) => isset( $all[ $c ] ) )
 			)
 		);

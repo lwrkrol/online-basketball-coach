@@ -1649,16 +1649,6 @@ body.obc-court-open { overflow: hidden; }
 	body.obc-print-one > *:not(.obc-rb-portal) { display: none !important; }
 	body.obc-print-one .obc-rb-portal .obc-exprint { position: static; }
 }
-.obc-excard-f { border: 1px solid var(--obc-line); border-radius: var(--obc-radius); background: var(--obc-surface); }
-.obc-excard-f__toggle { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; border: 0; background: none; cursor: pointer; text-align: left; font: inherit; color: var(--obc-ink); }
-.obc-excard-f__body { display: flex; flex-direction: column; gap: 14px; padding: 0 14px 14px; }
-.obc-excard-f__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px 14px; }
-.obc-excard-f__vars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.obc-excard-f__var { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 8px; }
-.obc-excard-f__var--easier { background: #eef6ec; }
-.obc-excard-f__var--harder { background: #fdeee3; }
-@media (max-width: 640px) { .obc-excard-f__vars { grid-template-columns: 1fr; } }
-
 .obc-qr { display: block; width: 92px; height: 92px; }
 .obc-qr svg { display: block; width: 100%; height: 100%; }
 .obc-exprint__sheet.obc-ec { gap: 12px; font-size: 13px; line-height: 1.45; margin-bottom: 24px; }
@@ -2670,3 +2660,36 @@ body.obc-print-ex .obc-ho .obc-exprint__bar, body.obc-print-ex .obc-ho textarea 
 @media (max-width: 640px) {
 	.obc-cc__dodont, .obc-cc__ik { grid-template-columns: 1fr; }
 }
+
+/* From TC Portaal 1.27: easier/harder in the editor, mixed phases, leeraccent, skills by phase. */
+.obc-exedit__vars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 640px) { .obc-exedit__vars { grid-template-columns: 1fr; } }
+
+/* A goal whose skills are in more phases at one age: the phases side by side (A/V). */
+.obc-app .obc-op__ph--mix { display: inline-flex; width: auto; overflow: hidden; background: none; }
+.obc-app .obc-op__ph--mix > i { display: inline-grid; place-items: center; width: 24px; height: 100%; font-style: normal; }
+.obc-app .obc-op__ph--mix > i + i { box-shadow: inset 1px 0 0 rgba(255, 255, 255, .7); }
+.obc-app .obc-op__ph--mix > i:first-child { padding-left: 3px; }
+.obc-app .obc-op__ph--mix > i:last-child { padding-right: 3px; }
+.obc-app .obc-op__ph--n3 > i { width: 20px; }
+/* Leerdoel page: leeraccent in the head, skills grouped by phase, "nieuw" for a skill that starts at this age. */
+.obc-app .obc-lrv-goal .obc-lrv-goal__accent { margin: 4px 0 0; padding: 8px 12px; max-width: 70ch; background: rgba(255, 255, 255, .1); border-left: 4px solid #ff7300; border-radius: 0 8px 8px 0; color: #fff; font-size: 15.5px; line-height: 23px; }
+.obc-app .obc-lrv-goal .obc-blockhead__top .obc-op__ph { box-shadow: 0 0 0 2px rgba(255, 255, 255, .5); }
+.obc-app .obc-lrv-skills__grp { display: flex; flex-direction: column; gap: 8px; }
+.obc-app .obc-lrv-skills__ph { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 4px 0 0; font-size: 17px; font-weight: 700; color: #003865; }
+.obc-app .obc-lrv-skills__ph .obc-op__ph { width: 26px; height: 26px; font-size: 12px; }
+.obc-app .obc-lrv-skills__ph .obc-small { font-weight: 400; }
+.obc-app .obc-lrv-skill__new { margin-left: 8px; font-style: normal; font-size: 12px; font-weight: 700; color: #c75a00; text-transform: lowercase; }
+.obc-app .obc-lrned__accent { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+.obc-app .obc-lrned__accent h3 { margin: 0; font-size: 15px; }
+.obc-app .obc-lrned__accent p { margin: 0; }
+.obc-app .obc-lrned__accrow { display: grid; grid-template-columns: 48px 1fr; gap: 8px; align-items: start; }
+.obc-app .obc-lrned__accrow .obc-lrned__agecol { padding-top: 8px; font-weight: 700; }
+.obc-app .obc-lrv-goal .obc-lrv-goal__accent strong { font-weight: 700; color: #fff; }
+/* Room for the split pills: the goal column gives way on medium screens. */
+@media (max-width: 1280px) {
+	.obc-app .obc-op__goalcol { width: 30%; }
+	.obc-app .obc-op__ph--mix > i { width: 18px; font-size: 12px; }
+	.obc-app .obc-op__ph--n3 > i { width: 15px; }
+}
+

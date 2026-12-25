@@ -28,12 +28,12 @@ final class Exchange {
 
 	public const FORMAT      = 'basketball-coach-exchange';
 	public const VERSION     = 1;
-	private const MAX_EX     = 500;
+	private const MAX_EX     = 1000;
 	private const MAX_PLAYS  = 200;
 	private const MAX_WIKI   = 200;
 	private const IMAGE_MIME = [ 'image/png' => 'png', 'image/jpeg' => 'jpg', 'image/gif' => 'gif', 'image/webp' => 'webp' ];
 
-	private const TEXT = [ 'goal', 'description', 'variation', 'question', 'coaching', 'effect' ];
+	private const TEXT = ExerciseService::TEXT;
 
 	public function __construct( private Context $ctx ) {}
 
@@ -199,6 +199,23 @@ final class Exchange {
 
 	/* ---------- import ---------- */
 
+	/**
+	 * Files from before TC Portaal 1.26 / Online Basketball Coach 1.7 (and from other apps) used `question` for a question
+	 * to the players; now it is the decision-making accent with only "Als …, dan: …" lines.
+	 */
+	private static function older_question( array $e, array $doc ): array {
+		$new = [ 'tc-manager' => '1.26.0', 'online-basketball-coach' => '1.7.0' ];
+		if ( isset( $new[ $doc['app'] ] ) && version_compare( $doc['app_version'], $new[ $doc['app'] ], '>=' ) ) {
+			return $e;
+		}
+		if ( ! is_string( $e['question'] ?? null ) ) {
+			return $e;
+		}
+		$rules         = ExerciseService::split_rules( $e['question'] )[0];
+		$e['question'] = $rules ? '<ul><li>' . implode( '</li><li>', $rules ) . '</li></ul>' : '';
+		return $e;
+	}
+
 	/** The file, checked: the format, and lists of the right shape. */
 	private static function document( $doc ): array {
 		if ( is_string( $doc ) ) {
@@ -221,7 +238,7 @@ final class Exchange {
 			/* translators: %d: maximum */
 			throw ApiException::invalid( 'too_many', sprintf( __( 'Een bestand mag hoogstens %d wikipagina\'s bevatten.', 'online-basketball-coach' ), self::MAX_WIKI ) );
 		}
-		return [ 'exercises' => $ex, 'plays' => $plays, 'wiki' => $wiki, 'files' => is_array( $doc['files'] ?? null ) ? $doc['files'] : [], 'app' => (string) ( $doc['app']['name'] ?? '' ) ];
+		return [ 'exercises' => $ex, 'plays' => $plays, 'wiki' => $wiki, 'files' => is_array( $doc['files'] ?? null ) ? $doc['files'] : [], 'app' => (string) ( $doc['app']['name'] ?? '' ), 'app_version' => (string) ( $doc['app']['version'] ?? '' ) ];
 	}
 
 	/**
@@ -295,6 +312,7 @@ final class Exchange {
 		foreach ( $doc['exercises'] as $e ) {
 			// The preferred terms of the woordenboek (Dish-pass, finishen), also in names of skills; not in links and files.
 			$e     = array_merge( $e, Terms::apply_all( array_diff_key( (array) $e, [ 'media' => 1, 'ref' => 1 ] ) ) );
+			$e     = self::older_question( $e, $doc );
 			$title = trim( (string) ( $e['title'] ?? '' ) );
 			$key   = self::norm( $title );
 			if ( '' === $title ) {
@@ -344,7 +362,10 @@ final class Exchange {
 					'diagrams'     => array_slice( array_values( array_filter( (array) ( $e['diagrams'] ?? [] ), 'is_array' ) ), 0, ExerciseService::MAX_DIAGRAMS ),
 				];
 				foreach ( self::TEXT as $k ) {
-					$fields[ $k ] = (string) ( $e[ $k ] ?? '' );
+					// Leave out what an older file does not have: the set-up and variants are then taken from the text.
+					if ( array_key_exists( $k, $e ) ) {
+						$fields[ $k ] = (string) $e[ $k ];
+					}
 				}
 				$fields = self::lenient( $fields );
 				if ( is_array( $e['lrn'] ?? null ) ) {

@@ -44,7 +44,7 @@ staan in de omgeving van de video. Wijzigingen aan de videowall in TC Portaal du
 - **Nieuwe teksten** altijd vertalen (en_US en en_GB): `languages/*.po` + `.mo` en de JS-json
   `languages/online-basketball-coach-<locale>-<md5 van assets/app/app.js>.json`. Hulpmiddel in de TC-repo:
   `python3 tools/port-to-obc/missing_strings.py <deze repo>`, dan `en.json` invullen en `--apply en.json`.
-- **Migraties**: eigen nummering (`Migrator::VERSION`, nu 26). Een migratie uit TC Portaal schrijf je hier opnieuw met
+- **Migraties**: eigen nummering (`Migrator::VERSION`, nu 36). Een migratie uit TC Portaal schrijf je hier opnieuw met
   het volgende nummer. Let bij het wijzigen van teksten op `origin_hash`/`central_hash` (zie `v23_terms`), anders
   lijkt een kopie "door de coach aangepast" en volgt hij de bank niet meer.
 - **Claude in de plugin** (pdf lezen, tekeningen herkennen, vertalen): sleutel in wp-admin onder Basketball Coach
@@ -102,6 +102,16 @@ Maakt de commit, tag `v1.2.0`, en in `dist/` de zip en een patch. Versies in dez
   op een Nederlandse site, `ContentI18n::lang() === ''`), migratie v33 voor alle oefeningen (vingerafdrukken blijven
   kloppen), `python3 tools/tags_een_schrijfwijze.py` voor `data/exercises/*.json.gz`; de vaste vormen staan in
   `data/i18n/content-en.json.gz` (tags) met hun Engels. Lijst wijzigen: in TC en hier gelijk houden.
+  Ronde A → OBC `1.7.0` (TC `v1.29.1`, inhoud; met `port_js.py` vanaf TC v1.27.1, basis v1.23.2): oefening in de vorm van
+  TC 1.26 (velden `situation`/`setup`/`easier`/`harder`, `ExerciseService::TEXT`/`upgrade()`/`split_rules()`, Als-dan in
+  `question` = Decision-making accent, `card` alleen minuten/materiaal, fase per leeftijd uit `Classifier::ages_for`; editor in
+  vier stappen Naam/Uitvoering/Kenmerken/Diagrammen; geen oefenkaart meer: `ExerciseCardPrint`, `ecSheet` en QR weg;
+  migratie v34, `origin_hash` opnieuw waar hij klopte). Delen blijft per coach (geen verplicht delen zoals in TC).
+  Woordenboek 1.3 in `Terms` (v35), leerlijn 4.3 met nagelopen leerdoelteksten en Als-dan als één zin (`adLine`; v36
+  `adopt_bundled`), Leerlijnen met gemengde fasen (`lrnPhases`/`lrnPhPill`), leeraccent per leeftijd (`accent` bij het
+  leerdoel), nieuw-label bij vaardigheden; vaardigheid hernoemen in Leerlijn beheren; startpakket in de vorm van 1.26
+  (`Exchange::older_question`, tot 1000 oefeningen per bestand). Ronde B (weekplanning en leerdoelroute voor de coach)
+  volgt apart.
 - Daarvoor: TC Portaal `v0.72.1` ↔ OBC `1.3.0`: Leerdoel,
   diagram afspelen (verdediging en aanval spelen mee), termen "maakt een drive", video's met meerdere vaardigheden
   (`skill_ids` + `skill_titles`, migratie v26), opmaak bij "Waar let je op", video vanaf een startmoment in de

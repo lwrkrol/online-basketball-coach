@@ -302,15 +302,14 @@ final class ExerciseService {
 		];
 	}
 
-	/** What an easier or harder variant changes (as TC Portaal: the evaluation of the U12 runbook, p. 8). */
-	public const CARD_LEVERS = [ 'materiaal', 'ruimte', 'startpositie', 'regels', 'tegenstander' ];
-	private const CARD_TEXT  = [ 'material' => 200, 'space' => 200, 'baskets' => 200, 'groups' => 200, 'wait' => 200, 'easier' => 600, 'harder' => 600 ];
+	/** The text fields of an exercise, in the order of the editor (all rich text). */
+	public const TEXT = [ 'situation', 'goal', 'effect', 'setup', 'description', 'easier', 'harder', 'variation', 'question', 'coaching' ];
 
 	/**
-	 * The exercise card from input: {minutes, material, space, baskets, groups, wait, easier, easier_by[], harder,
-	 * harder_by[]}; plain text, unknown keys and empty values left out. Null when nothing is left.
+	 * The exercise card: only the practical facts {minutes, material}; everything else on the printed card comes from
+	 * the exercise itself. $legacy keeps the texts of the old card (easier, harder, kern) for the move into the exercise.
 	 */
-	public static function card_in( $in ): ?array {
+	public static function card_in( $in, bool $legacy = false ): ?array {
 		if ( ! is_array( $in ) ) {
 			return null;
 		}
@@ -319,19 +318,113 @@ final class ExerciseService {
 		if ( is_numeric( $min ) && (int) $min >= 1 && (int) $min <= 180 ) {
 			$out['minutes'] = (int) $min;
 		}
-		foreach ( self::CARD_TEXT as $k => $max ) {
-			$v = is_scalar( $in[ $k ] ?? null ) ? trim( (string) preg_replace( '/[ \t]+/', ' ', wp_strip_all_tags( (string) $in[ $k ] ) ) ) : '';
-			if ( '' !== $v ) {
-				$out[ $k ] = mb_substr( $v, 0, $max );
-			}
+		$mat = is_scalar( $in['material'] ?? null ) ? trim( (string) preg_replace( '/[ \t]+/', ' ', wp_strip_all_tags( (string) $in['material'] ) ) ) : '';
+		if ( '' !== $mat ) {
+			$out['material'] = mb_substr( $mat, 0, 200 );
 		}
-		foreach ( [ 'easier_by', 'harder_by' ] as $k ) {
-			$list = array_values( array_intersect( self::CARD_LEVERS, array_map( 'strval', is_array( $in[ $k ] ?? null ) ? $in[ $k ] : [] ) ) );
-			if ( $list ) {
-				$out[ $k ] = $list;
+		if ( $legacy ) {
+			foreach ( [ 'easier', 'harder' ] as $k ) {
+				if ( is_scalar( $in[ $k ] ?? null ) && '' !== trim( (string) $in[ $k ] ) ) {
+					$out[ $k ] = mb_substr( wp_strip_all_tags( (string) $in[ $k ] ), 0, 600 );
+				}
+			}
+			if ( is_array( $in['kern'] ?? null ) ) {
+				$out['kern'] = array_intersect_key( $in['kern'], array_flip( [ 'situation', 'setup' ] ) );
 			}
 		}
 		return $out ?: null;
+	}
+
+	/**
+	 * Older exercises and import files keep the set-up in the description ("Opstelling: …"), Makkelijker/Moeilijker in
+	 * the variation and texts on the card. Moves them to their own fields, only where the input does not give those
+	 * fields itself (the editor always does). Works on input arrays and on stored rows.
+	 */
+	public static function upgrade( array $in ): array {
+		$has = static fn( $k ) => array_key_exists( $k, $in ) && '' !== trim( wp_strip_all_tags( (string) $in[ $k ] ) );
+		$p   = static fn( $t ) => '<p>' . esc_html( trim( (string) $t ) ) . '</p>';
+		$cap = static fn( $html ) => preg_replace_callback( '/^(<p>\s*)(\p{Ll})/u', static fn( $m ) => $m[1] . mb_strtoupper( $m[2] ), $html );
+		$label = static function ( string $html, string $name ): array {
+			// Paragraphs that start with <strong>Name:</strong> (also "Name</strong>:"), taken out of the html.
+			$got = [];
+			$rest = preg_replace_callback(
+				'~<p>\s*<(strong|b)>\s*' . $name . '\s*:?\s*</\1>\s*:?\s*(.*?)</p>~isu',
+				static function ( $m ) use ( &$got ) {
+					$got[] = '<p>' . trim( $m[2] ) . '</p>';
+					return '';
+				},
+				$html
+			);
+			return [ implode( '', $got ), trim( (string) $rest ) ];
+		};
+		if ( ! array_key_exists( 'setup', $in ) && isset( $in['description'] ) && is_string( $in['description'] ) ) {
+			[ $setup, $rest ] = $label( $in['description'], 'Opstelling' );
+			if ( '' === $setup ) {
+				[ $setup, $rest ] = $label( $in['description'], 'Set-?up' );
+			}
+			if ( '' !== $setup ) {
+				$in['setup']       = $cap( $setup );
+				$in['description'] = $rest;
+			}
+		}
+		if ( ! array_key_exists( 'easier', $in ) && ! array_key_exists( 'harder', $in ) && isset( $in['variation'] ) && is_string( $in['variation'] ) ) {
+			[ $easy, $rest ]  = $label( $in['variation'], 'Makkelijker' );
+			[ $hard, $rest ]  = $label( $rest, 'Moeilijker' );
+			if ( '' === $easy && '' === $hard ) {
+				[ $easy, $rest ] = $label( $in['variation'], 'Easier' );
+				[ $hard, $rest ] = $label( $rest, 'Harder' );
+			}
+			if ( '' !== $easy || '' !== $hard ) {
+				$in['easier']    = $cap( $easy );
+				$in['harder']    = $cap( $hard );
+				$in['variation'] = '' !== trim( wp_strip_all_tags( $rest ) ) ? $rest : '';
+			}
+		}
+		$card = is_string( $in['card'] ?? null ) ? json_decode( $in['card'], true ) : ( $in['card'] ?? null );
+		if ( is_array( $card ) ) {
+			foreach ( [ 'easier', 'harder' ] as $k ) {
+				if ( ! $has( $k ) && is_scalar( $card[ $k ] ?? null ) && '' !== trim( (string) $card[ $k ] ) ) {
+					$in[ $k ] = $p( wp_strip_all_tags( (string) $card[ $k ] ) );
+				}
+			}
+			$kern = is_array( $card['kern'] ?? null ) ? $card['kern'] : [];
+			foreach ( [ 'situation', 'setup' ] as $k ) {
+				if ( ! $has( $k ) && is_scalar( $kern[ $k ] ?? null ) && '' !== trim( (string) $kern[ $k ] ) ) {
+					$in[ $k ] = '<p>' . wp_kses( (string) $kern[ $k ], [ 'strong' => [], 'em' => [] ] ) . '</p>';
+				}
+			}
+		}
+		if ( isset( $in['coaching'] ) && is_string( $in['coaching'] ) ) {
+			[ $rules, $rest ] = self::split_rules( $in['coaching'] );
+			if ( $rules ) {
+				$q              = is_string( $in['question'] ?? null ) ? $in['question'] : '';
+				$keep           = self::split_rules( $q )[0];
+				$in['question'] = '<ul><li>' . implode( '</li><li>', array_merge( $keep, $rules ) ) . '</li></ul>';
+				$in['coaching'] = $rest;
+			}
+		}
+		return $in;
+	}
+
+	/**
+	 * The "Als …, dan …" rules in a text (list items or paragraphs that start with Als, or If on an English site) and the text without them.
+	 * They belong in the decision-making accent (question); coaching points are what the coach watches.
+	 */
+	public static function split_rules( string $html ): array {
+		$rules = [];
+		$rest  = preg_replace_callback(
+			'~<(li|p)>(.*?)</\1>~isu',
+			static function ( $m ) use ( &$rules ) {
+				if ( preg_match( '/^\s*(<(strong|em|b)>\s*)?(als|if)\b/iu', $m[2] ) ) {
+					$rules[] = trim( $m[2] );
+					return '';
+				}
+				return $m[0];
+			},
+			$html
+		);
+		$rest = preg_replace( '~<(ul|ol)>\s*</\1>~i', '', (string) $rest );
+		return [ $rules, '' !== trim( wp_strip_all_tags( $rest ) ) ? trim( $rest ) : '' ];
 	}
 
 	/** The stored card as an object for the app (empty object when there is none). */
@@ -357,8 +450,9 @@ final class ExerciseService {
 		if ( array_key_exists( 'tags', $in ) ) {
 			$out['tags'] = self::tags_in( $in['tags'] );
 		}
+		$in = self::upgrade( $in );
 		// Text fields are edited with the same WYSIWYG as the wiki: HTML cleaned with the wiki's tag list.
-		foreach ( [ 'goal', 'description', 'variation', 'question', 'coaching', 'effect' ] as $k ) {
+		foreach ( self::TEXT as $k ) {
 			if ( array_key_exists( $k, $in ) ) {
 				$html      = is_scalar( $in[ $k ] ) ? \OBC\Infrastructure\Html::clean( (string) $in[ $k ] ) : '';
 				$out[ $k ] = '' !== trim( wp_strip_all_tags( $html ) ) ? mb_substr( $html, 0, 20000 ) : null;
@@ -376,6 +470,11 @@ final class ExerciseService {
 					$ages[] = $a . ':' . $ph;
 				}
 				$ages              = \OBC\Domain\Leerlijn\Classifier::ages_in( implode( ',', $ages ) );
+				if ( ! array_key_exists( 'ages', $in['lrn'] ) ) {
+					// The editor no longer asks for a phase per age: it follows from the leerlijn.
+					$cats = $in['category_ids'] ?? '';
+					$ages = \OBC\Domain\Leerlijn\Classifier::ages_for( $codes, is_array( $cats ) ? implode( ',', array_map( 'intval', $cats ) ) : (string) $cats );
+				}
 				$out['lrn_skills'] = $codes ? implode( ',', array_slice( $codes, 0, 40 ) ) : null;
 				$out['lrn_ages']   = $ages ? \OBC\Domain\Leerlijn\Classifier::ages_out( $ages ) : null;
 				$out['lrn_mode']   = 'manual';
@@ -460,7 +559,11 @@ final class ExerciseService {
 			'intensity'    => (int) ( $r['intensity'] ?? 0 ) ?: null,
 			'card'         => (object) self::card_out( $r['card'] ?? null ),
 			'goal'         => (string) $r['goal'],
+			'situation'    => $full ? (string) ( $r['situation'] ?? '' ) : '',
+			'setup'        => $full ? (string) ( $r['setup'] ?? '' ) : '',
 			'description'  => $full ? (string) $r['description'] : '',
+			'easier'       => $full ? (string) ( $r['easier'] ?? '' ) : '',
+			'harder'       => $full ? (string) ( $r['harder'] ?? '' ) : '',
 			'variation'    => $full ? (string) $r['variation'] : '',
 			'question'     => $full ? (string) $r['question'] : '',
 			'coaching'     => $full ? (string) ( $r['coaching'] ?? '' ) : '',
@@ -854,8 +957,11 @@ final class ExerciseService {
 	public static function content_hash( array $r ): string {
 		$keys = [ 'title', 'tags', 'phase', 'goal', 'description', 'variation', 'question', 'effect', 'skill_ids', 'category_ids', 'media', 'diagrams', 'min_players', 'intensity', 'shared' ];
 		// Coaching points came later: only part of the fingerprint when filled, so older fingerprints stay valid.
-		if ( '' !== (string) ( $r['coaching'] ?? '' ) ) {
-			$keys[] = 'coaching';
+		// Likewise the fields of the exercise in one place (situation, set-up, easier, harder).
+		foreach ( [ 'coaching', 'situation', 'setup', 'easier', 'harder' ] as $k ) {
+			if ( '' !== (string) ( $r[ $k ] ?? '' ) ) {
+				$keys[] = $k;
+			}
 		}
 		return sha1( wp_json_encode( array_map( static fn( $k ) => (string) ( $r[ $k ] ?? '' ), $keys ) ) );
 	}

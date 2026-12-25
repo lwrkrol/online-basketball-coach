@@ -162,7 +162,7 @@ final class Leerlijn {
 				if ( 'goals' === $set && ( $a[ $k ]['desc'] ?? '' ) !== ( $x['desc'] ?? '' ) ) {
 					$changes[] = [ 'code' => (string) $k, 'name' => $x['name'], 'what' => 'desc' ];
 				}
-				if ( 'goals' === $set && ( $a[ $k ]['look'] ?? '' ) !== ( $x['look'] ?? '' ) ) {
+				if ( 'goals' === $set && ( ( $a[ $k ]['look'] ?? '' ) !== ( $x['look'] ?? '' ) || ( $a[ $k ]['accent'] ?? [] ) !== ( $x['accent'] ?? [] ) ) ) {
 					$changes[] = [ 'code' => (string) $k, 'name' => $x['name'], 'what' => 'look' ];
 				}
 				// The game principles of a skill (with their role, or Basis), and the texts with a game principle.
