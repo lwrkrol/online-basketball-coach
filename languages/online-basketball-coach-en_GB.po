@@ -12202,3 +12202,492 @@ msgstr "Skill %1$s is already called \"%2$s\"."
 
 msgid "Welk probleem uit de wedstrijd leert de speler oplossen?"
 msgstr "Which game problem does the player learn to solve?"
+
+msgid "%1$d van de %2$d vaardigheden getraind"
+msgstr "%1$d of %2$d skills trained"
+
+msgid ""
+"%1$d van de %2$d vaardigheden van dit leerdoel zat al in een gegeven "
+"training"
+msgstr ""
+"%1$d of the %2$d skills of this learning goal were already in a training you"
+" gave"
+
+msgid "%1$d× · laatst %2$s"
+msgstr "%1$d× · last %2$s"
+
+msgid "%d oefening gekozen"
+msgstr "%d drill chosen"
+
+msgid "%d oefeningen gekozen"
+msgstr "%d drills chosen"
+
+msgid "%d week"
+msgstr "%d week"
+
+msgid "%d weken"
+msgstr "%d weeks"
+
+msgid "%s hoger zetten"
+msgstr "Move %s up"
+
+msgid "%s naar een andere week"
+msgstr "Move %s to another week"
+
+msgid "Aangepast"
+msgstr "Changed"
+
+msgid "Accent: elke week"
+msgstr "Accent: every week"
+
+msgid "Alle leerdoelen van het blok"
+msgstr "All learning goals of the block"
+
+msgid ""
+"Alles van dit blok nog eens in spelvormen. Kijk wat blijft hangen en vul de "
+"blokevaluatie in."
+msgstr ""
+"Everything from this block once more in game forms. See what sticks and fill"
+" in the block evaluation."
+
+msgid "Als-dan en coachvraag bij het hoofddoel"
+msgstr "If-then and coaching question for the main goal"
+
+msgid ""
+"Basisvorm: de techniek oefenen zonder of met weinig tegenstand. Veel "
+"herhalingen, korte uitleg."
+msgstr ""
+"Basic form: practise the technique with little or no opposition. Many "
+"repetitions, short explanation."
+
+msgid "Beheersingsdoel"
+msgstr "Mastery goal"
+
+msgid "Bekijk"
+msgstr "View"
+
+msgid "Bij dit leerdoel hoort nog geen spelprincipe."
+msgstr "This learning goal has no game principle yet."
+
+msgid ""
+"Bijvoorbeeld: laatste week voor de kerst, doe dan het hoofddoel en de "
+"spelvorm."
+msgstr ""
+"For example: last week before Christmas, do the main goal and the game form."
+
+msgid "Blok %1$d%2$s · blokweek %3$d van %4$d"
+msgstr "Block %1$d%2$s · block week %3$d of %4$d"
+
+msgid "Blokweek %1$d van %2$d · kalenderweek %3$d · %4$s"
+msgstr "Block week %1$d of %2$d · calendar week %3$d · %4$s"
+
+msgid "Daarna kun je de training nog aanpassen onder Trainingen."
+msgstr "You can still change the training afterwards under Trainings."
+
+msgid "De kernoefeningen komen in training 1. Wissel gerust."
+msgstr "The core drills go into training 1. Feel free to swap."
+
+msgid ""
+"De oefeningen die je bij stap 4 aanvinkte, met een spelvorm ervoor en erna."
+msgstr "The drills you ticked in step 4, with a game form before and after."
+
+msgid "Deze week staan er geen leerdoelen."
+msgstr "There are no learning goals this week."
+
+msgid "Deze week staat zoals het portaal hem verdeelt."
+msgstr "This week is as the app divides it."
+
+msgid "Dit zie je als het lukt"
+msgstr "What you see when it works"
+
+msgid "Een training maken kan de trainer van dit team."
+msgstr "The coach of this team can make a training."
+
+msgid ""
+"Er zijn geen leeftijdscategorieën met een leeftijd uit de leerlijn (U10 tot "
+"en met U20)."
+msgstr ""
+"There are no age groups with an age from the learning pathway (U10 to U20)."
+
+msgid "Geen training deze week (geen leerdoelen of vakantie)."
+msgstr "No training this week (no learning goals or holiday)."
+
+msgid "Gegeven:"
+msgstr "Given:"
+
+msgid "Het voorstel voor deze week, met de oefeningen die je hierboven koos"
+msgstr "The proposal for this week, with the drills you chose above"
+
+msgid ""
+"Hetzelfde leerdoel als training 1, nu in wedstrijdgerichte spelvormen van "
+"klein naar groot. Spelers kiezen zelf; jij kijkt en stelt de coachvraag."
+msgstr ""
+"The same learning goal as training 1, now in game-like forms from small to "
+"large. Players choose for themselves; you watch and ask the coaching "
+"question."
+
+msgid ""
+"Hoeveel weken elke fase krijgt, stel je per blok in onder Planning per "
+"leeftijd → Instellingen."
+msgstr ""
+"How many weeks each stage gets is set per block under Planning per age → "
+"Settings."
+
+msgid "Hoever is je team?"
+msgstr "How far is your team?"
+
+msgid "Hoger zetten"
+msgstr "Move up"
+
+msgid "Hoofddoel"
+msgstr "Main goal"
+
+msgid "In %d training"
+msgstr "In %d training"
+
+msgid "In %d trainingen"
+msgstr "In %d trainings"
+
+msgid "Je traint geen team van %s, dus je kunt hier geen training maken."
+msgstr "You don't coach a %s team, so you can't make a training here."
+
+msgid "Jouw training"
+msgstr "Your training"
+
+msgid "Kernoefening"
+msgstr "Core drill"
+
+msgid "Kiezen voor je training"
+msgstr "Choose for your training"
+
+msgid "Klik op een week om hem te openen."
+msgstr "Click a week to open it."
+
+msgid "Leerdoelen deze week"
+msgstr "Learning goals this week"
+
+msgid ""
+"Lees eerst het hoofddoel. Daar maak je ook je trainingen, met het voorstel "
+"van deze week."
+msgstr ""
+"Read the main goal first. That is also where you make your trainings, with "
+"this week's proposal."
+
+msgid "Maak %s het hoofddoel"
+msgstr "Make %s the main goal"
+
+msgid "Maak hoofddoel"
+msgstr "Make main goal"
+
+msgid ""
+"Met weerstand: de vaardigheid gebruiken in oefeningen met een tegenstander."
+msgstr "With opposition: use the skill in drills with an opponent."
+
+msgid "Naar het hoofddoel: %s"
+msgstr "To the main goal: %s"
+
+msgid "Naar week…"
+msgstr "To week…"
+
+msgid "Nieuw in dit blok"
+msgstr "New in this block"
+
+msgid "Nog geen oefening bij dit leerdoel."
+msgstr "No drill for this learning goal yet."
+
+msgid "Nog in geen training"
+msgstr "Not in any training yet"
+
+msgid "Nog niets gekozen"
+msgstr "Nothing chosen yet"
+
+msgid "Notitie bij deze week"
+msgstr "Note for this week"
+
+msgid "Notitie:"
+msgstr "Note:"
+
+msgid ""
+"Oefenen op de vaardigheden in de fase van de week, met een gerichte "
+"aanwijzing per oefening."
+msgstr ""
+"Practise the skills in the stage of the week, with a focused cue per drill."
+
+msgid "Oefening openen"
+msgstr "Open drill"
+
+msgid "Ook aan bod"
+msgstr "Also covered"
+
+msgid "Op deze dag staat al een training:"
+msgstr "There is already a training on this day:"
+
+msgid "Overige oefeningen"
+msgstr "Other drills"
+
+msgid "Overnemen als training kan de trainer van dit team."
+msgstr "The coach of this team can take this over as a training."
+
+msgid "Overzicht blok"
+msgstr "Block overview"
+
+msgid ""
+"Per trainingsdag een training die klaarstaat: een spelvorm, oefenen op het "
+"leerdoel van die dag in de fase van deze week, weer een spelvorm met het "
+"spelprincipe en een korte terugblik met de coachvraag. Neem hem over en pas "
+"hem aan zoals je wilt."
+msgstr ""
+"A ready training for each training day: a game form, practice on that day's "
+"learning goal in this week's stage, another game form with the game "
+"principle and a short review with the coaching question. Take it over and "
+"change it as you like."
+
+msgid ""
+"Per trainingsdag staat hier een training voor je team klaar. Je hebt in dit "
+"seizoen nog geen team van deze leeftijd; maak er een aan onder Teams."
+msgstr ""
+"Here you find a ready training for your team for each training day. You "
+"don't have a team of this age this season yet; create one under Teams."
+
+msgid ""
+"Per trainingsdag staat hier een training voor je team klaar. Je traint geen "
+"team van deze leeftijd; kies de leeftijd van je team:"
+msgstr ""
+"Here you find a ready training for your team for each training day. You "
+"don't coach a team of this age; choose the age of your team:"
+
+msgid "Per week"
+msgstr "Per week"
+
+msgid "Spelmoment en spelprincipe"
+msgstr "Game moment and game principle"
+
+msgid "Spelprincipe in de spelvorm"
+msgstr "Game principle in the game form"
+
+msgid ""
+"Spelvormen en small sided games: sneller en beter uitvoeren onder druk."
+msgstr ""
+"Game forms and small sided games: faster and better execution under "
+"pressure."
+
+msgid "Teamvoortgang"
+msgstr "Team progress"
+
+msgid "Terug naar automatisch"
+msgstr "Back to automatic"
+
+msgid "Toon alle %d oefeningen"
+msgstr "Show all %d drills"
+
+msgid "Training %1$d · %2$s"
+msgstr "Training %1$d · %2$s"
+
+msgid "Training %d"
+msgstr "Training %d"
+
+msgid "Training maken met deze oefeningen"
+msgstr "Make a training with these drills"
+
+msgid "Training maken op %s"
+msgstr "Make training on %s"
+
+msgid "Trainingen deze week"
+msgstr "Trainings this week"
+
+msgid "Trainingen van %s deze week"
+msgstr "Trainings of %s this week"
+
+msgid "Trainingsdoelen"
+msgstr "Training goals"
+
+msgid "Uit de leerlijn: %s"
+msgstr "From the learning pathway: %s"
+
+msgid "Uit de weekplanning: %s"
+msgstr "From the week plan: %s"
+
+msgid "Vanzelf: bij het hoofddoel%s"
+msgstr "Automatic: with the main goal%s"
+
+msgid "Vink aan wat je wilt doen"
+msgstr "Tick what you want to do"
+
+msgid "Vink bij stap 4 de oefeningen aan die je wilt doen."
+msgstr "Tick the drills you want to do in step 4."
+
+msgid "Voor deze leeftijd staan nog geen leerdoelen in de seizoensplanning."
+msgstr "There are no learning goals in the season planning for this age yet."
+
+msgid ""
+"Voor deze week is er geen training te maken: er staan geen leerdoelen of het"
+" is een vakantieweek."
+msgstr ""
+"No training can be made for this week: there are no learning goals or it is "
+"a holiday week."
+
+msgid ""
+"Vooral spelvormen op dit leerdoel. Spelers kiezen zelf; jij kijkt en stelt "
+"de coachvraag."
+msgstr ""
+"Mostly game forms on this learning goal. Players choose for themselves; you "
+"watch and ask the coaching question."
+
+msgid "Vooral spelvormen, op een ander leerdoel van de week."
+msgstr "Mostly game forms, on another learning goal of the week."
+
+msgid "Waar gaat het om in de wedstrijd?"
+msgstr "What matters in the game?"
+
+msgid "Wat hoort hierbij bij %s?"
+msgstr "What belongs to this at %s?"
+
+msgid "Wat moeten mijn spelers kunnen?"
+msgstr "What should my players be able to do?"
+
+msgid "Week"
+msgstr "Week"
+
+msgid "Week %1$d · %2$s t/m %3$s"
+msgstr "Week %1$d · %2$s to %3$s"
+
+msgid "Week aanpassen"
+msgstr "Change week"
+
+msgid "Weekkaart"
+msgstr "Week card"
+
+msgid "Weekkaart (A4)"
+msgstr "Week card (A4)"
+
+msgid "Weekkaart afdrukken"
+msgstr "Print week card"
+
+msgid "Weekkaarten blok %d (A4)"
+msgstr "Week cards block %d (A4)"
+
+msgid "Weekkaarten van dit blok"
+msgstr "Week cards of this block"
+
+msgid "Weekplanning"
+msgstr "Week plan"
+
+msgid "Weken van dit blok"
+msgstr "Weeks of this block"
+
+msgid "Ze komen in het blok Kern. Datum, volgorde en minuten kies je daarna."
+msgstr ""
+"They go into the Core block. You choose the date, order and minutes "
+"afterwards."
+
+msgid ""
+"Zo bouw je een blok op: eerst aanleren, dan toepassen met weerstand, dan "
+"verbeteren in spelvormen, en de laatste week een terugblik. Per week zie je "
+"welke leerdoelen aan de beurt zijn en welk spelprincipe je in de spelvorm "
+"coacht."
+msgstr ""
+"This is how you build a block: first learn, then apply with opposition, then"
+" improve in game forms, and a review in the last week. Per week you see "
+"which learning goals are up and which game principle you coach in the game "
+"form."
+
+msgid "aangepast"
+msgstr "changed"
+
+msgid "geen teams"
+msgstr "no teams"
+
+msgid "gegeven"
+msgstr "given"
+
+msgid "in %d training"
+msgstr "in %d training"
+
+msgid "in %d trainingen"
+msgstr "in %d trainings"
+
+msgid "in training %d"
+msgstr "in training %d"
+
+msgid "naar wk %d"
+msgstr "to wk %d"
+
+msgid "nog in geen training"
+msgstr "not in any training yet"
+
+msgid "nog niet getraind"
+msgstr "not trained yet"
+
+msgid "wk %d"
+msgstr "wk %d"
+
+msgid "Aanleren: %s Rustig opbouwen, eerst de techniek."
+msgstr "Learning: %s Build up calmly, technique first."
+
+msgid "Aanleren: rustig opbouwen met weinig weerstand, eerst de techniek."
+msgstr "Learning: build up calmly with little opposition, technique first."
+
+msgid "Coach op: als %1$s, dan %2$s"
+msgstr "Coach on: if %1$s, then %2$s"
+
+msgid "Deel %1$d van %2$d · %3$s"
+msgstr "Part %1$d of %2$d · %3$s"
+
+msgid "Kort, op een half veld. Alleen laten spelen."
+msgstr "Short, on a half court. Just let them play."
+
+msgid ""
+"Laat het team het zelf oplossen. Leg alleen stil als het steeds misgaat."
+msgstr ""
+"Let the team solve it themselves. Only stop play if it keeps going wrong."
+
+msgid ""
+"Laat spelen. Kijk en vraag tussendoor: “Wat zag je, en wat deed je toen?”"
+msgstr ""
+"Let them play. Watch and ask in between: “What did you see, and what did you"
+" do then?”"
+
+msgid "Laat spelers zelf vertellen wat werkte."
+msgstr "Let players tell what worked."
+
+msgid "Leren en verbeteren"
+msgstr "Learn and improve"
+
+msgid "Let op: %s Geef weinig aanwijzingen, laat spelers zelf kiezen."
+msgstr "Watch for: %s Give few cues, let players choose."
+
+msgid "Op een half veld, weinig regels, veel balcontact."
+msgstr "On a half court, few rules, lots of ball contact."
+
+msgid "Opwarmen"
+msgstr "Warm-up"
+
+msgid "Speel %s op een half veld. Weinig regels, veel balcontact."
+msgstr "Play %s on a half court. Few rules, lots of ball contact."
+
+msgid "Spelvormen"
+msgstr "Game forms"
+
+msgid "Toepassen en beslissen"
+msgstr "Apply and decide"
+
+msgid "Toepassen in spelvormen"
+msgstr "Apply in game forms"
+
+msgid "Toepassen: %s Live spelen, weinig aanwijzingen; vraag wat ze zagen."
+msgstr "Applying: %s Play live, few cues; ask what they saw."
+
+msgid ""
+"Toepassen: live spelen met volle weerstand, weinig aanwijzingen; vraag wat "
+"ze zagen."
+msgstr ""
+"Applying: play live with full opposition, few cues; ask what they saw."
+
+msgid "Wat lukte vandaag bij %s?"
+msgstr "What went well today with %s?"
+
+msgid "Week %1$s · %2$s · Training %3$d: %4$s"
+msgstr "Week %1$s · %2$s · Training %3$d: %4$s"
+
+msgid "Week %1$s · %2$s: %3$s"
+msgstr "Week %1$s · %2$s: %3$s"

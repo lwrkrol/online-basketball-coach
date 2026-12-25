@@ -22,7 +22,7 @@
   },
   "planbord": {
    "title": "Planning board",
-   "intro": "Which skills you train per age group in which block of the season. You start with a basic planning that you adjust yourself: drag skills from the library to a block. The orange outline marks this week.",
+   "intro": "Per week: what you train this week, with the week's trainings. Read the main goal first; that is also where you make the training, with the drills you tick. The other tabs show which learning goals you train per age group in which block of the season (drag learning goals to a block) and what your team has already trained.",
    "guide": "planbord"
   },
   "vaardigheden": {

@@ -109,6 +109,8 @@ final class Router {
 		self::route( "$c/season-plan/copy", 'POST', static fn( $r, $x ) => $sp( $x )->copy( $b( $r ) ) );
 		self::route( "$c/season-plan/trained", 'GET', static fn( $r, $x ) => $sp( $x )->trained( $q( $r ) ) );
 		self::route( "$c/season-plan/trained/club", 'GET', static fn( $r, $x ) => $sp( $x )->trained_club( $q( $r ) ) );
+		self::route( "$c/season-plan/weken", 'GET', static fn( $r, $x ) => $sp( $x )->week_plan( $q( $r ) ) );
+		self::route( "$c/season-plan/weken/trainingen", 'GET', static fn( $r, $x ) => $sp( $x )->week_trainings( $q( $r ) ) );
 		self::route( "$c/season-plan/team", 'GET', static fn( $r, $x ) => $sp( $x )->team( $q( $r ) ) );
 		self::route( "$c/season-plan/team/$i/marks", 'POST', static fn( $r, $x ) => $sp( $x )->mark( (int) $r['id'], $b( $r ) ) );
 		self::route( "$c/season-plan/team/$i/notes", 'PUT', static fn( $r, $x ) => $sp( $x )->note( (int) $r['id'], $b( $r ) ) );

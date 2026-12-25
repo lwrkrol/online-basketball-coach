@@ -110,8 +110,15 @@ Maakt de commit, tag `v1.2.0`, en in `dist/` de zip en een patch. Versies in dez
   Woordenboek 1.3 in `Terms` (v35), leerlijn 4.3 met nagelopen leerdoelteksten en Als-dan als één zin (`adLine`; v36
   `adopt_bundled`), Leerlijnen met gemengde fasen (`lrnPhases`/`lrnPhPill`), leeraccent per leeftijd (`accent` bij het
   leerdoel), nieuw-label bij vaardigheden; vaardigheid hernoemen in Leerlijn beheren; startpakket in de vorm van 1.26
-  (`Exchange::older_question`, tot 1000 oefeningen per bestand). Ronde B (weekplanning en leerdoelroute voor de coach)
-  volgt apart.
+  (`Exchange::older_question`, tot 1000 oefeningen per bestand). Ronde B → OBC `1.8.0` (TC `v1.29.1`): planbord opent op Per week
+  (`SpWeekPlan` met `coach` = `isCoachSimple(club)`, d.w.z. elke werkplek behalve de centrale bank; `WeekPlan::build`,
+  `GET season-plan/weken` en `…/weken/trainingen` via `SeasonPlanService::week_plan`/`week_trainings`/`parts`, training 1
+  leren en verbeteren `ExampleTraining::build`, training 2 toepassen en beslissen `apply`). Week aanpassen (TC-tabel
+  `tcm_season_weeks`) is niet overgenomen: `can_edit` is false, `SpWeekEdit` staat er maar wordt niet getoond. Trainingen
+  van de week als kaarten met Naar het hoofddoel (`wkCtxSet`, sessionStorage `obc_wk_<club>`); leerdoelpagina voor de
+  coach in vijf stappen (`coachView`, `cStep`/`cPick`/`cWk`/`cTr`), teamvoortgang per vaardigheid (`trained()` met
+  `skills` per leerdoel). `POST trainings` neemt nu `blocks` en `title` aan (overnemen van een voorbeeld- of
+  weektraining). Geen migratie.
 - Daarvoor: TC Portaal `v0.72.1` ↔ OBC `1.3.0`: Leerdoel,
   diagram afspelen (verdediging en aanval spelen mee), termen "maakt een drive", video's met meerdere vaardigheden
   (`skill_ids` + `skill_titles`, migratie v26), opmaak bij "Waar let je op", video vanaf een startmoment in de

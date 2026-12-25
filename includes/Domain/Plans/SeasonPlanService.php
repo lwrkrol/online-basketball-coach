@@ -1014,15 +1014,7 @@ final class SeasonPlanService {
 			return $base;
 		}
 
-		// Training days of the team: one per weekday, the main schedule first.
-		$days = [];
-		$ses  = $this->ctx->repo( 'team_sessions' )->all( [ 'team_id' => $tid ] );
-		usort( $ses, static fn( $a, $b ) => [ 'hall' === ( $a['schedule'] ?? '' ), (int) $a['weekday'], $a['start_time'] ] <=> [ 'hall' === ( $b['schedule'] ?? '' ), (int) $b['weekday'], $b['start_time'] ] );
-		foreach ( $ses as $x ) {
-			$days[ (int) $x['weekday'] ] ??= [ 'weekday' => (int) $x['weekday'], 'from' => substr( (string) $x['start_time'], 0, 5 ), 'to' => substr( (string) $x['end_time'], 0, 5 ) ];
-		}
-		ksort( $days );
-		$days = array_slice( array_values( $days ), 0, 4 ) ?: [ [ 'weekday' => null, 'from' => null, 'to' => null ] ];
+		$days = $this->team_days( $tid );
 
 		$moments = \OBC\Domain\Leerlijn\Moments::per_block( (int) $this->ctx->club, $age, $goals )[ $no ] ?? null;
 		$maker   = new ExampleTraining( $this->ctx );
@@ -1040,6 +1032,243 @@ final class SeasonPlanService {
 			}
 		}
 		return $base;
+	}
+
+	private function team_days( int $tid ): array {
+		$days = [];
+		$ses  = $this->ctx->repo( 'team_sessions' )->all( [ 'team_id' => $tid ] );
+		usort( $ses, static fn( $a, $b ) => [ 'hall' === ( $a['schedule'] ?? '' ), (int) $a['weekday'], $a['start_time'] ] <=> [ 'hall' === ( $b['schedule'] ?? '' ), (int) $b['weekday'], $b['start_time'] ] );
+		foreach ( $ses as $x ) {
+			$days[ (int) $x['weekday'] ] ??= [ 'weekday' => (int) $x['weekday'], 'from' => substr( (string) $x['start_time'], 0, 5 ), 'to' => substr( (string) $x['end_time'], 0, 5 ) ];
+		}
+		ksort( $days );
+		return array_slice( array_values( $days ), 0, 4 ) ?: [ [ 'weekday' => null, 'from' => null, 'to' => null ] ];
+	}
+
+	/**
+	 * GET season-plan/weken/trainingen {team_id, week}: a ready training for every training day of the team in that
+	 * week, made from the goals of the week (WeekPlan) in the phase of the week: exercises in aanleren, toepassen or
+	 * verbeteren first; in terugblik the goals take turns. The game principle of the week gives the coaching cue of the
+	 * game form and the question of the look back. With the training the team already has on that day, if any.
+	 */
+	public function week_trainings( array $q ): array {
+		$this->need_available();
+		$tid = Input::int( $q, 'team_id' );
+		$t   = $this->ctx->repo( 'teams' )->get( $tid );
+		if ( ! $this->may_mark( $tid ) && ! $this->ctx->can( 'team.read' ) && ! $this->edits() ) {
+			throw ApiException::forbidden();
+		}
+		$s                        = $this->season( (int) $t['season_id'] );
+		$sid                      = (int) $s['id'];
+		$cid                      = (int) $t['category_id'];
+		$mon                      = self::monday( (string) ( $q['week'] ?? current_time( 'Y-m-d' ) ) );
+		[ $set, $weeks, $blocks ] = $this->frame( $s );
+		$age                      = $cid ? $this->cat_age( $cid ) : null;
+		$out                      = [ 'team' => [ 'id' => $tid, 'name' => (string) $t['name'] ], 'week' => $mon, 'stage' => null, 'can_take' => $this->may_mark( $tid ) && 'closed' !== $s['status'], 'trainings' => [] ];
+		$at                       = current( array_filter( $weeks, static fn( $w ) => $w['monday'] === $mon ) );
+		if ( ! $cid || ! \OBC\Domain\Leerlijn\Leerlijn::enabled() || ! $at || ! $at['block'] ) {
+			return $out;
+		}
+		$no    = (int) $at['block'];
+		$items = $this->goal_items( $sid, $cid, true, true );
+		$over  = [];
+		$pool  = [];
+		$plan  = WeekPlan::build( (int) $this->ctx->club, $set, $weeks, [ $blocks[ $no - 1 ] ], $items, $age, $over, $pool );
+		$week  = current( array_filter( $plan[0]['weeks'] ?? [], static fn( $w ) => $w['monday'] === $mon ) );
+		if ( ! $week || ! $week['goals'] ) {
+			return $out;
+		}
+		$stage        = $week['stage'];
+		$out['stage'] = $stage;
+		$out['n']     = $week['n'];
+		// Goal items of the block.
+		$known = $pool;
+		foreach ( $items as $g ) {
+			if ( (int) $g['block'] === $no ) {
+				$known[ $g['goal'] ] = $g;
+			}
+		}
+		$mine = array_values( array_filter( array_map( static fn( $c ) => $known[ $c ] ?? null, array_column( $week['goals'], 'goal' ) ) ) );
+		$list = ExampleTraining::main_goals( $mine );
+		if ( ! $list ) {
+			$list = $mine;
+			$mine = array_map( static fn( $g ) => [ 'from' => null ] + $g, $mine );
+		}
+		$codes = array_column( $list, 'goal' );
+		$lead  = max( 0, (int) array_search( $week['lead'], $codes, true ) );
+
+		// The phase of the week, where a goal has skills in it.
+		$accent = [];
+		if ( 'R' !== $stage ) {
+			foreach ( $mine as $g ) {
+				if ( in_array( $stage, array_column( $g['skills'] ?? [], 'phase' ), true ) ) {
+					$accent[ $g['goal'] ] = $stage;
+				}
+			}
+		}
+		$p       = $week['principle'];
+		$moments = $p && $p['question'] ? [ 'moments' => [ [ 'goals' => array_map( static fn( $c ) => [ 'goal' => $c ], $codes ), 'question' => $p['question'] ] ] ] : null;
+		$cue     = $p && $p['rules'] ? sprintf( /* translators: 1: situation, 2: what to do */ __( 'Coach op: als %1$s, dan %2$s', 'online-basketball-coach' ), rtrim( self::lc( $p['rules'][0]['als'] ), '.' ), self::lc( $p['rules'][0]['dan'] ) ) : null;
+		$label   = [ 'A' => __( 'Aanleren', 'online-basketball-coach' ), 'T' => __( 'Toepassen', 'online-basketball-coach' ), 'V' => __( 'Verbeteren', 'online-basketball-coach' ), 'R' => __( 'Terugblik', 'online-basketball-coach' ) ][ $stage ];
+
+		$given = [];
+		foreach ( $this->ctx->repo( 'trainings' )->all( [ 'team_id' => $tid, 'is_template' => 0 ] ) as $r ) {
+			if ( $r['date'] && $r['date'] >= $mon && $r['date'] <= gmdate( 'Y-m-d', strtotime( $mon . ' 12:00:00' ) + 6 * DAY_IN_SECONDS ) ) {
+				$given[ $r['date'] ][] = [ 'id' => (int) $r['id'], 'title' => (string) $r['title'], 'status' => 'given' === $r['status'] ? 'given' : 'planned' ];
+			}
+		}
+		// Masterplan, basismodel: training 1 = leren en verbeteren, training 2 = toepassen en beslissen on the same
+		// goal; training 3 and later = game forms on the other goals of the week.
+		$days  = $this->team_days( $tid );
+		$main_of = static fn( array $c, int $l, int $i ): string => $c[ ( $l + max( 0, $i - 1 ) ) % count( $c ) ];
+		$kind_of = static fn( int $i ): string => 0 === $i ? 'learn' : 'apply';
+		// How often each goal was the main goal in the earlier weeks of the block: later turns take other exercises.
+		$turns = [];
+		foreach ( $plan[0]['weeks'] as $w ) {
+			if ( $w['monday'] >= $mon ) {
+				break;
+			}
+			$c = array_column( ExampleTraining::main_goals( array_values( array_filter( array_map( static fn( $x ) => $known[ $x ] ?? null, array_column( $w['goals'], 'goal' ) ) ) ) ), 'goal' );
+			$l = max( 0, (int) array_search( $w['lead'], $c, true ) );
+			foreach ( array_keys( $days ) as $i ) {
+				if ( $c ) {
+					$k           = $kind_of( $i ) . ':' . $main_of( $c, $l, $i );
+					$turns[ $k ] = ( $turns[ $k ] ?? 0 ) + 1;
+				}
+			}
+		}
+		$maker = new ExampleTraining( $this->ctx );
+		$used  = []; // exercises of the earlier trainings of the week, those of the practice block first
+		foreach ( $days as $i => $d ) {
+			$min  = $d['from'] ? ExampleTraining::span( $d['from'], $d['to'] ) : 0;
+			$main = $main_of( $codes, $lead, $i );
+			$kind = $kind_of( $i );
+			$turn = $turns[ $kind . ':' . $main ] ?? 0;
+			$mins = $min ?: ExampleTraining::default_minutes( $age );
+			$tr   = 'learn' === $kind
+				? $maker->build( $mine, $age, $cid, $mins, $i, $main, $moments, $accent, $turn )
+				: $maker->apply( $mine, $age, $cid, $mins, $main, $moments, $turn, $used, 1 === $i );
+			if ( ! $tr ) {
+				continue;
+			}
+			foreach ( 'learn' === $kind ? [ 1, 0, 2, 3 ] : array_keys( $tr['blocks'] ) as $bi ) {
+				foreach ( $tr['blocks'][ $bi ]['items'] ?? [] as $it ) {
+					if ( $it['exercise_id'] && ! in_array( (int) $it['exercise_id'], $used, true ) ) {
+						$used[] = (int) $it['exercise_id'];
+					}
+				}
+			}
+			if ( 'learn' === $kind && $cue && isset( $tr['blocks'][2]['items'][0] ) ) {
+				$tr['blocks'][2]['items'][0]['note'] = mb_substr( $cue, 0, 250 );
+			}
+			$tr['kind'] = [
+				'n'     => count( $days ) > 1 ? $i + 1 : 0,
+				'type'  => $kind,
+				'label' => 'learn' === $kind ? __( 'Leren en verbeteren', 'online-basketball-coach' ) : ( 1 === $i ? __( 'Toepassen en beslissen', 'online-basketball-coach' ) : __( 'Spelvormen', 'online-basketball-coach' ) ),
+			];
+			// Calendar week with its ISO year, e.g. "52-2026".
+			$wk          = gmdate( 'W-o', strtotime( $mon . ' 12:00:00' ) );
+			$tr['title'] = mb_substr(
+				count( $days ) > 1
+					/* translators: 1: calendar week and year (52-2026), 2: phase of the week, 3: number of the training, 4: learning goal */
+					? sprintf( __( 'Week %1$s · %2$s · Training %3$d: %4$s', 'online-basketball-coach' ), $wk, $label, $i + 1, $tr['goal']['name'] )
+					/* translators: 1: calendar week and year (52-2026), 2: phase of the week, 3: learning goal */
+					: sprintf( __( 'Week %1$s · %2$s: %3$s', 'online-basketball-coach' ), $wk, $label, $tr['goal']['name'] ),
+				0,
+				160
+			);
+			$date        = $d['weekday'] ? gmdate( 'Y-m-d', strtotime( $mon . ' 12:00:00' ) + ( $d['weekday'] - 1 ) * DAY_IN_SECONDS ) : null;
+			$out['trainings'][] = $d + [ 'day' => $i, 'date' => $date, 'existing' => $date ? ( $given[ $date ] ?? [] ) : [] ] + $tr;
+		}
+		$out['trainings'] = self::parts( $out['trainings'], $maker );
+		return $out;
+	}
+
+	/**
+	 * An exercise in more than one training of the week is split in parts: part 1 (learning it) in the first
+	 * training, part 2 (applying it) in the next. Each item gets `part` {n, of, text, note}; the note starts with
+	 * the part, so it goes along when the training is taken over.
+	 */
+	private static function parts( array $trainings, ExampleTraining $maker ): array {
+		$count = [];
+		foreach ( $trainings as $t ) {
+			foreach ( $t['blocks'] as $b ) {
+				foreach ( $b['items'] as $it ) {
+					if ( $it['exercise_id'] ) {
+						$count[ (int) $it['exercise_id'] ] = ( $count[ (int) $it['exercise_id'] ] ?? 0 ) + 1;
+					}
+				}
+			}
+		}
+		$seen = [];
+		foreach ( $trainings as &$t ) {
+			foreach ( $t['blocks'] as &$b ) {
+				foreach ( $b['items'] as &$it ) {
+					$id = (int) $it['exercise_id'];
+					if ( ! $id || ( $count[ $id ] ?? 0 ) < 2 ) {
+						continue;
+					}
+					$n    = $seen[ $id ] = ( $seen[ $id ] ?? 0 ) + 1;
+					$text = $maker->part( $id, $n, $count[ $id ] );
+					$note = (string) ( $it['note'] ?? '' );
+					$it['part'] = [ 'n' => $n, 'of' => $count[ $id ], 'text' => $text, 'note' => $note ];
+					/* translators: 1: number of the part, 2: number of parts, 3: what the part asks */
+					$it['note'] = mb_substr( sprintf( __( 'Deel %1$d van %2$d · %3$s', 'online-basketball-coach' ), $n, $count[ $id ], $text ) . ( '' !== $note ? ' · ' . $note : '' ), 0, 500 );
+				}
+				unset( $it );
+			}
+			unset( $b );
+		}
+		unset( $t );
+		return $trainings;
+	}
+
+	/**
+	 * GET season-plan/weken?season_id=&category_id=: the week plan of an age category (WeekPlan). Without a category the
+	 * category of the user's own team, else the first with teams.
+	 */
+	public function week_plan( array $q ): array {
+		$this->need_available();
+		$this->need_read();
+		$s                        = $this->season( Input::int( $q, 'season_id' ) );
+		$sid                      = (int) $s['id'];
+		[ $set, $weeks, $blocks ] = $this->frame( $s );
+		$cats = [];
+		$with = [];
+		foreach ( $this->ctx->repo( 'teams' )->all( [ 'season_id' => $sid ] ) as $t ) {
+			if ( $t['category_id'] && 'archived' !== ( $t['status'] ?? '' ) ) {
+				$with[ (int) $t['category_id'] ] = true;
+			}
+		}
+		foreach ( PlanService::categories_for( $this->ctx ) as $c ) {
+			if ( self::lrn_age( (string) ( $c['code'] ?? '' ) ) ) {
+				$cats[] = [ 'id' => (int) $c['id'], 'name' => $c['name'], 'code' => (string) ( $c['code'] ?? '' ), 'teams' => ! empty( $with[ (int) $c['id'] ] ) ];
+			}
+		}
+		$ids = array_column( $cats, 'id' );
+		$cid = Input::int( $q, 'category_id' );
+		if ( ! in_array( $cid, $ids, true ) ) {
+			$cid  = 0;
+			$mine = array_values( array_filter( $this->visible_teams( $sid ), static fn( $t ) => $t['_mine'] && in_array( (int) $t['category_id'], $ids, true ) ) );
+			$cid  = $mine ? (int) $mine[0]['category_id'] : (int) ( ( array_values( array_filter( $cats, static fn( $c ) => $c['teams'] ) )[0] ?? $cats[0] ?? [ 'id' => 0 ] )['id'] );
+		}
+		$age = $cid ? $this->cat_age( $cid ) : null;
+		return [
+			'season'      => SeasonService::present( $s ),
+			'categories'  => $cats,
+			'category_id' => $cid ?: null,
+			'age'         => $age,
+			'today'       => self::monday( current_time( 'Y-m-d' ) ),
+			'can_edit'    => false,
+			'teams'       => array_map( static fn( $t ) => [ 'id' => (int) $t['id'], 'name' => (string) $t['name'], 'mine' => (bool) $t['_mine'] ], array_values( array_filter( $this->visible_teams( $sid ), static fn( $t ) => (int) $t['category_id'] === $cid ) ) ),
+			'mine'        => array_values( array_unique( array_map( static fn( $t ) => (int) $t['category_id'], array_filter( $this->visible_teams( $sid ), static fn( $t ) => $t['_mine'] && in_array( (int) $t['category_id'], $ids, true ) ) ) ) ),
+			'blocks'      => $cid && \OBC\Domain\Leerlijn\Leerlijn::enabled() ? WeekPlan::build( (int) $this->ctx->club, $set, $weeks, $blocks, $this->goal_items( $sid, $cid, true, true ), $age ) : [],
+			'pick'        => null,
+		];
+	}
+
+	private static function lc( string $t ): string {
+		return preg_match( '/^\p{Lu}\p{Ll}*(?:\s|$)/u', $t ) ? mb_strtolower( mb_substr( $t, 0, 1 ) ) . mb_substr( $t, 1 ) : $t;
 	}
 
 	/** PUT season-plan/team/{id}/overdracht {mentaal?, toegewijd?, note?}: the texts of the trainer. */
@@ -1121,7 +1350,7 @@ final class SeasonPlanService {
 		if ( ! $s ) {
 			return null;
 		}
-		[ , $weeks, $blocks ] = $this->frame( $s );
+		[ $set, $weeks, $blocks ] = $this->frame( $s );
 		$mon                  = self::monday( $date );
 		$idx                  = null;
 		foreach ( $weeks as $i => $w ) {
@@ -1150,7 +1379,18 @@ final class SeasonPlanService {
 				$items[] = $it + [ 'done' => $marks[ $it['id'] ] ?? null ];
 			}
 		}
-		return [ 'week' => $weeks[ $idx ], 'block' => $no ? ( $blocks[ $no - 1 ] ?? null ) : null, 'items' => $items, 'goals' => $this->week_goals( $team, (int) $s['id'], (int) $no ), 'age' => self::lrn_age( (string) ( $this->ctx->repo( 'categories' )->find( (int) $team['category_id'] )['code'] ?? '' ) ) ];
+		$age  = self::lrn_age( (string) ( $this->ctx->repo( 'categories' )->find( (int) $team['category_id'] )['code'] ?? '' ) );
+		$plan = null;
+		if ( $no && \OBC\Domain\Leerlijn\Leerlijn::enabled() && $weeks[ $idx ]['block'] ) {
+			foreach ( WeekPlan::build( (int) $this->ctx->club, $set, $weeks, [ $blocks[ $no - 1 ] ], $this->goal_items( (int) $s['id'], (int) $team['category_id'], true, true ), $age ) as $b ) {
+				foreach ( $b['weeks'] as $x ) {
+					if ( $x['monday'] === $mon ) {
+						$plan = [ 'stage' => $x['stage'], 'lead' => $x['lead'], 'of' => count( $b['weeks'] ) ];
+					}
+				}
+			}
+		}
+		return [ 'week' => $weeks[ $idx ], 'block' => $no ? ( $blocks[ $no - 1 ] ?? null ) : null, 'items' => $items, 'goals' => $this->week_goals( $team, (int) $s['id'], (int) $no ), 'age' => $age, 'plan' => $plan ];
 	}
 
 	/* ---------- what a team has trained (leerlijn) ---------- */
@@ -1212,9 +1452,22 @@ final class SeasonPlanService {
 		$plan  = $this->planned_blocks( $sid, $cid );
 		$given = $this->given_by_team( $sid, $tid )[ $tid ] ?? [];
 		$sess  = [];
+		$sk_n  = [];
 		foreach ( $given as $r ) {
-			foreach ( \OBC\Domain\Leerlijn\Trained::of_training( $r, $age ) as $c => $x ) {
+			[ $of, $sk ] = \OBC\Domain\Leerlijn\Trained::of_training_with_skills( $r, $age, (int) $this->ctx->club );
+			foreach ( $of as $c => $x ) {
 				$sess[ $c ][] = [ 'date' => $r['date'], 'training_id' => (int) $r['id'], 'title' => (string) $r['title'], 'parts' => $x['parts'], 'manual' => $x['manual'] ];
+			}
+			foreach ( array_keys( $sk ) as $sc ) {
+				$sk_n[ $sc ] = [ 'n' => ( $sk_n[ $sc ]['n'] ?? 0 ) + 1, 'last' => $r['date'] ];
+			}
+		}
+		// How far each goal is: its skills at this age, with how often and when last trained.
+		$by_goal = [];
+		foreach ( $age ? \OBC\Domain\Leerlijn\Leerlijn::skills_for( (int) $this->ctx->club ) : [] as $sc => $k ) {
+			$ph = $k['ages'][ $age ] ?? null;
+			if ( $ph ) {
+				$by_goal[ $k['goal'] ][] = [ 'code' => (string) $sc, 'name' => (string) $k['name'], 'phase' => $ph, 'n' => $sk_n[ $sc ]['n'] ?? 0, 'last' => $sk_n[ $sc ]['last'] ?? null ];
 			}
 		}
 		$goals = [];
@@ -1224,7 +1477,7 @@ final class SeasonPlanService {
 			if ( ! $ph && ! isset( $plan[ $c ] ) && ! isset( $sess[ $c ] ) ) {
 				continue;
 			}
-			$goals[] = [ 'goal' => $c, 'name' => $g['name'], 'theme' => $g['theme'], 'phase' => $ph, 'block' => $plan[ $c ] ?? null, 'sessions' => $sess[ $c ] ?? [] ];
+			$goals[] = [ 'goal' => $c, 'name' => $g['name'], 'theme' => $g['theme'], 'phase' => $ph, 'block' => $plan[ $c ] ?? null, 'sessions' => $sess[ $c ] ?? [], 'skills' => $by_goal[ $c ] ?? [] ];
 		}
 		return $base + [
 			'team'  => [ 'id' => $tid, 'name' => $team['name'], 'category' => $cat ? $cat['name'] : null ],
