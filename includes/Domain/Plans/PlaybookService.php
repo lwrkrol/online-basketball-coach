@@ -218,6 +218,16 @@ final class PlaybookService {
 		return rest_url( "obc/v1/playbook/{$token}" );
 	}
 
+	/** Signature of one play under a team's players' link: the link of a single play, without giving away the team link. */
+	private static function play_sig( int $play, string $token ): string {
+		return substr( hash_hmac( 'sha256', 'play:' . $play, $token ), 0, 32 );
+	}
+
+	/** Players' link of one play; it works as long as the team link works (new link or link off = this one stops too). */
+	private function play_url( int $play, string $token ): string {
+		return rest_url( 'obc/v1/playbook/play/' . $play . '-' . self::play_sig( $play, $token ) );
+	}
+
 	/** GET playbook?team_id: the teams you see (yours first), the plays of the chosen team and its players' link. */
 	public function view( array $q = [], array $extra = [] ): array {
 		$this->need_available();
@@ -255,7 +265,7 @@ final class PlaybookService {
 			'items'      => array_map( fn( $r ) => $this->present( $r ), $rows ),
 			'categories' => array_map( static fn( $k ) => [ 'key' => $k, 'name' => $labels[ $k ] ], self::CATEGORIES ),
 			'can_edit'   => $edit,
-			'share'      => $edit ? [ 'on' => (bool) ( $link && $link['token'] ), 'url' => $link && $link['token'] ? $this->share_url( $link['token'] ) : null ] : null,
+			'share'      => $edit ? [ 'on' => (bool) ( $link && $link['token'] ), 'url' => $link && $link['token'] ? $this->share_url( $link['token'] ) : null, 'plays' => $link && $link['token'] ? (object) array_column( array_map( fn( $r ) => [ (string) (int) $r['id'], $this->play_url( (int) $r['id'], (string) $link['token'] ) ], array_filter( $rows, static fn( $r ) => 'practiced' === $r['status'] ) ), 1, 0 ) : null ] : null,
 			'copy_from'  => $from,
 			'editors'    => $team ? $this->editors( (int) $team['id'] ) : [],
 		] + $extra;
@@ -419,10 +429,32 @@ final class PlaybookService {
 				},
 			]
 		);
+		register_rest_route(
+			'obc/v1',
+			'/playbook/play/(?P<id>\d+)-(?P<sig>[a-f0-9]{32})',
+			[
+				'methods'             => 'GET',
+				'permission_callback' => '__return_true',
+				'callback'            => static function ( \WP_REST_Request $r ) {
+					self::public_page( (string) ( self::play_token( (int) $r['id'], (string) $r['sig'] ) ?? '' ), (int) $r['id'] );
+				},
+			]
+		);
 	}
 
-	/** Read-only page for the players: the plays with status practiced, per category, step by step. */
-	public static function public_page( string $token ): void {
+	/** The team link a play link was made with: the token of the team that has the play. */
+	public static function play_token( int $id, string $sig ): ?string {
+		global $wpdb;
+		$p = $wpdb->get_row( $wpdb->prepare( 'SELECT id, club_id, team_id FROM ' . Db::table( 'plays' ) . ' WHERE id = %d', $id ), ARRAY_A ); // phpcs:ignore
+		if ( ! $p || ! $p['team_id'] ) {
+			return null;
+		}
+		$tok = (string) $wpdb->get_var( $wpdb->prepare( 'SELECT token FROM ' . Db::table( 'playbooks' ) . ' WHERE club_id = %d AND team_id = %d', (int) $p['club_id'], (int) $p['team_id'] ) ); // phpcs:ignore
+		return '' !== $tok && hash_equals( self::play_sig( $id, $tok ), $sig ) ? $tok : null;
+	}
+
+	/** Read-only page for the players: the plays with status practiced, per category, step by step; $only: just that play, opened. */
+	public static function public_page( string $token, int $only = 0 ): void {
 		global $wpdb;
 		$row = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM ' . Db::table( 'playbooks' ) . ' WHERE token = %s', $token ), ARRAY_A ); // phpcs:ignore
 		nocache_headers();
@@ -440,6 +472,9 @@ final class PlaybookService {
 		$team  = $wpdb->get_row( $wpdb->prepare( 'SELECT name FROM ' . Db::table( 'teams' ) . ' WHERE id = %d AND club_id = %d', (int) $row['team_id'], $club ), ARRAY_A ); // phpcs:ignore
 		$cname = (string) $wpdb->get_var( $wpdb->prepare( 'SELECT name FROM ' . Db::table( 'clubs' ) . ' WHERE id = %d', $club ) ); // phpcs:ignore
 		$plays = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM ' . Db::table( 'plays' ) . " WHERE club_id = %d AND team_id = %d AND status = 'practiced' ORDER BY sort, title", $club, (int) $row['team_id'] ), ARRAY_A ) ?: []; // phpcs:ignore
+		if ( $only ) {
+			$plays = array_values( array_filter( $plays, static fn( $p ) => (int) $p['id'] === $only ) );
+		}
 		$labels = self::category_labels();
 		$h      = '<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' . $e( sprintf( /* translators: %s: team */ __( 'Playbook %s', 'online-basketball-coach' ), $team['name'] ?? '' ) ) . '</title>'
 			. '<style>body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#12293b;background:#f5f5f5;line-height:1.45}header{background:#015c8c;color:#fff;padding:18px 18px 16px}header small{display:block;opacity:.8}h1{margin:2px 0 0;font-size:24px}main{max-width:760px;margin:0 auto;padding:12px}nav{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}nav a{background:#fff;border:1px solid #d3d7de;border-radius:999px;padding:8px 13px;color:#12293b;text-decoration:none;font-weight:600;font-size:14px}h2{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:#b44a0f;margin:22px 4px 8px}details{background:#fff;border:1px solid #e4e6ea;border-radius:12px;margin-bottom:10px;overflow:hidden}summary{padding:14px 16px;cursor:pointer;font-weight:700;font-size:17px;list-style:none;min-height:24px}summary span{display:block;font-weight:500;font-size:13px;color:#b44a0f;font-family:ui-monospace,monospace}.step{padding:0 16px 16px}.step svg{width:100%;height:auto;display:block;border-radius:8px;background:#fff;border:1px solid #eef1f4}.step svg text{paint-order:stroke}.step p{margin:8px 0 0;font-size:16px}.step b{color:#b44a0f}.empty{padding:20px;color:#5b6b78}</style></head><body>'
@@ -451,7 +486,7 @@ final class PlaybookService {
 		foreach ( $plays as $p ) {
 			$by[ in_array( $p['category'], self::CATEGORIES, true ) ? $p['category'] : 'attack' ][] = $p;
 		}
-		if ( count( $by ) > 1 ) {
+		if ( count( $by ) > 1 && ! $only ) {
 			$h .= '<nav>';
 			foreach ( self::CATEGORIES as $k ) {
 				if ( ! empty( $by[ $k ] ) ) {
@@ -466,7 +501,7 @@ final class PlaybookService {
 			}
 			$h .= '<h2 id="' . $k . '">' . $e( $labels[ $k ] ) . '</h2>';
 			foreach ( $by[ $k ] as $p ) {
-				$h .= '<details><summary>' . $e( $p['title'] ) . ( $p['call_name'] ? '<span>“' . $e( $p['call_name'] ) . '”</span>' : '' ) . '</summary>';
+				$h .= '<details' . ( $only ? ' open' : '' ) . '><summary>' . $e( $p['title'] ) . ( $p['call_name'] ? '<span>“' . $e( $p['call_name'] ) . '”</span>' : '' ) . '</summary>';
 				foreach ( self::steps_out( $p['steps'], true ) as $n => $s ) {
 					$h .= '<div class="step">' . ( self::clean_svg( $s['svg'] ) ?? '' ) . '<p><b>' . ( $n + 1 ) . '.</b> ' . ( '' !== $s['title'] ? '<strong>' . $e( $s['title'] ) . '.</strong> ' : '' ) . nl2br( $e( $s['text'] ) ) . '</p></div>';
 				}

@@ -2651,7 +2651,6 @@ body.obc-print-ex .obc-ho .obc-exprint__bar, body.obc-print-ex .obc-ho textarea 
 .obc-cc__goals { display: flex; flex-wrap: wrap; gap: 5px; }
 .obc-cc__goal { padding: 2px 9px; border-radius: 999px; background: #e6f0f7; color: #015c8c; font-size: 12px; font-weight: 600; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .obc-cc__goal.is-accent { background: #fc6719; color: #fff; }
-.obc-cc__notes { margin-top: auto; }
 @media print {
 	body.obc-print-ex .obc-exprint__sheet.obc-cc { gap: 6px; font-size: 9.5pt; }
 	body.obc-print-ex .obc-cc__title { font-size: 19pt; }
@@ -2730,6 +2729,7 @@ body.obc-print-ex .obc-ho .obc-exprint__bar, body.obc-print-ex .obc-ho textarea 
 .obc-wp__strip { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(64px, 1fr); gap: 4px; overflow-x: auto; padding: 10px 4px 4px; }
 .obc-wp__wk { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; border: 0; border-radius: 8px; padding: 8px 8px 10px; cursor: pointer; font: inherit; text-align: left; opacity: .72; }
 .obc-wp__wk:hover { opacity: .9; }
+.obc-wp__wk--X { background: repeating-linear-gradient(135deg, #eef1f4 0 6px, #e2e7ec 6px 12px); color: #5b6b78; }
 .obc-wp__wk.is-on { opacity: 1; box-shadow: 0 0 0 2px var(--obc-surface, #fff), 0 0 0 4px var(--obc-accent, #ff7300); }
 .obc-wp__wkno { font-size: 12px; font-weight: 700; }
 .obc-wp__wkst { font-size: 11px; }
@@ -2821,6 +2821,25 @@ body.obc-print-ex .obc-ho .obc-exprint__bar, body.obc-print-ex .obc-ho textarea 
 .obc-exw__prlabel { font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--obc-muted, #5b6b80); margin-right: 4px; }
 .obc-exw__prin { background: #fff4ec; border: 1px solid #ffd3b0; color: var(--obc-ink, #10233f); border-radius: 999px; padding: 3px 10px; font-size: 13px; }
 .obc-wp__cardhead--coach { background: var(--obc-side, #003865); color: #fff; }
+/* Coach: theme → learning goal → skills, each level with its own small label. */
+.obc-wp__themes { display: grid; gap: 14px; flex: 1; min-width: 0; }
+.obc-wp__ccard { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.obc-wp__cardhead--goals { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.obc-wp__cardtitle { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.obc-wp__cardhead--goals .obc-btn { background: #fff; color: var(--obc-side, #003865); border-color: #fff; }
+.obc-wp__theme { border: 1px solid var(--obc-line); border-radius: 10px; overflow: hidden; }
+.obc-wp__tlabel { display: flex; align-items: baseline; gap: 8px; padding: 8px 12px; background: var(--obc-bg-2, #f4f6f9); border-bottom: 1px solid var(--obc-line); font-size: 15px; }
+.obc-wp__lvl { flex: none; min-width: 84px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--obc-muted); }
+.obc-wp__tgoal { padding: 10px 12px; display: grid; gap: 6px; }
+.obc-wp__tgoal + .obc-wp__tgoal { border-top: 1px solid var(--obc-line); }
+.obc-wp__tgoal.is-lead { box-shadow: inset 3px 0 0 var(--obc-accent, #ff7300); }
+.obc-wp__tgoalhead, .obc-wp__tskills { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.obc-wp__tgoalhead .obc-wp__gname { font-weight: 600; }
+.obc-wp__tsklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; flex: 1; min-width: 0; font-size: 14px; }
+.obc-wp__tsklist li { display: flex; align-items: center; gap: 6px; }
+.obc-wp__tsklist li { align-items: flex-start; }
+.obc-wp__skname { font-weight: 500; }
+@media (max-width: 600px) { .obc-wp__tlabel, .obc-wp__tgoalhead, .obc-wp__tskills { flex-direction: column; align-items: flex-start; gap: 2px; } }
 .obc-wp__trains--coach { border: 1px solid var(--obc-line, #dde3ea); border-radius: 12px; overflow: hidden; padding: 0 0 18px; gap: 12px; }
 .obc-wp__trains--coach > .obc-wp__cardhead--coach { flex-direction: row; align-items: center; }
 .obc-wp__trains--coach > :not(.obc-wp__cardhead) { margin-left: 18px; margin-right: 18px; }

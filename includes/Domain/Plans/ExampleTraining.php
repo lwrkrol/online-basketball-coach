@@ -84,8 +84,15 @@ final class ExampleTraining {
 		$open  = max( 5, (int) round( $total * 0.2 / 5 ) * 5 );
 		$close = max( 5, (int) floor( $total * 0.25 / 5 ) * 5 );
 		$left  = $total - self::LOOK_BACK - $open - $close;
-		$parts = TrainingService::spread( array_fill( 0, max( 1, $practice ), 1 ), $left );
-		return [ 'open' => $open, 'practice' => array_values( $parts ), 'close' => $close, 'back' => self::LOOK_BACK ];
+		// Whole five minutes per exercise where possible; what is left over goes to the closing game form.
+		$n     = max( 1, $practice );
+		$base  = (int) floor( $left / $n / 5 ) * 5;
+		$parts = $base >= 5 ? array_fill( 0, $n, $base ) : array_values( TrainingService::spread( array_fill( 0, $n, 1 ), $left ) );
+		for ( $i = 0, $rest = $left - array_sum( $parts ); $base >= 5 && $rest >= 5 && $i < $n; $i++, $rest -= 5 ) {
+			$parts[ $i ] += 5;
+		}
+		$close += $left - array_sum( $parts );
+		return [ 'open' => $open, 'practice' => $parts, 'close' => $close, 'back' => self::LOOK_BACK ];
 	}
 
 	/**
@@ -146,7 +153,8 @@ final class ExampleTraining {
 		$open  = $n ? $ssg[ $at % $n ] : null;
 		$close = $n > 1 ? $ssg[ ( $at + 1 ) % $n ] : null;
 
-		$m    = self::minutes( $minutes, max( 1, count( $drill ) ) );
+		$warm = $this->warmup( $age, $minutes, $turn * 2 + $day, array_merge( $drill, array_filter( [ $open, $close ] ) ) );
+		$m    = self::minutes( max( 30, min( 180, $minutes ) ) - $warm['minutes'], max( 1, count( $drill ) ) );
 		$name = (string) $goal['name'];
 		$look = self::first_line( (string) ( $goal['look'] ?? '' ) );
 		$form = self::form( $age );
@@ -187,11 +195,12 @@ final class ExampleTraining {
 
 		$cut    = static fn( string $s ) => mb_substr( $s, 0, 60 );
 		$blocks = [
-			[ 'name' => __( 'Openen met een spelvorm', 'online-basketball-coach' ), 'minutes' => $m['open'], 'items' => [ $open_item ] ],
+			$warm,
+			[ 'key' => 'open', 'name' => __( 'Openen met een spelvorm', 'online-basketball-coach' ), 'minutes' => $m['open'], 'items' => [ $open_item ] ],
 			/* translators: %s: learning goal */
-			[ 'name' => $cut( sprintf( __( 'Oefenen: %s', 'online-basketball-coach' ), $name ) ), 'minutes' => (int) array_sum( array_column( $drill_items, 'minutes' ) ), 'items' => $drill_items ],
-			[ 'name' => __( 'Spelvorm', 'online-basketball-coach' ), 'minutes' => $m['close'], 'items' => [ $close_item ] ],
-			[ 'name' => __( 'Terugblik', 'online-basketball-coach' ), 'minutes' => $m['back'], 'items' => [ $text( __( 'Terugblik', 'online-basketball-coach' ), $question, $m['back'] ) ] ],
+			[ 'key' => 'practice', 'name' => $cut( sprintf( __( 'Oefenen: %s', 'online-basketball-coach' ), $name ) ), 'minutes' => (int) array_sum( array_column( $drill_items, 'minutes' ) ), 'items' => $drill_items ],
+			[ 'key' => 'close', 'name' => __( 'Spelvorm', 'online-basketball-coach' ), 'minutes' => $m['close'], 'items' => [ $close_item ] ],
+			[ 'key' => 'back', 'name' => __( 'Terugblik', 'online-basketball-coach' ), 'minutes' => $m['back'], 'items' => [ $text( __( 'Terugblik', 'online-basketball-coach' ), $question, $m['back'] ) ] ],
 		];
 		return [
 			/* translators: %s: learning goal */
@@ -274,10 +283,10 @@ final class ExampleTraining {
 			}
 		}
 		usort( $pick, fn( $a, $b ) => ( $this->size( $a ) ?? 9 ) <=> ( $this->size( $b ) ?? 9 ) );
-		$warm = current( array_diff( $ssg, $pick, $used ) ) ?: ( current( array_diff( $ssg, $pick ) ) ?: null );
+		$warm  = $this->warmup( $age, $total, $turn * 2 + 1, array_merge( $pick, $used ) );
 
 		$back  = $total >= 60 ? 10 : self::LOOK_BACK;
-		$open  = $total >= 60 ? 10 : 5;
+		$open  = $warm['minutes'];
 		// Whole five minutes where possible, the larger forms last.
 		$left  = $total - $open - $back;
 		$cnt   = max( 1, count( $pick ) );
@@ -316,16 +325,12 @@ final class ExampleTraining {
 			/* translators: 1: game form, 2: learning goal */
 			$items[] = $text( sprintf( __( 'Spelvorm %s', 'online-basketball-coach' ), $form ), sprintf( __( 'Speel %1$s. Een extra punt als het team laat zien: %2$s.', 'online-basketball-coach' ), $form, $name ), $parts[0] ?? 0, $notes[0] );
 		}
-		$warm_note = __( 'Kort, op een half veld. Alleen laten spelen.', 'online-basketball-coach' );
-		$warm_item = $warm ? $ex( $warm, $open, $warm_note )
-			/* translators: %s: game form */
-			: $text( sprintf( __( 'Spelvorm %s', 'online-basketball-coach' ), $form ), __( 'Op een half veld, weinig regels, veel balcontact.', 'online-basketball-coach' ), $open, $warm_note );
 		/* translators: %s: learning goal */
 		$q      = '' !== $question ? $question : sprintf( __( 'Wat lukte vandaag bij %s?', 'online-basketball-coach' ), $name );
 		$blocks = [
-			[ 'name' => __( 'Opwarmen', 'online-basketball-coach' ), 'minutes' => $open, 'items' => [ $warm_item ] ],
-			[ 'name' => __( 'Toepassen in spelvormen', 'online-basketball-coach' ), 'minutes' => (int) array_sum( array_column( $items, 'minutes' ) ), 'items' => $items ],
-			[ 'name' => __( 'Terugblik', 'online-basketball-coach' ), 'minutes' => $back, 'items' => [ $text( __( 'Terugblik', 'online-basketball-coach' ), $q . ' ' . __( 'Laat spelers zelf vertellen wat werkte.', 'online-basketball-coach' ), $back ) ] ],
+			$warm,
+			[ 'key' => 'apply', 'name' => __( 'Toepassen in spelvormen', 'online-basketball-coach' ), 'minutes' => (int) array_sum( array_column( $items, 'minutes' ) ), 'items' => $items ],
+			[ 'key' => 'back', 'name' => __( 'Terugblik', 'online-basketball-coach' ), 'minutes' => $back, 'items' => [ $text( __( 'Terugblik', 'online-basketball-coach' ), $q . ' ' . __( 'Laat spelers zelf vertellen wat werkte.', 'online-basketball-coach' ), $back ) ] ],
 		];
 		return [
 			/* translators: %s: learning goal */
@@ -334,6 +339,75 @@ final class ExampleTraining {
 			'goal'    => [ 'goal' => (string) $goal['goal'], 'name' => $name, 'role' => (string) ( $goal['role'] ?? '' ) ],
 			'blocks'  => $blocks,
 		];
+	}
+
+	/** Minutes of the warm-up (Masterplan: 10–15 minutes, 15 from a training of 75 minutes). */
+	public static function warm_minutes( int $total ): int {
+		return $total >= 75 ? 15 : ( $total >= 45 ? 10 : 5 );
+	}
+
+	/**
+	 * How much an exercise is a warm-up game (Masterplan: active game forms, preferably with a ball; tag games,
+	 * all-round movement): 0 = not one. A small sided game with players against each other is not a warm-up game.
+	 */
+	public function warm_score( int $id ): int {
+		$r     = $this->rows[ $id ] ?? [];
+		$tags  = array_map( 'mb_strtolower', array_map( 'trim', explode( ',', (string) ( $r['tags'] ?? '' ) ) ) );
+		$title = (string) ( $r['title'] ?? '' );
+		$score = 0;
+		if ( in_array( 'warming-up', $tags, true ) || in_array( 'tikspel', $tags, true ) || preg_match( '/tikker|tikspel|warming-up/iu', $title ) ) {
+			$score = 3;
+		} elseif ( preg_match( '/estafette|trefbal/iu', $title ) ) {
+			$score = 2;
+		} elseif ( in_array( 'veelzijdig bewegen', $tags, true ) || in_array( 'coördinatie', $tags, true ) ) {
+			$score = 1;
+		}
+		if ( ! $score || null !== $this->size( $id ) ) {
+			return 0;
+		}
+		$text = $title . ' ' . wp_strip_all_tags( (string) ( $r['description'] ?? '' ) );
+		return $score + ( preg_match( '/\b(bal|ballen|dribbel\w*)\b/iu', $text ) ? 1 : 0 );
+	}
+
+	/**
+	 * The warm-up block (Masterplan, RAMP): a tag game or game of all-round movement for this age, another one each
+	 * turn; from U16 then a short 1-tegen-1 or 2-tegen-2 at match tempo. $avoid: exercises the training already has.
+	 */
+	public function warmup( string $age, int $total, int $turn, array $avoid = [] ): array {
+		$min   = self::warm_minutes( $total );
+		$found = [];
+		foreach ( $this->rows as $id => $r ) {
+			$id = (int) $id;
+			if ( in_array( $id, $avoid, true ) || ( '' !== $age && ! isset( Classifier::ages_in( $r['lrn_ages'] ?? '' )[ $age ] ) ) ) {
+				continue;
+			}
+			$sc = $this->warm_score( $id );
+			if ( $sc ) {
+				$found[ $id ] = $sc;
+			}
+		}
+		$list = self::ranked( $found );
+		$best = array_values( array_filter( $list, static fn( $id ) => $found[ $id ] >= 3 ) );
+		$list = count( $best ) >= 3 ? $best : $list; // the real warm-up games when there are enough of them
+		$pick = $list ? $list[ $turn % count( $list ) ] : null;
+		$old  = in_array( $age, [ 'U16', 'U18', 'U20', 'senior', 'Senioren' ], true ) && $min >= 10;
+		$m1   = $old ? $min - 5 : $min;
+		$note = __( 'Iedereen in beweging, met bal waar het kan. Weinig uitleg, meteen spelen.', 'online-basketball-coach' );
+		$items = [ $pick ? [ 'exercise_id' => $pick, 'title' => (string) ( $this->rows[ $pick ]['title'] ?? '' ), 'minutes' => $m1, 'note' => $note ]
+			: [ 'exercise_id' => null, 'title' => __( 'Tikspel met bal', 'online-basketball-coach' ), 'text' => __( 'Bijvoorbeeld dribbeltikkertje: iedereen dribbelt, ook de tikker. Wie getikt is of de bal kwijtraakt, wordt tikker.', 'online-basketball-coach' ), 'minutes' => $m1, 'note' => $note ] ];
+		if ( $old ) {
+			$fast = null;
+			foreach ( $this->rows as $id => $r ) {
+				$z = $this->size( (int) $id );
+				if ( null === $fast && null !== $z && $z <= 2 && ! in_array( (int) $id, $avoid, true ) && ( '' === $age || isset( Classifier::ages_in( $r['lrn_ages'] ?? '' )[ $age ] ) ) ) {
+					$fast = (int) $id;
+				}
+			}
+			$tempo   = __( 'Op hoog tempo, kort en fel.', 'online-basketball-coach' );
+			$items[] = $fast ? [ 'exercise_id' => $fast, 'title' => (string) ( $this->rows[ $fast ]['title'] ?? '' ), 'minutes' => 5, 'note' => $tempo ]
+				: [ 'exercise_id' => null, 'title' => __( '1-tegen-1 op tempo', 'online-basketball-coach' ), 'text' => __( 'Korte duels 1-tegen-1 vanaf de wing, op hoog tempo. Snel wisselen.', 'online-basketball-coach' ), 'minutes' => 5, 'note' => $tempo ];
+		}
+		return [ 'key' => 'warm', 'name' => __( 'Warming-up', 'online-basketball-coach' ), 'minutes' => $min, 'items' => $items ];
 	}
 
 	/** The game form of an age for when there is no small sided game to take. */

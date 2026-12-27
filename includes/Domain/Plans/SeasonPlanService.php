@@ -1151,15 +1151,17 @@ final class SeasonPlanService {
 			if ( ! $tr ) {
 				continue;
 			}
-			foreach ( 'learn' === $kind ? [ 1, 0, 2, 3 ] : array_keys( $tr['blocks'] ) as $bi ) {
+			$at = array_flip( array_column( $tr['blocks'], 'key' ) );
+			$by = 'learn' === $kind ? array_values( array_unique( array_merge( [ $at['practice'] ?? 0 ], array_keys( $tr['blocks'] ) ) ) ) : array_keys( $tr['blocks'] );
+			foreach ( $by as $bi ) {
 				foreach ( $tr['blocks'][ $bi ]['items'] ?? [] as $it ) {
 					if ( $it['exercise_id'] && ! in_array( (int) $it['exercise_id'], $used, true ) ) {
 						$used[] = (int) $it['exercise_id'];
 					}
 				}
 			}
-			if ( 'learn' === $kind && $cue && isset( $tr['blocks'][2]['items'][0] ) ) {
-				$tr['blocks'][2]['items'][0]['note'] = mb_substr( $cue, 0, 250 );
+			if ( 'learn' === $kind && $cue && isset( $at['close'], $tr['blocks'][ $at['close'] ]['items'][0] ) ) {
+				$tr['blocks'][ $at['close'] ]['items'][0]['note'] = mb_substr( $cue, 0, 250 );
 			}
 			$tr['kind'] = [
 				'n'     => count( $days ) > 1 ? $i + 1 : 0,
@@ -1259,6 +1261,8 @@ final class SeasonPlanService {
 			'category_id' => $cid ?: null,
 			'age'         => $age,
 			'today'       => self::monday( current_time( 'Y-m-d' ) ),
+			// Weeks without training (holidays): the week plan shows them as such, also when it is this week.
+			'skip'        => array_values( array_column( array_filter( $weeks, static fn( $w ) => $w['skip'] ), 'monday' ) ),
 			'can_edit'    => false,
 			'teams'       => array_map( static fn( $t ) => [ 'id' => (int) $t['id'], 'name' => (string) $t['name'], 'mine' => (bool) $t['_mine'] ], array_values( array_filter( $this->visible_teams( $sid ), static fn( $t ) => (int) $t['category_id'] === $cid ) ) ),
 			'mine'        => array_values( array_unique( array_map( static fn( $t ) => (int) $t['category_id'], array_filter( $this->visible_teams( $sid ), static fn( $t ) => $t['_mine'] && in_array( (int) $t['category_id'], $ids, true ) ) ) ) ),

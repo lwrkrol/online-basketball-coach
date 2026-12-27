@@ -119,6 +119,16 @@ Maakt de commit, tag `v1.2.0`, en in `dist/` de zip en een patch. Versies in dez
   coach in vijf stappen (`coachView`, `cStep`/`cPick`/`cWk`/`cTr`), teamvoortgang per vaardigheid (`trained()` met
   `skills` per leerdoel). `POST trainings` neemt nu `blocks` en `title` aan (overnemen van een voorbeeld- of
   weektraining). Geen migratie.
+  Ronde C (TC `v1.29.6`, branch `claude/ronde-c-tc-1.29.6`, nog geen versienummer): trainingen van de week en de voorbeeldtraining
+  beginnen met een warming-up (`ExampleTraining::warmup`/`warm_score`/`warm_minutes`: tikspel of bewegingsspel van de leeftijd,
+  elke week een ander, vanaf U16 daarna 5 min 1-tegen-1/2-tegen-2; blokken hebben een `key` warm/open/practice/close/back of
+  warm/apply/back: zoek het oefenblok op `key`, niet op positie, ook in `week_trainings` en `cPx` in `coachView`); onder
+  Trainingsdoelen per thema de leerdoelen en vaardigheden (`theme_name` uit `WeekPlan::build`, `coachGoals`); knop Coachkaart
+  afdrukken in de blauwe balk (`SpCoachCardBtn`, coachkaart zonder aantekeningen); weekplanning altijd op de huidige week, met
+  vakantieweken als tegel/kaart (`skip` in `season-plan/weken`); vaste knop Opslaan bovenaan een training; link per geoefende
+  play (`PlaybookService::play_sig`/`play_token`, route `obc/v1/playbook/play/<id>-<sig>`, `share.plays`, knop Link van deze
+  play in `PlayView` via `extra`). Niet overgenomen: Mijn team in een kort menu (OBC heeft geen kort coachmenu), tekst per
+  leeftijd in Leerlijn beheren (alleen voor het runbook), licentiecheck. Geen migratie.
 - Daarvoor: TC Portaal `v0.72.1` ↔ OBC `1.3.0`: Leerdoel,
   diagram afspelen (verdediging en aanval spelen mee), termen "maakt een drive", video's met meerdere vaardigheden
   (`skill_ids` + `skill_titles`, migratie v26), opmaak bij "Waar let je op", video vanaf een startmoment in de

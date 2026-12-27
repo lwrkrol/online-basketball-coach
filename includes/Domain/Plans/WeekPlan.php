@@ -66,6 +66,8 @@ final class WeekPlan {
 			$by[ (int) $g['block'] ][] = $g;
 		}
 		$why = self::principles( $club, $age );
+		$cur = Leerlijn::enabled() ? Leerlijn::current() : null;
+		$tnm = array_column( (array) ( $cur['data']['themes'] ?? [] ), 'name', 'code' ); // theme code => name
 		$out = [];
 		foreach ( $blocks as $b ) {
 			$no     = (int) $b['no'];
@@ -111,7 +113,7 @@ final class WeekPlan {
 					'n'         => $w['n'],
 					'stage'     => $of[ $i ] ?? 'T',
 					'lead'      => $lead ? $lead['goal'] : null,
-					'goals'     => array_map( static fn( $x ) => [ 'goal' => $x['goal'], 'name' => $x['name'], 'role' => $x['role'], 'theme' => $x['theme'] ?? '', 'skills' => array_map( static fn( $k ) => [ 'code' => $k['code'], 'name' => $k['name'], 'phase' => $k['phase'] ], $x['skills'] ?? [] ) ], $g ),
+					'goals'     => array_map( static fn( $x ) => [ 'goal' => $x['goal'], 'name' => $x['name'], 'role' => $x['role'], 'theme' => $x['theme'] ?? '', 'theme_name' => (string) ( $tnm[ $x['theme'] ?? '' ] ?? '' ), 'skills' => array_map( static fn( $k ) => [ 'code' => $k['code'], 'name' => $k['name'], 'phase' => $k['phase'] ], $x['skills'] ?? [] ) ], $g ),
 					'principle' => $prin ?? ( $lead ? self::principle( $why[ $lead['goal'] ] ?? null, $age ) : null ),
 					'note'      => $ch ? $ch['note'] : '',
 					'changed'   => null !== $ch,

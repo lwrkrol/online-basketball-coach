@@ -12691,3 +12691,95 @@ msgstr "Week %1$s · %2$s · Training %3$d: %4$s"
 
 msgid "Week %1$s · %2$s: %3$s"
 msgstr "Week %1$s · %2$s: %3$s"
+
+msgid "Blok %1$d: %2$s"
+msgstr "Block %1$d: %2$s"
+
+msgid "De coachkaart kon niet geladen worden."
+msgstr "The coach card could not be loaded."
+
+msgid ""
+"De link van deze play is gekopieerd. Spelers zien met deze link alleen deze "
+"play, zolang de spelerslink van het team aan staat."
+msgstr ""
+"The link to this play has been copied. With this link players see only this "
+"play, as long as the team's players' link is on."
+
+msgid "Deze week is er geen training."
+msgstr "There is no training this week."
+
+msgid ""
+"Deze week is er geen training. Daarna gaat het verder met week %1$d (%2$s)."
+msgstr "There is no training this week. It continues with week %1$d (%2$s)."
+
+msgid ""
+"Een training die past bij jullie zaaltijd: een warming-up met een tikspel of"
+" bewegingsspel, een spelvorm, oefenen op het leerdoel, weer een spelvorm en "
+"afsluiten met een korte terugblik. Neem hem over en pas hem aan zoals je "
+"wilt."
+msgstr ""
+"A training that fits your court time: a warm-up with a tag game or movement "
+"game, a game form, drills on the learning goal, another game form and a "
+"short look back to finish. Take it over and change it as you like."
+
+msgid "Er zijn geen wijzigingen om op te slaan."
+msgstr "There are no changes to save."
+
+msgid "Eén A4 met wat je als coach doet in iedere training van dit blok."
+msgstr ""
+"One A4 page with what you do as a coach in every training of this block."
+
+msgid "Kopieer de link van deze play"
+msgstr "Copy the link to this play"
+
+msgid "Link van deze play"
+msgstr "Link to this play"
+
+msgid ""
+"Per trainingsdag een training die klaarstaat: een warming-up met een tikspel"
+" of bewegingsspel, een spelvorm, oefenen op het leerdoel van die dag in de "
+"fase van deze week, weer een spelvorm met het spelprincipe en een korte "
+"terugblik met de coachvraag. Neem hem over en pas hem aan zoals je wilt."
+msgstr ""
+"A ready-made training for each training day: a warm-up with a tag game or "
+"movement game, a game form, drills on that day's learning goal in this "
+"week's phase, another game form with the game principle and a short look "
+"back with the coach question. Take it over and change it as you like."
+
+msgid "Voor deze leeftijd is er geen coachkaart."
+msgstr "There is no coach card for this age."
+
+msgid "Week %d: vakantie"
+msgstr "Week %d: holiday"
+
+msgid ""
+"Wil je één play delen? Open de play en kies Link van deze play. Die link "
+"werkt zolang deze link werkt."
+msgstr ""
+"Want to share one play? Open the play and choose Link to this play. That "
+"link works as long as this link works."
+
+msgid "1-tegen-1 op tempo"
+msgstr "1-on-1 at speed"
+
+msgid ""
+"Bijvoorbeeld dribbeltikkertje: iedereen dribbelt, ook de tikker. Wie getikt "
+"is of de bal kwijtraakt, wordt tikker."
+msgstr ""
+"For example dribble tag: everyone dribbles, the tagger too. Whoever is "
+"tagged or loses the ball becomes the tagger."
+
+msgid ""
+"Iedereen in beweging, met bal waar het kan. Weinig uitleg, meteen spelen."
+msgstr ""
+"Everyone moving, with a ball where possible. Little explanation, play "
+"straight away."
+
+msgid "Korte duels 1-tegen-1 vanaf de wing, op hoog tempo. Snel wisselen."
+msgstr "Short 1-on-1 duels from the wing, at high speed. Rotate quickly."
+
+msgid "Op hoog tempo, kort en fel."
+msgstr "At high speed, short and sharp."
+
+msgid "Tikspel met bal"
+msgstr "Tag game with a ball"
