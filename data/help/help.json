@@ -54,6 +54,10 @@
    "intro": "Je plays per team, stap voor stap getekend. Deel een playbook via een link met je spelers. Met Exporteren en Importeren neem je plays (met hun oefeningen) mee naar een ander team, een andere site of TC Portaal.",
    "guide": "playbooks"
   },
+  "wedstrijden": {
+   "title": "Wedstrijden",
+   "intro": "Het programma, de uitslagen en de standen van je teams, rechtstreeks uit de NBB-database. Koppel eerst je vereniging en je teams onder Koppeling. Open een wedstrijd voor de wedstrijdkaart en je wedstrijdplan (tegenstander, basisopstelling, aanval, verdediging, speciale situaties); na afloop vul je de nabespreking en het verslag in, met video's en bestanden zoals het scoreformulier. Het verslag en het plan druk je af als pdf."
+  },
   "wiki": {
    "title": "Wiki",
    "intro": "Je eigen naslag: spelregels, afspraken, teamregels. Pagina’s linken naar elkaar en de hele wiki download je als pdf.",

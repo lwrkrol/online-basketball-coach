@@ -318,7 +318,379 @@
 		return [submit, busy, error];
 	}
 
+	const fmtSize = (n) => (n >= 1048576 ? (n / 1048576).toFixed(1).replace('.', ',') + ' MB' : Math.max(1, Math.round(n / 1024)) + ' kB');
 	const plural = (n, one, many) => sprintf(n === 1 ? one : many, n);
+	const mtDay = (v) => { const m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(String(v || '')); if (!m) return { day: '—', time: '' }; const p = { y: +m[1], m: +m[2], d: +m[3], H: +m[4], i: +m[5], s: 0 }; return { day: phpDate('D j M', p), time: phpDate('H:i', p), date: phpDate(DATE_FMT, p) }; };
+	const mtScore = (x) => (x.played ? h('span', { className: cx('obc-mt__score', 'is-' + x.result) }, x.us + ' – ' + x.them) : null);
+	const mtSide = (x) => (x.is_home ? __('thuis', 'online-basketball-coach') : __('uit', 'online-basketball-coach'));
+	const mtSynced = (st) => st && st.synced_at && h('p', { className: 'obc-muted obc-small', style: { margin: '8px 0 0' } }, sprintf(__('Uit de NBB-database, bijgewerkt %s.', 'online-basketball-coach'), fmtDateTime(st.synced_at)), st.error ? ' ' + st.error : '');
+
+	/** Standings with rows of a competition that has begun (a second half not yet started shows all zeros). */
+	const mtStarted = (list) => list.filter((x) => x.rows.length && x.rows.some((r) => r.played > 0));
+
+	/** One match as a card, like the trainings of the week: date block, home/away and time, opponent, score or ›. */
+	function MatchLine({ x, showTeam, onOpen }) {
+		if (onOpen && !x.team_id) onOpen = null; // a match of a team that is not linked in the portal
+		const m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(String(x.starts_at || ''));
+		const p = m ? { y: +m[1], m: +m[2], d: +m[3], H: +m[4], i: +m[5], s: 0 } : null;
+		const body = [
+			h('span', { key: 'd', className: cx('obc-mtc__date', x.played && 'is-played') },
+				h('span', { className: 'obc-mtc__dow' }, p ? phpDate('D', p) : '—'),
+				p && h('span', { className: 'obc-mtc__num' }, p.d),
+				p && h('span', { className: 'obc-mtc__mon' }, phpDate('M', p))),
+			h('span', { key: 'm', className: 'obc-mtc__main' },
+				h('span', { className: cx('obc-mtc__kind', x.is_home && 'is-home') }, [showTeam ? (x.team || x.our_name) : null, mtSide(x), !x.played && p ? phpDate('H:i', p) : null, x.kind === 'Beker' ? __('Beker', 'online-basketball-coach') : null].filter(Boolean).join(' · ')),
+				h('span', { className: 'obc-mtc__vs' }, sprintf(__('tegen %s', 'online-basketball-coach'), x.opponent)),
+				!x.played && x.location && h('span', { className: 'obc-mtc__loc' }, [x.location, x.city, x.field].filter(Boolean).join(' · ')),
+				onOpen && x.played && 'review' in x && h('span', { className: cx('obc-mtc__rv', x.review && x.review.done && 'is-done') }, x.review && x.review.done ? '✓ ' + __('nabesproken', 'online-basketball-coach') : __('Na afloop invullen', 'online-basketball-coach')),
+				onOpen && !x.played && x.review && x.review.planned && h('span', { className: 'obc-mtc__rv is-done' }, '✓ ' + __('wedstrijdplan klaar', 'online-basketball-coach'))),
+			x.played && h('span', { key: 's', className: cx('obc-mtc__score', 'is-' + x.result) }, x.us + ' – ' + x.them),
+			onOpen && h('span', { key: 'g', className: 'obc-mtc__go', 'aria-hidden': true }, '›')];
+		return h('li', null, onOpen
+			? h('button', { type: 'button', className: cx('obc-mtc', x.played && 'is-played'), onClick: () => onOpen(x) }, body)
+			: h('div', { className: cx('obc-mtc', x.played && 'is-played') }, body));
+	}
+
+	const MatchList = ({ items, showTeam, empty, onOpen }) => (items.length
+		? h('ul', { className: 'obc-mtcs' }, items.map((x) => h(MatchLine, { key: x.id, x, showTeam, onOpen })))
+		: h('p', { className: 'obc-muted', style: { margin: 0 } }, empty));
+
+	/** A block with a dark blue bar, as "Trainingen deze week" on the week plan. */
+	const MtBox = ({ title, aside, children }) => h('section', { className: 'obc-mtb' },
+		h('div', { className: 'obc-mtb__head' }, h('strong', null, title), aside && h('span', { className: 'obc-mtb__aside' }, aside)),
+		h('div', { className: 'obc-mtb__body' }, children));
+
+	/** Opens a match of a team (from the club list or the week plan): the team page, tab Wedstrijden, that match. */
+	const mtOpen = (x) => { try { window.sessionStorage.setItem(MT_OPEN, String(x.id)); } catch (e) { /* private mode */ } go('wedstrijden/' + x.team_id); };
+
+	function StandingTable({ s }) {
+		return h('div', { className: 'obc-tablewrap' }, h('table', { className: 'obc-table obc-mtst' },
+			h('thead', null, h('tr', null, h('th', { className: 'is-num' }, '#'), h('th', null, __('Team', 'online-basketball-coach')), h('th', { className: 'is-num' }, __('Gesp.', 'online-basketball-coach')), h('th', { className: 'is-num' }, __('W', 'online-basketball-coach')), h('th', { className: 'is-num' }, __('V', 'online-basketball-coach')), h('th', { className: 'is-num' }, __('Saldo', 'online-basketball-coach')), h('th', { className: 'is-num' }, __('Punten', 'online-basketball-coach')))),
+			h('tbody', null, s.rows.map((r) => h('tr', { key: r.nbb || r.team, className: cx(r.us && 'is-us') },
+				h('td', { className: 'is-num' }, r.pos), h('td', null, r.team), h('td', { className: 'is-num' }, r.played), h('td', { className: 'is-num' }, r.won), h('td', { className: 'is-num' }, r.lost),
+				h('td', { className: 'is-num' }, (r.for - r.against > 0 ? '+' : '') + (r.for - r.against)), h('td', { className: 'is-num' }, h('strong', null, r.points)))))));
+	}
+
+	/** The matches of one team (tab Wedstrijden in the team). */
+	function TeamMatches({ ctx, id }) {
+		const [s, , setS] = useLoad(() => api(ctx.base + '/wedstrijden/team/' + id), [id]);
+		const [tab, setTab] = useBackState('mt_tab_team_' + id, 'programma');
+		const [open, setOpen] = useBackState('mt_open_' + id, (() => { try { const v = +window.sessionStorage.getItem(MT_OPEN) || null; window.sessionStorage.removeItem(MT_OPEN); return v; } catch (e) { return null; } })());
+		if (s.error) return h(ErrorNote, { error: s.error });
+		if (!s.data) return h(Loading);
+		const d = s.data;
+		const cur = open && d.items.find((x) => x.id === open);
+		if (cur) return h(MatchSheet, { ctx, d, x: cur, onBack: () => setOpen(null), onSaved: (r) => setS(r) });
+		if (!d.status.linked || !d.team.nbb_team) {
+			return h(Card, { title: __('Wedstrijden', 'online-basketball-coach') }, h('p', { className: 'obc-muted', style: { margin: 0 } }, !d.status.linked
+				? __('Je vereniging is nog niet gekoppeld aan de NBB-database. Dat doe je onder Wedstrijden → Koppeling.', 'online-basketball-coach')
+				: __('Dit team is nog niet gekoppeld aan een team in de NBB-database. Dat doe je onder Wedstrijden → Koppeling.', 'online-basketball-coach')));
+		}
+		const coming = d.items.filter((x) => !x.played);
+		const done = d.items.filter((x) => x.played).reverse();
+		const stands = mtStarted(d.standings);
+		const tb = tab === 'stand' && !stands.length ? 'programma' : tab;
+		return h('div', { className: 'obc-stack' },
+			h('p', { className: 'obc-hint', style: { margin: 0 } }, __('Open een wedstrijd voor de wedstrijdkaart en het wedstrijdplan, en na afloop voor de nabespreking, het verslag, de video en bestanden zoals het scoreformulier.', 'online-basketball-coach')),
+			h(Tabs, { tabs: [['programma', __('Programma', 'online-basketball-coach')], ['uitslagen', __('Uitslagen', 'online-basketball-coach')]].concat(stands.length ? [['stand', __('Stand', 'online-basketball-coach')]] : []), value: tb, onChange: setTab }),
+			tb === 'programma' && h(MtBox, { title: __('Programma', 'online-basketball-coach'), aside: coming.length ? sprintf(__('%d wedstrijden', 'online-basketball-coach'), coming.length) : null }, h(MatchList, { items: coming, empty: __('Er staan geen wedstrijden meer gepland.', 'online-basketball-coach'), onOpen: (x) => setOpen(x.id) })),
+			tb === 'uitslagen' && h(MtBox, { title: __('Uitslagen', 'online-basketball-coach'), aside: done.length ? sprintf(__('%1$d gewonnen, %2$d verloren', 'online-basketball-coach'), done.filter((x) => x.result === 'won').length, done.filter((x) => x.result === 'lost').length) : null }, h(MatchList, { items: done, empty: __('Nog geen uitslagen.', 'online-basketball-coach'), onOpen: (x) => setOpen(x.id) })),
+			tb === 'stand' && stands.map((st) => h(MtBox, { key: st.comp, title: __('Stand', 'online-basketball-coach'), aside: st.name }, h(StandingTable, { s: st }))),
+			mtSynced(d.status));
+	}
+
+	const MT_OPEN = 'obc_mt_open';
+
+	/** The block a match falls in: the block running on that day, else the last one that began before it. */
+	function mtBlock(blocks, day) {
+		const list = (blocks || []).filter((b) => b.from);
+		return list.find((b) => b.from <= day && day <= b.to) || list.filter((b) => b.from <= day).pop() || null;
+	}
+
+	/** The parts of a match plan (rich text), in this order on the screen and on paper. */
+	const MT_PLAN = [
+		['opponent', __('Tegenstander', 'online-basketball-coach'), __('Wie zijn hun sterke spelers, hoe spelen ze aan en wat doen ze in de verdediging?', 'online-basketball-coach')],
+		['lineup', __('Basisopstelling', 'online-basketball-coach'), __('Wie beginnen er, wie wisselen en waar let je op bij de wissels?', 'online-basketball-coach')],
+		['offense', __('Aanval', 'online-basketball-coach'), __('Hoe spelen we aan: spacing, plays, wat zoeken we op?', 'online-basketball-coach')],
+		['defense', __('Verdediging', 'online-basketball-coach'), __('Man-to-man of zone, druk op de bal, help en uitboxen.', 'online-basketball-coach')],
+		['special', __('Speciale situaties', 'online-basketball-coach'), __('Innemen, laatste minuten, time-outs, man-meer-situatie, vrije worpen.', 'online-basketball-coach')]];
+
+	/** A rich text from the server, read-only. */
+	const MtRich = ({ html }) => h('div', { className: 'obc-wiki', dangerouslySetInnerHTML: { __html: exHtml(html) } });
+
+	/**
+	 * One match of the team, in two tabs. Voor de wedstrijd: the points of attention of the block on the day (match
+	 * card to print) and the match plan. Na afloop: the points of attention that showed (they count in the block
+	 * evaluation), the short look back, a report, a video link and files such as the score sheet; the report prints
+	 * as a pdf for the portfolio.
+	 */
+	function MatchSheet({ ctx, d, x, onBack, onSaved }) {
+		const plan = !!CFG.leerlijn;
+		const [sp] = useLoad(() => (plan ? api(ctx.base + '/season-plan/team' + qs({ team_id: x.team_id })).catch(() => null) : Promise.resolve(null)), [x.team_id]);
+		const rv = x.review || {};
+		const pl = rv.plan || {};
+		const [tab, setTab] = useBackState('mt_tab_' + x.id, x.played ? 'after' : 'before');
+		const [f, setF] = useState({ good: rv.good || '', learned: rv.learned || '', practise: rv.practise || '', report: rv.report || '', videos: (rv.videos || []).map((v) => Object.assign({}, v)), goals: Object.assign({}, rv.goals || {}) });
+		const [pf, setPf] = useState(Object.assign({}, ...MT_PLAN.map(([k]) => ({ [k]: pl[k] || '' }))));
+		const [busy, setBusy] = useState(false);
+		const [err, setErr] = useState(null);
+		const [done, setDone] = useState(null);
+		const [print, setPrint] = useState(null); // 'card' | 'plan' | 'report'
+		const [title, setTitle] = useState('');
+		const fileRef = useRef(null);
+		const day = String(x.starts_at).slice(0, 10);
+		const p = sp.data;
+		const b = p ? mtBlock(p.blocks, day) : null;
+		const goals = b ? (p.goals || []).filter((g) => g.block === b.no) : [];
+		const focus = mcFocus(goals);
+		const t = mtDay(x.starts_at);
+		const can = d.can_review;
+		const set = (k, v) => { setF((o) => Object.assign({}, o, { [k]: v })); setDone(null); };
+		const setVideo = (i, v) => set('videos', f.videos.map((x, j) => (j === i ? Object.assign({}, x, v) : x)));
+		const setP = (k, v) => { setPf((o) => Object.assign({}, o, { [k]: v })); setDone(null); };
+		const run = (req, msg) => {
+			setBusy(true); setErr(null); setDone(null);
+			return req.then((r) => { setBusy(false); setDone(msg ? msg(r) : __('Opgeslagen.', 'online-basketball-coach')); onSaved(r); return r; }, (e) => { setBusy(false); setErr(e); throw e; });
+		};
+		const savePlan = () => run(api(ctx.base + '/wedstrijden/' + x.id + '/plan', { method: 'PUT', data: pf })).catch(() => null);
+		const saveAfter = () => run(api(ctx.base + '/wedstrijden/' + x.id + '/nabespreking', { method: 'PUT', data: Object.assign({}, f, { block: b ? b.no : 0 }) }),
+			(r) => (r.counted && r.counted.length ? (r.counted.length === 1 ? __('Opgeslagen. Het aandachtspunt telt mee in de blokevaluatie.', 'online-basketball-coach') : sprintf(__('Opgeslagen. %d aandachtspunten tellen mee in de blokevaluatie.', 'online-basketball-coach'), r.counted.length)) : __('Opgeslagen.', 'online-basketball-coach'))).catch(() => null);
+		const upload = () => {
+			const file = fileRef.current && fileRef.current.files[0];
+			if (!file) { setErr({ message: __('Kies een bestand.', 'online-basketball-coach') }); return; }
+			const fd = new FormData(); fd.append('file', file); if (title.trim()) fd.append('title', title.trim());
+			run(wp.apiFetch({ path: CFG.base + ctx.base + '/wedstrijden/' + x.id + '/bestanden', method: 'POST', body: fd }), () => __('Bestand toegevoegd.', 'online-basketball-coach'))
+				.then(() => { setTitle(''); if (fileRef.current) fileRef.current.value = ''; }, () => null);
+		};
+		const removeFile = (fl) => window.confirm(sprintf(__('"%s" verwijderen?', 'online-basketball-coach'), fl.title)) && run(api(ctx.base + '/wedstrijden/' + x.id + '/bestanden/' + fl.n, { method: 'DELETE' }), () => __('Bestand verwijderd.', 'online-basketball-coach')).catch(() => null);
+		const rich = (label, value, onChange, ph, small) => (can
+			? h(RichField, { label, value, onChange, placeholder: ph, full: !small })
+			: exPlain(value) && h('div', { className: 'obc-field' }, h('span', { className: 'obc-field__label' }, label), h(MtRich, { html: value })));
+		const status = h(ErrorNote, { error: err, onClose: () => setErr(null) });
+		const saveRow = (onSave) => can && h('div', { className: 'obc-inline' }, h(Btn, { kind: 'primary', disabled: busy, onClick: onSave }, busy ? __('Bezig…', 'online-basketball-coach') : __('Opslaan', 'online-basketball-coach')), done && h('span', { className: 'obc-small', role: 'status' }, done));
+		const files = rv.files || [];
+		const before = h(Fragment, null,
+			h(Card, { title: __('Wedstrijdkaart', 'online-basketball-coach'), aside: b && h('span', { className: 'obc-muted obc-small' }, sprintf(__('Blok %d', 'online-basketball-coach'), b.no) + (b.theme ? ' · ' + b.theme : '')) },
+				!plan ? h('p', { className: 'obc-muted', style: { margin: 0 } }, __('Zonder seizoensplanning zijn er geen aandachtspunten per blok.', 'online-basketball-coach'))
+					: sp.loading ? h(Loading)
+					: !focus.length ? h('p', { className: 'obc-muted', style: { margin: 0 } }, __('Voor het blok van deze wedstrijd staan nog geen leerdoelen in de seizoensplanning.', 'online-basketball-coach'))
+					: h(Fragment, null,
+						h('p', { className: 'obc-hint', style: { marginTop: 0 } }, __('Onze aandachtspunten in deze wedstrijd: de leerdoelen van het blok.', 'online-basketball-coach')),
+						h('ul', { className: 'obc-mtx__focus' }, focus.map((g) => h('li', { key: g.goal }, h('strong', null, g.name), g.role && ' ', g.role && h(SpRole, { role: g.role }), g.look && h('div', { className: 'obc-muted obc-small' }, g.look)))),
+						h(Btn, { onClick: () => setPrint('card') }, __('Wedstrijdkaart afdrukken', 'online-basketball-coach')))),
+			h(Card, { title: __('Wedstrijdplan', 'online-basketball-coach'), aside: rv.planned && h(Btn, { size: 'sm', onClick: () => setPrint('plan') }, __('Plan (PDF)', 'online-basketball-coach')) },
+				status,
+				can && h('p', { className: 'obc-hint', style: { marginTop: 0 } }, __('Je plan voor deze wedstrijd. Vul in wat je nodig hebt; lege onderdelen komen niet op papier.', 'online-basketball-coach')),
+				MT_PLAN.map(([k, label, ph]) => h(Fragment, { key: k }, rich(label, pf[k], (v) => setP(k, v), ph))),
+				!can && !rv.planned && h('p', { className: 'obc-muted', style: { margin: 0 } }, __('Er is nog geen wedstrijdplan.', 'online-basketball-coach')),
+				saveRow(savePlan)));
+		const after = !x.played ? h(Card, { title: __('Na afloop', 'online-basketball-coach') }, h('p', { className: 'obc-muted', style: { margin: 0 } }, __('Na de wedstrijd vul je hier de nabespreking en het verslag in, met een videolink en bestanden zoals het scoreformulier.', 'online-basketball-coach')))
+			: h(Fragment, null,
+				h(Card, { title: __('Nabespreking', 'online-basketball-coach'), aside: rv.done && h(Btn, { size: 'sm', onClick: () => setPrint('report') }, __('Verslag (PDF)', 'online-basketball-coach')) },
+					status,
+					focus.length > 0 && h('fieldset', { className: 'obc-mtx__seen' },
+						h('legend', null, __('Zag je de aandachtspunten terug in de wedstrijd?', 'online-basketball-coach')),
+						focus.map((g) => h('label', { key: g.goal, className: 'obc-check' }, h('input', { type: 'checkbox', checked: !!f.goals[g.goal], disabled: !can, onChange: (e) => set('goals', Object.assign({}, f.goals, { [g.goal]: e.target.checked })) }), ' ', g.name)),
+						h('p', { className: 'obc-muted obc-small', style: { margin: '4px 0 0' } }, __('Wat je aanvinkt, telt in de blokevaluatie als "gezien in een wedstrijd".', 'online-basketball-coach'))),
+					rich(__('Wat ging goed?', 'online-basketball-coach'), f.good, (v) => set('good', v), __('Bijvoorbeeld: we bleven tussen man en basket.', 'online-basketball-coach'), true),
+					rich(__('Wat hebben we geleerd?', 'online-basketball-coach'), f.learned, (v) => set('learned', v), '', true),
+					rich(__('Wat oefenen we volgende week?', 'online-basketball-coach'), f.practise, (v) => set('practise', v), '', true),
+					rich(__('Verslag', 'online-basketball-coach'), f.report, (v) => set('report', v), __('Het verloop van de wedstrijd, per kwart of in een paar alinea\'s.', 'online-basketball-coach')),
+					can ? h('div', { className: 'obc-field' }, h('span', { className: 'obc-field__label' }, __('Video\u2019s', 'online-basketball-coach')),
+						f.videos.map((v, i) => h('div', { key: i, className: 'obc-mtx__video' },
+							h('input', { className: 'obc-input', value: v.title || '', maxLength: 120, placeholder: __('Titel, bijv. Eerste helft', 'online-basketball-coach'), 'aria-label': __('Titel', 'online-basketball-coach'), onChange: (e) => setVideo(i, { title: e.target.value }) }),
+							h('input', { className: 'obc-input', type: 'url', value: v.url || '', maxLength: 500, placeholder: 'https://', 'aria-label': __('Link', 'online-basketball-coach'), onChange: (e) => setVideo(i, { url: e.target.value }) }),
+							/^https?:\/\/\S+$/i.test(v.url || '') && h('a', { href: v.url, target: '_blank', rel: 'noopener noreferrer', className: 'obc-small' }, __('Openen', 'online-basketball-coach') + ' ↗'),
+							h('button', { type: 'button', className: 'obc-iconbtn', onClick: () => set('videos', f.videos.filter((_, j) => j !== i)), 'aria-label': __('Video verwijderen', 'online-basketball-coach') }, '×'))),
+						h('div', null, h(Btn, { size: 'sm', onClick: () => set('videos', f.videos.concat([{ url: '', title: '' }])) }, '+ ' + __('Video toevoegen', 'online-basketball-coach'))))
+						: (rv.videos || []).length > 0 && h('div', { className: 'obc-field' }, h('span', { className: 'obc-field__label' }, __('Video\u2019s', 'online-basketball-coach')),
+							h('ul', { className: 'obc-mtx__vlist' }, rv.videos.map((v, i) => h('li', { key: i }, h('a', { href: v.url, target: '_blank', rel: 'noopener noreferrer' }, v.title || v.url, ' ↗'))))),
+					saveRow(saveAfter),
+					rv.by && h('p', { className: 'obc-muted obc-small', style: { margin: 0 } }, sprintf(__('Laatst ingevuld door %1$s, %2$s.', 'online-basketball-coach'), rv.by, fmtDateTime(rv.at)))),
+				h(Card, { title: __('Bestanden', 'online-basketball-coach'), aside: files.length ? (files.length === 1 ? __('1 bestand', 'online-basketball-coach') : sprintf(__('%d bestanden', 'online-basketball-coach'), files.length)) : null },
+					files.length ? h('ul', { className: 'obc-list obc-list--dense' }, files.map((fl) => h('li', { key: fl.n, className: 'obc-list__row' },
+						h('span', { className: 'obc-attach' },
+							h('a', { href: fl.url + '&inline=1', target: '_blank', rel: 'noopener noreferrer' }, fl.title),
+							h('span', { className: 'obc-muted obc-small' }, ' · ' + [fl.filename.split('.').pop().toUpperCase(), fl.size && fmtSize(fl.size), fl.by].filter(Boolean).join(' · '))),
+						can && h('button', { type: 'button', className: 'obc-iconbtn', disabled: busy, onClick: () => removeFile(fl), 'aria-label': sprintf(__('%s verwijderen', 'online-basketball-coach'), fl.title) }, '×'))))
+						: h('p', { className: 'obc-muted', style: { margin: 0 } }, __('Nog geen bestanden.', 'online-basketball-coach')),
+					can && h('div', { className: 'obc-mtx__upload' },
+						h('input', { className: 'obc-input', type: 'file', ref: fileRef, accept: '.pdf,.doc,.docx,.xls,.xlsx,.odt,.ods,.txt,.csv,.png,.jpg,.jpeg,.webp', 'aria-label': __('Bestand', 'online-basketball-coach') }),
+						h('input', { className: 'obc-input', value: title, maxLength: 160, placeholder: __('Titel, bijv. Scoreformulier', 'online-basketball-coach'), onChange: (e) => setTitle(e.target.value), 'aria-label': __('Titel', 'online-basketball-coach') }),
+						h(Btn, { kind: 'primary', disabled: busy, onClick: upload }, __('Uploaden', 'online-basketball-coach'))),
+					can && h('p', { className: 'obc-muted obc-small', style: { margin: 0 } }, __('Bijvoorbeeld het scoreformulier of de statistieken: pdf, Office of een foto, maximaal 10 MB.', 'online-basketball-coach'))));
+		return h('div', { className: 'obc-stack' },
+			h('button', { type: 'button', className: 'obc-linkbtn', onClick: onBack, style: { alignSelf: 'flex-start' } }, '← ' + __('Alle wedstrijden', 'online-basketball-coach')),
+			h('div', { className: 'obc-mtx__head' },
+				h('div', null,
+					h('div', { className: 'obc-mtx__kick' }, [t.date + ' ' + t.time, mtSide(x)].join(' · ')),
+					h('h2', { className: 'obc-mtx__title' }, x.home + ' – ' + x.away),
+					x.location && h('div', { className: 'obc-muted obc-small' }, [x.location, x.city, x.field].filter(Boolean).join(' · ')),
+					x.comp_name && h('div', { className: 'obc-muted obc-small' }, x.comp_name)),
+				x.played && h('div', { className: cx('obc-mtx__score', 'is-' + x.result) }, x.score_home + ' – ' + x.score_away)),
+			h(Tabs, { tabs: [['before', __('Voor de wedstrijd', 'online-basketball-coach')], ['after', __('Na afloop', 'online-basketball-coach')]], value: tab, onChange: (k) => { setTab(k); setDone(null); setErr(null); } }),
+			tab === 'before' ? before : after,
+			print === 'card' && b && h(MatchCardPrint, { club: ctx.club, who: d.team.name, season: p.season && p.season.name, block: b, goals, moments: (p.moments || {})[b.no], match: x, onClose: () => setPrint(null) }),
+			(print === 'plan' || print === 'report') && h(MatchReportPrint, { ctx, team: d.team.name, x, rv, focus, block: b, kind: print, onClose: () => setPrint(null) }));
+	}
+
+	/** Match plan or match report on A4 (print or save as pdf, for the coach's portfolio). */
+	function MatchReportPrint({ ctx, team, x, rv, focus, block, kind, onClose }) {
+		useEffect(() => {
+			const key = (e) => { if (e.key === 'Escape') onClose(); };
+			document.addEventListener('keydown', key);
+			return () => { document.removeEventListener('keydown', key); document.body.classList.remove('obc-print-ex'); };
+		}, []);
+		const report = kind === 'report';
+		const name = report ? __('Wedstrijdverslag', 'online-basketball-coach') : __('Wedstrijdplan', 'online-basketball-coach');
+		const t = mtDay(x.starts_at);
+		const doPrint = () => printPage({ club: ctx.club, title: [name, team, x.home + ' – ' + x.away, String(x.starts_at).slice(0, 10)].join(' ') });
+		const row = (title, html) => exPlain(html) ? h('section', { key: title, className: 'obc-exprint__row' }, h('h2', null, title), h(MtRich, { html })) : null;
+		const pl = rv.plan || {};
+		const seen = focus.filter((g) => (rv.goals || {})[g.goal]);
+		const imgs = report ? (rv.files || []).filter((fl) => /\.(png|jpe?g|webp|gif)$/i.test(fl.filename)) : [];
+		return h('div', { className: 'obc-exprint' },
+			h('div', { className: 'obc-exprint__bar' },
+				h('strong', { style: { flex: 1 } }, sprintf(__('Afdrukvoorbeeld: %s', 'online-basketball-coach'), name.toLowerCase())),
+				h(Btn, { onClick: onClose }, __('Sluiten', 'online-basketball-coach')),
+				h(Btn, { kind: 'primary', onClick: doPrint }, __('Afdrukken of PDF opslaan', 'online-basketball-coach'))),
+			h('article', { className: 'obc-exprint__sheet' },
+				h('header', { className: 'obc-exprint__head' },
+					h('div', { className: 'obc-exprint__club' },
+						printLogo(ctx.club),
+						h('div', null, h('strong', null, ctx.club.name), h('span', null, [name, team, x.comp_name].filter(Boolean).join(' · ')))),
+					h('h1', null, x.home + ' – ' + x.away, report && x.played && h('span', { className: cx('obc-mtx__pscore', 'is-' + x.result) }, x.score_home + ' – ' + x.score_away)),
+					h('p', { className: 'obc-muted', style: { margin: 0 } }, [t.date + ' ' + t.time, mtSide(x), [x.location, x.city].filter(Boolean).join(', '), block && sprintf(__('Blok %d', 'online-basketball-coach'), block.no) + (block.theme ? ': ' + block.theme : '')].filter(Boolean).join(' · '))),
+				focus.length > 0 && h('section', { className: 'obc-exprint__row' },
+					h('h2', null, __('Aandachtspunten', 'online-basketball-coach')),
+					h('ul', { className: 'obc-mtx__plist' }, focus.map((g) => h('li', { key: g.goal }, report ? (seen.indexOf(g) >= 0 ? '✓ ' : '– ') : '', h('strong', null, g.name), g.look ? ' – ' + g.look : '')))),
+				report && h(Fragment, null,
+					row(__('Wat ging goed?', 'online-basketball-coach'), rv.good),
+					row(__('Wat hebben we geleerd?', 'online-basketball-coach'), rv.learned),
+					row(__('Wat oefenen we volgende week?', 'online-basketball-coach'), rv.practise),
+					row(__('Verslag', 'online-basketball-coach'), rv.report),
+					(rv.videos || []).length > 0 && h('section', { className: 'obc-exprint__row' }, h('h2', null, rv.videos.length === 1 ? __('Video', 'online-basketball-coach') : __('Video\u2019s', 'online-basketball-coach')), h('ul', { className: 'obc-mtx__plist', style: { wordBreak: 'break-all' } }, rv.videos.map((v, i) => h('li', { key: i }, v.title ? h('strong', null, v.title + ': ') : null, v.url)))),
+					(rv.files || []).length > 0 && h('section', { className: 'obc-exprint__row' }, h('h2', null, __('Bestanden', 'online-basketball-coach')), h('p', { style: { margin: 0 } }, rv.files.map((fl) => fl.title).join(', '))),
+					rv.planned && h('h2', { className: 'obc-mtx__psub' }, __('Het wedstrijdplan', 'online-basketball-coach'))),
+				MT_PLAN.map(([k, label]) => row(label, pl[k])),
+				imgs.map((fl) => h('figure', { key: fl.n, className: 'obc-mtx__pimg' }, h('img', { src: fl.url + '&inline=1', alt: fl.title }), h('figcaption', null, fl.title))),
+				h('footer', { className: 'obc-muted obc-small', style: { marginTop: 'auto' } }, rv.by ? sprintf(__('Ingevuld door %1$s, %2$s.', 'online-basketball-coach'), rv.by, fmtDateTime(rv.at)) : '')));
+	}
+
+	/** "Wedstrijden deze week" on the coach's week plan: the matches of his team in that week, else the next one. */
+	function CoachMatches({ ctx, team, name, week }) {
+		const [s] = useLoad(() => api(ctx.base + '/wedstrijden/team/' + team), [team]);
+		const d = s.data;
+		if (!d || !d.team.nbb_team) return null;
+		const end = spAdd(week, 7);
+		const list = d.items.filter((x) => String(x.starts_at).slice(0, 10) >= week && String(x.starts_at).slice(0, 10) < end);
+		const next = !list.length && d.next;
+		return h('section', { className: 'obc-wp__trains obc-wp__trains--coach' },
+			h('div', { className: 'obc-wp__trhead obc-wp__cardhead obc-wp__cardhead--coach' },
+				h('strong', { className: 'obc-wp__stage' }, __('Wedstrijden deze week', 'online-basketball-coach')),
+				h('span', { className: 'obc-muted obc-small' }, name)),
+			list.length ? h(MatchList, { items: list, onOpen: mtOpen, empty: '' })
+				: h(Fragment, null,
+					h('p', { className: 'obc-muted obc-small', style: { marginTop: 0, marginBottom: 0 } }, __('Deze week geen wedstrijd.', 'online-basketball-coach') + (next ? ' ' + __('De volgende:', 'online-basketball-coach') : '')),
+					next && h(MatchList, { items: [next], onOpen: mtOpen, empty: '' })),
+			h('a', { href: '#/wedstrijden/' + team, className: 'obc-small' }, __('Alle wedstrijden en de stand', 'online-basketball-coach') + ' ›'));
+	}
+
+	/** Linking the club and its teams to the NBB database (TC). */
+	function NbbLink({ ctx, s, setS }) {
+		const [q, setQ] = useState('');
+		const [err, setErr] = useState(null);
+		const [busy, setBusy] = useState(false);
+		const [change, setChange] = useState(false);
+		const [links, setLinks] = useState({});
+		const [found] = useLoad(() => (s.can_edit && (!s.linked || change) ? api(ctx.base + '/nbb/verenigingen' + qs({ q })) : Promise.resolve(null)), [q, s.linked, change]);
+		const run = (p) => { setBusy(true); setErr(null); return p.then((r) => { setS(r); setBusy(false); setChange(false); setLinks({}); }, (e) => { setErr(e); setBusy(false); }); };
+		const pick = (c) => run(api(ctx.base + '/nbb', { method: 'PUT', data: { nbb_club: c.id } }));
+		const unlink = () => window.confirm(__('De koppeling met de NBB-database verwijderen? De opgehaalde wedstrijden en standen verdwijnen uit de app.', 'online-basketball-coach')) && run(api(ctx.base + '/nbb', { method: 'PUT', data: { nbb_club: 0 } }));
+		const saveTeams = () => run(api(ctx.base + '/nbb/teams', { method: 'PUT', data: { links } }));
+		const refresh = () => run(api(ctx.base + '/nbb/bijwerken', { method: 'POST' }));
+		const list = (found.data && found.data.items) || [];
+		const chooser = s.can_edit && (!s.linked || change) && h(Card, { title: s.linked ? __('Andere vereniging kiezen', 'online-basketball-coach') : __('Vereniging in de NBB-database', 'online-basketball-coach') },
+			!s.linked && h('p', { className: 'obc-hint', style: { marginTop: 0 } }, s.federation_ref
+				? sprintf(__('Met het bondsnummer %s is er geen vereniging gevonden. Zoek je vereniging op naam of plaats.', 'online-basketball-coach'), s.federation_ref)
+				: __('Zoek je vereniging op naam of plaats. Daarna haalt de app het programma, de uitslagen en de standen op.', 'online-basketball-coach')),
+			h('input', { className: 'obc-input', type: 'search', value: q, onChange: (e) => setQ(e.target.value), placeholder: __('Naam of plaats', 'online-basketball-coach'), 'aria-label': __('Zoek vereniging', 'online-basketball-coach') }),
+			found.data && found.data.reachable === false && h(Alert, { tone: 'warn' }, __('De NBB-database is nu niet bereikbaar. Probeer het later opnieuw.', 'online-basketball-coach')),
+			list.length > 0 && h('ul', { className: 'obc-list obc-gap' }, list.map((c) => h('li', { key: c.id, className: 'obc-list__row' },
+				h('span', { className: 'obc-inline' }, c.logo && h('img', { src: c.logo, alt: '', width: 28, height: 28, className: 'obc-mt__logo', onError: (e) => { e.target.style.display = 'none'; } }), h('span', null, h('strong', null, c.name), h('span', { className: 'obc-muted obc-small' }, ' · ' + c.city))),
+				h(Btn, { size: 'sm', kind: 'primary', disabled: busy, onClick: () => pick(c) }, __('Koppelen', 'online-basketball-coach'))))),
+			q && found.data && !list.length && h('p', { className: 'obc-muted' }, __('Geen vereniging gevonden.', 'online-basketball-coach')),
+			change && h('div', { className: 'obc-gap' }, h(Btn, { onClick: () => setChange(false) }, __('Annuleren', 'online-basketball-coach'))));
+		const value = (t) => (t.id in links ? links[t.id] : t.nbb_team || '');
+		const dirty = Object.keys(links).length > 0;
+		return h('div', { className: 'obc-stack' },
+			h(ErrorNote, { error: err, onClose: () => setErr(null) }),
+			s.linked && h(Card, { title: __('Gekoppeld aan de NBB-database', 'online-basketball-coach') },
+				h('div', { className: 'obc-list__row' },
+					h('span', { className: 'obc-inline' }, s.club.logo && h('img', { src: s.club.logo, alt: '', width: 36, height: 36, className: 'obc-mt__logo', onError: (e) => { e.target.style.display = 'none'; } }), h('span', null, h('strong', null, s.club.name), h('span', { className: 'obc-muted obc-small' }, ' · ' + s.club.city + (s.season ? ' · ' + sprintf(__('seizoen %s', 'online-basketball-coach'), s.season) : '')))),
+					s.can_edit && h('span', { className: 'obc-inline' }, h(Btn, { size: 'sm', disabled: busy, onClick: refresh }, busy ? __('Bezig…', 'online-basketball-coach') : __('Nu bijwerken', 'online-basketball-coach')), h(Btn, { size: 'sm', onClick: () => setChange(true) }, __('Andere vereniging', 'online-basketball-coach')), h(Btn, { size: 'sm', kind: 'danger', onClick: unlink }, __('Ontkoppelen', 'online-basketball-coach')))),
+				h('p', { className: 'obc-muted obc-small', style: { margin: '8px 0 0' } }, s.synced_at ? sprintf(__('Laatst bijgewerkt: %s. De app werkt dit elke drie uur bij.', 'online-basketball-coach'), fmtDateTime(s.synced_at)) : __('Nog niet bijgewerkt.', 'online-basketball-coach'), s.partial ? ' ' + __('Nog niet alles is opgehaald; de rest volgt over een paar minuten.', 'online-basketball-coach') : ''),
+				s.error && h(Alert, { tone: 'warn' }, s.error)),
+			chooser,
+			s.linked && h(Card, { title: __('Teams koppelen', 'online-basketball-coach'), pad: false },
+				h('p', { className: 'obc-hint obc-card__body', style: { margin: 0 } }, __('Bij elk team staat het team in de NBB-database waarvan het de wedstrijden krijgt. De app koppelt vanzelf op naam; klopt het niet, kies dan het juiste team.', 'online-basketball-coach')),
+				h(Table, {
+					rowKey: (t) => t.id, rows: s.teams, empty: __('Er zijn nog geen teams in dit seizoen.', 'online-basketball-coach'),
+					columns: [
+						{ key: 'name', label: __('Team', 'online-basketball-coach'), sort: (t) => t.name, render: (t) => h('a', { href: '#/wedstrijden/' + t.id }, t.name) },
+						{ key: 'nbb', label: __('Team in de NBB-database', 'online-basketball-coach'), render: (t) => (s.can_edit
+							? h('div', { className: 'obc-mt__pick' },
+								h('select', { className: 'obc-input obc-input--sm', value: value(t), onChange: (e) => setLinks(Object.assign({}, links, { [t.id]: +e.target.value || 0 })), 'aria-label': sprintf(__('NBB-team voor %s', 'online-basketball-coach'), t.name) },
+									h('option', { value: '' }, __('Niet gekoppeld', 'online-basketball-coach')),
+									s.nbb_teams.map((n) => h('option', { key: n.id, value: n.id }, n.name))),
+								!t.nbb_team && t.suggest && !(t.id in links) && h('button', { type: 'button', className: 'obc-linkbtn obc-small', onClick: () => setLinks(Object.assign({}, links, { [t.id]: t.suggest })) }, sprintf(__('Voorstel: %s', 'online-basketball-coach'), (s.nbb_teams.find((n) => n.id === t.suggest) || {}).name)))
+							: t.nbb_name || '—') },
+					],
+				}),
+				s.can_edit && h('div', { className: 'obc-card__body obc-inline' }, h(Btn, { kind: 'primary', disabled: !dirty || busy, onClick: saveTeams }, __('Koppelingen opslaan', 'online-basketball-coach')), dirty && h(Btn, { onClick: () => setLinks({}) }, __('Annuleren', 'online-basketball-coach')))));
+	}
+
+
+	/** Screen Wedstrijden: coming matches, results and standings of the club; for the TC also the link with the NBB. */
+	function Matches({ ctx }) {
+				const [tab, setTab] = useBackState('mt_tab', 'komend');
+		const [team, setTeam] = useBackState('mt_team', '');
+		const [st, , setSt] = useLoad(() => api(ctx.base + '/nbb'), [ctx.clubId]);
+		const [list] = useLoad(() => (tab === 'komend' || tab === 'uitslagen' ? api(ctx.base + '/wedstrijden' + qs({ view: tab, team, dagen: 21 })) : Promise.resolve(null)), [tab, team]);
+		const [stand] = useLoad(() => (tab === 'standen' ? api(ctx.base + '/wedstrijden/standen') : Promise.resolve(null)), [tab]);
+		if (st.error) return h(ErrorNote, { error: st.error });
+		if (!st.data) return h(Loading);
+		const s = st.data;
+		const tabs = [['komend', __('Komende wedstrijden', 'online-basketball-coach')], ['uitslagen', __('Uitslagen', 'online-basketball-coach')], ['standen', __('Standen', 'online-basketball-coach')], s.can_edit && ['koppeling', __('Koppeling', 'online-basketball-coach')]].filter(Boolean);
+		const cur = !s.linked && s.can_edit ? 'koppeling' : tab === 'overzicht' ? 'komend' : tab;
+		const linkedTeams = s.teams.filter((t) => t.nbb_team);
+		const teamPick = (cur === 'komend' || cur === 'uitslagen') && linkedTeams.length > 0 && h('select', { className: 'obc-input', value: team, onChange: (e) => setTeam(e.target.value), 'aria-label': __('Team', 'online-basketball-coach') },
+			h('option', { value: '' }, __('Alle teams', 'online-basketball-coach')), linkedTeams.map((t) => h('option', { key: t.id, value: t.id }, t.name)));
+		const byDay = (items) => {
+			const out = [];
+			items.forEach((x) => { const k = String(x.starts_at || '').slice(0, 10); const g = out.length && out[out.length - 1].k === k ? out[out.length - 1] : (out.push({ k, items: [] }), out[out.length - 1]); g.items.push(x); });
+			return out;
+		};
+		const shown = (items) => items;
+		const days = (items, empty) => (shown(items).length ? byDay(shown(items)).map((g) => h(MtBox, { key: g.k, title: g.k ? phpDate('l j F', dateParts(g.k)) : '—', aside: sprintf(g.items.length === 1 ? __('%d wedstrijd', 'online-basketball-coach') : __('%d wedstrijden', 'online-basketball-coach'), g.items.length) }, h(MatchList, { items: g.items, showTeam: true, empty: '', onOpen: (x) => x.team_id && mtOpen(x) }))) : h(Card, null, h('p', { className: 'obc-muted', style: { margin: 0 } }, empty)));
+		return h(Page, { eyebrow: s.linked ? s.club.name : __('NBB-database', 'online-basketball-coach'), title: __('Wedstrijden', 'online-basketball-coach') },
+			h('div', { className: 'obc-tabs', role: 'tablist' }, tabs.map(([k, l]) => h('button', { key: k, type: 'button', role: 'tab', 'aria-selected': cur === k, className: cx('obc-tab', cur === k && 'is-active'), onClick: () => setTab(k) }, l))),
+			!s.linked && !s.can_edit && h(Card, null, h('p', { className: 'obc-muted', style: { margin: 0 } }, __('Je vereniging is nog niet gekoppeld aan de NBB-database.', 'online-basketball-coach'))),
+			teamPick && h('div', { className: 'obc-toolbar' }, h('div', { className: 'obc-filters' }, teamPick)),
+			s.linked && cur === 'komend' && (list.data ? days(list.data.items, __('In de komende drie weken staan er geen wedstrijden.', 'online-basketball-coach')) : h(Loading)),
+			s.linked && cur === 'uitslagen' && (list.data ? days(list.data.items, __('In de afgelopen drie weken zijn er geen uitslagen.', 'online-basketball-coach')) : h(Loading)),
+			s.linked && cur === 'standen' && (stand.data ? (mtStarted(stand.data.items).length ? mtStarted(stand.data.items).map((x) => h(MtBox, { key: x.team_id + '-' + x.comp, title: x.team, aside: x.name }, h(StandingTable, { s: x }))) : h(Card, null, h('p', { className: 'obc-muted', style: { margin: 0 } }, __('Nog geen standen. Koppel de teams onder Koppeling.', 'online-basketball-coach')))) : h(Loading)),
+			cur === 'koppeling' && h(NbbLink, { ctx, s, setS: (r) => setSt(r) }),
+			s.linked && cur !== 'koppeling' && mtSynced({ synced_at: s.synced_at, error: s.error }));
+	}
+
+	/** The matches of one team (programme, results, standing), with the plan and the look back per match. */
+	function TeamMatchPage({ ctx, id }) {
+		const [t] = useLoad(() => api(ctx.base + '/wedstrijden/team/' + id), [id]);
+		return h(Page, { eyebrow: h('a', { href: '#/wedstrijden' }, '← ' + __('Wedstrijden', 'online-basketball-coach')), title: t.data ? t.data.team.name : __('Wedstrijden', 'online-basketball-coach') },
+			h(TeamMatches, { ctx, id }));
+	}
+
 	const docReq = (ctx, path, method, data) => (typeof FormData !== 'undefined' && data instanceof FormData ? wp.apiFetch({ path: CFG.base + ctx.base + path, method, body: data }) : api(ctx.base + path, { method, data }));
 	function Tabs({ tabs, value, onChange }) {
 		return h('div', { className: 'obc-tabs', role: 'tablist' }, tabs.map(([k, label]) => h('button', { key: k, type: 'button', role: 'tab', 'aria-selected': value === k, className: cx('obc-tab', value === k && 'is-active'), onClick: () => onChange(k) }, label)));
@@ -2068,6 +2440,9 @@
 			!coach && h('p', { className: 'obc-hint', style: { margin: 0 } }, __('Per trainingsdag een training die klaarstaat: een warming-up met een tikspel of bewegingsspel, een spelvorm, oefenen op het leerdoel van die dag in de fase van deze week, weer een spelvorm met het spelprincipe en een korte terugblik met de coachvraag. Neem hem over en pas hem aan zoals je wilt.', 'online-basketball-coach')),
 			coach ? h(SpWeekTrainList, { key: tm.id + '-' + w.monday, ctx, team: tm.id, week: w.monday, age: d.age, onGoal: toGoal })
 				: h(SpWeekTrainings, { key: tm.id + '-' + w.monday, ctx, team: tm.id, week: w.monday, mine: tm.mine }));
+		// The coach's matches in the week shown (his own team, also without the module Voorbeeldtraining).
+		const mtTeam = coach ? (tm && tm.mine ? tm : (d.teams || []).find((x) => x.mine)) : null;
+		const matches = mtTeam && (hol || w) && h(CoachMatches, { key: 'cm' + mtTeam.id + (hol || w.monday), ctx, team: mtTeam.id, name: mtTeam.name, week: hol || w.monday });
 		// A holiday week: shown as it is, with the next training week.
 		const holCard = hol && h('div', { className: 'obc-wp__card obc-wp__hol' },
 			h('div', { className: cx('obc-wp__cardhead', coach ? 'obc-wp__cardhead--coach' : 'obc-wp__wk--X') },
@@ -2079,7 +2454,7 @@
 			})())));
 		return h('div', { className: 'obc-stack' }, bar, intro,
 			h(Card, { title: sprintf(__('Blok %d', 'online-basketball-coach'), b.no) + (b.theme ? ' · ' + b.theme : ''), aside: blockSeg },
-				hol ? h('div', { className: 'obc-stack' }, strip, holCard) : h('div', { className: 'obc-stack' }, strip, legend, card, !edit && (trains || noTeam || modOff),
+				hol ? h('div', { className: 'obc-stack' }, strip, holCard, matches) : h('div', { className: 'obc-stack' }, strip, legend, card, !edit && (trains || noTeam || modOff), !edit && matches,
 					d.can_edit && h('p', { className: 'obc-hint', style: { margin: 0 } }, __('Hoeveel weken elke fase krijgt, stel je per blok in onder Planning per leeftijd → Instellingen.', 'online-basketball-coach')))), printView);
 	}
 	/** Changes one week of the week plan (not offered in OBC yet): goals (order, main goal, move, add), game principle and a note. */
@@ -2911,7 +3286,7 @@
 		return wp.element.createPortal ? wp.element.createPortal(h('div', { className: 'obc-app obc-rb-portal' }, view), document.body) : view;
 	}
 
-	function MatchCardPrint({ club, who, season, block, goals, moments, onClose }) {
+	function MatchCardPrint({ club, who, season, block, goals, moments, match, onClose }) {
 		useEffect(() => {
 			const key = (e) => { if (e.key === 'Escape') onClose(); };
 			document.addEventListener('keydown', key);
@@ -2934,7 +3309,9 @@
 					h('span', { className: 'obc-mc__club' }, printLogo(club), club && club.name),
 					h('span', { className: 'obc-mc__kick' }, [who, season, block && sprintf(__('Blok %d', 'online-basketball-coach'), block.no), block && block.theme].filter(Boolean).join(' · '))),
 				h('h1', { className: 'obc-mc__title' }, __('Wedstrijdkaart voor de coach', 'online-basketball-coach')),
-				h('div', { className: 'obc-mc__meta' }, h('span', null, __('Wedstrijd:', 'online-basketball-coach')), h('span', { className: 'obc-mc__fill' }), h('span', null, __('Datum:', 'online-basketball-coach')), h('span', { className: 'obc-mc__fill obc-mc__fill--sm' })),
+				match
+					? h('div', { className: 'obc-mc__meta obc-mc__meta--match' }, h('span', null, __('Wedstrijd:', 'online-basketball-coach')), h('strong', null, match.home + ' – ' + match.away), h('span', null, __('Datum:', 'online-basketball-coach')), h('strong', null, mtDay(match.starts_at).date + ' ' + mtDay(match.starts_at).time + (match.location ? ' · ' + [match.location, match.city].filter(Boolean).join(', ') : '')))
+					: h('div', { className: 'obc-mc__meta' }, h('span', null, __('Wedstrijd:', 'online-basketball-coach')), h('span', { className: 'obc-mc__fill' }), h('span', null, __('Datum:', 'online-basketball-coach')), h('span', { className: 'obc-mc__fill obc-mc__fill--sm' })),
 				h('section', { className: 'obc-mc__focus' },
 					h('h2', null, __('Onze aandachtspunten vandaag', 'online-basketball-coach')),
 					h('ul', null,
@@ -8108,6 +8485,7 @@
 				['videos', __('Video’s', 'online-basketball-coach'), true],
 				['trainingen', __('Trainingen', 'online-basketball-coach'), true],
 				['playbook', __('Playbooks', 'online-basketball-coach'), true],
+				['wedstrijden', __('Wedstrijden', 'online-basketball-coach'), true],
 				['wiki', __('Wiki', 'online-basketball-coach'), true],
 			]],
 			[__('Mijn omgeving', 'online-basketball-coach'), [
@@ -8987,6 +9365,7 @@
 		else if (name === 'playbook') screen = h(Playbook, { ctx });
 		else if (name === 'wiki') screen = h(Wiki, { ctx, id: route.id ? Number(route.id) : null });
 		else if (name === 'teams') screen = h(TeamsScreen, { ctx });
+		else if (name === 'wedstrijden') screen = route.id ? h(TeamMatchPage, { ctx, id: Number(route.id) }) : h(Matches, { ctx });
 		else if (name === 'beheer') screen = h(AdminScreen, { ctx });
 		else if (name === 'account') screen = h(Account, { ctx });
 		else if (name === 'abonnement') screen = h(SubscriptionPage, { ctx });

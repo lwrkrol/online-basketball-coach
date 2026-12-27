@@ -45,6 +45,10 @@
    "intro": "Your plays per team, drawn step by step. Share a playbook with your players through a link. With Export and Import you take plays (with their drills) to another team or another site.",
    "guide": "playbooks"
   },
+  "wedstrijden": {
+   "title": "Games",
+   "intro": "The schedule, results and standings of your teams, straight from the NBB database. First link your club and your teams under Link. Open a game for the game card and your game plan (opponent, starting line-up, offense, defense, special situations); after the game you fill in the review and the report, with videos and files such as the score sheet. You print the report and the plan as a pdf."
+  },
   "wiki": {
    "title": "Wiki",
    "intro": "Your own reference: rules, agreements, team rules. Pages link to each other and you download the whole wiki as a PDF.",

@@ -129,6 +129,16 @@ Maakt de commit, tag `v1.2.0`, en in `dist/` de zip en een patch. Versies in dez
   play (`PlaybookService::play_sig`/`play_token`, route `obc/v1/playbook/play/<id>-<sig>`, `share.plays`, knop Link van deze
   play in `PlayView` via `extra`). Niet overgenomen: Mijn team in een kort menu (OBC heeft geen kort coachmenu), tekst per
   leeftijd in Leerlijn beheren (alleen voor het runbook), licentiecheck. Geen migratie.
+  Ronde D (TC `v1.30.0`–`v1.32.1`, branch `claude/ronde-d-wedstrijden`, op ronde C, nog geen versienummer): menu-item
+  Wedstrijden uit de NBB-database (`Matches\NbbFeed`, `Matches\MatchService`, migratie v37: `obc_matches`, `obc_standings`,
+  `obc_match_reviews` met plan/verslag/`videos_json`/`files_json`, kolom `teams.nbb_team`). De coach koppelt zelf zijn
+  vereniging (`clubs.settings.nbb`, direct in de json: OBC heeft geen `forget_settings`) en teams onder Wedstrijden →
+  Koppeling; ophalen elke 3 uur (cron `obc_nbb_sync`, schema `obc_3h`). Lijsten tonen alleen wedstrijden van gekoppelde
+  eigen teams (`team_id IS NOT NULL` in `list()`). Per team `#/wedstrijden/<team-id>` (`TeamMatchPage` rond `TeamMatches`:
+  Programma/Uitslagen/Stand), wedstrijd openen = `MatchSheet` (wedstrijdkaart, wedstrijdplan, Na afloop met nabespreking die
+  `seen_match` in de blokevaluatie zet, verslag, video's, bestanden via `Infrastructure\AttachmentStore`), afdrukken
+  `MatchReportPrint`; Wedstrijden deze week op het Planbord (`CoachMatches`). Niet overgenomen: modules, TC-dashboard
+  `MatchOverview`, automatisch koppelen bij een nieuwe vereniging, back-up, filter Mijn teams.
 - Daarvoor: TC Portaal `v0.72.1` ↔ OBC `1.3.0`: Leerdoel,
   diagram afspelen (verdediging en aanval spelen mee), termen "maakt een drive", video's met meerdere vaardigheden
   (`skill_ids` + `skill_titles`, migratie v26), opmaak bij "Waar let je op", video vanaf een startmoment in de

@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Migrator {
 
-	public const VERSION = 36;
+	public const VERSION = 37;
 
 	public static function maybe_migrate(): void {
 		if ( (int) get_option( 'obc_db_version', 0 ) >= self::VERSION ) {
@@ -68,6 +68,7 @@ final class Migrator {
 			34 => [ self::class, 'v34_exercise_fields' ],
 			35 => [ self::class, 'v35_terms_ballhandler' ],
 			36 => [ self::class, 'v36_leerlijn_4_3' ],
+			37 => [ self::class, 'v37_matches' ],
 		];
 	}
 
@@ -244,6 +245,99 @@ final class Migrator {
 	 * from U14, coordination up to U20, the reviewed texts of the learning goals, the Als-dan rules as one sentence),
 	 * published on a site whose leerlijn has no concept.
 	 */
+	/**
+	 * v37: matches from the NBB database (TC Portaal 1.30–1.32): the workspace is linked to its NBB club
+	 * (clubs.settings.nbb), each team to an NBB team (teams.nbb_team); matches, standings, and per match the plan and the
+	 * look back of the coach (with report, videos and files).
+	 */
+	public static function v37_matches(): void {
+		global $wpdb;
+		$p = $wpdb->prefix . 'obc_';
+		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+		$cs = $wpdb->get_charset_collate();
+		dbDelta(
+			"CREATE TABLE {$p}matches (
+				id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+				club_id bigint(20) unsigned NOT NULL,
+				season_id bigint(20) unsigned DEFAULT NULL,
+				team_id bigint(20) unsigned DEFAULT NULL,
+				nbb_team bigint(20) unsigned NOT NULL DEFAULT 0,
+				nbb_match bigint(20) unsigned NOT NULL,
+				comp bigint(20) unsigned NOT NULL DEFAULT 0,
+				comp_name varchar(190) DEFAULT NULL,
+				kind varchar(20) DEFAULT NULL,
+				starts_at datetime DEFAULT NULL,
+				is_home tinyint(1) NOT NULL DEFAULT 0,
+				home_name varchar(120) DEFAULT NULL,
+				away_name varchar(120) DEFAULT NULL,
+				opponent varchar(120) DEFAULT NULL,
+				opponent_logo varchar(255) DEFAULT NULL,
+				location varchar(160) DEFAULT NULL,
+				city varchar(120) DEFAULT NULL,
+				field varchar(60) DEFAULT NULL,
+				score_home smallint(5) unsigned DEFAULT NULL,
+				score_away smallint(5) unsigned DEFAULT NULL,
+				played tinyint(1) NOT NULL DEFAULT 0,
+				created_at datetime NOT NULL,
+				updated_at datetime NOT NULL,
+				PRIMARY KEY  (id),
+				UNIQUE KEY club_match (club_id,nbb_match,nbb_team),
+				KEY club_time (club_id,starts_at),
+				KEY club_team (club_id,team_id,starts_at)
+			) $cs;"
+		);
+		dbDelta(
+			"CREATE TABLE {$p}standings (
+				id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+				club_id bigint(20) unsigned NOT NULL,
+				season_id bigint(20) unsigned DEFAULT NULL,
+				comp bigint(20) unsigned NOT NULL,
+				comp_name varchar(190) DEFAULT NULL,
+				kind varchar(20) DEFAULT NULL,
+				half varchar(8) DEFAULT NULL,
+				rows_json mediumtext DEFAULT NULL,
+				changed_at datetime DEFAULT NULL,
+				done tinyint(1) NOT NULL DEFAULT 0,
+				created_at datetime NOT NULL,
+				updated_at datetime NOT NULL,
+				PRIMARY KEY  (id),
+				UNIQUE KEY club_comp (club_id,comp)
+			) $cs;"
+		);
+		dbDelta(
+			"CREATE TABLE {$p}match_reviews (
+				id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+				club_id bigint(20) unsigned NOT NULL,
+				season_id bigint(20) unsigned DEFAULT NULL,
+				team_id bigint(20) unsigned NOT NULL,
+				nbb_match bigint(20) unsigned NOT NULL,
+				block smallint(5) unsigned NOT NULL DEFAULT 0,
+				good text DEFAULT NULL,
+				learned text DEFAULT NULL,
+				practise text DEFAULT NULL,
+				goals_json text DEFAULT NULL,
+				plan_opponent longtext DEFAULT NULL,
+				plan_lineup longtext DEFAULT NULL,
+				plan_offense longtext DEFAULT NULL,
+				plan_special longtext DEFAULT NULL,
+				plan_defense longtext DEFAULT NULL,
+				report longtext DEFAULT NULL,
+				video_url varchar(500) DEFAULT NULL,
+				videos_json longtext DEFAULT NULL,
+				files_json longtext DEFAULT NULL,
+				updated_by bigint(20) unsigned DEFAULT NULL,
+				created_at datetime NOT NULL,
+				updated_at datetime NOT NULL,
+				PRIMARY KEY  (id),
+				UNIQUE KEY club_match (club_id,team_id,nbb_match)
+			) $cs;"
+		);
+		$t = "{$p}teams";
+		if ( ! in_array( 'nbb_team', (array) $wpdb->get_col( "SHOW COLUMNS FROM {$t}" ), true ) ) { // phpcs:ignore
+			$wpdb->query( "ALTER TABLE {$t} ADD COLUMN nbb_team bigint(20) unsigned DEFAULT NULL" ); // phpcs:ignore
+		}
+	}
+
 	public static function v36_leerlijn_4_3(): void {
 		\OBC\Domain\Leerlijn\Leerlijn::forget();
 		\OBC\Domain\Leerlijn\Leerlijn::adopt_bundled();
@@ -551,7 +645,7 @@ final class Migrator {
 	}
 
 	public static function tables(): array {
-		return [ 'clubs', 'club_memberships', 'seasons', 'categories', 'teams', 'persons', 'trainer_assignments', 'team_sessions', 'plans', 'plan_chapters', 'plan_skill_types', 'plan_skills', 'plan_acks', 'skill_library', 'season_skills', 'season_marks', 'season_notes', 'exercises', 'trainings', 'plays', 'playbooks', 'audit_events', 'locations', 'wiki_pages', 'diagram_templates', 'lrn_versions', 'season_goals', 'videos', 'video_comments', 'season_evals', 'season_handovers' ];
+		return [ 'clubs', 'club_memberships', 'seasons', 'categories', 'teams', 'persons', 'trainer_assignments', 'team_sessions', 'plans', 'plan_chapters', 'plan_skill_types', 'plan_skills', 'plan_acks', 'skill_library', 'season_skills', 'season_marks', 'season_notes', 'exercises', 'trainings', 'plays', 'playbooks', 'audit_events', 'locations', 'wiki_pages', 'diagram_templates', 'lrn_versions', 'season_goals', 'videos', 'video_comments', 'season_evals', 'season_handovers', 'matches', 'standings', 'match_reviews' ];
 	}
 
 	/**

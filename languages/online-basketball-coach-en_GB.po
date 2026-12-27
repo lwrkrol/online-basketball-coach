@@ -12783,3 +12783,395 @@ msgstr "At high speed, short and sharp."
 
 msgid "Tikspel met bal"
 msgstr "Tag game with a ball"
+
+msgid "\"%s\" verwijderen?"
+msgstr "Delete \"%s\"?"
+
+msgid "%1$d gewonnen, %2$d verloren"
+msgstr "%1$d won, %2$d lost"
+
+msgid "%d bestanden"
+msgstr "%d files"
+
+msgid "%d wedstrijd"
+msgstr "%d game"
+
+msgid "%d wedstrijden"
+msgstr "%d games"
+
+msgid "1 bestand"
+msgstr "1 file"
+
+msgid "Afdrukvoorbeeld: %s"
+msgstr "Print preview: %s"
+
+msgid "Alle wedstrijden"
+msgstr "All games"
+
+msgid "Alle wedstrijden en de stand"
+msgstr "All games and the standings"
+
+msgid "Andere vereniging"
+msgstr "Other club"
+
+msgid "Andere vereniging kiezen"
+msgstr "Choose another club"
+
+msgid "Basisopstelling"
+msgstr "Starting line-up"
+
+msgid "Beker"
+msgstr "Cup"
+
+msgid "Bestand toegevoegd."
+msgstr "File added."
+
+msgid "Bestand verwijderd."
+msgstr "File deleted."
+
+msgid "Bestanden"
+msgstr "Files"
+
+msgid ""
+"Bij elk team staat het team in de NBB-database waarvan het de wedstrijden "
+"krijgt. De app koppelt vanzelf op naam; klopt het niet, kies dan het juiste "
+"team."
+msgstr ""
+"Each team shows the team in the NBB database it gets its games from. The app"
+" links them by name; if that is wrong, choose the right team."
+
+msgid ""
+"Bijvoorbeeld het scoreformulier of de statistieken: pdf, Office of een foto,"
+" maximaal 10 MB."
+msgstr ""
+"For example the score sheet or the statistics: pdf, Office or a photo, up to"
+" 10 MB."
+
+msgid "Bijvoorbeeld: we bleven tussen man en basket."
+msgstr "For example: we stayed between our player and the basket."
+
+msgid "De NBB-database is nu niet bereikbaar. Probeer het later opnieuw."
+msgstr "The NBB database cannot be reached right now. Please try again later."
+
+msgid ""
+"De koppeling met de NBB-database verwijderen? De opgehaalde wedstrijden en "
+"standen verdwijnen uit de app."
+msgstr ""
+"Remove the link with the NBB database? The fetched games and standings will "
+"disappear from the app."
+
+msgid "De volgende:"
+msgstr "The next one:"
+
+msgid "Deze week geen wedstrijd."
+msgstr "No game this week."
+
+msgid ""
+"Dit team is nog niet gekoppeld aan een team in de NBB-database. Dat doe je "
+"onder Wedstrijden → Koppeling."
+msgstr ""
+"This team is not yet linked to a team in the NBB database. You can do that "
+"under Games → Link."
+
+msgid "Er is nog geen wedstrijdplan."
+msgstr "There is no game plan yet."
+
+msgid "Er staan geen wedstrijden meer gepland."
+msgstr "There are no more games scheduled."
+
+msgid "Er zijn nog geen teams in dit seizoen."
+msgstr "There are no teams in this season yet."
+
+msgid "Geen vereniging gevonden."
+msgstr "No club found."
+
+msgid "Gekoppeld aan de NBB-database"
+msgstr "Linked to the NBB database"
+
+msgid "Gesp."
+msgstr "Pl."
+
+msgid "Het verloop van de wedstrijd, per kwart of in een paar alinea's."
+msgstr "How the game went, per quarter or in a few paragraphs."
+
+msgid "Het wedstrijdplan"
+msgstr "The game plan"
+
+msgid "Hoe spelen we aan: spacing, plays, wat zoeken we op?"
+msgstr "How do we attack: spacing, plays, what are we looking for?"
+
+msgid "In de afgelopen drie weken zijn er geen uitslagen."
+msgstr "There are no results from the past three weeks."
+
+msgid "In de komende drie weken staan er geen wedstrijden."
+msgstr "There are no games in the next three weeks."
+
+msgid "Ingevuld door %1$s, %2$s."
+msgstr "Filled in by %1$s, %2$s."
+
+msgid "Innemen, laatste minuten, time-outs, man-meer-situatie, vrije worpen."
+msgstr "Inbounds, last minutes, time-outs, numbers advantage, free throws."
+
+msgid ""
+"Je plan voor deze wedstrijd. Vul in wat je nodig hebt; lege onderdelen komen"
+" niet op papier."
+msgstr ""
+"Your plan for this game. Fill in what you need; empty parts are left off the"
+" printout."
+
+msgid "Je vereniging is nog niet gekoppeld aan de NBB-database."
+msgstr "Your club is not yet linked to the NBB database."
+
+msgid ""
+"Je vereniging is nog niet gekoppeld aan de NBB-database. Dat doe je onder "
+"Wedstrijden → Koppeling."
+msgstr ""
+"Your club is not yet linked to the NBB database. You can do that under Games"
+" → Link."
+
+msgid "Kies een bestand."
+msgstr "Choose a file."
+
+msgid "Komende wedstrijden"
+msgstr "Upcoming games"
+
+msgid "Koppelen"
+msgstr "Link"
+
+msgid "Koppeling"
+msgstr "Link"
+
+msgid "Koppelingen opslaan"
+msgstr "Save links"
+
+msgid "Laatst bijgewerkt: %s. De app werkt dit elke drie uur bij."
+msgstr "Last updated: %s. The app updates this every three hours."
+
+msgid "Laatst ingevuld door %1$s, %2$s."
+msgstr "Last filled in by %1$s, %2$s."
+
+msgid "Man-to-man of zone, druk op de bal, help en uitboxen."
+msgstr "Man-to-man or zone, pressure on the ball, help and boxing out."
+
+msgid ""
+"Met het bondsnummer %s is er geen vereniging gevonden. Zoek je vereniging op"
+" naam of plaats."
+msgstr ""
+"No club was found with federation number %s. Search for your club by name or"
+" town."
+
+msgid "NBB-database"
+msgstr "NBB database"
+
+msgid "NBB-team voor %s"
+msgstr "NBB team for %s"
+
+msgid "Na afloop invullen"
+msgstr "Fill in after the game"
+
+msgid ""
+"Na de wedstrijd vul je hier de nabespreking en het verslag in, met een "
+"videolink en bestanden zoals het scoreformulier."
+msgstr ""
+"After the game you fill in the review and the report here, with a video link"
+" and files such as the score sheet."
+
+msgid "Naam of plaats"
+msgstr "Name or town"
+
+msgid "Nabespreking"
+msgstr "Review"
+
+msgid "Niet gekoppeld"
+msgstr "Not linked"
+
+msgid "Nog geen bestanden."
+msgstr "No files yet."
+
+msgid "Nog geen standen. Koppel de teams onder Koppeling."
+msgstr "No standings yet. Link the teams under Link."
+
+msgid "Nog geen uitslagen."
+msgstr "No results yet."
+
+msgid "Nog niet alles is opgehaald; de rest volgt over een paar minuten."
+msgstr ""
+"Not everything has been fetched yet; the rest follows in a few minutes."
+
+msgid "Nog niet bijgewerkt."
+msgstr "Not updated yet."
+
+msgid "Nu bijwerken"
+msgstr "Update now"
+
+msgid "Ontkoppelen"
+msgstr "Unlink"
+
+msgid "Onze aandachtspunten in deze wedstrijd: de leerdoelen van het blok."
+msgstr ""
+"Our points of attention in this game: the learning goals of the block."
+
+msgid ""
+"Open een wedstrijd voor de wedstrijdkaart en het wedstrijdplan, en na afloop"
+" voor de nabespreking, het verslag, de video en bestanden zoals het "
+"scoreformulier."
+msgstr ""
+"Open a game for the game card and the game plan, and afterwards for the "
+"review, the report, the video and files such as the score sheet."
+
+msgid "Opgeslagen. %d aandachtspunten tellen mee in de blokevaluatie."
+msgstr "Saved. %d points of attention count in the block evaluation."
+
+msgid "Opgeslagen. Het aandachtspunt telt mee in de blokevaluatie."
+msgstr "Saved. The point of attention counts in the block evaluation."
+
+msgid "Plan (PDF)"
+msgstr "Plan (PDF)"
+
+msgid "Punten"
+msgstr "Points"
+
+msgid "Saldo"
+msgstr "Diff."
+
+msgid "Speciale situaties"
+msgstr "Special situations"
+
+msgid "Stand"
+msgstr "Standings"
+
+msgid "Standen"
+msgstr "Standings"
+
+msgid "Team in de NBB-database"
+msgstr "Team in the NBB database"
+
+msgid "Teams koppelen"
+msgstr "Link teams"
+
+msgid "Tegenstander"
+msgstr "Opponent"
+
+msgid "Titel, bijv. Eerste helft"
+msgstr "Title, e.g. First half"
+
+msgid "Titel, bijv. Scoreformulier"
+msgstr "Title, e.g. Score sheet"
+
+msgid "Uit de NBB-database, bijgewerkt %s."
+msgstr "From the NBB database, updated %s."
+
+msgid "Uitslagen"
+msgstr "Results"
+
+msgid "Uploaden"
+msgstr "Upload"
+
+msgid "V"
+msgstr "L"
+
+msgid "Vereniging in de NBB-database"
+msgstr "Club in the NBB database"
+
+msgid "Verslag"
+msgstr "Report"
+
+msgid "Verslag (PDF)"
+msgstr "Report (PDF)"
+
+msgid "Video toevoegen"
+msgstr "Add video"
+
+msgid "Video verwijderen"
+msgstr "Remove video"
+
+msgid "Voor de wedstrijd"
+msgstr "Before the game"
+
+msgid ""
+"Voor het blok van deze wedstrijd staan nog geen leerdoelen in de "
+"seizoensplanning."
+msgstr "The block of this game has no learning goals in the season plan yet."
+
+msgid "Voorstel: %s"
+msgstr "Suggestion: %s"
+
+msgid "W"
+msgstr "W"
+
+msgid "Wat je aanvinkt, telt in de blokevaluatie als \"gezien in een wedstrijd\"."
+msgstr "What you tick counts in the block evaluation as \"seen in a game\"."
+
+msgid "Wedstrijden"
+msgstr "Games"
+
+msgid "Wedstrijden deze week"
+msgstr "Games this week"
+
+msgid "Wedstrijdplan"
+msgstr "Game plan"
+
+msgid "Wedstrijdverslag"
+msgstr "Game report"
+
+msgid "Wie beginnen er, wie wisselen en waar let je op bij de wissels?"
+msgstr ""
+"Who starts, who comes off the bench and what do you watch for with "
+"substitutions?"
+
+msgid ""
+"Wie zijn hun sterke spelers, hoe spelen ze aan en wat doen ze in de "
+"verdediging?"
+msgstr ""
+"Who are their strong players, how do they attack and what do they do on "
+"defense?"
+
+msgid "Zag je de aandachtspunten terug in de wedstrijd?"
+msgstr "Did you see the points of attention in the game?"
+
+msgid ""
+"Zoek je vereniging op naam of plaats. Daarna haalt de app het programma, de "
+"uitslagen en de standen op."
+msgstr ""
+"Search for your club by name or town. The app then fetches the schedule, the"
+" results and the standings."
+
+msgid "Zoek vereniging"
+msgstr "Search club"
+
+msgid "Zonder seizoensplanning zijn er geen aandachtspunten per blok."
+msgstr "Without a season plan there are no points of attention per block."
+
+msgid "nabesproken"
+msgstr "reviewed"
+
+msgid "seizoen %s"
+msgstr "season %s"
+
+msgid "tegen %s"
+msgstr "vs %s"
+
+msgid "thuis"
+msgstr "home"
+
+msgid "uit"
+msgstr "away"
+
+msgid "wedstrijdplan klaar"
+msgstr "game plan ready"
+
+msgid "Bij een wedstrijd passen hoogstens 20 bestanden."
+msgstr "A game can have at most 20 files."
+
+msgid ""
+"De NBB-database was niet bereikbaar. Het wordt later opnieuw geprobeerd."
+msgstr "The NBB database could not be reached. It will be tried again later."
+
+msgid "Deze vereniging staat niet (meer) in de NBB-database."
+msgstr "This club is not (or no longer) in the NBB database."
+
+msgid "Kies eerst de vereniging in de NBB-database."
+msgstr "First choose the club in the NBB database."
+
+msgid "Vul bij elke video een volledige link in, beginnend met https://."
+msgstr "Enter a full link for each video, starting with https://."

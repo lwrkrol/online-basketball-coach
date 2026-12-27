@@ -2944,3 +2944,109 @@ button.obc-cg__see { background: none; border: 0; cursor: pointer; font: inherit
 	.obc-wp__tkind { font-size: 11px; }
 	.obc-wp__tgoal { font-size: 15px; }
 }
+
+/* Wedstrijden (TC Portaal 1.30–1.32) */
+
+/* Wedstrijden: programma, uitslagen en standen uit de NBB-database */
+.obc-mts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.obc-mt { display: flex; align-items: center; gap: 14px; padding: 9px 0; border-top: 1px solid var(--obc-line); }
+.obc-mt:first-child { border-top: 0; padding-top: 0; }
+.obc-mt__when { flex: 0 0 74px; display: flex; flex-direction: column; line-height: 1.2; color: var(--obc-side); }
+.obc-mt__when strong { font-size: 14px; }
+.obc-mt__when span { font-size: 13px; color: var(--obc-muted); }
+.obc-mt__main { flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.obc-mt__team { font-weight: 700; }
+.obc-mt__team a { color: var(--obc-ink); text-decoration: none; }
+.obc-mt__team a:hover { color: var(--obc-info); text-decoration: underline; }
+.obc-mt__side { display: inline-block; min-width: 34px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--obc-info); }
+.obc-mt__loc { flex-basis: 100%; }
+.obc-mt__time { flex: 0 0 auto; font-weight: 700; color: var(--obc-side); font-variant-numeric: tabular-nums; }
+.obc-mt__score { flex: 0 0 auto; min-width: 74px; text-align: center; padding: 3px 10px; border-radius: 999px; font-weight: 700; font-variant-numeric: tabular-nums; background: var(--obc-tint); color: var(--obc-ink); }
+.obc-mt__score.is-won { background: var(--obc-ok-soft); color: var(--obc-ok); }
+.obc-mt__score.is-lost { background: var(--obc-err-soft); color: var(--obc-err); }
+.obc-mt__logo { border-radius: 6px; object-fit: contain; background: #fff; }
+.obc-mtst tr.is-us td { background: var(--obc-accent-soft); font-weight: 700; }
+.obc-mtst td.is-num, .obc-mtst th.is-num { text-align: right; font-variant-numeric: tabular-nums; width: 1%; white-space: nowrap; }
+.obc-wp__next { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin: 0 0 10px; padding: 10px 14px; border: 1px solid var(--obc-line); border-left: 4px solid var(--obc-accent); border-radius: 10px; background: #fff; color: var(--obc-ink); text-decoration: none; }
+.obc-wp__next:hover { border-color: var(--obc-info); }
+.obc-wp__nextlabel { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--obc-accent-text); }
+@media (max-width: 600px) {
+	.obc-mt { gap: 10px; }
+	.obc-mt__when { flex-basis: 60px; }
+	.obc-mt__score { min-width: 60px; padding: 3px 8px; }
+}
+.obc-mt__pick { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+
+/* Wedstrijden stap 2: one match (match card, Na afloop) */
+.obc-mt.is-open { padding: 0; }
+.obc-mt__btn { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 0; cursor: pointer; }
+.obc-mt__btn:hover .obc-mt__vs, .obc-mt__btn:focus-visible .obc-mt__vs { color: var(--obc-info, #00649b); text-decoration: underline; }
+.obc-mt__btn:focus-visible { outline: 2px solid var(--obc-info, #00649b); outline-offset: 2px; border-radius: 6px; }
+.obc-mt__go { color: var(--obc-line-2, #b6c2d2); font-size: 18px; flex-shrink: 0; }
+.obc-mt__rv { display: inline-block; margin-top: 2px; font-size: 12px; font-weight: 600; color: var(--obc-accent, #ff7300); }
+.obc-mt__rv.is-done { color: var(--obc-ok, #1f8a4c); }
+.obc-mtx__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; background: var(--obc-side, #003865); color: #fff; border-radius: var(--obc-radius, 12px); padding: 18px 20px; }
+.obc-mtx__head .obc-muted { color: rgba(255,255,255,.75); }
+.obc-mtx__kick { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; opacity: .8; }
+.obc-mtx__title { margin: 4px 0; font-size: 20px; line-height: 1.25; color: #fff; }
+.obc-mtx__score { font-size: 26px; font-weight: 700; white-space: nowrap; padding: 4px 12px; border-radius: 8px; background: rgba(255,255,255,.12); }
+.obc-mtx__score.is-won { background: #1f8a4c; }
+.obc-mtx__score.is-lost { background: #b3261e; }
+.obc-mtx__focus { margin: 0 0 12px; padding-left: 18px; display: grid; gap: 8px; }
+.obc-mtx__seen { border: 1px solid var(--obc-line, #dde3ea); border-radius: 10px; padding: 10px 14px; margin: 0 0 12px; display: grid; gap: 6px; }
+.obc-mtx__seen legend { font-weight: 600; padding: 0 4px; }
+.obc-mc__meta--match strong { font-weight: 600; }
+
+/* Wedstrijden: cards like "Trainingen deze week" */
+.obc-mtb { border: 1px solid var(--obc-line, #dde3ea); border-radius: 12px; overflow: hidden; background: #fff; }
+.obc-mtb__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; padding: 12px 18px; background: var(--obc-side, #003865); color: #fff; }
+.obc-mtb__head strong { font-size: 18px; }
+.obc-mtb__aside { font-size: 13px; color: rgba(255,255,255,.8); }
+.obc-mtb__body { padding: 14px 18px 16px; }
+.obc-mtb__body .obc-tablewrap { margin: -4px -18px -16px; }
+.obc-mtcs { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.obc-mtc { box-sizing: border-box; width: 100%; display: flex; align-items: center; gap: 16px; padding: 10px 16px 10px 10px; border: 1px solid var(--obc-line, #dde3ea); border-radius: 10px; background: #fff; color: inherit; text-align: left; font: inherit; text-decoration: none; transition: border-color .15s, box-shadow .15s; }
+button.obc-mtc { cursor: pointer; }
+button.obc-mtc:hover, button.obc-mtc:focus-visible { border-color: #00649b; box-shadow: 0 2px 8px rgba(0,56,101,.08); outline: none; }
+.obc-mtc__date { flex: 0 0 56px; display: flex; flex-direction: column; align-items: center; padding: 6px 0; border-radius: 8px; background: #e8f1f8; color: #003865; line-height: 1.1; }
+.obc-mtc__date.is-played { background: #eef1f4; color: #4a5a6e; }
+.obc-mtc__dow { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.obc-mtc__num { font-size: 20px; font-weight: 700; }
+.obc-mtc__mon { font-size: 11px; }
+.obc-mtc__main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.obc-mtc__kind { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: #c25700; }
+.obc-mtc__kind.is-home { color: #00649b; }
+.obc-mtc__vs { font-size: 16px; font-weight: 600; color: #10233f; }
+.obc-mtc__loc { font-size: 13px; color: var(--obc-muted, #5b6b7f); }
+.obc-mtc__rv { font-size: 12px; font-weight: 600; color: var(--obc-accent, #ff7300); }
+.obc-mtc__rv.is-done { color: #1e7b4d; }
+.obc-mtc__score { flex: 0 0 auto; font-weight: 700; font-size: 16px; padding: 4px 10px; border-radius: 8px; background: #eef1f4; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.obc-mtc__score.is-won { background: #e3f4ea; color: #1e7b4d; }
+.obc-mtc__score.is-lost { background: #fbe9e7; color: #b3261e; }
+.obc-mtc__go { flex: 0 0 auto; font-size: 24px; color: #00649b; line-height: 1; }
+@media (max-width: 600px) {
+	.obc-mtc { gap: 10px; padding: 8px 10px 8px 8px; }
+	.obc-mtc__date { flex-basis: 46px; }
+	.obc-mtc__num { font-size: 18px; }
+	.obc-mtc__vs { font-size: 15px; }
+	.obc-mtb__head, .obc-mtb__body { padding-left: 14px; padding-right: 14px; }
+}
+
+/* Wedstrijden → Teams: the TC dashboard */
+
+/* Match sheet: upload row, report on paper */
+.obc-mtx__upload { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.obc-mtx__upload .obc-input { flex: 1 1 200px; min-width: 0; }
+.obc-mtx__pscore { margin-left: 14px; white-space: nowrap; }
+.obc-mtx__pscore.is-won { color: #1d7a46; }
+.obc-mtx__pscore.is-lost { color: #b42318; }
+.obc-mtx__plist { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 4px; font-size: 14px; }
+.obc-exprint h2.obc-mtx__psub { margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--obc-line, #dfe5eb); color: var(--obc-ink); font-size: 13px; }
+.obc-mtx__pimg { margin: 0; break-inside: avoid; }
+.obc-mtx__pimg img { display: block; max-width: 100%; max-height: 900px; margin: 0 auto; border: 1px solid #dfe5eb; }
+.obc-mtx__pimg figcaption { font-size: 12px; color: var(--obc-muted); margin-top: 4px; text-align: center; }
+
+.obc-mtx__video { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+.obc-mtx__video .obc-input { flex: 1 1 180px; min-width: 0; }
+.obc-mtx__video .obc-input[type=url] { flex-basis: 260px; }
+.obc-mtx__vlist { margin: 0; padding-left: 18px; display: grid; gap: 4px; }

@@ -37,6 +37,7 @@ final class Plugin {
 		\OBC\Frontend\Auth::init();
 		\OBC\Domain\Core\AccountCleanup::init();
 		\OBC\Domain\Core\AccountService::init();
+		\OBC\Domain\Matches\MatchService::init();
 		\OBC\Domain\Billing\Subscription::init();
 		\OBC\Domain\Help\HelpContent::init();
 		if ( is_admin() ) {

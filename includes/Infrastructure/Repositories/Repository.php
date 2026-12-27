@@ -38,8 +38,8 @@ final class Repository {
 			'ts'       => [ 'created_at' ],
 		],
 		'teams'                => [
-			'writable' => [ 'season_id', 'category_id', 'kind', 'gender', 'name', 'level', 'capacity', 'first_match_at', 'member_stop_at', 'member_stop_note', 'status', 'location', 'location_id' ],
-			'filters'  => [ 'season_id', 'category_id', 'kind', 'status', 'location_id' ],
+			'writable' => [ 'season_id', 'category_id', 'kind', 'gender', 'name', 'level', 'capacity', 'first_match_at', 'member_stop_at', 'member_stop_note', 'status', 'location', 'location_id', 'nbb_team' ],
+			'filters'  => [ 'season_id', 'category_id', 'kind', 'status', 'location_id', 'nbb_team' ],
 			'sort'     => [ 'name', 'id' ],
 			'search'   => [ 'name' ],
 			'ts'       => [ 'created_at', 'updated_at' ],
@@ -77,6 +77,24 @@ final class Repository {
 			'writable' => [ 'season_id', 'team_id', 'block', 'goal_code', 'seen_ex', 'seen_form', 'seen_match', 'more_time', 'note', 'updated_by' ],
 			'filters'  => [ 'season_id', 'team_id', 'block', 'goal_code' ],
 			'sort'     => [ 'id' ],
+			'ts'       => [ 'created_at', 'updated_at' ],
+		],
+		'matches'              => [
+			'writable' => [ 'season_id', 'team_id', 'nbb_team', 'nbb_match', 'comp', 'comp_name', 'kind', 'starts_at', 'is_home', 'home_name', 'away_name', 'opponent', 'opponent_logo', 'location', 'city', 'field', 'score_home', 'score_away', 'played' ],
+			'filters'  => [ 'season_id', 'team_id', 'nbb_team', 'comp', 'played' ],
+			'sort'     => [ 'starts_at', 'id' ],
+			'ts'       => [ 'created_at', 'updated_at' ],
+		],
+		'match_reviews'        => [
+			'writable' => [ 'season_id', 'team_id', 'nbb_match', 'block', 'good', 'learned', 'practise', 'goals_json', 'updated_by', 'plan_opponent', 'plan_lineup', 'plan_offense', 'plan_special', 'plan_defense', 'report', 'video_url', 'videos_json', 'files_json' ],
+			'filters'  => [ 'season_id', 'team_id', 'nbb_match' ],
+			'sort'     => [ 'id' ],
+			'ts'       => [ 'created_at', 'updated_at' ],
+		],
+		'standings'            => [
+			'writable' => [ 'season_id', 'comp', 'comp_name', 'kind', 'half', 'rows_json', 'changed_at', 'done' ],
+			'filters'  => [ 'season_id', 'comp' ],
+			'sort'     => [ 'comp', 'id' ],
 			'ts'       => [ 'created_at', 'updated_at' ],
 		],
 		'season_handovers'     => [
