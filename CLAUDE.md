@@ -119,7 +119,7 @@ Maakt de commit, tag `v1.2.0`, en in `dist/` de zip en een patch. Versies in dez
   coach in vijf stappen (`coachView`, `cStep`/`cPick`/`cWk`/`cTr`), teamvoortgang per vaardigheid (`trained()` met
   `skills` per leerdoel). `POST trainings` neemt nu `blocks` en `title` aan (overnemen van een voorbeeld- of
   weektraining). Geen migratie.
-  Ronde C (TC `v1.29.6`, branch `claude/ronde-c-tc-1.29.6`, nog geen versienummer): trainingen van de week en de voorbeeldtraining
+  Ronde C (TC `v1.29.6`, OBC `1.9.0`): trainingen van de week en de voorbeeldtraining
   beginnen met een warming-up (`ExampleTraining::warmup`/`warm_score`/`warm_minutes`: tikspel of bewegingsspel van de leeftijd,
   elke week een ander, vanaf U16 daarna 5 min 1-tegen-1/2-tegen-2; blokken hebben een `key` warm/open/practice/close/back of
   warm/apply/back: zoek het oefenblok op `key`, niet op positie, ook in `week_trainings` en `cPx` in `coachView`); onder
@@ -129,7 +129,7 @@ Maakt de commit, tag `v1.2.0`, en in `dist/` de zip en een patch. Versies in dez
   play (`PlaybookService::play_sig`/`play_token`, route `obc/v1/playbook/play/<id>-<sig>`, `share.plays`, knop Link van deze
   play in `PlayView` via `extra`). Niet overgenomen: Mijn team in een kort menu (OBC heeft geen kort coachmenu), tekst per
   leeftijd in Leerlijn beheren (alleen voor het runbook), licentiecheck. Geen migratie.
-  Ronde D (TC `v1.30.0`–`v1.32.1`, branch `claude/ronde-d-wedstrijden`, op ronde C, nog geen versienummer): menu-item
+  Ronde D (TC `v1.30.0`–`v1.32.1`, OBC `1.9.0`): menu-item
   Wedstrijden uit de NBB-database (`Matches\NbbFeed`, `Matches\MatchService`, migratie v37: `obc_matches`, `obc_standings`,
   `obc_match_reviews` met plan/verslag/`videos_json`/`files_json`, kolom `teams.nbb_team`). De coach koppelt zelf zijn
   vereniging (`clubs.settings.nbb`, direct in de json: OBC heeft geen `forget_settings`) en teams onder Wedstrijden →
