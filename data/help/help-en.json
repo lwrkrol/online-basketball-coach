@@ -604,6 +604,15 @@
  ],
  "changelog": [
   {
+   "version": "1.9.0",
+   "items": [
+    "Games (new in the menu): the schedule, results and standings of your teams from the NBB database. First link your club and your teams under Games → Link.",
+    "Open a game for the game card and your game plan (opponent, starting line-up, offense, defense, special situations). After the game you fill in the review and the report, with videos and files such as the score sheet; you print the plan and the report as a pdf.",
+    "Planning board: every training starts with a warm-up (a tag game or movement game for the age group), under Training goals you see theme, learning goal and skills, and the week always opens on the current week, including holiday weeks. Games this week and the Print coach card button are there too.",
+    "Trainings: the Save button stays in view. Playbooks: every practised play has its own link for your players."
+   ]
+  },
+  {
    "version": "1.8.0",
    "items": [
     "Planbord → Per week: the planbord now opens on the week. You see this week's training goals and, for each training day, the training that is ready (training 1 learn and improve, training 2 apply and decide).",

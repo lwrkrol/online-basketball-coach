@@ -4,7 +4,7 @@ Tags: basketball, coach, training, opleidingsplan, playbook
 Requires at least: 6.5
 Tested up to: 6.8
 Requires PHP: 8.1
-Stable tag: 1.8.0
+Stable tag: 1.9.0
 License: GPLv2 or later
 
 Remake van onlinebasketballcoach.nl als WordPress-plugin, gebouwd op de modules van TC Manager.
@@ -30,6 +30,12 @@ Elke coach maakt na het inloggen zijn eigen omgeving aan, met teams per seizoen.
 3. Ga naar Basketball Coach in wp-admin voor de instellingen en het overzicht van coaches.
 
 == Changelog ==
+
+= 1.9.0 =
+* Wedstrijden (nieuw in het menu): het programma, de uitslagen en de standen van je teams uit de NBB-database. Koppel eerst je vereniging en je teams onder Wedstrijden → Koppeling.
+* Open een wedstrijd voor de wedstrijdkaart en je wedstrijdplan (tegenstander, basisopstelling, aanval, verdediging, speciale situaties). Na afloop vul je de nabespreking en het verslag in, met video's en bestanden zoals het scoreformulier; plan en verslag druk je af als pdf.
+* Planbord: elke training begint met een warming-up (tikspel of bewegingsspel van de leeftijd), onder Trainingsdoelen zie je thema, leerdoel en vaardigheden, en de week opent altijd op de huidige week, met vakantieweken. Ook Wedstrijden deze week en de knop Coachkaart afdrukken staan erbij.
+* Trainingen: de knop Opslaan staat vast in beeld. Playbooks: elke geoefende play heeft een eigen link voor je spelers.
 
 = 1.8.0 =
 * Planbord → Per week: het Planbord opent nu op de week. Je ziet de trainingsdoelen van deze week en per trainingsdag welke training er klaarstaat (training 1 leren en verbeteren, training 2 toepassen en beslissen).
